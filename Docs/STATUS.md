@@ -1,7 +1,7 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 03:52 (Asia/Shanghai)
-> **当前阶段**：Phase 0 已提交落盘 · **Gate 1 · Batch 1 已送审，等待主理人把关确认**
+> **最后更新**：2026-12-12 04:08 (Asia/Shanghai)
+> **当前阶段**：**Gate 1 · Batch 1 (v2 重绘版) 已送审，等待主理人把关确认**（已彻底重塑 4 兵器自然手持帅气主角 + 高工艺 0° 兵器，保留过审特效）
 > **最近健康提交**：`Phase 0 + Gate 1 Batch 1 (pending Director sign-off)`
 
 ## 门禁进度总览（Human Gates 1–5）

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "campaignRules": {
+    "totalEras": 4,
+    "allowEndlessLoop": false,
+    "trackSpacesPerEra": 12,
+    "weightedDieFaces": [1, 2, 2, 3, 3, 4],
+    "warSmokeMax": 6,
+    "warSmokeDeltaByNode": {
+      "Battle": 2,
+      "Blacksmith": 1,
+      "Merchant": 1,
+      "EventDefault": 0
+    },
+    "nodeThresholdsPerEra": {
+      "Battle": { "min": 4, "max": 6 },
+      "Blacksmith": { "min": 1, "max": 3 },
+      "Merchant": { "min": 1, "max": 3 },
+      "Event": { "min": 2, "max": 3 }
+    },
+    "preferencePitySegments": [
+      { "startTile": 1, "endTile": 4, "guaranteedCount": 1 },
+      { "startTile": 5, "endTile": 8, "guaranteedCount": 1 },
+      { "startTile": 9, "endTile": 11, "guaranteedCount": 1 }
+    ]
+  },
+  "eras": [
+    {
+      "id": "era1_classical",
+      "order": 1,
+      "nameZh": "古典时代 · 罗马纪元",
+      "nameEn": "Classical Era — Rome",
+      "heroOutfitId": "hero_era1_roman",
+      "bossStageId": "Era1_Boss_Cannae",
+      "bossId": "boss_e1_hannibal",
+      "commonStageIds": ["Era1_Thermopylae", "Era1_Alesia"],
+      "bottomBandType": "AegeanMirrorWater",
+      "palette": {
+        "skyTop": "#283058",
+        "skyMid": "#7D5B74",
+        "skyHorizon": "#D96857",
+        "shadow": "#231D24",
+        "accentCrimson": "#B8202A",
+        "metalMid": "#4B5566"
+      },
+      "mapLocations": [
+        { "id": "loc_thermopylae", "nameZh": "温泉关险道", "regionZh": "希腊海岸", "mapX": 0.56, "mapY": 0.44 },
+        { "id": "loc_alesia", "nameZh": "阿莱西亚木垒", "regionZh": "高卢腹地", "mapX": 0.47, "mapY": 0.34 },
+        { "id": "loc_alexandria", "nameZh": "亚历山大港商道", "regionZh": "埃及北岸", "mapX": 0.59, "mapY": 0.53 },
+        { "id": "loc_syria", "nameZh": "安条克军械库", "regionZh": "叙利亚行省", "mapX": 0.64, "mapY": 0.47 },
+        { "id": "loc_cannae", "nameZh": "坎尼会战（前216年）", "regionZh": "意大利普利亚", "mapX": 0.52, "mapY": 0.42 }
+      ]
+    },
+    {
+      "id": "era2_medieval",
+      "order": 2,
+      "nameZh": "中世纪 · 铁雨纪元",
+      "nameEn": "Medieval Era",
+      "heroOutfitId": "hero_era2_knight",
+      "bossStageId": "Era2_Boss_Agincourt",
+      "bossId": "boss_e2_agincourt",
+      "commonStageIds": ["Era2_RainSiegeBridge", "Era2_BurningKeep"],
+      "bottomBandType": "RainMoatReflection",
+      "palette": {
+        "skyTop": "#171F33",
+        "skyMid": "#3E4D63",
+        "skyHorizon": "#E88B35",
+        "shadow": "#12141C",
+        "accentCrimson": "#B8202A",
+        "metalMid": "#667486"
+      },
+      "mapLocations": [
+        { "id": "loc_orleans", "nameZh": "奥尔良石桥", "regionZh": "法兰西", "mapX": 0.46, "mapY": 0.32 },
+        { "id": "loc_acre", "nameZh": "阿卡攻城营", "regionZh": "黎凡特", "mapX": 0.62, "mapY": 0.49 },
+        { "id": "loc_agincourt", "nameZh": "阿金库尔泥战（1415年）", "regionZh": "诺曼底北岸", "mapX": 0.46, "mapY": 0.29 }
+      ]
+    },
+    {
+      "id": "era3_renaissance",
+      "order": 3,
+      "nameZh": "文艺复兴 · 1453 君士坦丁堡",
+      "nameEn": "Renaissance — 1453 Constantinople",
+      "heroOutfitId": "hero_era3_halfplate",
+      "bossStageId": "Era3_Boss_StRomanus",
+      "bossId": "boss_e3_constantine_xi",
+      "commonStageIds": ["Era3_TheodosianWalls", "Era3_GoldenHorn", "Era3_BreachedRoofs"],
+      "bottomBandType": "GunpowderHarborWater",
+      "palette": {
+        "skyTop": "#2A2F38",
+        "skyMid": "#4B525C",
+        "skyHorizon": "#C98A4B",
+        "shadow": "#1C191A",
+        "accentCrimson": "#C4242E",
+        "metalMid": "#596068"
+      },
+      "mapLocations": [
+        { "id": "loc_theodosian", "nameZh": "狄奥多西三重断墙", "regionZh": "君士坦丁堡西陆墙", "mapX": 0.58, "mapY": 0.40 },
+        { "id": "loc_goldenhorn", "nameZh": "金角湾铁链港", "regionZh": "博斯普鲁斯海峡", "mapX": 0.59, "mapY": 0.39 },
+        { "id": "loc_stromanus", "nameZh": "圣罗曼努斯门终战（1453年）", "regionZh": "君士坦丁堡主缺口", "mapX": 0.58, "mapY": 0.41 }
+      ]
+    },
+    {
+      "id": "era4_industrial",
+      "order": 4,
+      "nameZh": "工业时代 · 拿破仑铁火",
+      "nameEn": "Industrial Era — Napoleonic Wars",
+      "heroOutfitId": "hero_era4_cuirassier",
+      "bossStageId": "Era4_Boss_Waterloo",
+      "bossId": "boss_e4_marshal_ney",
+      "commonStageIds": ["Era4_LaHayeSainte", "Era4_IronBridgeTrench"],
+      "bottomBandType": "MuddyShellCraterWater",
+      "palette": {
+        "skyTop": "#232930",
+        "skyMid": "#3A434D",
+        "skyHorizon": "#B87A42",
+        "shadow": "#161618",
+        "accentCrimson": "#CC1F28",
+        "metalMid": "#535C66"
+      },
+      "mapLocations": [
+        { "id": "loc_austerlitz", "nameZh": "奥斯特里茨寒雾高地", "regionZh": "摩拉维亚", "mapX": 0.53, "mapY": 0.31 },
+        { "id": "loc_lahaye", "nameZh": "圣拉海农庄", "regionZh": "布拉班特", "mapX": 0.48, "mapY": 0.29 },
+        { "id": "loc_waterloo", "nameZh": "滑铁卢终战（1815年）", "regionZh": "蒙圣让高地", "mapX": 0.48, "mapY": 0.30 }
+      ]
+    }
+  ]
+}

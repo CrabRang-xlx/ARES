@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "stages": [
+    {
+      "id": "Era1_Thermopylae",
+      "eraOrder": 1,
+      "nameZh": "温泉关海岸险道",
+      "lengthScreens": 7,
+      "verticalSpanScreens": 2.4,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "AegeanMirrorWater",
+      "waterLineWorldY": -1.5,
+      "killZoneWorldY": -4.0,
+      "checkpointCount": 2,
+      "stageEndEliteId": "enm_e1_sel_elite_immortal",
+      "enemyPool": ["enm_e1_sel_tower_shield", "enm_e1_sel_phalanx", "enm_e1_sel_fire_archer", "enm_e1_sel_twin_blade"],
+      "variants": [
+        { "id": "twilight_clear", "nameZh": "血暮海风", "weather": "TwilightClear", "shipBarrageIntervalSec": 9.0 },
+        { "id": "ash_storm", "nameZh": "焚船灰烬风", "weather": "AshStorm", "shipBarrageIntervalSec": 6.5 },
+        { "id": "coastal_rain", "nameZh": "爱琴暴雨夜", "weather": "StormRain", "shipBarrageIntervalSec": 8.0 }
+      ]
+    },
+    {
+      "id": "Era1_Alesia",
+      "eraOrder": 1,
+      "nameZh": "阿莱西亚双层木垒",
+      "lengthScreens": 7,
+      "verticalSpanScreens": 2.6,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "TrenchMoatWater",
+      "waterLineWorldY": -1.8,
+      "killZoneWorldY": -4.2,
+      "checkpointCount": 2,
+      "stageEndEliteId": "enm_e1_gaul_elite_chieftain",
+      "enemyPool": ["enm_e1_gaul_berserker", "enm_e1_gaul_javelin", "enm_e1_gaul_heavy_axe", "enm_e1_gaul_horn_drummer"],
+      "variants": [
+        { "id": "dusk_siege", "nameZh": "围城暮烟", "weather": "AshStorm", "catapultIntervalSec": 8.5 },
+        { "id": "night_fire", "nameZh": "焚寨火夜", "weather": "NightEmber", "catapultIntervalSec": 6.0 }
+      ]
+    },
+    {
+      "id": "Era1_Boss_Cannae",
+      "eraOrder": 1,
+      "nameZh": "前 216 年 · 坎尼会战",
+      "lengthScreens": 2.5,
+      "verticalSpanScreens": 1.6,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": false,
+      "bottomBandType": "None",
+      "waterLineWorldY": -99.0,
+      "killZoneWorldY": -6.0,
+      "checkpointCount": 1,
+      "bossId": "boss_e1_hannibal",
+      "variants": [
+        { "id": "cannae_blood_dust", "nameZh": "血暮尘暴", "weather": "BloodDustStorm", "elephantWaveCooldownSec": 14.0 }
+      ]
+    }
+  ]
+}

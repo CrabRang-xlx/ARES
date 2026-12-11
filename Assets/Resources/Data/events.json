@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "id": "evt_e1_arab_caravan",
+      "eraOrder": 1,
+      "locationZh": "叙利亚商道",
+      "titleZh": "荒漠行商的铁箱",
+      "bodyZh": "黄昏沙尘中，一支武装商队停在破败的罗马里程碑旁。首领掀开油布，露出几柄未开刃的军团兵器与一袋染灰金币。",
+      "choices": [
+        { "id": "trade_gold", "labelZh": "以 50 金币换取一瓶军团止血膏与 1 枚被动遗物", "goldDelta": -50, "grantItemId": "item_war_salve", "warSmokeDelta": 0 },
+        { "id": "seize_supplies", "labelZh": "以战神之名征用补给（硝烟 +1，获 70 金币）", "goldDelta": 70, "warSmokeDelta": 1 },
+        { "id": "scout_calm", "labelZh": "打听前线军情并绕道休整（硝烟 -1）", "goldDelta": 0, "warSmokeDelta": -1 }
+      ]
+    },
+    {
+      "id": "evt_e1_ruined_shrine",
+      "eraOrder": 1,
+      "locationZh": "拉科尼亚山谷",
+      "titleZh": "熄灭的战神旧坛",
+      "bodyZh": "断崖背风处立着一座青苔斑驳的玛尔斯旧像，石盆尚存余炭。",
+      "choices": [
+        { "id": "offer_blood", "labelZh": "点燃残炭献祭战意（直接进入伏击战，胜后获高额金币与硝烟 +1）", "triggerAmbushStageId": "Era1_Thermopylae", "goldRewardBonus": 80, "warSmokeDelta": 1 },
+        { "id": "pray_forge", "labelZh": "收集火盆赤砂打磨兵器（当前近战武器免费 +1 级，若满级则得 90 金）", "freeUpgradeMelee": true, "warSmokeDelta": 0 }
+      ]
+    },
+    {
+      "id": "evt_e1_gaul_deserter",
+      "eraOrder": 1,
+      "locationZh": "高卢林道",
+      "titleZh": "迷途的军团斥候",
+      "bodyZh": "一名负伤的罗马斥候靠在枯树下，手中紧握半张标有阿莱西亚暗道的羊皮卷。",
+      "choices": [
+        { "id": "save_scout", "labelZh": "分出干粮救治斥候（硝烟 -1，获 45 金币）", "goldDelta": 45, "warSmokeDelta": -1 },
+        { "id": "take_map", "labelZh": "接过暗道密图直插敌后（获赤铁战意酒，硝烟 +1）", "grantItemId": "item_ares_draught", "warSmokeDelta": 1 }
+      ]
+    }
+  ]
+}

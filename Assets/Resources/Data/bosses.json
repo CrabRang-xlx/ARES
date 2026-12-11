@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "balancePlaceholderNote": "DEV PHASE LOCK: All boss attackDamage and hazardDamage MUST stay 1 until Balance Designer tuning phase.",
+  "bosses": [
+    {
+      "id": "boss_e1_hannibal",
+      "eraOrder": 1,
+      "historicalBattleZh": "前 216 年 · 坎尼会战",
+      "nameZh": "汉尼拔·巴卡",
+      "titleZh": "迦太基战略之鹰",
+      "stageId": "Era1_Boss_Cannae",
+      "lockedUntilDefeated": true,
+      "maxHp": 420,
+      "phase2HpThresholdPct": 0.5,
+      "attackDamage": 1,
+      "hazardDamage": 1,
+      "goldReward": 150,
+      "phases": [
+        {
+          "phase": 1,
+          "moves": ["FlankLungeSpear", "ShieldBashCombo", "JavelinArcBarrage"],
+          "stageEvent": "DustStormWind"
+        },
+        {
+          "phase": 2,
+          "moves": ["WarElephantMultiTierCharge", "DoubleEnvelopmentDash", "SpearSlamShockwave"],
+          "stageEvent": "CarthaginianWarElephantStampede",
+          "elephantChargeCameraShake": 0.9
+        }
+      ],
+      "spriteId": "BOSS_E1_Hannibal",
+      "summonSpriteId": "BOSS_E1_WarElephant"
+    },
+    {
+      "id": "boss_e2_agincourt",
+      "eraOrder": 2,
+      "historicalBattleZh": "1415 年 · 阿金库尔暴雨泥战",
+      "nameZh": "阿金库尔铁甲统帅",
+      "titleZh": "英格兰长弓阵列之主",
+      "stageId": "Era2_Boss_Agincourt",
+      "lockedUntilDefeated": true,
+      "maxHp": 540,
+      "phase2HpThresholdPct": 0.5,
+      "attackDamage": 1,
+      "hazardDamage": 1,
+      "goldReward": 200,
+      "phases": [
+        { "phase": 1, "moves": ["MountedLanceCharge", "LongbowVolleyTelegraph"], "stageEvent": "RainLightningStorm" },
+        { "phase": 2, "moves": ["DismountedGreatswordFury", "MudShockSlam", "DenseArrowBarrage"], "stageEvent": "HeavyMudThunder" }
+      ],
+      "spriteId": "BOSS_E2_Agincourt"
+    },
+    {
+      "id": "boss_e3_constantine_xi",
+      "eraOrder": 3,
+      "historicalBattleZh": "1453 年 5 月 29 日 · 圣罗曼努斯门终战",
+      "nameZh": "君士坦丁十一世",
+      "titleZh": "末代紫袍皇帝",
+      "stageId": "Era3_Boss_StRomanus",
+      "lockedUntilDefeated": true,
+      "maxHp": 680,
+      "phase2HpThresholdPct": 0.55,
+      "attackDamage": 1,
+      "hazardDamage": 1,
+      "goldReward": 260,
+      "phases": [
+        { "phase": 1, "moves": ["ImperialBladeCombo", "RampartGuardCounter"], "stageEvent": "UrbanCannonDistantSalvo" },
+        { "phase": 2, "moves": ["CastOffPurpleCloakRush", "FlameBreachCleave", "RelentlessChainSlash"], "stageEvent": "HagiaSophiaFireSky" }
+      ],
+      "spriteId": "BOSS_E3_ConstantineXI"
+    },
+    {
+      "id": "boss_e4_marshal_ney",
+      "eraOrder": 4,
+      "historicalBattleZh": "1815 年 6 月 18 日 · 滑铁卢终战",
+      "nameZh": "米歇尔·内伊元帅",
+      "titleZh": "勇者中之勇者 · 老近卫军终锋",
+      "stageId": "Era4_Boss_Waterloo",
+      "lockedUntilDefeated": true,
+      "triggersVictoryEnding": true,
+      "maxHp": 840,
+      "phase2HpThresholdPct": 0.5,
+      "attackDamage": 1,
+      "hazardDamage": 1,
+      "goldReward": 0,
+      "phases": [
+        { "phase": 1, "moves": ["CavalrySabreCharge", "TwelvePounderArtilleryTelegraph"], "stageEvent": "WaterlooCannonLine" },
+        { "phase": 2, "moves": ["DismountedSabrePistolCombo", "GunpowderSmokeAmbush", "OldGuardFinalCharge"], "stageEvent": "DenseBlackPowderTempest" }
+      ],
+      "spriteId": "BOSS_E4_MarshalNey"
+    }
+  ]
+}

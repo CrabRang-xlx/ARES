@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "activeItemHudSlots": 2,
+  "passiveRelicMaxSlots": 6,
+  "activeItems": [
+    {
+      "id": "item_war_salve",
+      "nameZh": "军团止血膏",
+      "nameEn": "Legion Salve",
+      "maxCharges": 2,
+      "priceGold": 55,
+      "effectType": "InstantHealPct",
+      "effectValue": 0.4,
+      "descriptionZh": "危急时立回 40% 生命，不消耗战意；雕像复活时恢复本关存档快照次数。"
+    },
+    {
+      "id": "item_greek_fire_flask",
+      "nameZh": "希腊火投掷瓶",
+      "nameEn": "Greek Fire Flask",
+      "maxCharges": 2,
+      "priceGold": 70,
+      "effectType": "ThrowFireBomb",
+      "effectValue": 45,
+      "descriptionZh": "向前抛掷燃火陶瓶，落地引爆并震荡水面与破盾。"
+    },
+    {
+      "id": "item_ares_draught",
+      "nameZh": "赤铁战意酒",
+      "nameEn": "Draught of Mars",
+      "maxCharges": 1,
+      "priceGold": 85,
+      "effectType": "GrantFervorSegments",
+      "effectValue": 2,
+      "descriptionZh": "立即注入 2 格战意，适合开场淬火或强破精英阵型。"
+    },
+    {
+      "id": "item_iron_smoke_pot",
+      "nameZh": "黑火药烟雾罐",
+      "nameEn": "Powder Smoke Pot",
+      "maxCharges": 2,
+      "priceGold": 65,
+      "effectType": "BriefInvulnAndSmoke",
+      "effectValue": 2.5,
+      "descriptionZh": "炸开浓密像素硝烟并获得短暂闪避强化，打断远程瞄准。"
+    }
+  ],
+  "passiveRelics": [
+    {
+      "id": "relic_wolf_brooch",
+      "nameZh": "罗马青铜狼首扣",
+      "nameEn": "Capitoline Wolf Brooch",
+      "priceGold": 100,
+      "hook": "OnHit",
+      "statKey": "fervorGainBonusPct",
+      "statValue": 0.2,
+      "descriptionZh": "近战命中额外获得 20% 战意。"
+    },
+    {
+      "id": "relic_iron_laurel",
+      "nameZh": "焦铁月桂环",
+      "nameEn": "Scorched Iron Laurel",
+      "priceGold": 115,
+      "hook": "OnParry",
+      "statKey": "parryFervorBonus",
+      "statValue": 15,
+      "descriptionZh": "精准弹反额外回复 15 点战意并延长敌人硬直。"
+    },
+    {
+      "id": "relic_ash_medallion",
+      "nameZh": "火盆余烬徽章",
+      "nameEn": "Brazier Ember Medallion",
+      "priceGold": 125,
+      "hook": "OnKill",
+      "statKey": "killHealFlat",
+      "statValue": 6,
+      "descriptionZh": "击杀敌兵恢复少量生命。"
+    },
+    {
+      "id": "relic_blood_whetstone",
+      "nameZh": "赤砂磨刀石",
+      "nameEn": "Crimson Whetstone",
+      "priceGold": 130,
+      "hook": "Passive",
+      "statKey": "meleeDamageBonusPct",
+      "statValue": 0.15,
+      "descriptionZh": "主手近战武器伤害提升 15%。"
+    },
+    {
+      "id": "relic_powder_horn",
+      "nameZh": "黄铜火药角",
+      "nameEn": "Brass Powder Horn",
+      "priceGold": 130,
+      "hook": "Passive",
+      "statKey": "rangedDamageBonusPct",
+      "statValue": 0.22,
+      "descriptionZh": "副手远程武器伤害提升 22%，冷却缩短 15%。"
+    },
+    {
+      "id": "relic_phoenix_vow",
+      "nameZh": "止伤战誓印",
+      "nameEn": "Vow of Endurance",
+      "priceGold": 120,
+      "hook": "OnHeal",
+      "statKey": "postHealDamageReductionSec",
+      "statValue": 4.0,
+      "descriptionZh": "施展「止伤」后 4 秒内获得护体减伤。"
+    }
+  ]
+}

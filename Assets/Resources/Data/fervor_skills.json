@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "fervorSystem": {
+    "segments": 4,
+    "pointsPerSegment": 25,
+    "maxPoints": 100,
+    "gainOnHurt": 12,
+    "gainOnPerfectDodge": 15,
+    "gainOnPerfectParry": 22,
+    "disableGainDuringEnchant": true
+  },
+  "skills": [
+    {
+      "id": "skill_zhishang",
+      "nameZh": "止伤",
+      "nameEn": "Staunch",
+      "segmentCost": 1,
+      "castTimeSec": 0.48,
+      "interruptibleByHit": true,
+      "healPercentMaxHp": 0.35,
+      "hitstopFrames": 0,
+      "cameraShake": 0.1,
+      "waterShockwaveStrength": 0.0
+    },
+    {
+      "id": "skill_ranged_shot",
+      "nameZh": "远程击发",
+      "nameEn": "Ranged Volley",
+      "segmentCost": 1,
+      "castTimeSec": 0.14,
+      "interruptibleByHit": false,
+      "usesEquippedRangedWeapon": true,
+      "cameraShake": 0.35,
+      "waterShockwaveStrength": 0.25
+    },
+    {
+      "id": "skill_cuihuo",
+      "nameZh": "淬火",
+      "nameEn": "Temper Flame",
+      "segmentCost": 2,
+      "durationSec": 12.0,
+      "meleeDamageMultiplier": 1.35,
+      "attackSpeedMultiplier": 1.18,
+      "rangedWindupMultiplier": 0.7,
+      "addsWeaponPointLight": true,
+      "pointLightColorHex": "#FF6A2B",
+      "hitstopFrames": 4,
+      "cameraShake": 0.3,
+      "waterShockwaveStrength": 0.3
+    },
+    {
+      "id": "skill_duanzhen",
+      "nameZh": "断阵",
+      "nameEn": "Linebreaker",
+      "segmentCost": 3,
+      "damageMultiplierOfMelee": 2.6,
+      "forceGuardBreak": true,
+      "shockwaveTravelPx": 128,
+      "hitstopFrames": 7,
+      "cameraShake": 0.72,
+      "waterShockwaveStrength": 0.85
+    },
+    {
+      "id": "skill_zhanyu",
+      "nameZh": "战谕",
+      "nameEn": "Edict of Ares",
+      "segmentCost": 4,
+      "damageMultiplierOfMelee": 4.2,
+      "forceGuardBreak": true,
+      "skyDarkenDurationSec": 0.85,
+      "timeSlowScale": 0.25,
+      "timeSlowDurationSec": 0.28,
+      "hitstopFrames": 10,
+      "cameraShake": 1.0,
+      "waterShockwaveStrength": 1.25
+    }
+  ]
+}

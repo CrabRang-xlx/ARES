@@ -64,56 +64,101 @@ public static class BuildEra1LivingProps16
             b.Put(x,y,u<.32?White:u<.7?Gold:Amber);
         }
     }
-    // Advect overlapping lobes through a continuous wind field. Shade the
-    // combined surface so the grid of emitters never prints through.
+    const int Cinder=0x6E3D42,Ember=0x965548,Plum=0x2B2336,
+              Slate=0x473C56,Mauve=0x796682,Sunset=0xA68B9E;
+
+    // Intersect round volumes on one depth buffer. Each cap has its own
+    // lit upper-left shoulder and a dark overhang on the lee side.
+    static void Lobe(Tile b,double cx,double cy,double r,double front,double t){
+        if(r<.7)return;
+        for(int y=Math.Max(4,R(cy-r));y<=Math.Min(66,R(cy+r));y++)
+        for(int x=R(cx-r);x<=R(cx+r);x++){
+            double u=(x-cx)/r,v=(y-cy)/r,d=1-u*u-v*v;
+            if(d<=0)continue;
+            double nz=Math.Sqrt(d),z=.08+.075*(front+r*nz);
+            if(z<=b.z[y*b.w+x])continue;
+            // Offset circles carve curved rims, including at internal folds.
+            double rim=Sq(u-.22)+Sq(v-.35);
+            double shade=Sq(u+.21)+Sq(v+.34);
+            int c=rim>1.48?Sunset:rim>.94?Mauve:shade>.88?Plum:Slate;
+            double heat=y+.95*S(.65*x-t);
+            if(heat>55)c=shade>1.08||heat>61&&rim<.84?Ember:Cinder;
+            else if(heat>49&&shade>1.08)c=Cinder;
+            b.Put(x,y,c,z);
+        }
+    }
     static void Smoke(Tile b,int f){
-        double t=Tau*f/16;
-        double[] field=new double[b.w*b.h];
-        for(int n=0;n<10;n++){
-            double u=(n+Frac(f/8.0))/10.0;
-            // Two puffs enter per cycle. Only their parity can distinguish
-            // neighbours without changing identity at the loop seam.
-            int id=(n-f/8+10)%2;
-            double curl=14*u-t;
-            double x0=7.8+29*Math.Pow(u,1.52)+(1+3.6*u)*S(curl);
-            double y0=69-65*u;
-            double size=(2.6+4.9*S(u*Math.PI))*(.91+.11*C(id*2.5+u*6-t));
-            size*=1-.86*Math.Max(0,(u-.76)/.24);
-            for(int l=0;l<7;l++){
-                double a=2.1*id+l*1.07+u*9;
-                double offset=l==0?0:size*(.7+.27*S(3*a+id));
-                double cx=x0+offset*C(a),cy=y0+offset*S(a);
-                double r=size*(l==0?.89:.43+.15*C(2*a));
-                for(int y=Math.Max(1,R(cy-r));y<=Math.Min(70,R(cy+r));y++)
-                for(int x=Math.Max(1,R(cx-r));x<=Math.Min(46,R(cx+r));x++){
-                    double d=1-(Sq(x-cx)+Sq(y-cy))/(r*r);
-                    if(d<=0)continue;
-                    int k=y*b.w+x;
-                    field[k]=Math.Max(field[k],Math.Sqrt(d)*r);
+        double phase=f/16.0,t=Tau*phase;
+        Lobe(b,8,65,2.7,0,t);
+        // One new billow per turn. Both ends shrink to zero before the
+        // emitter index wraps. A travelling bend follows the rising mass.
+        for(int i=0;i<7;i++){
+            double u=(i+Frac(phase))/7.0;
+            double curl=12*u-t;
+            double x=9+19*Math.Pow(u,1.65)+(1.4+1.8*u)*S(curl);
+            double y=68-49*u;
+            double r=(4.2+3.8*S(Math.PI*u)-2.1*Math.Pow(1-u,4))*Math.Min(1,Math.Min(10*u,10*(1-u)));
+            Lobe(b,x,y,r,0,t);
+            for(int j=0;j<5;j++){
+                double a=j*Tau/5+5*u+.26*S(t+j);
+                double size=r*(.51+.115*C(3*a+u*8));
+                double offset=r*(.79+.12*S(3*a+2*u));
+                Lobe(b,x+offset*C(a),y+offset*S(a),size,.49*r,t);
+            }
+            Lobe(b,x+.32*r*C(curl),y+.37*r*S(curl),.59*r,.7*r,t);
+        }
+        // Break the crown into progressively smaller tufts. The upward
+        // pulse reaches each successive tuft later in the same wind cycle.
+        for(int j=0;j<2;j++){
+            double wave=t-1.9*j;
+            double x=33+9*j+1.4*S(wave);
+            double y=13.2-8.4*j-.75*S(wave);
+            double r=3.2-1.4*j+.33*C(wave);
+            Lobe(b,x,y,r,0,t);
+            Lobe(b,x-.88*r,y+.28*r,.68*r,.2*r,t);
+            Lobe(b,x+.73*r,y-.42*r,.63*r,.16*r,t);
+        }
+    }
+
+    // Count filled pixels between each scanline's first and last ink.
+    // A checkerboard has ~50% coverage and diagonal-only 2x2 blocks.
+    static void AuditSmoke(Tile b,int f){
+        int ink=0,span=0,alternating=0;
+        for(int y=1;y<b.h;y++){
+            int lo=b.w,hi=-1;
+            for(int x=1;x<b.w;x++){
+                int i=y*b.w+x;
+                bool a=b.data[i]!=0,l=b.data[i-1]!=0;
+                if(a){lo=Math.Min(lo,x);hi=x;ink++;}
+                if(a!=l&&a==(b.data[i-b.w-1]!=0)&&l==(b.data[i-b.w]!=0))alternating++;
+            }
+            if(hi>=lo)span+=hi-lo+1;
+        }
+        // The transparent gutter must reach every background pixel.
+        // Four-connected islands are one column and two or three wisps.
+        bool[] seen=new bool[b.data.Length];
+        int clouds=0,voids=0;
+        var queue=new Queue<int>();
+        int[] step={-1,1,-b.w,b.w};
+        for(int k=0;k<seen.Length;k++){
+            if(seen[k])continue;
+            bool solid=b.data[k]!=0;
+            if(solid)clouds++;else voids++;
+            seen[k]=true;queue.Enqueue(k);
+            while(queue.Count>0){
+                int i=queue.Dequeue();
+                foreach(int delta in step){
+                    int j=i+delta;
+                    if(j<0||j>=seen.Length||Math.Abs(i%b.w-j%b.w)>1)continue;
+                    if(seen[j]||(b.data[j]!=0)!=solid)continue;
+                    seen[j]=true;queue.Enqueue(j);
                 }
             }
         }
-        for(int y=1;y<=70;y++)for(int x=1;x<=46;x++){
-            int i=y*b.w+x;
-            double u=(69-y)/65.0;
-            double dx=x-7.8-29*Math.Pow(Math.Max(0,u),1.52)-(1+3.6*u)*S(14*u-t);
-            double rough=.38*S(.97*x+.63*y+2*t)+.24*C(1.53*y-.71*x+3*t);
-            double h=field[i]+rough;
-            // Fixed screen-door coverage avoids flickering random alpha.
-            int pattern=((x&1)^(y&1))*2+(y&1);
-            double cover=Math.Min(1,h/4.8)*(1-.69*Math.Max(0,u));
-            if(h<.72||cover<(pattern+.48)/4)continue;
-            double light=.23*(field[i-b.w]-field[i+b.w]+field[i+1]-field[i-1]);
-            double shade=.082*dx+.23*C(.37*y+t)+.15*S(.48*x+.21*y+t)-light*.45+.45*rough;
-            int c=shade>.36?0x927281:shade>-.41?0x71596D:0x57465D;
-            if(y>57&&shade>.71-(y-57)*.09+.16*S(t+x*.65))c=0xAD7064;
-            b.Put(x,y,c,.08+.075*h);
-        }
-        for(int y=64;y<=70;y++){
-            int x=8+R(S(t*2+y*.45));
-            b.Line(x-2,y,x+1,y,0x71596D,.24);
-            b.Put(x+2,y,0x8C4B42,.26);
-        }
+        Console.WriteLine("Smoke F{0:00} | {1} opaque | {2:P1} row fill | {3} alternating | {4} holes | {5} wisps",
+                          f+1,ink,ink/(double)span,alternating,voids-1,clouds-1);
+        Check(ink>400&&ink>=span*.94&&alternating==0&&voids==1&&clouds>=3&&clouds<=4,
+              "Smoke coverage F"+(f+1));
     }
 
     static void Beacon(Tile b,int f){
@@ -309,6 +354,7 @@ public static class BuildEra1LivingProps16
                 for(int j=0;j<w*h;j++)
                     Check(tile.data[j]==wrap.data[j]&&Math.Abs(tile.z[j]-wrap.z[j])<1e-8,name+" loop seam");
             }
+            if(name=="VFX_WatchtowerSmoke")AuditSmoke(tile,f);
             if(w==24&&h==12){
                 for(int u=18;u<=21;u++)for(int v=5;v<=6;v++){
                     int core=tile.data[v*w+u];

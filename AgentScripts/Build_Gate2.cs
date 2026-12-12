@@ -327,7 +327,7 @@ public static class Build_Gate2
         // Load formal v2 concept-art-faithful Kingdom Two Crowns Era 1 assets
         Sprite skyOverscanSprite = LoadSprite(ArtDir + "/BG_Sky_SunsetOverscan.png");
         Sprite cloudsSprite = LoadSprite(ArtDir + "/BG_Clouds_Drifting_Seamless.png");
-        Sprite bg3Acropolis = LoadSprite(ArtDir + "/BG3_Kallidromos_Acropolis.png");
+        Sprite bg3Acropolis = LoadSprite(ArtDir + "/BG3_Acropolis_Crest.png");
         Sprite bg3Ridges = LoadSprite(ArtDir + "/BG3_Kallidromos_Ridges.png");
         Sprite bg2Hillside = LoadSprite(ArtDir + "/BG2_Hillside_Understory_Seamless.png");
 
@@ -464,14 +464,16 @@ public static class Build_Gate2
         cloudDrifter.tileWidthUnits = 40f;
         cloudDrifter.pixelsPerUnit = AssetsPpu;
 
-        // 3c. BG3 Seamless Kallidromos Mountains (640x176 = 40u x 11u; bottom rests cleanly at y = -1.95 strictly ABOVE WaterLineWorldY!)
+        // 3c. BG3 Seamless Kallidromos Mountains + 100% Intact Razor-Sharp Marble Acropolis Parthenon Landmark!
         var bg3Root = new GameObject("BG3_KallidromosMountains");
         bg3Root.transform.SetParent(envRoot.transform, false);
         bg3Root.transform.position = new Vector3(11f, 3.55f, 0f);
         CreateSpriteObj("Mountains_West", bg3Ridges, mats.unlitSpriteMat, "BG3", 0, new Vector3(-40f, 0f, 0f), bg3Root.transform);
-        CreateSpriteObj("Mountains_Acropolis", bg3Acropolis, mats.unlitSpriteMat, "BG3", 0, new Vector3(0f, 0f, 0f), bg3Root.transform);
+        CreateSpriteObj("Mountains_Center", bg3Ridges, mats.unlitSpriteMat, "BG3", 0, new Vector3(0f, 0f, 0f), bg3Root.transform);
         CreateSpriteObj("Mountains_EastA", bg3Ridges, mats.unlitSpriteMat, "BG3", 0, new Vector3(40f, 0f, 0f), bg3Root.transform);
         CreateSpriteObj("Mountains_EastB", bg3Ridges, mats.unlitSpriteMat, "BG3", 0, new Vector3(80f, 0f, 0f), bg3Root.transform);
+        // Mount the 100% solid dark-slate-extracted marble Acropolis Parthenon crest squarely onto the central-right ridge peak!
+        CreateSpriteObj("Acropolis_Parthenon_Landmark", bg3Acropolis, mats.unlitSpriteMat, "BG3", 2, new Vector3(4.6f, 2.35f, 0f), bg3Root.transform);
 
         // 3d. BG2 Continuous Lush Mediterranean Hillside Understory (640x160 = 40u x 10u; bottom rests cleanly at y = -1.95, bushes FLUSH with road!)
         var bg2Root = new GameObject("BG2_LivingHillside");
@@ -624,10 +626,11 @@ public static class Build_Gate2
         var shipList = new List<BuoyantWarShip>();
         (string name, float x, float yOff, float speed, float phase)[] fleetConfigs =
         {
-            ("Trireme_Alpha", 13.0f, -2.85f,  0.38f, 0.0f),
-            ("Trireme_Beta",  82.0f, -2.95f, -0.35f, 1.8f),
-            ("Trireme_Gamma", 152.0f, -2.85f,  0.40f, 3.4f),
-            ("Trireme_Delta", 226.0f, -2.95f, -0.36f, 5.1f)
+            // Unified Greek naval escort patrolling steadily along the Thermopylae strait (75u even spacing — never collide!)
+            ("Trireme_Alpha",   4.0f, -2.45f, 0.28f, 0.0f),
+            ("Trireme_Beta",   79.0f, -2.52f, 0.28f, 1.8f),
+            ("Trireme_Gamma", 154.0f, -2.45f, 0.28f, 3.4f),
+            ("Trireme_Delta", 229.0f, -2.52f, 0.28f, 5.1f)
         };
         for (int i = 0; i < fleetConfigs.Length; i++)
         {
@@ -703,17 +706,17 @@ public static class Build_Gate2
             {
                 var smokeGo = new GameObject("WatchtowerSmoke_16f");
                 smokeGo.transform.SetParent(wtSr.transform, false);
-                smokeGo.transform.localPosition = new Vector3(0.06f, 2.75f, 0f);
+                smokeGo.transform.localPosition = new Vector3(0.42f, 2.78f, 0f);
                 var smSr = smokeGo.AddComponent<SpriteRenderer>();
                 smSr.sprite = smokeFrames[0];
                 smSr.sharedMaterial = unlitMat;
                 smSr.sortingLayerName = "BG2";
                 smSr.sortingOrder = 3;
-                smSr.color = new Color(0.90f, 0.86f, 0.94f, 0.72f);
+                smSr.color = new Color(1f, 1f, 1f, 0.94f);
                 var smLoop = smokeGo.AddComponent<AnimatedSpriteLoop2D>();
                 smLoop.targetRenderer = smSr;
                 smLoop.frames = smokeFrames;
-                smLoop.framesPerSecond = 9f;
+                smLoop.framesPerSecond = 10f;
                 smLoop.initialPhaseOffset = i * 4.5f;
             }
 
@@ -802,8 +805,9 @@ public static class Build_Gate2
         sr.sortingLayerName = "PlayBack";
         sr.sortingOrder = 6;
 
-        CreateOneWayDeckChild(go.transform, "Deck_Tier1", new Vector2(0f, -0.40f), new Vector2(5.4f, 0.34f));
-        CreateOneWayDeckChild(go.transform, "Deck_Tier2", new Vector2(0f, 2.45f), new Vector2(5.4f, 0.34f));
+        // Enlarged 124px (7.75u) Double-Tier Timber Scaffold: Tier 1 deck at +3.40u (54px -> clear headroom over 42px Hero!), Tier 2 at +6.80u!
+        CreateOneWayDeckChild(go.transform, "Deck_Tier1", new Vector2(0f, -0.48f), new Vector2(6.4f, 0.36f));
+        CreateOneWayDeckChild(go.transform, "Deck_Tier2", new Vector2(0f, 2.92f), new Vector2(6.4f, 0.36f));
     }
 
     private static void CreateOneWayDeckChild(Transform parent, string deckName, Vector2 localOffset, Vector2 size)
@@ -1024,8 +1028,8 @@ public static class Build_Gate2
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         var col = heroGo.AddComponent<CapsuleCollider2D>();
-        col.size = new Vector2(0.80f, 2.85f);
-        col.offset = new Vector2(0f, 1.425f);
+        col.size = new Vector2(0.72f, 2.45f);
+        col.offset = new Vector2(0f, 1.225f);
 
         var groundCheckGo = new GameObject("GroundCheck");
         groundCheckGo.transform.SetParent(heroGo.transform, false);

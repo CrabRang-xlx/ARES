@@ -63,26 +63,21 @@ public static class BuildSpearKnight16 {
     }
     // Lit rim on the brow, recessed eye and nose guard, flared cheekpiece.
     static readonly string[] Helm={
-        "..24565..",".2356764.","123455676","134322345","123450061",
-        ".2354015.",".0235014.","..1321.2."};
+        "..3564.",".246765","1344567","1245006",".234015",".1351.3","..121.."};
     static readonly string[] Plume={
-        "......CDDEDDC.","....CDEDDDCCBC","...CDDCCBBBA..","..DCCBBA......",
-        ".CCBBA........",".CBAA.........","BBA..........."};
+        "....CDEDDC.","..CDEDDCCBC",".CDCBBA....","CCBA.......","BBA........"};
     static readonly string[] Chest={
-        "..ABCDEDCBA..",".BCDCBBBCDCA.","AABBA23456521","1233456654562",
-        ".123455434541",".12b23322332.","..1234543541.","..1233232321.",
-        "..1235444541.","..1233223321.","..1234445541.","..1abbccdcba.",
-        "..0aaabbcba1.","..1122233311."};
-    static readonly string[] Shoulder={"..3564.",".357654","2345432","1233432",".abccb."};
-    static readonly string[] Arm={"023531","134641","123451","012331","0bcca1","123431","023541"};
-    static readonly string[] Bracer={"0bcb1","13561","13561","13451","12341","0acb1"};
-    static readonly string[] Fist={".341","2564","1342",".11."};
-    static readonly string[] Thigh={"0123431","0123421","0123421","0abcca1","0123421","0123421",
-        ".123431",".123531",".1abbc1",".123431",".02341.",".01231."};
-    static readonly string[] Knee={".245.","13562","12451",".121."};
-    static readonly string[] Shin={"12341","0abb1","13461","13571","13561","13451","12351","12341",
-        "12341",".2341",".2bc1",".121."};
-    static readonly string[] Boot={"1234...","1ab451.","0ba3453","0011111"};
+        ".BCDEDCCB.", "ABCBB45641","1234565562","1234334531",".1b2332321",
+        ".123454541",".123223321",".123445541",".1abccdcba",".10aabba11",".11223221."};
+    static readonly string[] Shoulder={".3564","24675","13443",".bcb1"};
+    static readonly string[] Arm={"02451","13461","12341","0bca1","12451"};
+    static readonly string[] Bracer={"0bc1","1356","1345","1234","0ac1"};
+    static readonly string[] Fist={"341","564","132"};
+    static readonly string[] Thigh={"012341","012341","0abca1","012341",".12431",
+        ".12531",".1abc1",".12431",".0231.",".0121."};
+    static readonly string[] Knee={"2451","1356","1241"};
+    static readonly string[] Shin={"1231","0ab1","1356","1357","1356","1345","1243","1234","12b1","0121"};
+    static readonly string[] Boot={"1241..","1ab453","001111"};
     struct Foot {
         public int x,y,roll;
         public Foot(int x,int y,int roll=0){this.x=x;this.y=y;this.roll=roll;}
@@ -105,40 +100,40 @@ public static class BuildSpearKnight16 {
         var pixels=new List<int[]>();int bottom=-10;
         for(int j=-6;j<=7;j++)for(int i=-7;i<=7;i++){
             int u=R(1+i*C(a)+j*S(a)),v=R(1+j*C(a)-i*S(a));
-            if(v<0||v>=Boot.Length||u<0||u>=7||Boot[v][u]=='.')continue;
+            if(v<0||v>=Boot.Length||u<0||u>=Boot[v].Length||Boot[v][u]=='.')continue;
             pixels.Add(new[]{i,j,(int)Boot[v][u]});bottom=Math.Max(bottom,j);
         }
         int ax=foot.x,ay=foot.y-bottom,hx=p.x+(far?-2:2);
         double dx=ax-hx,dy=ay-p.y,length=Math.Sqrt(dx*dx+dy*dy);
-        double bend=Math.Sqrt(Math.Max(0,144-Sq(length*.5)));
+        double bend=Math.Sqrt(Math.Max(0,100-Sq(length*.5)));
         int kx=R(hx+dx*.5+bend*dy/length),ky=R(p.y+dy*.5-bend*dx/length);
-        if(stride>=0){kx=p.x+KneeX[stride];ky=p.y+KneeY[stride];}
+        if(stride>=0){kx=p.x+Scale(KneeX[stride]);ky=p.y+Scale(KneeY[stride]);}
         b.Bone(Thigh,hx,p.y,kx,ky,far);b.Bone(Shin,kx,ky,ax,ay,far);
-        b.Stamp(Knee,kx,ky-2,far);
+        b.Stamp(Knee,kx,ky-1,far);
         foreach(int[] q in pixels){
             int y=ay+q[1];b.P(ax+q[0],y,(char)q[2],far);b.sole=Math.Max(b.sole,y);
         }
     }
     static void Body(Cell b,Pose p){
-        for(int i=2;i>=-2;i--){
-            int x=p.x+2*i;
+        for(int i=2;i>=-1;i--){
+            int x=p.x+2*i-1;
             int fan=R(i*.85+(i>0?p.front.x-p.x:p.rear.x-p.x)*.18);
-            for(int j=0;j<6;j++){
-                int u=x+R(j*fan/6.0),v=p.y+j-R(Math.Abs(fan)*.26);
-                b.P(u-1,v,'1');b.P(u,v,"abbbca"[j]);b.P(u+1,v,"aeeabc"[j]);
+            for(int j=0;j<5;j++){
+                int u=x+R(j*fan/5.0),v=p.y+j-R(Math.Abs(fan)*.26);
+                b.P(u-1,v,'1');b.P(u,v,"abbca"[j]);b.P(u+1,v,"aeabc"[j]);
             }
         }
         for(int j=0;j<Chest.Length;j++){
-            int x=p.x+R(p.lean*(13-j)/12.0);
-            for(int i=0;i<13;i++)b.P(x+i-6,p.y-13+j,Chest[j][i]);
+            int x=p.x+R(p.lean*(10-j)/10.0);
+            for(int i=0;i<Chest[j].Length;i++)b.P(x+i-5,p.y-10+j,Chest[j][i]);
         }
-        int cx=p.sx+1+R(p.lean*.28),top=p.y-25;
-        b.Stamp(Helm,cx,top+3);
+        int cx=p.sx+1+R(p.lean*.28),top=p.y-20;
+        b.Stamp(Helm,cx,top+2);
         for(int j=0;j<Plume.Length;j++)for(int i=0;i<Plume[j].Length;i++){
             char k=Plume[j][i];if(k=='.')continue;
-            int dx=R((j/6.0)*(1.2*S(p.t-j*.46)-2*p.wind));
-            int dy=i<5?R((5-i)*(.23*C(p.t-.47*j)-.45*p.wind)):0;
-            b.P(cx+i-8+dx,top+j+dy,k);b.crest=Math.Min(b.crest,top+j+dy);
+            int dx=R((j/4.0)*(1.2*S(p.t-j*.46)-2*p.wind));
+            int dy=i<3?R((3-i)*(.21*C(p.t-.47*j)-.34*p.wind)):0;
+            b.P(cx+i-6+dx,top+j+dy,k);b.crest=Math.Min(b.crest,top+j+dy);
         }
     }
     // A rotating cloth basis keeps the mantle attached as it lifts into the wind.
@@ -147,11 +142,11 @@ public static class BuildSpearKnight16 {
         double a=p.wind*.94,t=p.t;
         for(int y=1;y<=Ground;y++)for(int x=1;x<=p.sx+1;x++){
             double dx=x-p.sx,dy=y-p.sy+2;
-            double v=(-dx*S(a)+dy*C(a))/35;
+            double v=(-dx*S(a)+dy*C(a))/28;
             if(v<0||v>1.14)continue;
             double wave=S(t-5.7*v),gust=S(2*t-8*v+.8);
-            double u0=dx*C(a)+dy*S(a)-v*(2.9*wave+1.1*gust);
-            double left=-7-(30-4*p.wind)*Math.Pow(v,1.06)-1.5*S(7*v-.6)*v;
+            double u0=dx*C(a)+dy*S(a)-v*(2.3*wave+.9*gust);
+            double left=-5.5-(24-3.2*p.wind)*Math.Pow(v,1.06)-1.2*S(7*v-.6)*v;
             double right=-1-2*v+1.4*v*S(t-4*v);
             double u=(u0-left)/(right-left);
             if(u<0||u>1)continue;
@@ -166,44 +161,46 @@ public static class BuildSpearKnight16 {
         }
     }
     static void Sleeve(Cell b,Pose p,int x,int y,bool far){
-        int sx=p.sx+(far?4:-1),sy=p.sy+1;
+        int sx=p.sx+(far?3:-1),sy=p.sy+1;
         double dx=x-sx,dy=y-sy,len=Math.Max(1,Math.Sqrt(dx*dx+dy*dy));
-        double bend=Math.Sqrt(Math.Max(0,64-Sq(len*.5)));
+        double bend=Math.Sqrt(Math.Max(0,42.25-Sq(len*.5)));
         int ex=R(sx+.5*dx-bend*dy/len),ey=R(sy+.5*dy+bend*dx/len);
-        if(!far&&dx<6&&dy<6){ex=sx-4;ey=sy+6;}
+        if(!far&&dx<5&&dy<5){ex=sx-3;ey=sy+5;}
         b.Bone(Arm,sx,sy,ex,ey,far);b.Stamp(Knee,ex,ey-1,far);
-        b.Bone(Bracer,ex,ey,x,y,far);b.Stamp(Shoulder,sx,sy-3,far);
+        b.Bone(Bracer,ex,ey,x,y,far);b.Stamp(Shoulder,sx,sy-2,far);
     }
-    // 65 wood pixels and a nine-pixel leaf share a single axis in every pose.
-    const int Length=73;
+    // Inclusive vertical span is 56 pixels, from the ferrule to the tip.
+    const int Length=55;
     static void Lance(Cell b,Pose p){
         double a=p.angle*D,c=C(a),s=S(a);
         int tx=p.gx+R((Length-p.back)*c),ty=p.gy+R((Length-p.back)*s);
-        int rx=tx-R(9*c),ry=ty-R(9*s);
-        for(int j=1;j<11;j++){
-            int x=rx-j,y=ry+R(j*(.5+.34*S(p.t-.55*j)-.38*p.wind));
-            if(j>1)b.Line(x+1,ry+R((j-1)*(.5+.34*S(p.t-.55*(j-1))-.38*p.wind)),x,y,0x961E34,.36);
-            b.P(x,y,j>7?'B':'C');
-            if(j<8)b.P(x,y-1,j<4?'E':'D');
-            if(j<6)b.P(x,y+1,'A');
+        int rx=tx-R(7*c),ry=ty-R(7*s);
+        int prevY=ry;
+        for(int j=1;j<9;j++){
+            int x=rx-j,y=ry+R(j*(.32+.23*S(p.t-.55*j)-.31*p.wind));
+            if(j>1)b.Line(x+1,prevY,x,y,0x961E34,.36);
+            prevY=y;
+            b.P(x,y,j>6?'B':'C');
+            if(j<6)b.P(x,y-1,j<4?'E':'D');
+            if(j<5)b.P(x,y+1,'A');
         }
         for(int y=1;y<H-1;y++)for(int x=1;x<W-1;x++){
             double u=(x-p.gx)*c+(y-p.gy)*s+p.back;
             double v=-(x-p.gx)*s+(y-p.gy)*c;
             int i=R(u);
             if(i<0||i>Length)continue;
-            if(i<65){
+            if(i<49){
                 if(v< -1.45||v>=.55)continue;
                 int k=v<-.45?(i%16<11?0x7C5243:0x54362E):0x2A1B1E;
                 if(i<2)k=v<-.45?0x9EA5B8:Ink;
-                if(i==61||i==64)k=v<-.45?Gold:0x735133;
-                if(i==62||i==63)k=v<-.45?0xDF474D:0x961E34;
+                if(i==45||i==48)k=v<-.45?Gold:0x735133;
+                if(i==46||i==47)k=v<-.45?0xDF474D:0x961E34;
                 b.Put(x,y,k,v<-.45?.6:.43);
             }else{
-                double radius=i==73?.61:i>=71?.91:i>=69?1.56:i>=66?2.03:1.25;
+                double radius=i==55?.61:i>=53?.91:i>=50?1.7:1.15;
                 if(Math.Abs(v)>radius)continue;
                 int k=v< -1?0x525168:v<-.3?0x9EA5B8:v<.55?0xF7F4F0:0xD6DAE4;
-                if(i==65||i==66)k=v<0?0x353245:0x9EA5B8;
+                if(i==49)k=v<0?0x353245:0x9EA5B8;
                 b.Put(x,y,k,.88-.19*Math.Abs(v));
             }
         }
@@ -284,6 +281,12 @@ public static class BuildSpearKnight16 {
         {0,63,2,10,6,53,38,19,6,88,0,-9,88,0},
         {0,62,1,11,6,12,34,9,5,88,0,-8,88,0}
     };
+    // Retain the original timing and arcs in their authored coordinates.
+    // Transform joints once, then rasterize native plates and cloth at 1:1.
+    static int Scale(int v){return R(v*.79);}
+    static Foot Fit(Foot f){
+        return new Foot(PivotX+Scale(f.x-PivotX),Ground-Scale(Ground-f.y),f.roll);
+    }
     static Pose Sample(int clip,int f){
         var p=new Pose();p.t=f*Tau/16;
         if(clip==0){
@@ -309,7 +312,15 @@ public static class BuildSpearKnight16 {
             p.front=new Foot(PivotX+k[f,8],k[f,9],k[f,10]);
             p.rear=new Foot(PivotX+k[f,11],k[f,12],k[f,13]);
         }
-        p.sx=p.x+p.lean;p.sy=p.y-12;
+        p.front=Fit(p.front);p.rear=Fit(p.rear);
+        p.x=PivotX+Scale(p.x-PivotX);p.y=Ground-Scale(Ground-p.y);
+        p.lean=Scale(p.lean);p.sx=p.x+p.lean;p.sy=p.y-10;
+        p.gx=PivotX+Scale(p.gx-PivotX);p.gy=Ground-Scale(Ground-p.gy);
+        p.back=Scale(p.back);
+        // Account for the projecting corner of the two-pixel shaft.
+        if(p.angle<0&&p.angle!=-90)
+            p.back=Math.Min(p.back,(int)((Ground-p.gy-Math.Abs(C(p.angle*D)))/-S(p.angle*D)));
+        if(clip==5&&f>=9&&f<=12)p.back=Length-(Ground-p.gy);
         return p;
     }
     static void Effects(Cell b,Pose p,int clip,int f){
@@ -318,11 +329,11 @@ public static class BuildSpearKnight16 {
         bool dash=clip==4;
         if((clip==2&&f>=3&&f<=6)||(dash&&f>=3&&f<=10)){
             double strength=dash?Math.Min(1,Math.Min((f-2)*.5,(11-f)*.4)):f==3||f==6?.55:1;
-            int length=R((dash?60:43)*strength);
+            int length=R((dash?46:33)*strength);
             for(int j=0;j<length;j++){
                 double u=j/(double)length;
-                int x=tx+Math.Min(142-tx,R(8*strength))-j;
-                double w=Math.Min(.49*j+.5,(1-u)*(dash?10:8));
+                int x=tx+Math.Min(142-tx,R(6*strength))-j;
+                double w=Math.Min(.49*j+.5,(1-u)*(dash?8:6));
                 for(int k=-10;k<=10;k++){
                     double r=Math.Abs(k)+.8*S(.55*j+f+k*.6)+.6*C(.32*j-f);
                     if(r>w)continue;
@@ -331,8 +342,8 @@ public static class BuildSpearKnight16 {
                 }
             }
             for(int i=0;i<13;i++){
-                int j=(i*17+f*7)%53;
-                int x=tx-6-j,y=ty+(i%2==0?1:-1)*(3+(i*7)%9);
+                int j=(i*17+f*7)%41;
+                int x=tx-5-j,y=ty+(i%2==0?1:-1)*(3+(i*7)%7);
                 b.Line(x,y,x-1-i%6,y,Fire[1+i%4]);
             }
         }
@@ -341,13 +352,13 @@ public static class BuildSpearKnight16 {
             int age=f-10;
             double end=new[]{-64,-23,18,36,39}[age]*D;
             double span=new[]{27,68,99,84,43}[age]*D;
-            int ox=65,oy=55;
+            int ox=63,oy=62;
             for(int y=2;y<=Ground;y++)for(int x=48;x<139;x++){
                 double a=Math.Atan2(y-oy,x-ox),u=(end-a)/span;
                 if(u<0||u>1)continue;
                 double r=Math.Sqrt(Sq(x-ox)+Sq(y-oy));
-                double radius=47+10*C(a)-6*u;
-                double width=(age==4?5:11)*Math.Pow(1-u,.68);
+                double radius=36+8*C(a)-5*u;
+                double width=(age==4?4:9)*Math.Pow(1-u,.68);
                 double d=r-radius;
                 double rag=1.4*S(a*29+age)+.83*C(46*a-age);
                 if(d<=2&&d>=-width+rag){
@@ -358,20 +369,20 @@ public static class BuildSpearKnight16 {
             }
         }
         if(clip==5&&f>=5&&f<9){
-            for(int j=0;j<31;j++){
-                int w=R(5*S(j*.1));int y=ty-j;
+            for(int j=0;j<25;j++){
+                int w=R(4*S(j*Math.PI/25));int y=ty-j;
                 int axis=tx-R(j*C(angle));
                 for(int i=-w;i<=w;i++)b.Put(axis+i,y,Fire[Math.Max(1,5-Math.Abs(i))]);
             }
         }
         if(clip==5&&f>=9){
             int age=f-9;
-            tx=PivotX+12; // The ring stays at the impact point during recovery.
+            tx=PivotX+9; // The ring stays at the impact point during recovery.
             for(int side=-1;side<=1;side+=2)for(int j=0;j<53;j++){
-                int r=9+7*age-j;if(r<0)continue;
+                int r=7+6*age-j;if(r<0)continue;
                 int x=tx+side*r;
                 double fall=1-age/7.0;
-                int h=R(fall*(2+14*Math.Exp(-j*.16)+5*Sq(S(.46*j+age))));
+                int h=R(fall*(2+11*Math.Exp(-j*.16)+5*Sq(S(.46*j+age))));
                 for(int i=0;i<h;i++)b.Put(x,Ground-i,Fire[R(Clamp(5-i*5.0/h-age*.24,0,5))]);
             }
             for(int i=0;i<27;i++){
@@ -383,13 +394,13 @@ public static class BuildSpearKnight16 {
         }
         if(dash&&f>=4&&f<=14){
             for(int i=0;i<23;i++){
-                int age=(f*2+i*5)%13,x=p.x-9-age*3-i%7;
+                int age=(f*2+i*5)%13,x=p.x-7-Scale(age*3)-i%7;
                 int y=88-R((1+i%4)*S(age*.24));
                 b.Line(x,y,x+1+i%5,y,i%3==0?0xC6977C:i%3==1?0x91636A:0x674857);
             }
         }
         if(clip==6&&f>=4&&f<=10){
-            int radius=4+Math.Min(f-4,10-f)*2;
+            int radius=3+Math.Min(f-4,10-f)*2;
             for(int j=-radius;j<=radius;j++){
                 int k=Math.Abs(j);
                 b.Put(tx+j,ty,Fire[k<4?5:k<7?4:1]);
@@ -411,18 +422,18 @@ public static class BuildSpearKnight16 {
         Leg(b,p,p.rear,true,clip==1?(f+8)%16:-1);
         Cape(b,p);
         Leg(b,p,p.front,false,clip==1?f:-1);
-        b.Stamp(new[]{"123421","1ABBA1","BCDCCA"},p.sx,p.sy-4);
+        b.Stamp(new[]{"12341","1ABA1","BCDCA"},p.sx,p.sy-3);
         bool two=clip==1||clip==4||(clip==2&&f>=2&&f<=7)||clip==5;
         double a=p.angle*D;
-        int space=clip==5?11:clip==1?10:8;
+        int space=clip==5?9:clip==1?8:6;
         int hx=p.gx-R(space*C(a)),hy=p.gy-R(space*S(a));
         if(two)Sleeve(b,p,p.gx,p.gy,true);
         Body(b,p);
-        b.Stamp(new[]{"..ABCCB","ABCCDDC","BCDBBBA","CBBAA..","BAA...."},p.sx-4,p.sy-2);
+        b.Stamp(new[]{"..ACCB","ABCDDC","BCBBA.","BAA..."},p.sx-3,p.sy-2);
         Sleeve(b,p,two?hx:p.gx,two?hy:p.gy,false);
         Lance(b,p);
-        if(two)b.Stamp(Fist,hx,hy-2);
-        b.Stamp(Fist,p.gx,p.gy-2);
+        if(two)b.Stamp(Fist,hx,hy-1);
+        b.Stamp(Fist,p.gx,p.gy-1);
         return b;
     }
     static void Export(string dir){
@@ -448,11 +459,17 @@ public static class BuildSpearKnight16 {
                 if(c==0||c==1||c==6){
                     int height=b.sole-b.crest+1;
                     min=Math.Min(min,height);max=Math.Max(max,height);
-                    Check(height>=52&&height<=54&&max-min<=1,label+" height "+height);
-                    Check(b.data[b.crest*W+Sample(c,f).sx+1]!=0,label+" crest");
+                    Check(height>=42&&height<=43&&max-min<=1,label+" height "+height);
+                    int plume=b.data[b.crest*W+Sample(c,f).sx+1];
+                    Check(plume==Colors[15]||plume==Colors[16]||plume==Colors[17],label+" crest");
+                    Check(last==b.sole,label+" sole");
                 }
                 if(c==0||c==6||(c==5&&f>=9))Check(b.sole==Ground,label+" contact");
-                if(c==0)for(int y=15;y<=Ground;y++)Check(b.data[y*W+70]!=0,label+" shaft gap");
+                if(c==0){
+                    int x=Sample(c,f).gx;
+                    for(int y=Ground-Length;y<=Ground;y++)Check(b.data[y*W+x]!=0,label+" shaft gap");
+                    Check(b.data[(Ground-Length-1)*W+x]==0&&Length+1==56,label+" vertical span");
+                }
                 sheet.Blit(b,W*(f%4),H*(f/4));map.Blit(normal,W*(f%4),H*(f/4));
                 b.Save(Path.Combine(dest,"F"+(f+1).ToString("00")+".png"));
             }
@@ -483,15 +500,16 @@ public static class BuildSpearKnight16 {
         using(var brush=new SolidBrush(Color.FromArgb(rgb|(-1<<24))))
             g.DrawString(s,font,brush,x,y,StringFormat.GenericTypographic);
     }
-    static void Compare(string root,string docs){
+    static void Compare(string docs){
         const int paper=0x181925,linen=0xF5E5CC,muted=0xBDB3BF;
-        var card=new Canvas(2528,1616,paper);
-        string original=Path.Combine(root,@"Assets\Art\Era1\Hero\Anim\CHAR_Hero_E1_Polearm_Idle_12f_Sheet.png");
-        var old=new Canvas(128,144);
-        using(var source=new Bitmap(original)){
-            for(int y=0;y<144;y++)for(int x=0;x<128;x++){
-                Color k=source.GetPixel(x,y);
-                if(k.A>127)old.Dot(x,y,Math.Max(1,k.ToArgb()&0xffffff));
+        var card=new Canvas(2528,1536,paper);
+        // The checked-in review preserves the exact previous idle, even
+        // after rebuilding the sheets in place. Read its 4x block centres.
+        var old=new Canvas(113,100);
+        using(var source=new Bitmap(Path.Combine(docs,"spear_knight16_compare_v1.png"))){
+            for(int y=0;y<old.h;y++)for(int x=0;x<old.w;x++){
+                int k=source.GetPixel(514+x*4,268+y*4).ToArgb()&0xffffff;
+                if(k!=0x443B50)old.Dot(x,y,k);
             }
         }
         int[] breaks={40,512,970,1430,2010,2488};
@@ -499,22 +517,27 @@ public static class BuildSpearKnight16 {
         int[] poses={0,0,1,2,6},samples={0,0,7,4,7};
         for(int j=0;j<5;j++){
             int l=breaks[j],w=breaks[j+1]-l-4;
-            card.Rect(l,133,w,545,j==0?0x383244:0x443B50);
-            card.Rect(l,666,w,2,0x977975);card.Rect(l,678,w,65,0x272635);
+            card.Rect(l,133,w,465,j==0?0x383244:0x443B50);
+            card.Rect(l,586,w,2,0x977975);card.Rect(l,598,w,65,0x272635);
             Canvas frame=j==0?old:frames[poses[j],samples[j]];
             int left=frame.w,right=0;
             for(int k=0;k<frame.data.Length;k++)if(frame.data[k]!=0){
                 left=Math.Min(left,k%frame.w);right=Math.Max(right,k%frame.w);
             }
-            card.Blit(frame,centers[j]-2*(left+right+1),666-4*(j==0?137:89),4);
+            card.Blit(frame,centers[j]-2*(left+right+1),586-4*(j==0?old.h:Ground+1),4);
         }
         int[][] ramps={new[]{Ink,0x281B2C,0x353245,0x525168,0x7F8299,0xB6B8C9,0xE5E2EA,0xF8F3EE},
             new[]{0x39172A,0x64172D,0x961E34,0xC42B3E,0xDF474D},new[]{0x735133,0xA87E49,Gold},Fire};
         int[] starts={548,1050,1632,2071};
         for(int i=0;i<4;i++)for(int j=0;j<ramps[i].Length;j++)
             card.Rect(starts[i]+j*48,211,46,29,ramps[i][j]);
+        for(int j=0;j<2;j++){
+            int x=breaks[j]+48,y=586-4*(j==0?53:42);
+            card.Rect(x,y,1,586-y,0x977975);
+            card.Rect(x-4,y,18,2,Gold);card.Rect(x-4,584,18,2,Gold);
+        }
         for(int c=0;c<7;c++){
-            int y=860+c*103;
+            int y=780+c*103;
             card.Rect(40,y,2448,101,c%2==0?0x393448:0x322F42);
             for(int f=0;f<16;f++){
                 int x=184+144*f;
@@ -532,18 +555,21 @@ public static class BuildSpearKnight16 {
                 g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                 Label(g,"EPOCH OF WAR    /    ERA I     +     THERMOPYLAE",42,22,18,Gold,true);
                 Label(g,"The Spear Knight",40,48,47,linen);
-                Label(g,"DIRECTOR REVIEW    /    01",2090,25,22,Gold,true);
+                Label(g,"42-43px   /   SOLE TO PLUME",548,66,24,Gold,true);
+                Label(g,"DIRECTOR REVIEW    /    02",2090,25,22,Gold,true);
                 Label(g,"640 x 360    /    16 PPU    /    4x DETAIL",1874,66,23,linen,true);
+                Label(g,"PREVIOUS SCALE",76,169,21,muted,true);
+                Label(g,"53px   /   IDLE F01",76,210,22,linen,true);
                 string[] groups={"MOONLIT STEEL","CRIMSON","BRONZE","SPEAR FIRE"};
                 for(int j=0;j<4;j++)Label(g,groups[j],starts[j],169,21,linen,true);
-                string[] captions={"POLEARM   /   ORIGINAL","IDLE   /   F01","RUN   /   F08","THRUST   /   F05","CALL VOLLEY   /   F08"};
-                for(int j=0;j<5;j++)Label(g,captions[j],breaks[j]+26,697,21,linen,true);
-                Label(g,"Motion study",40,775,32,linen);
-                Label(g,"112 FRAMES     /     144 x 96 CELLS     /     PIVOT X 56     /     SOLE Y 88     /     1x NATIVE",1138,783,23,muted,true);
-                for(int f=0;f<16;f++)Label(g,(f+1).ToString("00"),229+144*f,831,19,Gold,true);
-                for(int c=0;c<7;c++)Label(g,Names[c],56,899+c*103,18,linen,true);
+                string[] captions={"V1 IDLE   /   53-54px","V2 IDLE   /   42-43px","RUN   /   F08","THRUST   /   F05","CALL VOLLEY   /   F08"};
+                for(int j=0;j<5;j++)Label(g,captions[j],breaks[j]+26,617,21,linen,true);
+                Label(g,"Motion study",40,695,32,linen);
+                Label(g,"112 FRAMES     /     144 x 96 CELLS     /     PIVOT X 56     /     SOLE Y 88     /     1x NATIVE",1138,703,23,muted,true);
+                for(int f=0;f<16;f++)Label(g,(f+1).ToString("00"),229+144*f,751,19,Gold,true);
+                for(int c=0;c<7;c++)Label(g,Names[c],56,819+c*103,18,linen,true);
             }
-            image.Save(Path.Combine(docs,"spear_knight16_compare_v1.png"),ImageFormat.Png);
+            image.Save(Path.Combine(docs,"spear_knight16_compare_v2.png"),ImageFormat.Png);
         }
     }
     static Canvas Studio(int n){
@@ -556,19 +582,26 @@ public static class BuildSpearKnight16 {
     }
     static void Previews(string root,string bg){
         string docs=Path.Combine(root,"Docs");
-        Compare(root,docs);
-        Gif(Path.Combine(docs,"spear_knight16_studio_v1.gif"),4,Studio);
+        Compare(docs);
+        Gif(Path.Combine(docs,"spear_knight16_studio_v2.gif"),4,Studio);
         Canvas stage=Load(bg,640,360);
-        // Original capital starts at row 30 of 124. Register the whole
-        // capital-to-plinth span to 100 pixels, with the lintel above it.
-        Canvas arch=Load(Path.Combine(root,@"Assets\Art\Era1\Thermopylae\PROP_Doric_Arch.png"),82,132);
-        const int road=302;
-        stage.Blit(arch,166,road-131);
-        Gif(Path.Combine(docs,"spear_knight16_ingame_v1.gif"),2,delegate(int n){
+        string props=Path.Combine(root,@"Assets\Art\Era1\Thermopylae");
+        const int road=302,start=310,timber=340;
+        Canvas arch=Load(Path.Combine(props,"PROP_Doric_Arch.png"),77,124);
+        Canvas scaffold=Load(Path.Combine(props,"PROP_Timber_Scaffold_2Tier.png"),113,124);
+        stage.Blit(arch,202,road+1-arch.h);
+        stage.Blit(scaffold,timber,road+1-scaffold.h);
+        // Show the standing comparison, lower the spear, then pass through
+        // the first bay and turn back. Keep both props registered 1:1.
+        Gif(Path.Combine(docs,"spear_knight16_ingame_v2.gif"),2,delegate(int n){
             var b=new Canvas(640,360);b.Blit(stage,0,0);
-            int c=new[]{0,6,2,3}[n/16];
-            b.Rect(262,road+1,19,1,0x251C2C);
-            b.Blit(frames[c,n%16],272-PivotX,road-Ground);
+            int c=n<16?0:n<32?6:1;
+            int x=start+R(3.2*Math.Max(0,16-Math.Abs(n-48)));
+            var frame=frames[c,n%16];
+            b.Rect(x-9,road+1,19,1,0x251C2C);
+            if(n<48)b.Blit(frame,x-PivotX,road-Ground);
+            else for(int j=0;j<frame.data.Length;j++)
+                if(frame.data[j]!=0)b.Dot(x+PivotX-j%W,road-Ground+j/W,frame.data[j]);
             return b;
         });
     }

@@ -16,7 +16,7 @@ namespace EpochOfWar.Editor
     public sealed class PixelArtAssetPostprocessor : AssetPostprocessor
     {
         private const float BasePpu = 16f;
-        private const float HeroAnimPpu = 32f;
+        private const float HeroAnimPpu = 40f; // Old Polearm 104px -> 2.60u (42px virtual) matching ladder clearance until SpearKnight16 approved!
 
         private void OnPreprocessTexture()
         {

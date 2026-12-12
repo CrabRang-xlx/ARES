@@ -78,6 +78,18 @@ public static class PlayMode_Gate2_Probe
         return "Triggered Naval Volley | " + SnapshotTelemetry();
     }
 
+    public static string StandUnderScaffoldLadder()
+    {
+        UnityEditor.EditorApplication.isPaused = false;
+        var move = Object.FindAnyObjectByType<HeroMovementController>();
+        if (move != null)
+        {
+            move.transform.position = new Vector3(44.2f, 0.08f, 0f);
+            move.SetSimulatedInput(0f, false, false, false);
+        }
+        return "Standing directly beside Screen 2 124px Timber Scaffold Ladder | " + SnapshotTelemetry();
+    }
+
     public static string TeleportToScreen2BattlementAndJump()
     {
         UnityEditor.EditorApplication.isPaused = false;

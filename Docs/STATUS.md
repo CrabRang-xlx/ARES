@@ -1,8 +1,8 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-13 00:46 (Asia/Shanghai)
-> **当前阶段**：**Gate 2 前端视觉返工与长矛主角微调送审包已完成（与 `gpt-6.3-astra` 联合前端重构）：① 温泉关 280u 场景按概念图全面重构（无跳跃穿帮、无悬空箭塔、无缝不对称夕阳云海+山脉+连续绿植山坡+有机石路、静谧镜面水+1.4×放大三列桨战船+高亮象牙白芯火矢），7/7 单测绿灯、0 报错、`0/199680 (0.00%)` Zero-Mixel；② 上一版修长长矛骑士已交 `gpt-6.3-astra` 精修为 `SpearKnight16`（7×16=112 帧，53–54px 半柱高，柔化暗紫轮廓），待主理人审核通过后再正式换入 Unity**
-> **最近健康提交**：`Gate 2 Overhaul: Concept-Art-Faithful Living Stage v2, Calm Mirror Water, 1.4x Trireme & SpearKnight16 Pre-Approval Package`
+> **最后更新**：2026-12-13 01:36 (Asia/Shanghai)
+> **当前阶段**：**Gate 2 精修版（v9 实机验收 + `42–43px` `SpearKnight16 v2` 预审包）已完成（主 Agent + `gpt-6.3-astra` 协同）：① 补全远景雅典卫城帕特农神庙全部石柱（无绿幕吞噬）；② 重制 `VFX_WatchtowerSmoke_16f` 为纯实心雕塑感 5 阶像素浓烟（0 棋盘洞、居中贴合烽火篮）；③ 缩角色至 `42–43px` 并原生放大双层木脚手架至 `124px`（头顶与梯子留足净空）；④ 消除天际云层竖切缝、抬高并统一 4 艘三列桨战船护航间距（防船头相撞、船桨无截断）。`7/7` 单测绿灯、`0` 报错/警告、`0/199680 (0.00%)` Zero-Mixel。`SpearKnight16 v2` 仍待主理人签核后再正式换入 Unity**
+> **最近健康提交**：`Gate 2 Final Polish: Intact Parthenon, Solid Sculptural Smoke, Zero-Seam Clouds, 124px Scaffold & 42px SpearKnight16 v2`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |

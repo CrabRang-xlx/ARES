@@ -111,28 +111,24 @@ public static class ExtractEra1ArtKits
         SaveAsset(outDir, "BG_Sky_SunsetOverscan.png", skyOverscan, false);
         auditItems.Add(Tuple.Create("BG_Sky_SunsetOverscan", ResampleOpaque(skyOverscan, 320, 256)));
 
-        // 2. Truly Asymmetric Seamless Warm-Sunset Drifting Clouds:
-        //    Circular-shift by 55% so the natural starry sky gap sits directly on x=0/639 -> ZERO sliced clouds, ZERO vertical step, ZERO symmetry!
+        // 2. Truly Asymmetric Warm-Sunset Drifting Clouds:
+        //    Keep original unbroken asymmetric interior (ZERO CircularShift seam, ZERO WrapOverlap vertical line!)
+        //    and organically carve left/right 22px edges into natural rounded cumulus cloud curves so tiled clouds NEVER show a vertical cut!
         Img asymCloudSheet = Img.FromFile(asymCloudsPath);
         KeyGreenChroma(asymCloudSheet);
         Rectangle acBounds = FindAlphaBounds(asymCloudSheet);
         int acTop = Math.Max(0, acBounds.Y - 4);
         int acH = Math.Min(asymCloudSheet.H - acTop, acBounds.Height + 8);
         Img acTight = Crop(asymCloudSheet, 0, acTop, asymCloudSheet.W, acH);
-        Img cloudsWide = ResampleKeyed(acTight, 688, 176, 0.40f);
-        DespillGreenGlobal(cloudsWide);
-        Img cloudsShifted = CircularShiftX(cloudsWide, (int)(cloudsWide.W * 0.56f));
-        Img cloudsAsym = WrapOverlapSeamless(cloudsShifted, 640);
+        Img cloudsAsym = ResampleKeyed(acTight, 640, 176, 0.40f);
+        DespillGreenGlobal(cloudsAsym);
+        CarveRoundedCloudEnds(cloudsAsym, 28);
         SaveAsset(outDir, "BG_Clouds_Drifting_Seamless.png", cloudsAsym, false);
         auditItems.Add(Tuple.Create("BG_Clouds_Asym_x2Tile", TilePairPreview(cloudsAsym, 640, 176)));
 
-        // 3. Truly Seamless BG3 Kallidromos Mountains (640x176 via 48px REAL-pixel overlap wrap — ZERO streaks, ZERO seam!)
-        Img bg3AcroRaw = Img.FromFile(bg3AcropolisPath);
-        KeyGreenChroma(bg3AcroRaw);
-        Img bg3AcroFixed = Crop(bg3AcroRaw, 0, 305, bg3AcroRaw.W, bg3AcroRaw.H - 305);
-        Img bg3AcroWide = ResampleKeyed(bg3AcroFixed, 688, 176, 0.42f);
-        DespillGreenGlobal(bg3AcroWide);
-
+        // 3. Truly Seamless BG3 Kallidromos Mountains:
+        //    Use clean Parthenon-free Ridges seamlessly across all BG3 panels, and mount the 100% INTACT dark-slate-extracted
+        //    BG3_Acropolis_Crest.png landmark separately in Unity so ZERO marble columns are ever eaten by green chroma-key!
         Img bg3RidgeRaw = Img.FromFile(bg3RidgesPath);
         KeyGreenChroma(bg3RidgeRaw);
         Img bg3RidgeFixed = Crop(bg3RidgeRaw, 0, 305, bg3RidgeRaw.W, bg3RidgeRaw.H - 305);
@@ -140,10 +136,9 @@ public static class ExtractEra1ArtKits
         DespillGreenGlobal(bg3RidgeWide);
 
         Img bg3RidgeMid = WrapOverlapSeamless(bg3RidgeWide, 640);
-        Img bg3AcroMid = WrapPairToHostSeamless(bg3AcroWide, bg3RidgeWide, 640);
-        SaveAsset(outDir, "BG3_Kallidromos_Acropolis.png", bg3AcroMid, false);
         SaveAsset(outDir, "BG3_Kallidromos_Ridges.png", bg3RidgeMid, false);
-        auditItems.Add(Tuple.Create("BG3_Acropolis+Ridges_SeamCheck", ConcatPairPreview(bg3AcroMid, bg3RidgeMid, 640, 120)));
+        SaveAsset(outDir, "BG3_Kallidromos_Acropolis.png", bg3RidgeMid, false);
+        auditItems.Add(Tuple.Create("BG3_Ridges_x2Tile", TilePairPreview(bg3RidgeMid, 640, 120)));
 
         // 4. Continuous Lush Mediterranean Hillside Understory (640x160 = 10u tall, bushes sit FLUSH at y=0 behind road with ZERO smooth skirt band!)
         Img hillSheet = Img.FromFile(hillsidePath);
@@ -171,7 +166,9 @@ public static class ExtractEra1ArtKits
         auditItems.Add(ExtractSlateSprite(foliageSheet, new Rectangle(880, 0, 464, 395), outDir, "BG2_Watchtower.png", 0, 104, true, 3, true, 0.34f));
         auditItems.Add(ExtractSlateSprite(foliageSheet, new Rectangle(0, 395, 510, 361), outDir, "BG2_Ruined_Wall.png", 0, 64, true, 0, false, 0f));
         auditItems.Add(ExtractSlateSprite(foliageSheet, new Rectangle(510, 395, 310, 361), outDir, "BG2_Cypress_Cluster.png", 0, 126, true, 0, false, 0f));
-        auditItems.Add(ExtractSlateSprite(foliageSheet, new Rectangle(820, 395, 524, 361), outDir, "BG3_Acropolis_Crest.png", 0, 96, false, 3, false, 0.50f));
+        // Acropolis Parthenon crest (100% solid razor-sharp marble columns from flat dark-slate sheet -> NEVER eaten by green key!)
+        // Sized cleanly at height=68px (approx 140x68 = 8.75u x 4.25u) so it crowns the BG3 ridge with exact monumental scale!
+        auditItems.Add(ExtractSlateSprite(foliageSheet, new Rectangle(820, 395, 524, 361), outDir, "BG3_Acropolis_Crest.png", 0, 68, false, 3, false, 0.48f));
 
         // 4. Modular Architecture, Statue, Brazier & Trireme Kit (flat dark slate #24222E)
         Img kitSheet = Img.FromFile(kitPath);
@@ -193,8 +190,8 @@ public static class ExtractEra1ArtKits
         // 4b. Doric Archway (pillar ~100px = 2x Hero's 50px!; keep cleanly above Trireme sail!)
         auditItems.Add(ExtractSlateSprite(kitSheet, new Rectangle(580, 15, 325, 442), outDir, "PROP_Doric_Arch.png", 0, 124, true, 8, true, 1.0f));
 
-        // 4c. Double-Tier Timber Scaffold (trim bottom to y=378 cleanly above Trireme sail!)
-        auditItems.Add(ExtractSlateSprite(kitSheet, new Rectangle(950, 30, 370, 378), outDir, "PROP_Timber_Scaffold_2Tier.png", 0, 104, true, 3, true, 1.0f));
+        // 4c. Double-Tier Timber Scaffold (natively 124px tall = 7.75u -> Tier 1 clearance 56px = 3.5u, comfortably taller than 42px Hero & ladder!)
+        auditItems.Add(ExtractSlateSprite(kitSheet, new Rectangle(950, 30, 370, 378), outDir, "PROP_Timber_Scaffold_2Tier.png", 0, 124, true, 3, true, 1.0f));
 
         // 4d. Statue of Ares Checkpoint (solid marble — outer flood-fill only!)
         auditItems.Add(ExtractSlateSprite(kitSheet, new Rectangle(55, 330, 255, 410), outDir, "PROP_Statue_Ares.png", 0, 88, true, 0, true, 0f));
@@ -432,6 +429,26 @@ public static class ExtractEra1ArtKits
                     img.Bgra[ri + 3] = 255;
                 }
             }
+        }
+    }
+
+    private static void CarveRoundedCloudEnds(Img clouds, int marginX)
+    {
+        // Organically round off the far-left and far-right borders using scalloped puff curves so clouds end
+        // cleanly as natural floating cumulus clusters instead of sliced vertical rectangles (ZERO vertical seams!).
+        int w = clouds.W, h = clouds.H;
+        for (int y = 0; y < h; y++)
+        {
+            double ny = (y - h * 0.52) / (h * 0.52); // -1 at top, 0 at mid cloud belly, +1 at bottom
+            double puffWaveL = Math.Sin(y * 0.14) * 5.5 + Math.Cos(y * 0.31) * 2.5;
+            double puffWaveR = Math.Sin(y * 0.17 + 1.3) * 5.5 + Math.Cos(y * 0.29 + 0.7) * 2.5;
+            int cutL = Math.Max(2, (int)Math.Round(6.0 + ny * ny * marginX + puffWaveL));
+            int cutR = Math.Max(2, (int)Math.Round(6.0 + ny * ny * marginX + puffWaveR));
+
+            for (int x = 0; x < Math.Min(w, cutL); x++)
+                clouds.Bgra[clouds.Idx(x, y) + 3] = 0;
+            for (int x = Math.Max(0, w - cutR); x < w; x++)
+                clouds.Bgra[clouds.Idx(x, y) + 3] = 0;
         }
     }
 

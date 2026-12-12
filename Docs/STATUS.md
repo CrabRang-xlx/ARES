@@ -1,7 +1,7 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 18:52 (Asia/Shanghai)
-> **当前阶段**：**Gate 1 · Batch 1（v2 造型 + 30 帧尺标锁定零折返超长战矛动画终版）已送审，等待主理人锁定 Batch 1 后推进 Batch 2**
+> **最后更新**：2026-12-12 19:31 (Asia/Shanghai)
+> **当前阶段**：**Gate 1 · Batch 1（Era 1 罗马长矛全套 70 帧传统逐帧动作组：30f 三连击 + 40f 待机/奔跑/冲刺/跳跃/跳跃下劈）已交付校验，待确认后正式推进 Batch 2**
 > **最近健康提交**：`Phase 0 + Gate 1 Batch 1 (pending Director sign-off)`
 
 ## 门禁进度总览（Human Gates 1–5）

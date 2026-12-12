@@ -11,7 +11,7 @@
 | `CHAR_Hero_Cloak_Ares` | 静态造型（Layer 2 披风） | **必审** | `Assets/Art/Era1/Hero/CHAR_Hero_Cloak_Ares_idle.png` | `[~] 待主理人把关` |
 | `WEP_E1_ClassicalSet` | 静态 0° 兵器（4 把） | **必审** | `Assets/Art/Era1/Weapons/WEP_E1_*.png` | `[~] 待主理人把关` |
 | `VFX_Combat_Fervor` | 刀光与战意 1–4 基准图 | **必审** | `Assets/Art/Era1/VFX/VFX_E1_*.png` | `[~] 待主理人把关` |
-| `CHAR_Hero_E1_Animations` | 动作动画帧序列（含 5 武器大类） | 造型过审后自主推进 | `Assets/Art/Era1/Hero/Anim/` | `[ ] 阻塞于造型锁定` |
+| `CHAR_Hero_E1_Animations` | 传统逐帧动作库（长矛 30f 三连击 + 40f 待机/奔跑/冲刺/跳跃/下劈） | 实测校验中 | `Assets/Art/Era1/Hero/Anim/` | `[~] 长矛 70 帧已交付校验` |
 
 ### Batch 2：温泉关 & 阿莱西亚模块化地形套件 & 雕像火盆（P0）
 | 资产 ID | 类型 | 是否需主理人把关 | 目标路径 | 当前状态 |

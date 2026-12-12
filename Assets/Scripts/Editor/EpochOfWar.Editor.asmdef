@@ -1,0 +1,21 @@
+{
+  "name": "EpochOfWar.Editor",
+  "rootNamespace": "EpochOfWar.Editor",
+  "references": [
+    "Unity.2D.Sprite.Editor",
+    "EpochOfWar.Core",
+    "EpochOfWar.Player",
+    "EpochOfWar.Rendering"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

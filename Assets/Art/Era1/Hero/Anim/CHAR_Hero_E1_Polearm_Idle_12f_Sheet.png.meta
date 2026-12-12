@@ -1,0 +1,506 @@
+fileFormatVersion: 2
+guid: 38a70a69086d661479c9324b15719491
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3277144666648537513
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_0
+  - first:
+      213: 7156271901319593002
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_1
+  - first:
+      213: 4780559670738314601
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_2
+  - first:
+      213: -5282945765011614831
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_3
+  - first:
+      213: -3498833632522836629
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_4
+  - first:
+      213: -9079966706443777625
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_5
+  - first:
+      213: 7152049222704654497
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_6
+  - first:
+      213: -2010916933389083224
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_7
+  - first:
+      213: -18034451527954597
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_8
+  - first:
+      213: -5830879158921710828
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_9
+  - first:
+      213: 3321687000027428949
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_10
+  - first:
+      213: 1663087563057131614
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_11
+  - first:
+      213: -9019782308204848386
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_12
+  - first:
+      213: -4939277695799232726
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_13
+  - first:
+      213: 8729474687984970102
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_14
+  - first:
+      213: 3030325774126341857
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_15
+  - first:
+      213: 5474552277854466711
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_16
+  - first:
+      213: 2400430368801924243
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_17
+  - first:
+      213: -6558353662663976717
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_18
+  - first:
+      213: 873044018589320178
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_19
+  - first:
+      213: -1116321129259459573
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_20
+  - first:
+      213: 6023600955546150839
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_21
+  - first:
+      213: 631487681097587580
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_22
+  - first:
+      213: -4913017111984692451
+    second: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f83d026748302a4f9de18c2c5665066
+      internalID: -949359277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5aa68cf3a0d9db4f81ba1850fca0aaa
+      internalID: 2044217811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50c79d763c83f16439f54c03a5af3814
+      internalID: -915200485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4ab76958a8811445b29b88de3006d4a
+      internalID: -149829863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a4a64fc5236fd84ba3141c7e0020cdc
+      internalID: -126692975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a024197cd4490489e082149d7cdb15
+      internalID: -729836305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec7877da2bca2e24c8000d2e35111fc7
+      internalID: -1277924229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eae9c554f9b93624888b887a60f2ec45
+      internalID: 77539106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c1d6025821b25e44877b2f00b062c1b
+      internalID: 915790329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 636df80d34a8b064a8d83c4c93292f8c
+      internalID: 1830689612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c16a00062435f74790d7f99e634d519
+      internalID: 704620505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcf0450140aa63f4f9222f649c21d2e1
+      internalID: 1078282334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4eb293ab4740e1b46b8b87ebe5b1128e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 4b561796cf579a5408423f27f5b12be4, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_0: 3277144666648537513
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_1: 7156271901319593002
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_10: 3321687000027428949
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_11: 1663087563057131614
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_12: -9019782308204848386
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_13: -4939277695799232726
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_14: 8729474687984970102
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_15: 3030325774126341857
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_16: 5474552277854466711
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_17: 2400430368801924243
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_18: -6558353662663976717
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_19: 873044018589320178
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_2: 4780559670738314601
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_20: -1116321129259459573
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_21: 6023600955546150839
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_22: 631487681097587580
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_23: -4913017111984692451
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_3: -5282945765011614831
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_4: -3498833632522836629
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_5: -9079966706443777625
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_6: 7152049222704654497
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_7: -2010916933389083224
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_8: -18034451527954597
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_9: -5830879158921710828
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F01: -949359277
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F02: 2044217811
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F03: -915200485
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F04: -149829863
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F05: -126692975
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F06: -729836305
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F07: -1277924229
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F08: 77539106
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F09: 915790329
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F10: 1830689612
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F11: 704620505
+      CHAR_Hero_E1_Polearm_Idle_12f_Sheet_F12: 1078282334
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

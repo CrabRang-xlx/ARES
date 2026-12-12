@@ -1,0 +1,458 @@
+fileFormatVersion: 2
+guid: e17b3a3a02e763a438da47c1e0148b7e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7065706069000850418
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_0
+  - first:
+      213: 3374919608174618677
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_1
+  - first:
+      213: -2929444885288132303
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_2
+  - first:
+      213: 7998109704085891602
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_3
+  - first:
+      213: 7929738090960725159
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_4
+  - first:
+      213: -1133688428683844334
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_5
+  - first:
+      213: -5561550351379587525
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_6
+  - first:
+      213: 93731422594934062
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_7
+  - first:
+      213: 8261912054326748577
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_8
+  - first:
+      213: -2268467696631836356
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_9
+  - first:
+      213: 8598429189052727885
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_10
+  - first:
+      213: -7253094948244618137
+    second: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 425247707bf95b04c86e8342e836ac44
+      internalID: 768413489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d51669c67373f843adb8a1ab793145a
+      internalID: -638802896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f31a50cdc82d228409b74f16a1bf20bd
+      internalID: 248453092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 288
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d58905c3d64eb04fafe8970ca64728b
+      internalID: 1915483158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 118b7cf2f7d439848aa4babcb9c76f53
+      internalID: 1721057286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4f29cda69501d4b8e694d47880d64b
+      internalID: 895345287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46f31de2a525c834bbf37212252d6387
+      internalID: 363884037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 144
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e59084d27d19c44286824cfa7d3f511
+      internalID: 337197659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a918625014abab43b056f3a2cdfe254
+      internalID: 42936894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc663d5190852604da719ae70d67d523
+      internalID: -452564326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9b1166b0b2fc04cb6f872340724348
+      internalID: -1585115864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 232
+        height: 144
+      alignment: 9
+      pivot: {x: 0.37068966, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff9ff433e76c5d94682d5f2702144b01
+      internalID: -2002584980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bda9b4a6e2df066499a7328aa9288824
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 81b5757d4046ca14da47ccf1a2a80a0e, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_0: 7065706069000850418
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_1: 3374919608174618677
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_10: 8598429189052727885
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_11: -7253094948244618137
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_2: -2929444885288132303
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_3: 7998109704085891602
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_4: 7929738090960725159
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_5: -1133688428683844334
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_6: -5561550351379587525
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_7: 93731422594934062
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_8: 8261912054326748577
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_9: -2268467696631836356
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F01: 768413489
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F02: -638802896
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F03: 248453092
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F04: 1915483158
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F05: 1721057286
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F06: 895345287
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F07: 363884037
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F08: 337197659
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F09: 42936894
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F10: -452564326
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F11: -1585115864
+      CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_F12: -2002584980
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

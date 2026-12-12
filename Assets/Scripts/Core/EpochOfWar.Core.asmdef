@@ -1,0 +1,6 @@
+{
+    "name": "EpochOfWar.Core",
+    "rootNamespace": "EpochOfWar.Core",
+    "references": [],
+    "autoReferenced": true
+}

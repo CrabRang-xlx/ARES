@@ -1,0 +1,322 @@
+#nullable disable
+
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace EpochOfWar.Player
+{
+    [DefaultExecutionOrder(-100)]
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(Rigidbody2D))]
+    public sealed class HeroMovementController : MonoBehaviour
+    {
+        [SerializeField, Min(0f)] private float moveSpeed = 7f;
+        [SerializeField, Min(0f)] private float acceleration = 65f;
+        [SerializeField, Min(0f)] private float deceleration = 85f;
+        [SerializeField, Min(0f)] private float jumpSpeed = 11f;
+        [SerializeField, Range(0f, 1f)] private float jumpCutMultiplier = 0.45f;
+        [SerializeField, Min(0f)] private float dropSpeed = 3f;
+        [SerializeField] private LayerMask groundMask = Physics2D.DefaultRaycastLayers;
+        [SerializeField] private Transform groundCheck = null;
+        [SerializeField] private Vector2 groundCheckSize = new Vector2(0.65f, 0.16f);
+
+        private const double JumpBufferSeconds = 0.12d;
+        private const double CoyoteSeconds = 0.10d;
+
+        private readonly Collider2D[] groundHits = new Collider2D[16];
+        private Collider2D[] heroColliders;
+        private Collider2D mainCollider;
+        private Collider2D groundCollider;
+        private Collider2D droppedPlatform;
+        private double jumpBufferedUntil = double.NegativeInfinity;
+        private double coyoteUntil = double.NegativeInfinity;
+        private bool dropRequested;
+        private bool jumpHeld;
+        private bool canCutJump;
+        private bool usesSimulatedInput;
+        private bool simulatedDashPressed;
+        private bool simulatedAttackPressed;
+
+        public bool IsGrounded { get; private set; }
+        public bool FacingRight { get; private set; } = true;
+        public float HorizontalInput { get; private set; }
+        public Rigidbody2D Body { get; private set; }
+        public bool MovementLocked { get; set; }
+
+        internal bool UsesSimulatedInput => usesSimulatedInput;
+        internal bool AttackMovementLocked { get; set; }
+        internal bool JumpAllowedDuringAttack { get; set; }
+        internal event Action Jumped;
+
+        private void Awake()
+        {
+            Body = GetComponent<Rigidbody2D>();
+            Body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            Body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        }
+
+        private void Start()
+        {
+            heroColliders = GetComponentsInChildren<Collider2D>(true);
+            foreach (var collider in heroColliders)
+            {
+                if (!collider.isTrigger && collider.attachedRigidbody == Body)
+                {
+                    mainCollider = collider;
+                    break;
+                }
+            }
+
+            RefreshGrounding();
+        }
+
+        private void Update()
+        {
+            if (usesSimulatedInput)
+                return;
+
+            var keyboard = Keyboard.current;
+            if (keyboard == null)
+            {
+                SetHorizontalInput(0f);
+                jumpHeld = false;
+                return;
+            }
+
+            bool left = keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed;
+            bool right = keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed;
+            SetHorizontalInput((right ? 1f : 0f) - (left ? 1f : 0f));
+
+            jumpHeld = keyboard.spaceKey.isPressed || keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
+            if (keyboard.spaceKey.wasPressedThisFrame)
+                BufferJump(keyboard.sKey.isPressed);
+            else if (keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame)
+                BufferJump(false);
+        }
+
+        private void FixedUpdate()
+        {
+            UpdateDroppedPlatform();
+            RefreshGrounding();
+
+            if (MovementLocked)
+                return;
+
+            Vector2 velocity = Body.linearVelocity;
+            if (!AttackMovementLocked)
+            {
+                float targetSpeed = HorizontalInput * moveSpeed;
+                float rate = HorizontalInput == 0f ? deceleration : acceleration;
+                velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, rate * Time.fixedDeltaTime);
+            }
+
+            bool jumped = false;
+            if ((!AttackMovementLocked || JumpAllowedDuringAttack) && Time.timeAsDouble <= jumpBufferedUntil)
+            {
+                if (dropRequested)
+                {
+                    if (TryDropThrough())
+                        velocity.y = -dropSpeed;
+
+                    jumpBufferedUntil = double.NegativeInfinity;
+                }
+                else if (Time.timeAsDouble <= coyoteUntil)
+                {
+                    velocity.y = jumpSpeed;
+                    canCutJump = true;
+                    ClearGrounding();
+                    jumpBufferedUntil = double.NegativeInfinity;
+                    jumped = true;
+                }
+            }
+
+            if (canCutJump && !jumpHeld && velocity.y > 0f && !jumped)
+            {
+                velocity.y *= jumpCutMultiplier;
+                canCutJump = false;
+            }
+            else if (velocity.y <= 0f)
+            {
+                canCutJump = false;
+            }
+
+            Body.linearVelocity = velocity;
+            if (jumped)
+                Jumped?.Invoke();
+        }
+
+        private void OnDisable()
+        {
+            RestorePlatformCollision();
+            ClearGrounding();
+            ClearSimulatedInput();
+            jumpBufferedUntil = double.NegativeInfinity;
+            canCutJump = false;
+        }
+
+        public void SetSimulatedInput(float moveX, bool jumpPressed, bool dashPressed, bool attackPressed)
+        {
+            usesSimulatedInput = true;
+            SetHorizontalInput(Mathf.Clamp(moveX, -1f, 1f));
+            jumpHeld = jumpPressed;
+            if (jumpPressed)
+                BufferJump(false);
+            simulatedDashPressed |= dashPressed;
+            simulatedAttackPressed |= attackPressed;
+        }
+
+        public void ClearSimulatedInput()
+        {
+            if (usesSimulatedInput)
+            {
+                SetHorizontalInput(0f);
+                jumpHeld = false;
+                jumpBufferedUntil = double.NegativeInfinity;
+            }
+
+            usesSimulatedInput = false;
+            simulatedDashPressed = false;
+            simulatedAttackPressed = false;
+        }
+
+        public void ApplyImpulseVelocity(Vector2 velocity)
+        {
+            canCutJump = false;
+            Body.linearVelocity = velocity;
+        }
+
+        internal void ConsumeSimulatedAttackInput(out bool dashPressed, out bool attackPressed)
+        {
+            dashPressed = simulatedDashPressed;
+            attackPressed = simulatedAttackPressed;
+            simulatedDashPressed = false;
+            simulatedAttackPressed = false;
+        }
+
+        private void SetHorizontalInput(float moveX)
+        {
+            HorizontalInput = moveX;
+            if (moveX != 0f && !MovementLocked && !AttackMovementLocked)
+                FacingRight = moveX > 0f;
+        }
+
+        private void BufferJump(bool drop)
+        {
+            jumpBufferedUntil = Time.timeAsDouble + JumpBufferSeconds;
+            dropRequested = drop;
+        }
+
+        private void RefreshGrounding()
+        {
+            groundCollider = null;
+            if (Body.linearVelocity.y <= 0.01f)
+            {
+                Vector2 size = groundCheckSize;
+                Vector2 center = Body.position;
+                float feetY = center.y;
+                if (mainCollider)
+                {
+                    Bounds bounds = mainCollider.bounds;
+                    center.x = bounds.center.x;
+                    feetY = bounds.min.y;
+                    center.y = feetY;
+                    if (!groundCheck)
+                        size.x = Mathf.Min(size.x, bounds.size.x);
+                }
+
+                if (groundCheck)
+                {
+                    center = groundCheck.position;
+                    if (!mainCollider)
+                        feetY = center.y;
+                }
+
+                var filter = new ContactFilter2D { useTriggers = false };
+                filter.SetLayerMask(groundMask.value == 0 ? Physics2D.DefaultRaycastLayers : groundMask.value);
+                int hitCount = Physics2D.OverlapBox(center, size, 0f, filter, groundHits);
+                for (int i = 0; i < hitCount; i++)
+                {
+                    var hit = groundHits[i];
+                    if (hit.attachedRigidbody == Body || hit == droppedPlatform)
+                        continue;
+
+                    if (!IsOneWayPlatform(hit))
+                    {
+                        groundCollider = hit;
+                        break;
+                    }
+
+                    if (feetY + size.y * 0.5f >= hit.bounds.max.y)
+                        groundCollider = hit;
+                }
+            }
+
+            IsGrounded = groundCollider;
+            if (IsGrounded)
+                coyoteUntil = Time.timeAsDouble + CoyoteSeconds;
+        }
+
+        private static bool IsOneWayPlatform(Collider2D collider)
+        {
+            return collider.usedByEffector && collider.TryGetComponent<PlatformEffector2D>(out var effector)
+                && effector.useOneWay;
+        }
+
+        private bool TryDropThrough()
+        {
+            if (!groundCollider || !mainCollider || droppedPlatform || !IsOneWayPlatform(groundCollider))
+                return false;
+
+            droppedPlatform = groundCollider;
+            SetPlatformCollisionIgnored(true);
+            canCutJump = false;
+            ClearGrounding();
+            return true;
+        }
+
+        private void UpdateDroppedPlatform()
+        {
+            if (!droppedPlatform)
+                return;
+
+            Bounds platformBounds = droppedPlatform.bounds;
+            foreach (var collider in heroColliders)
+            {
+                if (collider && collider.enabled && !collider.isTrigger && collider.attachedRigidbody == Body)
+                {
+                    Bounds bounds = collider.bounds;
+                    if (bounds.max.x > platformBounds.min.x && bounds.min.x < platformBounds.max.x
+                        && bounds.max.y >= platformBounds.min.y)
+                        return;
+                }
+            }
+
+            RestorePlatformCollision();
+        }
+
+        private void RestorePlatformCollision()
+        {
+            if (droppedPlatform)
+                SetPlatformCollisionIgnored(false);
+
+            droppedPlatform = null;
+        }
+
+        private void SetPlatformCollisionIgnored(bool ignored)
+        {
+            foreach (var collider in heroColliders)
+            {
+                if (collider && !collider.isTrigger && collider.attachedRigidbody == Body)
+                    Physics2D.IgnoreCollision(collider, droppedPlatform, ignored);
+            }
+        }
+
+        private void ClearGrounding()
+        {
+            groundCollider = null;
+            IsGrounded = false;
+            coyoteUntil = double.NegativeInfinity;
+        }
+    }
+}

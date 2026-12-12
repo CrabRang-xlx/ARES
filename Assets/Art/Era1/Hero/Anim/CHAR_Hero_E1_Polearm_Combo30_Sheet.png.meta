@@ -1,0 +1,956 @@
+fileFormatVersion: 2
+guid: 631c43dd2709c8244a4962af85809e46
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5701671256841108376
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_0
+  - first:
+      213: 5143833231403203334
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_1
+  - first:
+      213: -4457997505560002238
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_2
+  - first:
+      213: -6308094843431014637
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_3
+  - first:
+      213: 7170986184774865084
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_4
+  - first:
+      213: 6099913831144676739
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_5
+  - first:
+      213: -9204055698313733653
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_6
+  - first:
+      213: 5847150338951273141
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_7
+  - first:
+      213: 1263380639320048364
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_8
+  - first:
+      213: -5896734093105005287
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_9
+  - first:
+      213: -8178998482590980296
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_10
+  - first:
+      213: 3177059509714341124
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_11
+  - first:
+      213: 3843332462667714107
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_12
+  - first:
+      213: 2154135709520558780
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_13
+  - first:
+      213: -754212201161327114
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_14
+  - first:
+      213: -7691010483311672253
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_15
+  - first:
+      213: 4700266062115638177
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_16
+  - first:
+      213: 8829356109580160844
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_17
+  - first:
+      213: -3611047679562550608
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_18
+  - first:
+      213: -229414097088460655
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_19
+  - first:
+      213: 238509884680678399
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_20
+  - first:
+      213: 2780817150188778768
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_21
+  - first:
+      213: -2292260387924040156
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_22
+  - first:
+      213: -3736128350709733369
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_23
+  - first:
+      213: 3489009406887343884
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_24
+  - first:
+      213: -3609429501812530320
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_25
+  - first:
+      213: -8508643370771530588
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_26
+  - first:
+      213: 5242198912913414755
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_27
+  - first:
+      213: -5425766340338500234
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_28
+  - first:
+      213: -1308273380517048839
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_29
+  - first:
+      213: -3149263315447390585
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_30
+  - first:
+      213: -8228476924674650349
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_31
+  - first:
+      213: 4262852726959940514
+    second: CHAR_Hero_E1_Polearm_Combo30_Sheet_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 544
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7130870de95d699479607ee713dc2002
+      internalID: -1262028583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 544
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe926bb335a96ce4a9a15dc489d3e055
+      internalID: -883765645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 544
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a244e3acfe991c438e690f665f4094e
+      internalID: 1980372439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 544
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e58be244a1442184b9590a752a115e43
+      internalID: 1623583935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 544
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26829b5201e7c38488ae564c38aa4a4d
+      internalID: -1756035998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 544
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fedcec54722a47a4a941eab132c042a6
+      internalID: -1197419512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 408
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ed4cd749788bf64ea97f14e5f08f792
+      internalID: -1712226716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 408
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e56a8da0d59e32a4b983334ebd7703c7
+      internalID: 1998657608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 408
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d9687205e55ec54796ae021e42481ec
+      internalID: -179074866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 408
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6f2862b151178a46b49dbdb578846bc
+      internalID: 920671230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 408
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfcd5a09d6fc2874b8e9b98b72640bff
+      internalID: -1228132513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 408
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2205fe04739fd7047aa2c95d1c4f5dac
+      internalID: -315011951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb96877dcc777aa45bdd580d405dc704
+      internalID: -669757756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 272
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1461d97f5dea114e9d99c130a454fc2
+      internalID: 1671731976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 272
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 827b45aed5c1578439524195edd45933
+      internalID: 2116952359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 272
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a245f9fa1d500b94293c80414b4e04dd
+      internalID: -779835202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F17
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 272
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67b255c257b5de14887e465bb190976a
+      internalID: 1515967313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F18
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 272
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdb5b7d64ac9a4543b1cde6f36b812cd
+      internalID: 253304606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 136
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a220b8488fde66345b1e91f98af53ecc
+      internalID: -1639822271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F20
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 136
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae8e4ac164d56ba4f927caa2a4a1b0f9
+      internalID: -614284994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F21
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 136
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c39f9a450fd3b446ab782962f88ef63
+      internalID: 2071538839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F22
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 136
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e45885e717a41f48925e2c1ec0f16a7
+      internalID: 627604491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F23
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 136
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d21396ec8fdb8b2428d02b546b6123d1
+      internalID: -1909232928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F24
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 136
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8e245224b58434c9b73621e712eb6a
+      internalID: -1540218992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb6b9cfff375e44e9f1a6584057bc2d
+      internalID: 1273247933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F26
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eb249cbc1537274787ebfefc43bb0a4
+      internalID: -1945868671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F27
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e9c861861806dc4da70e24b107e75cc
+      internalID: 255717730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F28
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3a9d307b649fa241a4a9d1920df7a22
+      internalID: 570314236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F29
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea5a816fcb5449b4eb2d5a9fe84e8f46
+      internalID: -1097368452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Combo30_Sheet_F30
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 0
+        width: 208
+        height: 136
+      alignment: 9
+      pivot: {x: 0.3653846, y: 0.04411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f3a4fab95d488f459132078e1388a13
+      internalID: -1404219317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ce8ed5ae75020d741b9ed7238b88e33a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 4dddd3d53605511478e07859191ef843, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_0: 5701671256841108376
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_1: 5143833231403203334
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_10: -8178998482590980296
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_11: 3177059509714341124
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_12: 3843332462667714107
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_13: 2154135709520558780
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_14: -754212201161327114
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_15: -7691010483311672253
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_16: 4700266062115638177
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_17: 8829356109580160844
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_18: -3611047679562550608
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_19: -229414097088460655
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_2: -4457997505560002238
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_20: 238509884680678399
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_21: 2780817150188778768
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_22: -2292260387924040156
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_23: -3736128350709733369
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_24: 3489009406887343884
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_25: -3609429501812530320
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_26: -8508643370771530588
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_27: 5242198912913414755
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_28: -5425766340338500234
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_29: -1308273380517048839
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_3: -6308094843431014637
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_30: -3149263315447390585
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_31: -8228476924674650349
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_32: 4262852726959940514
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_4: 7170986184774865084
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_5: 6099913831144676739
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_6: -9204055698313733653
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_7: 5847150338951273141
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_8: 1263380639320048364
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_9: -5896734093105005287
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F01: -1262028583
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F02: -883765645
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F03: 1980372439
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F04: 1623583935
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F05: -1756035998
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F06: -1197419512
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F07: -1712226716
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F08: 1998657608
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F09: -179074866
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F10: 920671230
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F11: -1228132513
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F12: -315011951
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F13: -669757756
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F14: 1671731976
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F15: 2116952359
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F16: -779835202
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F17: 1515967313
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F18: 253304606
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F19: -1639822271
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F20: -614284994
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F21: 2071538839
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F22: 627604491
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F23: -1909232928
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F24: -1540218992
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F25: 1273247933
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F26: -1945868671
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F27: 255717730
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F28: 570314236
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F29: -1097368452
+      CHAR_Hero_E1_Polearm_Combo30_Sheet_F30: -1404219317
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

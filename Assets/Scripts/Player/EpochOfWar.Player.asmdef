@@ -1,0 +1,6 @@
+{
+    "name": "EpochOfWar.Player",
+    "rootNamespace": "EpochOfWar.Player",
+    "references": ["EpochOfWar.Core", "Unity.InputSystem"],
+    "autoReferenced": true
+}

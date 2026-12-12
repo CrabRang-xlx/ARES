@@ -37,3 +37,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 Screenshots/tmp_*
+
+# Ephemeral Play Mode verification captures
+/[Ss]creenshots/

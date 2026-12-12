@@ -1,0 +1,358 @@
+#nullable disable
+
+using System;
+
+namespace EpochOfWar.Core
+{
+    [Serializable]
+    public sealed class ErasDatabase
+    {
+        public int schemaVersion;
+        public CampaignRules campaignRules;
+        public EraData[] eras;
+    }
+
+    [Serializable]
+    public sealed class CampaignRules
+    {
+        public int totalEras;
+        public bool allowEndlessLoop;
+        public int trackSpacesPerEra;
+        public int[] weightedDieFaces;
+        public int warSmokeMax;
+        public WarSmokeDeltaByNode warSmokeDeltaByNode;
+        public NodeThresholdsPerEra nodeThresholdsPerEra;
+        public PreferencePitySegment[] preferencePitySegments;
+    }
+
+    [Serializable]
+    public sealed class WarSmokeDeltaByNode
+    {
+        public int Battle;
+        public int Blacksmith;
+        public int Merchant;
+        public int EventDefault;
+    }
+
+    [Serializable]
+    public sealed class NodeThresholdsPerEra
+    {
+        public NodeThreshold Battle;
+        public NodeThreshold Blacksmith;
+        public NodeThreshold Merchant;
+        public NodeThreshold Event;
+    }
+
+    [Serializable]
+    public sealed class NodeThreshold
+    {
+        public int min;
+        public int max;
+    }
+
+    [Serializable]
+    public sealed class PreferencePitySegment
+    {
+        public int startTile;
+        public int endTile;
+        public int guaranteedCount;
+    }
+
+    [Serializable]
+    public sealed class EraData
+    {
+        public string id;
+        public int order;
+        public string nameZh;
+        public string nameEn;
+        public string heroOutfitId;
+        public string bossStageId;
+        public string bossId;
+        public string[] commonStageIds;
+        public string bottomBandType;
+        public EraPalette palette;
+        public MapLocationData[] mapLocations;
+    }
+
+    [Serializable]
+    public sealed class EraPalette
+    {
+        public string skyTop;
+        public string skyMid;
+        public string skyHorizon;
+        public string shadow;
+        public string accentCrimson;
+        public string metalMid;
+    }
+
+    [Serializable]
+    public sealed class MapLocationData
+    {
+        public string id;
+        public string nameZh;
+        public string regionZh;
+        public float mapX;
+        public float mapY;
+    }
+
+    [Serializable]
+    public sealed class WeaponsDatabase
+    {
+        public int schemaVersion;
+        public BlacksmithRules blacksmithRules;
+        public WeaponData[] weapons;
+    }
+
+    [Serializable]
+    public sealed class BlacksmithRules
+    {
+        public int maxUpgradeLevel;
+        public float damageBonusPerLevelPct;
+        public int[] upgradeGoldCosts;
+    }
+
+    [Serializable]
+    public sealed class WeaponData
+    {
+        public string id;
+        public int eraOrder;
+        public string slot;
+        public string motionFamily;
+        public string nameZh;
+        public string nameEn;
+        public string spriteId;
+        public int baseDamage;
+        public float[] comboMultipliers;
+        public int poiseBreak;
+        public int fervorGainPerHit;
+        public int[] hitstopFrames;
+        public int rangePx;
+        public float attackSpeed;
+        public int priceGold;
+        public bool starter;
+        public int fervorCost;
+        public float cooldownSec;
+        public int projectileSpeedPx;
+        public int[] allowedAimAnglesDeg;
+        public bool hasGunpowderSmoke;
+        public float muzzleLightIntensity;
+        public float recoilShakeIntensity;
+    }
+
+    [Serializable]
+    public sealed class FervorSkillsDatabase
+    {
+        public int schemaVersion;
+        public FervorSystem fervorSystem;
+        public FervorSkillData[] skills;
+    }
+
+    [Serializable]
+    public sealed class FervorSystem
+    {
+        public int segments;
+        public int pointsPerSegment;
+        public int maxPoints;
+        public int gainOnHurt;
+        public int gainOnPerfectDodge;
+        public int gainOnPerfectParry;
+        public bool disableGainDuringEnchant;
+    }
+
+    [Serializable]
+    public sealed class FervorSkillData
+    {
+        public string id;
+        public string nameZh;
+        public string nameEn;
+        public int segmentCost;
+        public float castTimeSec;
+        public bool interruptibleByHit;
+        public float healPercentMaxHp;
+        public int hitstopFrames;
+        public float cameraShake;
+        public float waterShockwaveStrength;
+        public bool usesEquippedRangedWeapon;
+        public float durationSec;
+        public float meleeDamageMultiplier;
+        public float attackSpeedMultiplier;
+        public float rangedWindupMultiplier;
+        public bool addsWeaponPointLight;
+        public string pointLightColorHex;
+        public float damageMultiplierOfMelee;
+        public bool forceGuardBreak;
+        public int shockwaveTravelPx;
+        public float skyDarkenDurationSec;
+        public float timeSlowScale;
+        public float timeSlowDurationSec;
+    }
+
+    [Serializable]
+    public sealed class EnemiesDatabase
+    {
+        public int schemaVersion;
+        public string balancePlaceholderNote;
+        public EnemyData[] enemies;
+    }
+
+    [Serializable]
+    public sealed class EnemyData
+    {
+        public string id;
+        public int eraOrder;
+        public string faction;
+        public string role;
+        public bool isElite;
+        public string nameZh;
+        public int maxHp;
+        public int attackDamage;
+        public int poise;
+        public bool frontShielded;
+        public int moveSpeedPx;
+        public int goldFirstClear;
+        public string spriteId;
+    }
+
+    [Serializable]
+    public sealed class BossesDatabase
+    {
+        public int schemaVersion;
+        public string balancePlaceholderNote;
+        public BossData[] bosses;
+    }
+
+    [Serializable]
+    public sealed class BossData
+    {
+        public string id;
+        public int eraOrder;
+        public string historicalBattleZh;
+        public string nameZh;
+        public string titleZh;
+        public string stageId;
+        public bool lockedUntilDefeated;
+        public bool triggersVictoryEnding;
+        public int maxHp;
+        public float phase2HpThresholdPct;
+        public int attackDamage;
+        public int hazardDamage;
+        public int goldReward;
+        public BossPhaseData[] phases;
+        public string spriteId;
+        public string summonSpriteId;
+    }
+
+    [Serializable]
+    public sealed class BossPhaseData
+    {
+        public int phase;
+        public string[] moves;
+        public string stageEvent;
+        public float elephantChargeCameraShake;
+    }
+
+    [Serializable]
+    public sealed class ItemsAndRelicsDatabase
+    {
+        public int schemaVersion;
+        public int activeItemHudSlots;
+        public int passiveRelicMaxSlots;
+        public ActiveItemData[] activeItems;
+        public PassiveRelicData[] passiveRelics;
+    }
+
+    [Serializable]
+    public sealed class ActiveItemData
+    {
+        public string id;
+        public string nameZh;
+        public string nameEn;
+        public int maxCharges;
+        public int priceGold;
+        public string effectType;
+        public float effectValue;
+        public string descriptionZh;
+    }
+
+    [Serializable]
+    public sealed class PassiveRelicData
+    {
+        public string id;
+        public string nameZh;
+        public string nameEn;
+        public int priceGold;
+        public string hook;
+        public string statKey;
+        public float statValue;
+        public string descriptionZh;
+    }
+
+    [Serializable]
+    public sealed class EventsDatabase
+    {
+        public int schemaVersion;
+        public EventData[] events;
+    }
+
+    [Serializable]
+    public sealed class EventData
+    {
+        public string id;
+        public int eraOrder;
+        public string locationZh;
+        public string titleZh;
+        public string bodyZh;
+        public EventChoiceData[] choices;
+    }
+
+    [Serializable]
+    public sealed class EventChoiceData
+    {
+        public string id;
+        public string labelZh;
+        public int goldDelta;
+        public string grantItemId;
+        public int warSmokeDelta;
+        public string triggerAmbushStageId;
+        public int goldRewardBonus;
+        public bool freeUpgradeMelee;
+    }
+
+    [Serializable]
+    public sealed class StagesDatabase
+    {
+        public int schemaVersion;
+        public StageData[] stages;
+    }
+
+    [Serializable]
+    public sealed class StageData
+    {
+        public string id;
+        public int eraOrder;
+        public string nameZh;
+        public float lengthScreens;
+        public float verticalSpanScreens;
+        public bool cameraVerticalFollow;
+        public bool bottomBandEnabled;
+        public string bottomBandType;
+        public float waterLineWorldY;
+        public float killZoneWorldY;
+        public int checkpointCount;
+        public string stageEndEliteId;
+        public string bossId;
+        public string[] enemyPool;
+        public StageVariantData[] variants;
+    }
+
+    [Serializable]
+    public sealed class StageVariantData
+    {
+        public string id;
+        public string nameZh;
+        public string weather;
+        public float shipBarrageIntervalSec;
+        public float catapultIntervalSec;
+        public float elephantWaveCooldownSec;
+    }
+}

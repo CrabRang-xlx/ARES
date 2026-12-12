@@ -1,0 +1,444 @@
+fileFormatVersion: 2
+guid: 6d061d2d9d2b80740ab8e1b7d3c2b785
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6451261221655353671
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_0
+  - first:
+      213: 8249603089148613091
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_1
+  - first:
+      213: -3885462298748535080
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_2
+  - first:
+      213: 807180448663203276
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_3
+  - first:
+      213: 807543462549519025
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_4
+  - first:
+      213: -2695886862365067836
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_5
+  - first:
+      213: -4977934883943283562
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_6
+  - first:
+      213: 3136553019495484417
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_7
+  - first:
+      213: 1962381118741289677
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_8
+  - first:
+      213: -4521118696790943831
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_9
+  - first:
+      213: 4880172557683762636
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_10
+  - first:
+      213: 5638567914475085471
+    second: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 1
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 294
+        width: 188
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749150e96eb778950800000000000000
+      internalID: 6451261221655353671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_1
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 294
+        width: 187
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e11ba22d4a7c7270800000000000000
+      internalID: 8249603089148613091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_2
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 294
+        width: 180
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8debbe610a0141ac0800000000000000
+      internalID: -3885462298748535080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_3
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 294
+        width: 178
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccde538675ea33b00800000000000000
+      internalID: 807180448663203276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_4
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 151
+        width: 182
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1baf3f92088f43b00800000000000000
+      internalID: 807543462549519025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_5
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 151
+        width: 186
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5761e9e29469ad0800000000000000
+      internalID: -2695886862365067836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_6
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 153
+        width: 191
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6940987e892daeab0800000000000000
+      internalID: -4977934883943283562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_7
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 150
+        width: 192
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c05326a56478b20800000000000000
+      internalID: 3136553019495484417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_8
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 5
+        width: 193
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca1288fa37cb3b10800000000000000
+      internalID: 1962381118741289677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_9
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 4
+        width: 197
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a7166acf72c141c0800000000000000
+      internalID: -4521118696790943831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_10
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 6
+        width: 198
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5a95fb51bd9b340800000000000000
+      internalID: 4880172557683762636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_11
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 6
+        width: 194
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9ed330d4a7304e40800000000000000
+      internalID: 5638567914475085471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_0: 6451261221655353671
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_1: 8249603089148613091
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_10: 4880172557683762636
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_11: 5638567914475085471
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_2: -3885462298748535080
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_3: 807180448663203276
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_4: 807543462549519025
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_5: -2695886862365067836
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_6: -4977934883943283562
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_7: 3136553019495484417
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_8: 1962381118741289677
+      CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap_9: -4521118696790943831
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

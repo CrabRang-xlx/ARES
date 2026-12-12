@@ -113,7 +113,7 @@ public static class Build_Gate2
         QualitySettings.antiAliasing = 0;
         QualitySettings.anisotropicFiltering = AnisotropicFiltering.Disable;
         Time.fixedDeltaTime = 1f / 60f;
-        Physics2D.gravity = new Vector2(0f, -30f);
+        Physics2D.gravity = new Vector2(0f, -32f);
 
         // Player (8) ignores Enemy (9) solid pass-through when needed, collides Ground (10), OneWayPlatform (11), KillZone (12)
         Physics2D.IgnoreLayerCollision(8, 10, false);
@@ -590,8 +590,8 @@ public static class Build_Gate2
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
         var col = heroGo.AddComponent<CapsuleCollider2D>();
-        col.size = new Vector2(1.1f, 3.8f);
-        col.offset = new Vector2(0f, 1.9f);
+        col.size = new Vector2(0.76f, 2.65f);
+        col.offset = new Vector2(0f, 1.325f);
 
         var groundCheckGo = new GameObject("GroundCheck");
         groundCheckGo.transform.SetParent(heroGo.transform, false);
@@ -610,14 +610,18 @@ public static class Build_Gate2
 
         var moveCtrl = heroGo.AddComponent<HeroMovementController>();
         var moveSo = new SerializedObject(moveCtrl);
-        moveSo.FindProperty("moveSpeed").floatValue = 8.5f;
-        moveSo.FindProperty("jumpSpeed").floatValue = 15.8f;
+        moveSo.FindProperty("moveSpeed").floatValue = 10.5f;
+        moveSo.FindProperty("jumpSpeed").floatValue = 20.5f;
         moveSo.FindProperty("groundMask").intValue = (1 << 10) | (1 << 11);
         moveSo.FindProperty("groundCheck").objectReferenceValue = groundCheckGo.transform;
-        moveSo.FindProperty("groundCheckSize").vector2Value = new Vector2(0.95f, 0.22f);
+        moveSo.FindProperty("groundCheckSize").vector2Value = new Vector2(0.72f, 0.22f);
         moveSo.ApplyModifiedPropertiesWithoutUndo();
 
-        heroGo.AddComponent<HeroCombatController>();
+        var combatCtrl = heroGo.AddComponent<HeroCombatController>();
+        var combatSo = new SerializedObject(combatCtrl);
+        combatSo.FindProperty("dashSpeed").floatValue = 17.5f;
+        combatSo.FindProperty("plungeSpeed").floatValue = 25.0f;
+        combatSo.ApplyModifiedPropertiesWithoutUndo();
         return heroGo;
     }
 

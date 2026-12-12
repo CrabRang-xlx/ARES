@@ -16,6 +16,7 @@ namespace EpochOfWar.Editor
     public sealed class PixelArtAssetPostprocessor : AssetPostprocessor
     {
         private const float BasePpu = 16f;
+        private const float HeroAnimPpu = 24f;
 
         private void OnPreprocessTexture()
         {
@@ -53,14 +54,15 @@ namespace EpochOfWar.Editor
             }
 
             importer.textureType = TextureImporterType.Sprite;
-            importer.spritePixelsPerUnit = BasePpu;
+            bool isHeroSheet = TryGetSheetSpec(fileName, out _, out _, out _, out _, out _);
+            importer.spritePixelsPerUnit = isHeroSheet ? HeroAnimPpu : BasePpu;
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
             settings.spriteGenerateFallbackPhysicsShape = false;
 
-            if (TryGetSheetSpec(fileName, out _, out _, out _, out _, out _))
+            if (isHeroSheet)
             {
                 settings.spriteMode = (int)SpriteImportMode.Multiple;
                 importer.spriteImportMode = SpriteImportMode.Multiple;

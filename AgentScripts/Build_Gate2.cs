@@ -199,9 +199,9 @@ public static class Build_Gate2
 
         // Calm, glassy Kingdom Two Crowns mirror water (85% fewer sparkles, velvety dusk reflection, zero confetti!)
         var waterMat = LoadOrCreateMaterial(MatDir + "/MAT_KingdomMirrorWater.mat", waterShader);
-        waterMat.SetColor("_WaterShallowColor", new Color(0.18f, 0.13f, 0.23f, 1f));
-        waterMat.SetColor("_WaterDeepColor", new Color(0.06f, 0.05f, 0.11f, 1f));
-        waterMat.SetColor("_ShoreFoamColor", new Color(0.76f, 0.58f, 0.56f, 1f));
+        waterMat.SetColor("_WaterShallowColor", new Color(0.17f, 0.12f, 0.15f, 1f));
+        waterMat.SetColor("_WaterDeepColor", new Color(0.095f, 0.075f, 0.105f, 1f));
+        waterMat.SetColor("_ShoreFoamColor", new Color(0.43f, 0.36f, 0.40f, 1f));
         waterMat.SetColor("_SparkleColor", new Color(0.88f, 0.72f, 0.66f, 1f));
         waterMat.SetFloat("_ReflectionScale", 1.0f);
         waterMat.SetFloat("_ReflectionStrength", 0.80f);
@@ -536,6 +536,23 @@ public static class Build_Gate2
             tilemap.SetTile(new Vector3Int(x, -2, 0), roadFill[(v + 1) % 4]);
         }
 
+        // Put the boundary between trim rows 4 and 5 exactly on the waterline.
+        // The last ground cell starts at 268. Crop the last repeat at its far edge.
+        Sprite bankTrim = LoadSprite(ArtDir + "/PROP_Shoreline_BankTrim.png");
+        float bankY = WaterLineWorldY + (5f - 8f) / AssetsPpu;
+        for (int left = -14; left <= 268; left += 10)
+        {
+            int width = Mathf.Min(10, 269 - left);
+            var bank = CreateSpriteObj("Shoreline_BankTrim_" + left, bankTrim,
+                mats.quantizedLitMat, "Play", 2, new Vector3(left + width * 0.5f, bankY, 0f), gridGo.transform);
+            if (width < 10)
+            {
+                bank.drawMode = SpriteDrawMode.Tiled;
+                bank.tileMode = SpriteTileMode.Continuous;
+                bank.size = new Vector2(width, 1f);
+            }
+        }
+
         // 3 Purposeful Elevated Greek Stone Fortress Battlements (carved stone contrast!)
         PaintTerrace(tilemap, 46, 64, 1, fortTop, fortFill);      // Screen 2 Fortress Battlement (+2u)
         tilemap.SetTile(new Vector3Int(65, 0, 0), fortTop[1]);    // Clean eastern stone descent step
@@ -618,7 +635,7 @@ public static class Build_Gate2
                 eb.x, eb.surfaceY, i * 2.3f, propsRoot.transform, brazierLights);
         }
 
-        // 6. Calm Mirror Aegean Water Band: 4 ENLARGED 1.4x (212x112 native 1:1) Crewed Trireme War Galleys!
+        // 6. Crewed triremes at native 212x122, with integer pixel offsets from the waterline.
         //    Rendered strictly ON TOP of water sparkles so the ship, crimson sail & 5 deck archers read crystal clear!
         var shipsRoot = new GameObject("WaterBand_AegeanFleet");
         shipsRoot.transform.SetParent(envRoot.transform, false);
@@ -627,17 +644,17 @@ public static class Build_Gate2
         (string name, float x, float yOff, float speed, float phase)[] fleetConfigs =
         {
             // Unified Greek naval escort patrolling steadily along the Thermopylae strait (75u even spacing — never collide!)
-            ("Trireme_Alpha",   4.0f, -2.45f, 0.28f, 0.0f),
-            ("Trireme_Beta",   79.0f, -2.52f, 0.28f, 1.8f),
-            ("Trireme_Gamma", 154.0f, -2.45f, 0.28f, 3.4f),
-            ("Trireme_Delta", 229.0f, -2.52f, 0.28f, 5.1f)
+            ("Trireme_Alpha",   4.0f, -2.4375f, 0.28f, 0.0f),
+            ("Trireme_Beta",   79.0f, -2.50f,   0.28f, 1.8f),
+            ("Trireme_Gamma", 154.0f, -2.4375f, 0.28f, 3.4f),
+            ("Trireme_Delta", 229.0f, -2.50f,   0.28f, 5.1f)
         };
         for (int i = 0; i < fleetConfigs.Length; i++)
         {
             var fc = fleetConfigs[i];
             var ship = CreateEnlargedCrewedTrireme(
                 fc.name, triremeSprite, wakeSprite,
-                brazierFireFrames, shipArcherIdleFrames, shipArcherVolleyFrames, fireArrowFrames,
+                watchtowerFlameFrames, shipArcherIdleFrames, shipArcherVolleyFrames, fireArrowFrames,
                 mats.quantizedLitMat, mats.unlitSpriteMat,
                 new Vector3(fc.x, WaterLineWorldY + fc.yOff, 0f),
                 fc.speed, fc.phase, -22f, 278f,
@@ -893,7 +910,7 @@ public static class Build_Gate2
         {
             var wakeGo = new GameObject("Wake");
             wakeGo.transform.SetParent(go.transform, false);
-            wakeGo.transform.localPosition = new Vector3(-dirSign * 3.4f, -2.35f, 0f);
+            wakeGo.transform.localPosition = new Vector3(-dirSign * 3.375f, -2.375f, 0f);
             var wakeSr = wakeGo.AddComponent<SpriteRenderer>();
             wakeSr.sprite = wakeSprite;
             wakeSr.sharedMaterial = unlitMat;
@@ -902,8 +919,8 @@ public static class Build_Gate2
             wakeTf = wakeGo.transform;
         }
 
-        // Live 16-frame animated prow brazier flame inside enlarged 1.4x (212x112) iron prow basket!
-        Vector3 prowLocal = new Vector3(dirSign * 4.28f, -0.24f, 0f);
+        // The 24x24 flame's base sits at the rim (170, 75) relative to hull pivot (106, 61).
+        Vector3 prowLocal = new Vector3(dirSign * 4.00f, -0.875f, 0f);
         if (fireFrames.Length > 0)
         {
             var fireGo = new GameObject("ProwBrazierFire_16f");
@@ -925,7 +942,7 @@ public static class Build_Gate2
         // Warm deck illumination so the larger Trireme & 5 archers read unmistakably on dark twilight water!
         var lightGo = new GameObject("ProwBrazierLight");
         lightGo.transform.SetParent(go.transform, false);
-        lightGo.transform.localPosition = new Vector3(dirSign * 2.0f, 0.45f, 0f);
+        lightGo.transform.localPosition = prowLocal + Vector3.up * 0.5f;
         var l2d = lightGo.AddComponent<Light2D>();
         l2d.lightType = Light2D.LightType.Point;
         l2d.color = new Color(1f, 0.68f, 0.36f, 1f);
@@ -937,7 +954,7 @@ public static class Build_Gate2
         // Enlarged 128x48 Crewed Deck Archers (5 archers + steersman) seated cleanly on enlarged deck rail
         var crewGo = new GameObject("TriremeArcherCrew");
         crewGo.transform.SetParent(go.transform, false);
-        crewGo.transform.localPosition = new Vector3(-dirSign * 0.45f, -1.16f, 0f);
+        crewGo.transform.localPosition = new Vector3(-dirSign * 0.50f, -1.5625f, 0f);
         var crewSr = crewGo.AddComponent<SpriteRenderer>();
         if (archerIdleFrames.Length > 0) crewSr.sprite = archerIdleFrames[0];
         crewSr.sharedMaterial = litMat;
@@ -978,9 +995,10 @@ public static class Build_Gate2
         ship.sailSpeed = sailSpeed;
         ship.minWrapX = minWrapX;
         ship.maxWrapX = maxWrapX;
-        ship.bobAmplitude = 0.14f;
+        ship.pixelsPerUnit = AssetsPpu;
+        ship.bobAmplitude = 0.125f;
         ship.bobFrequency = 1.55f;
-        ship.pitchAngleDeg = 1.8f;
+        ship.pitchAngleDeg = 0f;
         ship.phaseOffset = phaseOffset;
         ship.wakeVisual = wakeTf;
         ship.prowBrazierLight = l2d;

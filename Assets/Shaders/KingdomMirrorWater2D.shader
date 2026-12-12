@@ -2,9 +2,9 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
 {
     Properties
     {
-        _WaterShallowColor("Water Shallow Tint", Color) = (0.16, 0.13, 0.21, 1)
-        _WaterDeepColor("Water Deep Tint", Color) = (0.06, 0.06, 0.11, 1)
-        _ShoreFoamColor("Shoreline Glint Color", Color) = (0.72, 0.56, 0.58, 1)
+        _WaterShallowColor("Water Shallow Tint", Color) = (0.17, 0.12, 0.15, 1)
+        _WaterDeepColor("Water Deep Tint", Color) = (0.095, 0.075, 0.105, 1)
+        _ShoreFoamColor("Shoreline Glint Color", Color) = (0.43, 0.36, 0.40, 1)
         _SparkleColor("Wave Sparkle Color", Color) = (0.94, 0.72, 0.56, 1)
         _ReflectionScale("Reflection Vertical Scale", Range(0.6, 1.35)) = 1.0
         _ReflectionStrength("Reflection Opacity", Range(0.2, 1.0)) = 0.78
@@ -91,22 +91,18 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 float depthPx = depthUV * res.y;
                 float t = _Time.y;
 
-                // Crisp 1-2px Kingdom shoreline highlight with gentle wave lapping
-                float shoreLap = step(0.55, sin(px.x * 0.14 + t * 2.1) * 0.5 + 0.5);
-                if (depthPx < (1.2 + shoreLap * 0.8))
-                {
-                    half3 shoreRgb = lerp(baseCol.rgb, _ShoreFoamColor.rgb, 0.55);
-                    return half4(shoreRgb, baseCol.a);
-                }
+                // Anchor the water grid to the world and measure rows down from the bank.
+                float worldX = _CamWorldMinX + snapUV.x * _CamWorldWidth;
+                float2 waterPx = floor(float2(worldX * res.x / max(_CamWorldWidth, 0.001), depthPx));
 
                 // Depth-graded pixel-stepped horizontal sine ripple (Kingdom Two Crowns water breakup)
-                float rowBand = floor(px.y * 0.5);
-                float wave1 = sin(rowBand * 0.85 + t * _RippleSpeed + sin(px.x * 0.04 + t * 0.7) * 1.4);
-                float wave2 = sin(rowBand * 1.9 - t * (_RippleSpeed * 1.35) + px.x * 0.07);
-                float ripplePx = (wave1 * 0.65 + wave2 * 0.35) * lerp(0.5, _RippleAmplitudePx, depthNorm);
+                float rowBand = floor(waterPx.y * 0.5);
+                float wave1 = sin(rowBand * 0.85 + t * _RippleSpeed + sin(waterPx.x * 0.04 + t * 0.7) * 1.4);
+                float wave2 = sin(rowBand * 1.9 - t * (_RippleSpeed * 1.35) + waterPx.x * 0.07);
+                float amplitude = lerp(0.18, _RippleAmplitudePx, smoothstep(0.0, 0.14, depthNorm));
+                float ripplePx = (wave1 * 0.65 + wave2 * 0.35) * amplitude;
 
                 // Global _WaterShockwaves[8] concentric impact ripples (cannons, plunge-slams, fervor skills)
-                float worldX = _CamWorldMinX + snapUV.x * _CamWorldWidth;
                 float worldDepth = depthUV * (_CamWorldWidth * (res.y / res.x));
                 float shockOffsetPx = 0.0;
                 float shockFoam = 0.0;
@@ -137,7 +133,7 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                     float rippleWave = sin(ringDelta * 8.5 - age * 7.5) * envelope * life * strength;
 
                     shockOffsetPx += rippleWave * _ShockwaveDistortPx;
-                    float organicBreakup = step(0.28, frac(Hash21(float2(floor(px.x * 0.35), floor(px.y * 0.5 + t * 2.0)))));
+                    float organicBreakup = step(0.28, Hash21(float2(floor(waterPx.x * 0.35), floor(rowBand + t * 2.0))));
                     shockFoam = max(shockFoam, saturate(envelope * life * strength * step(0.30, cos(ringDelta * 8.5 - age * 7.5)) * organicBreakup));
                 }
 
@@ -150,14 +146,14 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 half3 reflCol = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, reflUV).rgb;
 
                 // Soft Kingdom firelight & slash vertical pixel shimmer streaks (restrained so dark water stays velvety)
-                float shimmerJitter = floor(sin(px.y * 0.65 + t * 6.0) * 1.4 + 0.5) / res.x;
+                float shimmerJitter = floor(sin(waterPx.y * 0.65 + t * 6.0) * 1.4 + 0.5) / res.x;
                 float2 fireUV1 = float2(clamp(reflUV.x + shimmerJitter, 0.0, 1.0), clamp(reflUV.y + 4.0 / res.y, 0.0, 1.0));
                 float2 fireUV2 = float2(clamp(reflUV.x - shimmerJitter, 0.0, 1.0), clamp(reflUV.y + 8.0 / res.y, 0.0, 1.0));
                 half3 fireSample = max(SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, fireUV1).rgb,
                                        SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, fireUV2).rgb);
                 half fireLuma = dot(fireSample, half3(0.299h, 0.587h, 0.114h));
                 half warmMask = saturate((fireSample.r - fireSample.b) * 1.25h + (fireLuma - 0.68h) * 2.2h);
-                float shimmerMask = step(0.45, frac(Hash21(float2(floor(px.x * 0.5), floor(px.y + t * 4.5)))));
+                float shimmerMask = step(0.45, Hash21(float2(floor(waterPx.x * 0.5), floor(waterPx.y + t * 4.5))));
                 half3 fireStreak = fireSample * warmMask * shimmerMask * (_FireShimmerStrength * 0.72) * (1.0 - depthNorm * 0.60);
 
                 // Dark velvety Kingdom water absorption & twilight depth tint
@@ -167,9 +163,8 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 waterRgb += fireStreak;
 
                 // Ultra-sparse, delicate Kingdom horizontal water glints (~85% fewer dots than before, composited UNDER ships!)
-                float sparkleCellX = floor((px.x + floor(t * 5.0 * (0.35 + depthNorm))) * 0.25);
-                float sparkleCellY = floor(px.y * 0.5);
-                float sparkleHash = Hash21(float2(sparkleCellX, sparkleCellY));
+                float sparkleCellX = floor((waterPx.x + floor(t * 5.0 * (0.35 + depthNorm))) * 0.25);
+                float sparkleHash = Hash21(float2(sparkleCellX, rowBand));
                 float sparkleLine = step(0.9978, sparkleHash) * step(0.55, sin(t * 2.6 + sparkleHash * 40.0) * 0.5 + 0.5);
                 waterRgb = lerp(waterRgb, _SparkleColor.rgb, sparkleLine * 0.26 * (1.0 - depthNorm * 0.45));
 
@@ -177,8 +172,8 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 if (_RainIntensity > 0.01)
                 {
                     float2 rainGrid = float2(36.0, 14.0);
-                    float2 cell = floor(px / rainGrid);
-                    float2 local = (px - cell * rainGrid) / rainGrid - 0.5;
+                    float2 cell = floor(waterPx / rainGrid);
+                    float2 local = (waterPx - cell * rainGrid) / rainGrid - 0.5;
                     float seed = Hash21(cell);
                     float phase = frac(t * (0.48 + seed * 0.30) + seed * 7.13);
                     float active = step(1.0 - _RainIntensity * 0.30, seed);
@@ -190,7 +185,27 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 // Organic broken shockwave foam highlight (underneath ships, never speckling hulls!)
                 waterRgb = lerp(waterRgb, _ShoreFoamColor.rgb, saturate(shockFoam * 0.30));
 
-                // CRITICAL: Composite WaterBand ships & deck archers LAST (strictly ON TOP of all water sparkles, ripples & shockwaves!)
+                // Soft contact shadow below the wet stones, fading over seven virtual pixels.
+                waterRgb *= lerp(0.52, 1.0, smoothstep(0.0, 7.0, depthPx));
+
+                if (waterPx.y <= 3.0)
+                {
+                    // One 2-4 px dash per 12 px cell, with at least one empty column between dashes.
+                    float cellX = floor(waterPx.x / 12.0);
+                    float seed = Hash21(float2(cellX, 7.0));
+                    float phase = t * 1.35 + seed * 6.283185;
+                    float startX = floor(Hash21(float2(cellX, 23.0)) * 8.0);
+                    float dashX = waterPx.x - cellX * 12.0 - startX;
+                    // Favor depth row 3 so the scalloped lip leaves ~25% visible.
+                    float dashWidth = 3.0 + floor(0.95 + sin(phase));
+                    float lapRow = 2.0 + step(-0.65, cos(phase));
+                    float dash = step(0.0, dashX) * (1.0 - step(dashWidth, dashX));
+                    float lap = dash * (1.0 - step(0.5, abs(waterPx.y - lapRow)));
+                    half3 glint = lerp(_ShoreFoamColor.rgb, _SparkleColor.rgb, 0.12 * seed);
+                    waterRgb = lerp(waterRgb, glint, lap * (0.12 + 0.10 * seed));
+                }
+
+                // Opaque bank, hull, rigging and crew always cover every water effect.
                 waterRgb = lerp(waterRgb, baseCol.rgb, saturate(baseCol.a));
 
                 return half4(waterRgb, 1.0h);

@@ -6,7 +6,7 @@ namespace EpochOfWar.Rendering
 {
     /// <summary>
     /// Buoyant Aegean war galley/trireme patrolling the bottom water band:
-    /// sinusoidal heave, gentle pitch rocking, pixel bow-wake shimmer, and flickering prow firelight.
+    /// continuous sailing with pixel-stepped heave, wake ripples and flickering prow firelight.
     /// </summary>
     public sealed class BuoyantWarShip : MonoBehaviour
     {
@@ -15,9 +15,10 @@ namespace EpochOfWar.Rendering
         public float sailSpeed = 0.55f;
         public float minWrapX = -22f;
         public float maxWrapX = 46f;
-        public float bobAmplitude = 0.16f;
+        public int pixelsPerUnit = 16;
+        public float bobAmplitude = 0.125f;
         public float bobFrequency = 1.65f;
-        public float pitchAngleDeg = 2.4f;
+        public float pitchAngleDeg = 0f;
         public float phaseOffset;
 
         [Header("Wake & Prow Fire")]
@@ -25,11 +26,16 @@ namespace EpochOfWar.Rendering
         public Light2D prowBrazierLight;
         public float wakeShockwaveInterval = 4.2f;
 
+        private float m_LogicalX;
         private float m_BaseLightIntensity = 1.6f;
         private float m_WakeTimer;
 
         private void Awake()
         {
+            m_LogicalX = transform.position.x;
+            if (wakeVisual != null)
+                wakeVisual.localScale = Vector3.one;
+
             if (prowBrazierLight != null)
             {
                 m_BaseLightIntensity = prowBrazierLight.intensity;
@@ -43,22 +49,19 @@ namespace EpochOfWar.Rendering
             float t = Time.time;
             Vector3 pos = transform.position;
 
-            pos.x += sailSpeed * Time.deltaTime;
-            if (sailSpeed > 0f && pos.x > maxWrapX) pos.x = minWrapX;
-            else if (sailSpeed < 0f && pos.x < minWrapX) pos.x = maxWrapX;
+            // Keep subpixel travel between frames. Only the shared hull transform is rounded.
+            m_LogicalX += sailSpeed * Time.deltaTime;
+            if (sailSpeed > 0f && m_LogicalX > maxWrapX) m_LogicalX = minWrapX;
+            else if (sailSpeed < 0f && m_LogicalX < minWrapX) m_LogicalX = maxWrapX;
 
             float wave = Mathf.Sin(t * bobFrequency + phaseOffset);
-            float waveDeriv = Mathf.Cos(t * bobFrequency + phaseOffset);
-            pos.y = baseWaterY + wave * bobAmplitude;
-            transform.position = pos;
-
-            transform.localRotation = Quaternion.Euler(0f, 0f, waveDeriv * pitchAngleDeg);
-
-            if (wakeVisual != null)
-            {
-                float pulse = 0.85f + 0.25f * Mathf.Sin(t * 4.8f + phaseOffset);
-                wakeVisual.localScale = new Vector3(pulse, 1f, 1f);
-            }
+            float targetY = baseWaterY + wave * bobAmplitude;
+            float snap = 1f / Mathf.Max(1, pixelsPerUnit);
+            transform.position = new Vector3(Mathf.Round(m_LogicalX / snap) * snap,
+                Mathf.Round(targetY / snap) * snap, pos.z);
+            transform.localRotation = Mathf.Abs(pitchAngleDeg) < 0.01f
+                ? Quaternion.identity
+                : Quaternion.Euler(0f, 0f, Mathf.Cos(t * bobFrequency + phaseOffset) * pitchAngleDeg);
 
             if (prowBrazierLight != null)
             {
@@ -70,7 +73,7 @@ namespace EpochOfWar.Rendering
             if (m_WakeTimer >= wakeShockwaveInterval)
             {
                 m_WakeTimer = 0f;
-                WaterShockwaveBus.EmitShockwave(pos.x, 4.2f, 0.32f);
+                WaterShockwaveBus.EmitShockwave(transform.position.x, 4.2f, 0.32f);
             }
         }
     }

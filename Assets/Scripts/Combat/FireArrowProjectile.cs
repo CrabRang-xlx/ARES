@@ -15,42 +15,65 @@ namespace EpochOfWar.Combat
         private const float MaxLifetime = 4f;
         private const float ImpactRadius = 0.13f;
         private const float FlashSeconds = 0.10f;
-        private const float NearWaterDistance = 0.4f;
 
         private static readonly int WaterLineId = Shader.PropertyToID("_WaterLineWorldY");
         private static readonly int WaterConfiguredId = Shader.PropertyToID("_WaterReflectionConfigured");
-        private static readonly Collider2D[] OverlapHits = new Collider2D[1];
-        private static readonly RaycastHit2D[] SweepHits = new RaycastHit2D[1];
+        private static readonly RaycastHit2D[] SweepHits = new RaycastHit2D[32];
+
+        private static bool filtersInitialized;
+        private static int enemyLayer;
+        private static int oneWayPlatformLayer;
+        private static ContactFilter2D enemyFilter;
+        private static ContactFilter2D descendingFilter;
+
+        private static void EnsureFiltersInitialized()
+        {
+            if (filtersInitialized)
+                return;
+
+            enemyLayer = LayerMask.NameToLayer("Enemy");
+            oneWayPlatformLayer = LayerMask.NameToLayer("OneWayPlatform");
+            enemyFilter = new ContactFilter2D
+            {
+                useTriggers = true,
+                useLayerMask = true,
+                layerMask = LayerMask.GetMask("Enemy")
+            };
+            descendingFilter = new ContactFilter2D
+            {
+                useTriggers = true,
+                useLayerMask = true,
+                layerMask = LayerMask.GetMask("Enemy", "Ground", "OneWayPlatform")
+            };
+            filtersInitialized = true;
+        }
 
         private SpriteRenderer arrowRenderer;
-        private ContactFilter2D enemyFilter;
-        private ContactFilter2D descendingFilter;
         private Sprite defaultSprite;
         private Sprite[] arrowFrames;
         private Vector3 origin;
         private Vector3 baseScale;
         private Vector2 initialVelocity;
-        private float flightTime;
+        private float apexAge;
+        private float lastFlightAge;
         private float waterShockwaveStrength;
         private double launchedAt;
         private double impactedAt;
         private bool inFlight;
         private bool flashing;
 
-        private void Awake()
-        {
-            arrowRenderer = GetComponent<SpriteRenderer>();
-            defaultSprite = arrowRenderer.sprite;
-            baseScale = transform.localScale;
-            enemyFilter = new ContactFilter2D { useTriggers = true };
-            enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
-            descendingFilter = new ContactFilter2D { useTriggers = true };
-            descendingFilter.SetLayerMask(LayerMask.GetMask("Ground", "Enemy"));
-        }
-
+        // targetY is retained for callers. The initial velocity defines the arc.
         public void Launch(Vector3 origin, Vector2 initialVelocity, float targetY, Sprite[] arrowFrames,
             float waterShockwaveStrength = 0f)
         {
+            EnsureFiltersInitialized();
+            if (!arrowRenderer)
+            {
+                arrowRenderer = GetComponent<SpriteRenderer>();
+                defaultSprite = arrowRenderer.sprite;
+                baseScale = transform.localScale;
+            }
+
             if (!gameObject.activeSelf)
                 gameObject.SetActive(true);
 
@@ -58,13 +81,8 @@ namespace EpochOfWar.Combat
             this.initialVelocity = initialVelocity;
             this.arrowFrames = arrowFrames;
             this.waterShockwaveStrength = waterShockwaveStrength;
-            float discriminant = initialVelocity.y * initialVelocity.y - 2f * Gravity * (origin.y - targetY);
-            flightTime = discriminant >= 0f
-                ? (-initialVelocity.y - Mathf.Sqrt(discriminant)) / Gravity
-                : float.PositiveInfinity;
-            if (flightTime <= 0f)
-                flightTime = float.PositiveInfinity;
-
+            apexAge = -initialVelocity.y / Gravity;
+            lastFlightAge = 0f;
             launchedAt = Time.timeAsDouble;
             inFlight = true;
             flashing = false;
@@ -77,39 +95,56 @@ namespace EpochOfWar.Combat
 
         private void Update()
         {
-            if (!inFlight && !flashing)
-                return;
-
             double now = Time.timeAsDouble;
-            float age = (float)(now - launchedAt);
-            if (age >= MaxLifetime)
+            if (inFlight)
             {
-                gameObject.SetActive(false);
-                return;
+                StepFlight((float)(now - launchedAt), now);
             }
-
-            if (flashing)
+            else if (flashing)
             {
                 float flashAge = (float)(now - impactedAt);
                 if (flashAge >= FlashSeconds)
                     gameObject.SetActive(false);
                 else
                     arrowRenderer.color = new Color(1f, 0.84f, 0.48f, 1f - flashAge / FlashSeconds);
+            }
+        }
+
+        internal void StepFlight(float age, double now)
+        {
+            if (!inFlight)
+                return;
+
+            if (age >= MaxLifetime)
+            {
+                gameObject.SetActive(false);
                 return;
             }
 
-            float t = Mathf.Min(age, flightTime);
-            var point = new Vector3(
-                origin.x + initialVelocity.x * t,
-                origin.y + initialVelocity.y * t + 0.5f * Gravity * t * t,
-                origin.z);
-            float vy = initialVelocity.y + Gravity * t;
-            bool hitCollider = TryGetImpactPoint(transform.position, ref point, vy <= 0f);
-            SetPose(point, vy);
-            SetFrame(t);
+            bool isDescending = age >= apexAge;
+            // Split a frame that crosses the apex so the rising segment still ignores terrain.
+            if (isDescending && lastFlightAge < apexAge)
+                SweepTo(apexAge, false, now);
 
-            if (hitCollider || age >= flightTime)
-                Impact(now);
+            if (inFlight)
+                SweepTo(age, isDescending, now);
+        }
+
+        private void SweepTo(float age, bool isDescending, double now)
+        {
+            Vector2 previous = transform.position;
+            var point = new Vector3(
+                origin.x + initialVelocity.x * age,
+                origin.y + initialVelocity.y * age + 0.5f * Gravity * age * age,
+                origin.z);
+            bool hitCollider = TryGetImpactPoint(previous, ref point, isDescending);
+            bool hitWater = !hitCollider && isDescending && TryGetWaterImpactPoint(previous, ref point);
+            SetPose(point, initialVelocity.y + Gravity * age);
+            SetFrame(age);
+            lastFlightAge = age;
+
+            if (hitCollider || hitWater)
+                Impact(now, hitWater);
         }
 
         private void OnDisable()
@@ -120,30 +155,54 @@ namespace EpochOfWar.Combat
 
         private bool TryGetImpactPoint(Vector2 previous, ref Vector3 point, bool isDescending)
         {
-            // While climbing from the foreground Aegean ship deck, only check Enemy hits so arrows clear the stone causeway cleanly.
-            ContactFilter2D filter = isDescending ? descendingFilter : enemyFilter;
             Vector2 travel = (Vector2)point - previous;
             float distance = travel.magnitude;
-            // Sweep between samples so a long frame cannot skip through a thin collider.
-            if (distance > 0f && Physics2D.CircleCast(previous, ImpactRadius, travel / distance, filter,
-                    SweepHits, distance) > 0)
+            if (distance <= 0f)
+                return false;
+
+            EnsureFiltersInitialized();
+            ContactFilter2D filter = isDescending ? descendingFilter : enemyFilter;
+            int hitCount = Physics2D.CircleCast(previous, ImpactRadius, travel / distance, filter, SweepHits, distance);
+            // CircleCast returns hits in distance order.
+            for (int i = 0; i < hitCount; i++)
             {
-                Vector2 hit = SweepHits[0].centroid;
-                point.x = hit.x;
-                point.y = hit.y;
+                RaycastHit2D hit = SweepHits[i];
+                Collider2D collider = hit.collider;
+                int layer = collider.gameObject.layer;
+                if (layer != enemyLayer && collider.isTrigger)
+                    continue;
+                if (layer == oneWayPlatformLayer &&
+                    (previous.y < collider.bounds.max.y - 0.20f || hit.normal.y <= 0.25f))
+                    continue;
+
+                point.x = hit.point.x;
+                point.y = hit.point.y;
                 return true;
             }
 
-            return Physics2D.OverlapCircle(point, ImpactRadius, filter, OverlapHits) > 0;
+            return false;
         }
 
-        private void Impact(double now)
+        private static bool TryGetWaterImpactPoint(Vector2 previous, ref Vector3 point)
+        {
+            if (Shader.GetGlobalFloat(WaterConfiguredId) <= 0.5f)
+                return false;
+
+            float waterY = Shader.GetGlobalFloat(WaterLineId);
+            if (point.y > waterY)
+                return false;
+
+            float fraction = Mathf.InverseLerp(previous.y, point.y, waterY);
+            point.x = Mathf.Lerp(previous.x, point.x, fraction);
+            point.y = waterY;
+            return true;
+        }
+
+        private void Impact(double now, bool hitWater)
         {
             inFlight = false;
-            Vector3 point = transform.position;
-            if (waterShockwaveStrength > 0f && Shader.GetGlobalFloat(WaterConfiguredId) > 0f &&
-                Mathf.Abs(point.y - Shader.GetGlobalFloat(WaterLineId)) <= NearWaterDistance)
-                WaterShockwaveBus.EmitShockwave(point.x, 2f, waterShockwaveStrength);
+            if (hitWater && waterShockwaveStrength > 0f)
+                WaterShockwaveBus.EmitShockwave(transform.position.x, 2.4f, waterShockwaveStrength);
 
             impactedAt = now;
             flashing = true;

@@ -90,6 +90,81 @@ public static class PlayMode_Gate2_Probe
         return "Standing directly beside Screen 2 124px Timber Scaffold Ladder | " + SnapshotTelemetry();
     }
 
+    public static string TeleportToScreen2BattlementAndFireLeft()
+    {
+        UnityEditor.EditorApplication.isPaused = false;
+        var move = Object.FindAnyObjectByType<HeroMovementController>();
+        if (move != null)
+        {
+            // Battlement spans x=46..64 at y=+2.0. Place at x=50.0, face left for 1 brief tick, then stop ON the +2u wall!
+            move.transform.position = new Vector3(50.0f, 2.08f, 0f);
+            move.SetSimulatedInput(-0.08f, false, false, false);
+        }
+        return "Moved hero to Screen 2 elevated battlement (x=50.0, y=2.08) facing left | " + SnapshotTelemetry();
+    }
+
+    public static string FireElevatedLeftVolleyNow()
+    {
+        UnityEditor.EditorApplication.isPaused = false;
+        var move = Object.FindAnyObjectByType<HeroMovementController>();
+        var combat = Object.FindAnyObjectByType<HeroCombatController>();
+        if (move != null)
+        {
+            move.transform.position = new Vector3(48.0f, 2.02f, 0f);
+            move.SetSimulatedInput(0f, false, false, false);
+        }
+        if (combat != null) combat.TriggerNavalVolley();
+        Time.timeScale = 0.14f;
+        return "Fired elevated left Naval Volley (slow-mo 0.14x for deterministic capture) | " + SnapshotTelemetry();
+    }
+
+    public static string ResetTimeScale()
+    {
+        Time.timeScale = 1f;
+        return "TimeScale=1.0 | " + SnapshotTelemetry();
+    }
+
+    public static string ArmPauseWhenArrowsDescendBelowHero()
+    {
+        var watcher = new GameObject("ArrowDescentPauseWatcher");
+        watcher.AddComponent<ArrowDescentWatcher>();
+        return "Armed ArrowDescentWatcher (pauses Play Mode when descending arrows arrive at x=33..46 below y<1.25)";
+    }
+
+    public static string ReportActiveArrows()
+    {
+        var arrows = Object.FindObjectsByType<FireArrowProjectile>();
+        var sb = new StringBuilder();
+        sb.Append("activeArrows=").Append(arrows.Length);
+        for (int i = 0; i < arrows.Length; i++)
+        {
+            var p = arrows[i].transform.position;
+            sb.Append(" [").Append(i).Append(":(").Append(p.x.ToString("F2")).Append(",").Append(p.y.ToString("F2")).Append(")]");
+        }
+        return sb.ToString() + " | " + SnapshotTelemetry();
+    }
+
+    private sealed class ArrowDescentWatcher : MonoBehaviour
+    {
+        private void LateUpdate()
+        {
+            var arrows = Object.FindObjectsByType<FireArrowProjectile>();
+            int landedLow = 0;
+            foreach (var a in arrows)
+            {
+                var p = a.transform.position;
+                // Only count arrows inside the target landing corridor (x=33..46) descending below battlement height y=+2u!
+                if (p.x >= 33f && p.x <= 46f && p.y <= 1.25f && p.y >= -0.15f)
+                    landedLow++;
+            }
+            if (landedLow >= 1)
+            {
+                UnityEditor.EditorApplication.isPaused = true;
+                Destroy(gameObject);
+            }
+        }
+    }
+
     public static string TeleportToScreen2BattlementAndJump()
     {
         UnityEditor.EditorApplication.isPaused = false;

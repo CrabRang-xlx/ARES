@@ -1,16 +1,16 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-13 01:36 (Asia/Shanghai)
-> **当前阶段**：**Gate 2 精修版（v9 实机验收 + `42–43px` `SpearKnight16 v2` 预审包）已完成（主 Agent + `gpt-6.3-astra` 协同）：① 补全远景雅典卫城帕特农神庙全部石柱（无绿幕吞噬）；② 重制 `VFX_WatchtowerSmoke_16f` 为纯实心雕塑感 5 阶像素浓烟（0 棋盘洞、居中贴合烽火篮）；③ 缩角色至 `42–43px` 并原生放大双层木脚手架至 `124px`（头顶与梯子留足净空）；④ 消除天际云层竖切缝、抬高并统一 4 艘三列桨战船护航间距（防船头相撞、船桨无截断）。`7/7` 单测绿灯、`0` 报错/警告、`0/199680 (0.00%)` Zero-Mixel。`SpearKnight16 v2` 仍待主理人签核后再正式换入 Unity**
-> **最近健康提交**：`Gate 2 Final Polish: Intact Parthenon, Solid Sculptural Smoke, Zero-Seam Clouds, 124px Scaffold & 42px SpearKnight16 v2`
+> **最后更新**：2026-12-13 03:26 (Asia/Shanghai)
+> **当前阶段**：**Gate 2 v10 全部 3 项问题修毕验收通过，正式进入 Gate 3（战斗闭环 + `战意` 1–4 技 + 阿瑞斯雕像存档 + Era 1 敌兵 Batch 3 美术送审）**：① 水陆接壤处升级为无缝湿石苔藓咬边（`PROP_Shoreline_BankTrim`）+ 世界空间 7px 接触阴影与破碎碎浪反光，`WaterBand` 船帆严格最后合成零切穿；② 修复战船红帆缺口与残余黑边，`BuoyantWarShip` 锁定 `1/16` 整像素对齐并归零 Z 轴倾斜，船员（`-0.50,-1.5625`）与船头火（`+4.00,-0.875`）完全贴合零浮空零漂移；③ 火箭弹道移除 `hero.y` 强截停并逐矢探测真实地表/木架/水面高度。`15/15` EditMode 单测全绿、`0` Console 报错/警告、`0/202240 (0.00%)` Zero-Mixel。
+> **最近健康提交**：`Gate 2 Final (v10): Kingdom Wet-Stone Shoreline, Pixel-Locked Crewed Trireme & Real-Terrain Fire Arrow Ballistics`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
 | :--- | :--- | :--- | :--- |
 | **Gate 0** | 游戏与技术设计文档 + 美术圣经 + 主控提示词 | **已批准** | `DESIGN_DOC.md` v1.0 / `ART_BIBLE_AND_ASSETS.md` v2 |
-| **Gate 1** | Era 1 全部静态/关键造型美术素材（Batch 1–5） | **Batch 1/2/4 已签核落地** | 19 套正式《王国》温泉关环境/建筑/雕像/战船套件已去底烘焙法线并实装；Batch 3（敌兵/精英）与 Batch 5（HUD/大富翁地图）随 Gate 3/4 送审 |
-| **Gate 2** | Unity 6 工程 + 正式《王国》280u 活战场 + 112 帧主角 + 战船齐射 | **待主理人终审验收** | 7/7 单测全绿 · 0 Console Errors · `0/199680 (0.00%)` Zero-Mixel · 28 组 16 帧火/烟循环 · 4 艘载人三列桨战船 5 矢齐射实机验证 |
-| **Gate 3** | 战斗手感 + `战意` 1–4 技 + 雕像存档 + 温泉关/阿莱西亚长关 | 待启动 | 开发期敌人与 Boss 伤害统一 `1` |
+| **Gate 1** | Era 1 全部静态/关键造型美术素材（Batch 1–5） | **Batch 1/2/4 已落地；Batch 3 制作送审中** | 20 套正式《王国》温泉关环境/建筑/雕像/战船/湿石岸线套件已实装；Batch 3（敌兵/精英）随 Gate 3 预审包提交签核 |
+| **Gate 2** | Unity 6 工程 + 正式《王国》280u 活战场 + 载人战船齐射 | **已验收通过 (v10)** | 15/15 单测全绿 · 0 Console Errors · `0/202240 (0.00%)` Zero-Mixel · `SpearKnight16 v2` 待主理人确认后换入 |
+| **Gate 3** | 战斗手感 + `战意` 1–4 技 + 雕像存档 + Era 1 敌兵 Batch 3 预审 | **进行中** | 开发期敌人与 Boss 伤害严格为 `1`（全 JSON 驱动）；未签核敌人静态美术绝不直接接入 Unity |
 | **Gate 4** | 古羊皮纸世界地图闭环 + 坎尼 Boss 汉尼拔与战象 | 待启动 | 无 `ROLL` 键古骨骰 + 6 点连续硝烟条 |
 | **Gate 5** | Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
 

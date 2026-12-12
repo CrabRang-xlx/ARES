@@ -33,9 +33,9 @@ Material:
     - _RippleSpeed: 1.85
     - _ShockwaveDistortPx: 4.5
     m_Colors:
-    - _ShoreFoamColor: {r: 0.76, g: 0.58, b: 0.56, a: 1}
+    - _ShoreFoamColor: {r: 0.43, g: 0.36, b: 0.4, a: 1}
     - _SparkleColor: {r: 0.88, g: 0.72, b: 0.66, a: 1}
-    - _WaterDeepColor: {r: 0.06, g: 0.05, b: 0.11, a: 1}
-    - _WaterShallowColor: {r: 0.18, g: 0.13, b: 0.23, a: 1}
+    - _WaterDeepColor: {r: 0.095, g: 0.075, b: 0.105, a: 1}
+    - _WaterShallowColor: {r: 0.17, g: 0.12, b: 0.15, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -25,6 +25,27 @@ namespace EpochOfWar.Combat
         private const float MaxReleaseWindow = 0.24f;
         private const float FallbackWaterShockwaveStrength = 0.25f;
 
+        private static readonly int WaterLineId = Shader.PropertyToID("_WaterLineWorldY");
+        private static readonly int WaterConfiguredId = Shader.PropertyToID("_WaterReflectionConfigured");
+        private static readonly RaycastHit2D[] TerrainHits = new RaycastHit2D[1];
+
+        private static bool terrainFilterInitialized;
+        private static ContactFilter2D terrainFilter;
+
+        private static void EnsureTerrainFilterInitialized()
+        {
+            if (terrainFilterInitialized)
+                return;
+
+            terrainFilter = new ContactFilter2D
+            {
+                useTriggers = false,
+                useLayerMask = true,
+                layerMask = LayerMask.GetMask("Ground", "OneWayPlatform")
+            };
+            terrainFilterInitialized = true;
+        }
+
         private readonly FireArrowProjectile[] arrows = new FireArrowProjectile[ArrowPoolSize];
         private GameObject arrowPoolRoot;
         private int nextArrowSlot;
@@ -170,18 +191,32 @@ namespace EpochOfWar.Combat
                     float spread = Mathf.Lerp(-SpreadRadius, SpreadRadius, (float)volleyArrowIndex / (volley.ArrowsPerShip - 1));
                     target.x += volley.FacingRight ? spread : -spread;
                 }
+                target.y = ResolveTargetY(target.x);
 
                 float arcHeight = Mathf.Clamp(Mathf.Abs(target.x - origin.x) * 0.32f, 4f, 12f);
                 float apexY = Mathf.Max(origin.y, target.y) + arcHeight;
                 float gravityMagnitude = -FireArrowProjectile.Gravity;
                 float launchY = Mathf.Sqrt(2f * gravityMagnitude * (apexY - origin.y));
-                float flightTime = launchY / gravityMagnitude + Mathf.Sqrt(2f * (apexY - target.y) / gravityMagnitude);
+                float descentTime = Mathf.Sqrt(2f * (apexY - target.y) / gravityMagnitude);
+                float flightTime = Mathf.Max(0.15f, launchY / gravityMagnitude + descentTime);
                 var initialVelocity = new Vector2((target.x - origin.x) / flightTime, launchY);
                 arrow.Launch(origin, initialVelocity, target.y, fireArrowFrames, waterShockwaveStrength);
                 return true;
             }
 
             return false;
+        }
+
+        private float ResolveTargetY(float targetX)
+        {
+            EnsureTerrainFilterInitialized();
+            float probeY = Mathf.Max(2f, Mathf.Max(volley.Origin.y, volley.TargetGroundPos.y)) + 12f;
+            if (Physics2D.Raycast(new Vector2(targetX, probeY), Vector2.down, terrainFilter, TerrainHits, 32f) > 0)
+                return TerrainHits[0].point.y;
+
+            return Shader.GetGlobalFloat(WaterConfiguredId) > 0.5f
+                ? Shader.GetGlobalFloat(WaterLineId)
+                : volley.TargetGroundPos.y;
         }
 
         private void SetFrame(Sprite[] frames, int frame)

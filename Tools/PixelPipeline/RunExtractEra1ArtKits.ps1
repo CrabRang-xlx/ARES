@@ -5,10 +5,14 @@ $refDir = [IO.Path]::Combine($root, 'main-ref', 'era1_sheets')
 New-Item -ItemType Directory -Force -Path $refDir | Out-Null
 
 $copies = @{
-    'gate1_batch4_sky_and_clouds_v1_1797090154537.jpg' = 'gate1_batch4_sky_and_clouds_v1.jpg'
-    'gate1_batch4_bg3_mountains_v1_1797090384347.jpg'  = 'gate1_batch4_bg3_mountains_v1.jpg'
+    'gate1_batch4_sky_and_clouds_v1_1797090154537.jpg'     = 'gate1_batch4_sky_and_clouds_v1.jpg'
+    'gate1_batch4_bg3_mountains_v1_1797090384347.jpg'      = 'gate1_batch4_bg3_mountains_v1.jpg'
+    'gate1_v2_bg3_seamless_mountains_1797092972055.jpg'    = 'gate1_v2_bg3_seamless_mountains.jpg'
+    'gate1_v2_asymmetric_clouds_1797092829326.jpg'         = 'gate1_v2_asymmetric_clouds.jpg'
+    'gate1_v2_hillside_understory_1797092795675.jpg'       = 'gate1_v2_hillside_understory.jpg'
     'gate1_batch4_living_foliage_kit_v1_1797090156220.jpg' = 'gate1_batch4_living_foliage_kit_v1.jpg'
     'gate1_batch2_thermopylae_kit_v1_1797088838558.jpg'    = 'gate1_batch2_thermopylae_kit_v1.jpg'
+    'gate1_batch4_thermopylae_bg_v1_1797088819848.jpg'     = 'gate1_batch4_thermopylae_bg_v1.jpg'
 }
 foreach ($k in $copies.Keys) {
     $src = Join-Path $artifactDir $k

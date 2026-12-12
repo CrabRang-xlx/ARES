@@ -197,11 +197,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 120
-        width: 96
-        height: 40
+        y: 144
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -218,12 +218,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F02
       rect:
         serializedVersion: 2
-        x: 96
-        y: 120
-        width: 96
-        height: 40
+        x: 128
+        y: 144
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -240,12 +240,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F03
       rect:
         serializedVersion: 2
-        x: 192
-        y: 120
-        width: 96
-        height: 40
+        x: 256
+        y: 144
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -262,12 +262,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F04
       rect:
         serializedVersion: 2
-        x: 288
-        y: 120
-        width: 96
-        height: 40
+        x: 384
+        y: 144
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -285,11 +285,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 80
-        width: 96
-        height: 40
+        y: 96
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -306,12 +306,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F06
       rect:
         serializedVersion: 2
-        x: 96
-        y: 80
-        width: 96
-        height: 40
+        x: 128
+        y: 96
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -328,12 +328,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F07
       rect:
         serializedVersion: 2
-        x: 192
-        y: 80
-        width: 96
-        height: 40
+        x: 256
+        y: 96
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -350,12 +350,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F08
       rect:
         serializedVersion: 2
-        x: 288
-        y: 80
-        width: 96
-        height: 40
+        x: 384
+        y: 96
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -373,11 +373,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 40
-        width: 96
-        height: 40
+        y: 48
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -394,12 +394,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F10
       rect:
         serializedVersion: 2
-        x: 96
-        y: 40
-        width: 96
-        height: 40
+        x: 128
+        y: 48
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -416,12 +416,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F11
       rect:
         serializedVersion: 2
-        x: 192
-        y: 40
-        width: 96
-        height: 40
+        x: 256
+        y: 48
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -438,12 +438,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F12
       rect:
         serializedVersion: 2
-        x: 288
-        y: 40
-        width: 96
-        height: 40
+        x: 384
+        y: 48
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -462,10 +462,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -482,12 +482,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F14
       rect:
         serializedVersion: 2
-        x: 96
+        x: 128
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -504,12 +504,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F15
       rect:
         serializedVersion: 2
-        x: 192
+        x: 256
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -526,12 +526,12 @@ TextureImporter:
       name: PROP_ShipArcherCrew_Idle_16f_Sheet_F16
       rect:
         serializedVersion: 2
-        x: 288
+        x: 384
         y: 0
-        width: 96
-        height: 40
+        width: 128
+        height: 48
       alignment: 9
-      pivot: {x: 0.5, y: 0.1}
+      pivot: {x: 0.5, y: 0.104166664}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

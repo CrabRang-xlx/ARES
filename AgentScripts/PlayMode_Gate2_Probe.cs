@@ -8,8 +8,8 @@ using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Ephemeral Play Mode probe script (lives outside Assets/).
-/// Drives Kingdom16 Hero (112f), NavalArcherVolleyBus, TriremeArcherCrew, DriftingCloudLayer,
-/// KingdomWindGustController, and BattlefieldStageDirector during live Play Mode.
+/// Verifies Overhauled Living Thermopylae Stage: idle vista, jump-apex anti-clipping test,
+/// enlarged 1.4x Trireme + 128x48 deck archers + bright ivory-core fire arrows, and Screen 2 fortress scroll.
 /// </summary>
 public static class PlayMode_Gate2_Probe
 {
@@ -54,58 +54,43 @@ public static class PlayMode_Gate2_Probe
         sb.Append(" animLoops=").Append(loops.Length);
         if (wind != null) sb.Append(" windGust=").Append(wind.CurrentGustStrength.ToString("F2"));
         if (clouds != null && clouds.transform.childCount > 0) sb.Append(" cloud0X=").Append(clouds.transform.GetChild(0).localPosition.x.ToString("F2"));
-        sb.Append(" shockwaveSlots=").Append(WaterShockwaveBus.ActiveSlotCount);
-        if (camRig != null) sb.Append(" trauma=").Append(camRig.CurrentTrauma.ToString("F2"));
-        if (ppc != null) sb.Append(" ppcRef=").Append(ppc.refResolutionX).Append("x").Append(ppc.refResolutionY).Append(" ppu=").Append(ppc.assetsPPU).Append(" zoom=").Append(ppc.pixelRatio);
+        if (camRig != null) sb.Append(" camY=").Append(camRig.transform.position.y.ToString("F2"));
+        if (ppc != null) sb.Append(" ppcRef=").Append(ppc.refResolutionX).Append("x").Append(ppc.refResolutionY).Append(" ppu=").Append(ppc.assetsPPU);
         if (dir != null) sb.Append(" waterY=").Append(dir.waterLineWorldY.ToString("F2"));
         return sb.ToString();
     }
 
-    public static string TriggerCrescentSlashPeak()
+    public static string JumpToApexStressTest()
     {
+        UnityEditor.EditorApplication.isPaused = false;
         var move = Object.FindAnyObjectByType<HeroMovementController>();
-        var combat = Object.FindAnyObjectByType<HeroCombatController>();
-        var anim = Object.FindAnyObjectByType<HeroAnimatorDriver>();
-        if (move != null) move.SetSimulatedInput(0f, false, false, false);
-        if (combat != null) combat.TriggerComboAttack();
-        // Frame 9 (0-based = F10) is the iconic airborne blazing crimson-orange-white crescent cleave!
-        if (anim != null) anim.PlayClip(HeroAnimClip.Combo30, false, 9, 15);
-        float hx = combat != null ? combat.transform.position.x : 5f;
-        WaterShockwaveBus.EmitShockwave(hx + 2.5f, 8.0f, 1.15f);
-        UnityEditor.EditorApplication.isPaused = true;
-        return "Triggered Kingdom16 Crescent Slash Peak (F10) | " + SnapshotTelemetry();
+        if (move != null) move.SetSimulatedInput(0.35f, true, false, false);
+        return "Triggered Jump Apex Stress Test | " + SnapshotTelemetry();
     }
 
-    public static string UnpauseAndFireNavalVolley()
+    public static string FireNavalVolleyNow()
     {
         UnityEditor.EditorApplication.isPaused = false;
         var move = Object.FindAnyObjectByType<HeroMovementController>();
         var combat = Object.FindAnyObjectByType<HeroCombatController>();
         if (move != null) move.SetSimulatedInput(0f, false, false, false);
-        if (combat != null)
+        if (combat != null) combat.TriggerNavalVolley();
+        return "Triggered Naval Volley | " + SnapshotTelemetry();
+    }
+
+    public static string TeleportToScreen2BattlementAndJump()
+    {
+        UnityEditor.EditorApplication.isPaused = false;
+        var move = Object.FindAnyObjectByType<HeroMovementController>();
+        if (move != null)
         {
-            combat.TriggerNavalVolley();
+            move.transform.position = new Vector3(44.5f, 2.2f, 0f);
+            move.SetSimulatedInput(0.4f, true, false, false);
         }
-        return "Triggered Hero E/RMB Naval Archer Volley | " + SnapshotTelemetry();
+        return "Moved to Screen 2 Solid-Foundation Scaffold & Battlement | " + SnapshotTelemetry();
     }
 
-    public static string StartRunEast()
-    {
-        UnityEditor.EditorApplication.isPaused = false;
-        var move = Object.FindAnyObjectByType<HeroMovementController>();
-        if (move != null) move.SetSimulatedInput(1f, false, false, false);
-        return "Started Running East across 280u Thermopylae Pass | " + SnapshotTelemetry();
-    }
-
-    public static string TriggerJumpOntoScaffold()
-    {
-        UnityEditor.EditorApplication.isPaused = false;
-        var move = Object.FindAnyObjectByType<HeroMovementController>();
-        if (move != null) move.SetSimulatedInput(0.75f, true, false, false);
-        return "Triggered Jump | " + SnapshotTelemetry();
-    }
-
-    public static string PauseNow()
+    public static string PauseAtCurrentFrame()
     {
         UnityEditor.EditorApplication.isPaused = true;
         return "Paused | " + SnapshotTelemetry();

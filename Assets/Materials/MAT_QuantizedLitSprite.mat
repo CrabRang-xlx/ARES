@@ -41,7 +41,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AmbientFloor: 0.36
+    - _AmbientFloor: 0.44
     - _EnableExternalAlpha: 0
     - _HitFlash: 0
     - _LightSteps: 4

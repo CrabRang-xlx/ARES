@@ -8,7 +8,7 @@ using Canvas = BuildKingdomHero16.Canvas;
 public static class BuildEra1LivingProps16
 {
     const double Tau=2*Math.PI;
-    const int Deck=36, Orange=0xFF9933, Light=0xFFF5CC;
+    const int Deck=43, Orange=0xFF9933, Light=0xFFF5CC;
     static int R(double n){return (int)Math.Floor(.5+n);}
     static double S(double t){return Math.Sin(t);}
     static double C(double t){return Math.Cos(t);}
@@ -77,7 +77,7 @@ public static class BuildEra1LivingProps16
             double curl=14*u-t;
             double x0=7.8+29*Math.Pow(u,1.52)+(1+3.6*u)*S(curl);
             double y0=69-65*u;
-            double size=(3+6*S(u*Math.PI))*(.91+.11*C(id*2.5+u*6-t));
+            double size=(2.6+4.9*S(u*Math.PI))*(.91+.11*C(id*2.5+u*6-t));
             size*=1-.86*Math.Max(0,(u-.76)/.24);
             for(int l=0;l<7;l++){
                 double a=2.1*id+l*1.07+u*9;
@@ -99,17 +99,41 @@ public static class BuildEra1LivingProps16
             double dx=x-7.8-29*Math.Pow(Math.Max(0,u),1.52)-(1+3.6*u)*S(14*u-t);
             double rough=.38*S(.97*x+.63*y+2*t)+.24*C(1.53*y-.71*x+3*t);
             double h=field[i]+rough;
-            if(h<.8)continue;
+            // Fixed screen-door coverage avoids flickering random alpha.
+            int pattern=((x&1)^(y&1))*2+(y&1);
+            double cover=Math.Min(1,h/4.8)*(1-.69*Math.Max(0,u));
+            if(h<.72||cover<(pattern+.48)/4)continue;
             double light=.23*(field[i-b.w]-field[i+b.w]+field[i+1]-field[i-1]);
             double shade=.082*dx+.23*C(.37*y+t)+.15*S(.48*x+.21*y+t)-light*.45+.45*rough;
-            int c=shade>.36?0x615269:shade>-.41?0x44394E:0x2C2536;
-            if(y>57&&shade>.71-(y-57)*.09+.16*S(t+x*.65))c=0x8C4B42;
+            int c=shade>.36?0x927281:shade>-.41?0x71596D:0x57465D;
+            if(y>57&&shade>.71-(y-57)*.09+.16*S(t+x*.65))c=0xAD7064;
             b.Put(x,y,c,.08+.075*h);
         }
         for(int y=64;y<=70;y++){
             int x=8+R(S(t*2+y*.45));
-            b.Line(x-2,y,x+1,y,0x44394E,.24);
+            b.Line(x-2,y,x+1,y,0x71596D,.24);
             b.Put(x+2,y,0x8C4B42,.26);
+        }
+    }
+
+    static void Beacon(Tile b,int f){
+        double t=Tau*f/16;
+        for(int h=0;h<20;h++)for(int x=-9;x<=9;x++){
+            double heat=0;
+            for(int k=-1;k<=1;k++){
+                double phase=t*2+2.6*k;
+                double u=h/(16-5*Math.Abs(k)+2.2*S(phase)+1.35*C(3*t+k));
+                if(u>=1)continue;
+                double axis=3.55*k+u*(1.5+1.9*S(phase-h*.59)+S(t-h*.34));
+                double r=(4.45-.9*Math.Abs(k))*Math.Pow(1-u,.72);
+                heat=Math.Max(heat,(1-.66*u)*(1-Math.Abs(x-axis)/(r+.3)));
+            }
+            if(heat<.06)continue;
+            b.Put(12+x,22-h,h==0?Coal:heat<.2?Red:heat<.42?Amber:heat<.68?Gold:White,.15+.3*heat);
+        }
+        for(int j=0;j<3;j++){
+            double u=Frac(f/16.0+j/3.0);
+            b.Put(12+(j==1?-6:j==2?2:6)+R(1.5*S(t+j)+u),2+R(11*(1-u)),u<.5?Gold:Amber);
         }
     }
 
@@ -122,15 +146,16 @@ public static class BuildEra1LivingProps16
             b.Put(7,6+s,0xE08A48,.42);
             b.Put(20,6+s,0xF2C984,.6);
         }
-        for(int j=0;j<10;j++){
-            double u=j/9.0;
-            int mid=R(6+u*(1.35*S(2*t-j*.8)-1.3));
-            int w=R((1-u)*(2.4+.72*S(3*t-j*.91)));
+        for(int j=0;j<13;j++){
+            double u=j/12.0;
+            int mid=R(6+u*(1.25*S(2*t-j*.72)-1.7));
+            int w=R((1-u)*(2.45+.65*S(3*t-j*.71)));
             for(int y=-w;y<=w;y++)
-                b.Put(20-j,mid+y,Math.Abs(y)==w?Red:u>.52?Amber:Orange);
+                b.Put(20-j,mid+y,y==w&&w>0?0x7A141E:Math.Abs(y)==w?0xFF7722:0xFFD859);
         }
-        for(int j=0;j<3;j++)b.Put(18-j,4+R(S(t-j*.7)),Orange);
-        b.Line(17,6,21,6,Light);b.Put(19,5,Gold);b.Put(22,6,0xFFF9D6);
+        b.Line(17,7,21,7,0x7A141E);
+        b.Line(15,6,22,6,0xFFFCE0);b.Line(17,5,21,5,0xFFFCE0);
+        b.Line(19,6,21,6,0xFFFFFF);b.Put(20,5,0xFFFFFF);
         for(int i=0;i<3;i++){
             double u=Frac(f/16.0+i/3.0);
             b.Put(14-R(13*u),R((i==1?8:3)+S(2*t+i)),u<.5?Gold:Amber);
@@ -142,7 +167,7 @@ public static class BuildEra1LivingProps16
     const int Wood=0x764338,Bronze=0x9E692F,Brass=0xD09A4D,Rim=0xF2CA6B;
     const int Wine=0x531729,Cloth=0x892433,Fold=0xB3393B,Skin=0xB87555;
     static readonly string[] Helmet={
-        "..bc..",".abcd.","aabbcc","ssabbg",".snks.",".sann.","..ak.."
+        "..bcg.",".abcdg","aabcdd","ssbcgg",".abnkg",".acnkb","..akt."
     };
     static readonly string[] Pilot={
         "..aa..",".abbc.","saaabc","rrrff.",".wkkt.",".aakk.","..ak.."
@@ -151,7 +176,7 @@ public static class BuildEra1LivingProps16
         ".rrff.","wrmmmb","samssa","samsas",".saaa.",".bbbc.",".wrwr.","wrwrfr","wsrsrw"
     };
     const string Code="nsambcdgkwrft";
-    static readonly int[] Ink={Navy,Shade,0x543638,Mail,Bronze,Brass,0xE4B764,Rim,Skin,Wine,Cloth,Fold,0xE6A779};
+    static readonly int[] Ink={Navy,Shade,0x543638,Mail,Bronze,Brass,0xF3D58A,0xFFF2C1,Skin,Wine,Cloth,Fold,0xE6A779};
     static void Plate(Tile b,string[] sprite,int x,int y){
         for(int j=0;j<sprite.Length;j++)for(int i=0;i<sprite[j].Length;i++){
             int key=Code.IndexOf(sprite[j][i]);
@@ -163,11 +188,13 @@ public static class BuildEra1LivingProps16
             int ankle=baseX+side*3,knee=ankle+1;
             int leather=side<0?Shade:0x664034;
             for(int i=0;i<2;i++){
-                b.Line(x+i,y+6,knee+i,31,i==0?Navy:leather,.41);
-                b.Line(knee+i,31,ankle+i,35,i==0?Navy:leather,.47);
+                b.Line(x+i,y+6,knee+i,36,i==0?Navy:leather,.41);
+                b.Line(knee+i,36,ankle+i,42,i==0?Navy:leather,.47);
             }
             b.Line(ankle,Deck,ankle+2,Deck,Navy,.35);
-            b.Put(knee+1,32,side<0?Wood:Bronze,.52);
+            b.Line(knee+1,36,ankle+1,40,side<0?Mail:Steel,.52);
+            b.Put(ankle+2,42,Wood,.49);
+            b.Put(knee+1,37,side<0?Wood:Bronze,.52);
         }
         // A staggered hem breaks up the repeated deck silhouettes.
         for(int j=0;j<=10;j++){
@@ -178,7 +205,18 @@ public static class BuildEra1LivingProps16
         }
         Plate(b,Tunic,x,y-1);
         Plate(b,pilot?Pilot:Helmet,x,y-7);
-        if(!pilot){
+        if(pilot){
+            b.Line(x-2,y-6,x-5,y-4,Fold,.34);
+        }else{
+            int tip=x-3-index%3;
+            b.Line(tip,y-7,x,y-8,Cloth,.42);
+            b.Line(x-2,y-9,x+2-index%2,y-9,0xDA4244,.58);
+            b.Line(x-1,y-8,x+2,y-8,Fold,.57);
+            b.Put(x+1,y-9,0xFF8761,.7);
+            b.Put(x,y+4,Rim,.72);
+            if(index==0||index==3)b.Line(x-3,y-8,x-4,y-5,Fold,.49);
+            if(index==2)b.Line(x-2,y-7,x-4,y-7,Brass,.6);
+            if(index==4)b.Put(x-2,y-8,Gold,.65);
             b.Put(x-2,y-6,index%2==0?Wine:Wood,.49);
             b.Put(x-1,y-7,index%2==0?Cloth:Wood,.52);
             b.Put(x+2,y-5,index%2==0?Brass:Bronze,.66);
@@ -190,33 +228,36 @@ public static class BuildEra1LivingProps16
         double a=(volley?angle[f]:30)*Tau/360;
         int draw=volley?new[]{4,4,4,4,5,7,9,10,2,5,3,4,4,4,4,4}[f]:4;
         int lift=volley?new[]{3,2,0,-3,-4,-4,-4,-4,-5,-4,-4,-2,0,2,3,3}[f]:3;
-        int gx=x+(lift>=2?6:7),gy=y+lift;
+        int gx=x+(lift>=2?7:8),gy=y+lift;
         int hx=gx-R(draw*C(a)),hy=gy-R(draw*S(a));
-        int length=draw>7?6:7;
-        int bend=draw>7?4:3;
+        int length=draw>7?7:8;
+        int bend=draw>7?5:4;
         b.Line(x+2,y+1,gx,gy,Shade,.46);
         b.Line(x+2,y,gx,gy-1,Wood,.49);
         for(int s=-1;s<=1;s+=2){
             int ex=gx-R(bend*C(a)+s*length*S(a)),ey=gy+R(-bend*S(a)+s*length*C(a));
-            b.Line(ex,ey,hx,hy,0xC29978,.22);
+            b.Line(ex,ey,hx,hy,0xAF8581,.22);
             int px=gx,py=gy;
             for(int j=1;j<=length;j++){
                 double u=j/(double)length;
                 int bx=gx-R(bend*u*u*C(a)+s*j*S(a)),by=gy+R(-bend*u*u*S(a)+s*j*C(a));
-                b.Line(px,py,bx,by,j<=2?0x5D3530:j==length?Brass:s<0?0x9C5D35:Wood,.47);
+                b.Line(px,py,bx,by,j==1?0x6B382C:j==length?Rim:s<0?0xF0AA58:0xCD7540,.47);
                 px=bx;py=by;
             }
         }
         bool loaded=!volley||f<8||f>=13;
         if(loaded){
-            int shaft=lift>=2?9:12;
+            int shaft=lift>=2?10:draw>=7?16:14;
             int tx=hx+R(shaft*C(a)),ty=hy+R(shaft*S(a));
             b.Line(hx,hy,tx,ty,0xE0AB65,.37);
             b.Put(tx,ty,0xE1C39A,.42);
-            if(volley&&f>=4&&f<=7){
-                b.Put(tx,ty-1,Orange);b.Put(tx-1,ty,Red);
-                b.Put(tx+1,ty,Orange);b.Put(tx,ty,Light);
+            if(volley&&f>=2&&f<=7){
+                b.Put(tx,ty-1,Orange);
+                b.Put(tx+1,ty,Orange);
+                b.Put(tx,ty+1,Red);b.Put(tx-1,ty-1,Gold);
                 b.Put(tx-1+(f+index)%2,ty-2,Gold);
+                b.Put(tx-1,ty,0xFFFCE0);b.Put(tx,ty,0xFFFFFF);
+                b.Put(tx-2,ty-2-(f+index)%2,Amber);
             }
         }else if(f<=10){
             int age=f-8;
@@ -237,20 +278,20 @@ public static class BuildEra1LivingProps16
     }
     static void Crew(Tile b,int f,bool volley){
         double t=f*Tau/16;
-        int pilot=6+R(.69*S(t)),py=20+R(.66*C(t));
-        Sailor(b,6,pilot,py,t,true,0);
-        int handle=11+R(S(t));
-        b.Line(1,35,handle,19,Wood,.43);
-        b.Line(2,35,handle+1,19,Bronze,.48);
+        int pilot=8+R(.69*S(t)),py=23+R(.66*C(t));
+        Sailor(b,8,pilot,py,t,true,0);
+        int handle=14+R(S(t));
+        b.Line(1,41,handle,21,Wood,.43);
+        b.Line(2,41,handle+1,21,Bronze,.48);
         b.Line(pilot,py,handle-2,23,Skin,.71);
         b.Line(pilot,py+1,handle-3,25,Wood,.69);
         b.Put(handle-2,23,Brass,.74);
         for(int i=0;i<5;i++){
             double wave=t+i*.66;
-            int anchor=18+i*15;
+            int anchor=23+i*21;
             int x=anchor+R(.68*S(wave));
-            int y=21+R(.61*C(wave)+.18*S(2*t+i*1.53));
-            if(volley&&f>=3&&f<=10){y=20+(i%2);x=anchor+(f==8?-1:0);}
+            int y=25+R(.61*C(wave)+.18*S(2*t+i*1.53));
+            if(volley&&f>=3&&f<=10){y=24+(i%3==1?1:0);x=anchor+(f==8?-1:0);}
             Sailor(b,anchor,x,y,2*t+i*1.7,false,i);
             Bow(b,x,y,f,volley,i);
         }
@@ -268,6 +309,12 @@ public static class BuildEra1LivingProps16
                 for(int j=0;j<w*h;j++)
                     Check(tile.data[j]==wrap.data[j]&&Math.Abs(tile.z[j]-wrap.z[j])<1e-8,name+" loop seam");
             }
+            if(w==24&&h==12){
+                for(int u=18;u<=21;u++)for(int v=5;v<=6;v++){
+                    int core=tile.data[v*w+u];
+                    Check(core==0xFFFCE0||core==0xFFFFFF,name+" core");
+                }
+            }
             int x=w*(f%4),y=h*(f/4);
             Canvas normal=tile.Normal(tile.z);
             long hash=17;
@@ -278,7 +325,7 @@ public static class BuildEra1LivingProps16
             Check(hashes.Add(hash),name+" duplicate F"+(f+1));
             int last=Array.FindLastIndex(tile.data,c=>c!=0);
             Check(last>=0,name+" empty");
-            if(w==96)Check(last/w==Deck,name+" contact");
+            if(w==128)Check(last/w==Deck,name+" contact");
             sheet.Blit(tile,x,y);normals.Blit(normal,x,y);
         }
         string path=Path.Combine(dir,name+"_16f_Sheet");
@@ -289,9 +336,10 @@ public static class BuildEra1LivingProps16
         string dir=Path.Combine(args[0],@"Assets\Art\Era1\PropsAnim");
         Directory.CreateDirectory(dir);
         Export(dir,"VFX_BrazierFire",32,40,Fire);
+        Export(dir,"VFX_WatchtowerFlame",24,24,Beacon);
         Export(dir,"VFX_WatchtowerSmoke",48,72,Smoke);
-        Export(dir,"PROP_ShipArcherCrew_Idle",96,40,(b,f)=>Crew(b,f,false));
-        Export(dir,"PROP_ShipArcherCrew_Volley",96,40,(b,f)=>Crew(b,f,true),false);
+        Export(dir,"PROP_ShipArcherCrew_Idle",128,48,(b,f)=>Crew(b,f,false));
+        Export(dir,"PROP_ShipArcherCrew_Volley",128,48,(b,f)=>Crew(b,f,true),false);
         Export(dir,"VFX_FireArrow",24,12,Arrow);
     }
 }

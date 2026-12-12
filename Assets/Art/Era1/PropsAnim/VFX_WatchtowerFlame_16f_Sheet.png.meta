@@ -1,0 +1,566 @@
+fileFormatVersion: 2
+guid: 847c9e583b66ec44d877f8da797dfa1d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6617197375760394136
+    second: VFX_WatchtowerFlame_16f_Sheet_0
+  - first:
+      213: 5611563816439658789
+    second: VFX_WatchtowerFlame_16f_Sheet_1
+  - first:
+      213: 5982692468536650609
+    second: VFX_WatchtowerFlame_16f_Sheet_2
+  - first:
+      213: 8065665986472754378
+    second: VFX_WatchtowerFlame_16f_Sheet_3
+  - first:
+      213: -7167602515750075702
+    second: VFX_WatchtowerFlame_16f_Sheet_4
+  - first:
+      213: -8138004443988318306
+    second: VFX_WatchtowerFlame_16f_Sheet_5
+  - first:
+      213: -9220591727864180115
+    second: VFX_WatchtowerFlame_16f_Sheet_6
+  - first:
+      213: -2390013489500153713
+    second: VFX_WatchtowerFlame_16f_Sheet_7
+  - first:
+      213: 818169866472196838
+    second: VFX_WatchtowerFlame_16f_Sheet_8
+  - first:
+      213: 6013180075133827863
+    second: VFX_WatchtowerFlame_16f_Sheet_9
+  - first:
+      213: -6010057416412989960
+    second: VFX_WatchtowerFlame_16f_Sheet_10
+  - first:
+      213: 7186998566487561812
+    second: VFX_WatchtowerFlame_16f_Sheet_11
+  - first:
+      213: -7087105587480929657
+    second: VFX_WatchtowerFlame_16f_Sheet_12
+  - first:
+      213: 3595323725102451270
+    second: VFX_WatchtowerFlame_16f_Sheet_13
+  - first:
+      213: -1235801382072155294
+    second: VFX_WatchtowerFlame_16f_Sheet_14
+  - first:
+      213: -8668026039857149741
+    second: VFX_WatchtowerFlame_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8689721db0efa24a0800000000000000
+      internalID: -6617197375760394136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 72
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52932594f8740ed40800000000000000
+      internalID: 5611563816439658789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 72
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b288b3a1bc60350800000000000000
+      internalID: 5982692468536650609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 72
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: accb8a02b700fef60800000000000000
+      internalID: 8065665986472754378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac2458dcc7f878c90800000000000000
+      internalID: -7167602515750075702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 48
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e97a68f3310001f80800000000000000
+      internalID: -8138004443988318306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6210c12da0e90080800000000000000
+      internalID: -9220591727864180115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 48
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8893f5e467f4ded0800000000000000
+      internalID: -2390013489500153713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea0101a829ba5b00800000000000000
+      internalID: 818169866472196838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 24
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bfecc4b6b137350800000000000000
+      internalID: 6013180075133827863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 24
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f570075f9cf79ca0800000000000000
+      internalID: -6010057416412989960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 24
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4569bbc2e195db360800000000000000
+      internalID: 7186998566487561812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a538c640b85ad90800000000000000
+      internalID: -7087105587480929657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a044f01e725e130800000000000000
+      internalID: 3595323725102451270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26307a8c03d89dee0800000000000000
+      internalID: -1235801382072155294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerFlame_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d88a7eed3cf4b780800000000000000
+      internalID: -8668026039857149741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 8d60d52d26fe33140b7419cbe06718b7, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_WatchtowerFlame_16f_Sheet_0: -6617197375760394136
+      VFX_WatchtowerFlame_16f_Sheet_1: 5611563816439658789
+      VFX_WatchtowerFlame_16f_Sheet_10: -6010057416412989960
+      VFX_WatchtowerFlame_16f_Sheet_11: 7186998566487561812
+      VFX_WatchtowerFlame_16f_Sheet_12: -7087105587480929657
+      VFX_WatchtowerFlame_16f_Sheet_13: 3595323725102451270
+      VFX_WatchtowerFlame_16f_Sheet_14: -1235801382072155294
+      VFX_WatchtowerFlame_16f_Sheet_15: -8668026039857149741
+      VFX_WatchtowerFlame_16f_Sheet_2: 5982692468536650609
+      VFX_WatchtowerFlame_16f_Sheet_3: 8065665986472754378
+      VFX_WatchtowerFlame_16f_Sheet_4: -7167602515750075702
+      VFX_WatchtowerFlame_16f_Sheet_5: -8138004443988318306
+      VFX_WatchtowerFlame_16f_Sheet_6: -9220591727864180115
+      VFX_WatchtowerFlame_16f_Sheet_7: -2390013489500153713
+      VFX_WatchtowerFlame_16f_Sheet_8: 818169866472196838
+      VFX_WatchtowerFlame_16f_Sheet_9: 6013180075133827863
+      VFX_WatchtowerFlame_16f_Sheet_F01: -6617197375760394136
+      VFX_WatchtowerFlame_16f_Sheet_F02: 5611563816439658789
+      VFX_WatchtowerFlame_16f_Sheet_F03: 5982692468536650609
+      VFX_WatchtowerFlame_16f_Sheet_F04: 8065665986472754378
+      VFX_WatchtowerFlame_16f_Sheet_F05: -7167602515750075702
+      VFX_WatchtowerFlame_16f_Sheet_F06: -8138004443988318306
+      VFX_WatchtowerFlame_16f_Sheet_F07: -9220591727864180115
+      VFX_WatchtowerFlame_16f_Sheet_F08: -2390013489500153713
+      VFX_WatchtowerFlame_16f_Sheet_F09: 818169866472196838
+      VFX_WatchtowerFlame_16f_Sheet_F10: 6013180075133827863
+      VFX_WatchtowerFlame_16f_Sheet_F11: -6010057416412989960
+      VFX_WatchtowerFlame_16f_Sheet_F12: 7186998566487561812
+      VFX_WatchtowerFlame_16f_Sheet_F13: -7087105587480929657
+      VFX_WatchtowerFlame_16f_Sheet_F14: 3595323725102451270
+      VFX_WatchtowerFlame_16f_Sheet_F15: -1235801382072155294
+      VFX_WatchtowerFlame_16f_Sheet_F16: -8668026039857149741
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

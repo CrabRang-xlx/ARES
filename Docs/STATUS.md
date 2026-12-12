@@ -1,8 +1,8 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-13 00:05 (Asia/Shanghai)
-> **当前阶段**：**Gate 2（含主理人签核的正式《王国两位君主》温泉关美术套件 + 280u 7 屏超长活战场 + `Kingdom16` 112 帧无黑边金盔主角 + 飘动云层 + 间歇阵风摇曳林木 + 全模块 16 帧火焰/烽火台浓烟 + 4 艘载人三列桨战船 5 弓箭手远程火矢齐射）已全部在 Unity 6 `6000.6.7f1` 实机跑通，7/7 EditMode 单测绿灯，0 报错，0.00% Zero-Mixel 误差，待主理人终审后进入 Gate 3**
-> **最近健康提交**：`Gate 2 Living Thermopylae Stage Complete: Formal Kingdom Art, 280u 7-Screen, 112f Hero, 16f Fire/Smoke & Crewed Trireme Naval Volley`
+> **最后更新**：2026-12-13 00:46 (Asia/Shanghai)
+> **当前阶段**：**Gate 2 前端视觉返工与长矛主角微调送审包已完成（与 `gpt-6.3-astra` 联合前端重构）：① 温泉关 280u 场景按概念图全面重构（无跳跃穿帮、无悬空箭塔、无缝不对称夕阳云海+山脉+连续绿植山坡+有机石路、静谧镜面水+1.4×放大三列桨战船+高亮象牙白芯火矢），7/7 单测绿灯、0 报错、`0/199680 (0.00%)` Zero-Mixel；② 上一版修长长矛骑士已交 `gpt-6.3-astra` 精修为 `SpearKnight16`（7×16=112 帧，53–54px 半柱高，柔化暗紫轮廓），待主理人审核通过后再正式换入 Unity**
+> **最近健康提交**：`Gate 2 Overhaul: Concept-Art-Faithful Living Stage v2, Calm Mirror Water, 1.4x Trireme & SpearKnight16 Pre-Approval Package`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |

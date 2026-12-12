@@ -21,10 +21,13 @@ namespace EpochOfWar.Rendering
 
         [Header("Follow Bounds")]
         public Transform followTarget;
-        public Vector2 followOffset = new Vector2(2.5f, 2.8f);
+        public Vector2 followOffset = new Vector2(2.5f, 3.35f);
         public float followSmoothTime = 0.14f;
-        public Vector2 minCameraPos = new Vector2(-12f, 2.5f);
-        public Vector2 maxCameraPos = new Vector2(48f, 16f);
+        public Vector2 minCameraPos = new Vector2(-12f, 3.35f);
+        public Vector2 maxCameraPos = new Vector2(248f, 10.0f);
+        [Tooltip("Vertical jump deadzone above ground so normal hops keep the Kingdom horizon rock-steady without exposing background edges.")]
+        public float verticalJumpDeadzoneUp = 4.4f;
+        public float baseGroundCameraY = 3.35f;
 
         [Header("Pixel-Safe Trauma Shake")]
         public float maxShakePixels = 6f;
@@ -111,12 +114,25 @@ namespace EpochOfWar.Rendering
             float dt = Time.unscaledDeltaTime;
             if (followTarget != null)
             {
-                Vector2 desired = (Vector2)followTarget.position + followOffset;
-                desired.x = Mathf.Clamp(desired.x, minCameraPos.x, maxCameraPos.x);
-                desired.y = Mathf.Clamp(desired.y, minCameraPos.y, maxCameraPos.y);
+                float targetX = followTarget.position.x + followOffset.x;
+                // Keep horizon rock-steady during standard jumps; only smoothly pan up when climbing elevated battlements/scaffolds!
+                float heroHeightAboveGround = followTarget.position.y;
+                float targetY = baseGroundCameraY;
+                if (heroHeightAboveGround > verticalJumpDeadzoneUp)
+                {
+                    targetY = baseGroundCameraY + (heroHeightAboveGround - verticalJumpDeadzoneUp);
+                }
+                else if (heroHeightAboveGround < -1.2f)
+                {
+                    targetY = baseGroundCameraY + (heroHeightAboveGround + 1.2f) * 0.4f;
+                }
+
+                Vector2 desired = new Vector2(
+                    Mathf.Clamp(targetX, minCameraPos.x, maxCameraPos.x),
+                    Mathf.Clamp(targetY, minCameraPos.y, maxCameraPos.y));
 
                 float nx = Mathf.SmoothDamp(m_BasePosition.x, desired.x, ref m_FollowVelocity.x, followSmoothTime, Mathf.Infinity, dt);
-                float ny = Mathf.SmoothDamp(m_BasePosition.y, desired.y, ref m_FollowVelocity.y, followSmoothTime, Mathf.Infinity, dt);
+                float ny = Mathf.SmoothDamp(m_BasePosition.y, desired.y, ref m_FollowVelocity.y, followSmoothTime * 1.4f, Mathf.Infinity, dt);
                 m_BasePosition = new Vector3(nx, ny, m_BasePosition.z);
             }
 

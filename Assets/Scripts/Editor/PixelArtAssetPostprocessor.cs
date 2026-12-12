@@ -16,7 +16,7 @@ namespace EpochOfWar.Editor
     public sealed class PixelArtAssetPostprocessor : AssetPostprocessor
     {
         private const float BasePpu = 16f;
-        private const float HeroAnimPpu = 24f;
+        private const float HeroAnimPpu = 32f;
 
         private void OnPreprocessTexture()
         {
@@ -214,8 +214,9 @@ namespace EpochOfWar.Editor
             out Vector2 pivotNorm,
             out float pixelsPerUnit)
         {
-            // Approved Kingdom x Dead Cells 16-frame Hero sheets: 576x384 = 4x4 cells of 144x96 (PivotX=56, Ground=88 -> 8px from bottom, native PPU=16)
-            if (fileName.StartsWith("CHAR_Hero_E1_Kingdom_") && fileName.EndsWith("_16f_Sheet.png"))
+            // Refined Roman Spear Knight 16-frame sheets (576x384 = 4x4 of 144x96, PivotX=56, Ground=88, native PPU=16)
+            if ((fileName.StartsWith("CHAR_Hero_E1_SpearKnight_") || fileName.StartsWith("CHAR_Hero_E1_Kingdom_"))
+                && fileName.EndsWith("_16f_Sheet.png"))
             {
                 cols = 4;
                 rows = 4;
@@ -238,6 +239,17 @@ namespace EpochOfWar.Editor
                 return true;
             }
 
+            if (fileName == "VFX_WatchtowerFlame_16f_Sheet.png")
+            {
+                cols = 4;
+                rows = 4;
+                cellW = 24;
+                cellH = 24;
+                pivotNorm = new Vector2(0.5f, 3f / 24f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
             if (fileName == "VFX_WatchtowerSmoke_16f_Sheet.png")
             {
                 cols = 4;
@@ -253,9 +265,9 @@ namespace EpochOfWar.Editor
             {
                 cols = 4;
                 rows = 4;
-                cellW = 96;
-                cellH = 40;
-                pivotNorm = new Vector2(0.5f, 4f / 40f);
+                cellW = 128;
+                cellH = 48;
+                pivotNorm = new Vector2(0.5f, 5f / 48f);
                 pixelsPerUnit = BasePpu;
                 return true;
             }

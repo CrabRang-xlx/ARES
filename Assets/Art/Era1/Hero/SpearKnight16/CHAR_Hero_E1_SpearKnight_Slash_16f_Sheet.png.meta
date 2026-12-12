@@ -1,0 +1,594 @@
+fileFormatVersion: 2
+guid: e555881364b08014da64c8d938126b7a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3783060765423054627
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_0
+  - first:
+      213: 8294499405509553784
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_1
+  - first:
+      213: 7673927000297028008
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_2
+  - first:
+      213: 955486179029275736
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_3
+  - first:
+      213: 7379445325038040521
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_4
+  - first:
+      213: 1002270868261464097
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_5
+  - first:
+      213: -1306427313490458745
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_6
+  - first:
+      213: 2143160386691028486
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_7
+  - first:
+      213: -8643463495874671487
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_8
+  - first:
+      213: -2908102974306141384
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_9
+  - first:
+      213: 3936773381217839590
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_10
+  - first:
+      213: 3507252941096052344
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_11
+  - first:
+      213: 8812022090809019554
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_12
+  - first:
+      213: -3768025942933239543
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_13
+  - first:
+      213: -4987928867943902190
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_14
+  - first:
+      213: -1613999673665606666
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_15
+  - first:
+      213: -44068970916400112
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_16
+  - first:
+      213: 3797612161855410841
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_17
+  - first:
+      213: 860302832437692655
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_18
+  - first:
+      213: 2663839952612418994
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_19
+  - first:
+      213: 7650888181155495483
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_20
+  - first:
+      213: -4403564175859900248
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_21
+  - first:
+      213: -5421735466987447425
+    second: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f22cef8b1208430800000000000000
+      internalID: 3783060765423054627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ee51f534bfb1370800000000000000
+      internalID: 8294499405509553784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a9bbf4d2f34f7a60800000000000000
+      internalID: 7673927000297028008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854d5d01e91924d00800000000000000
+      internalID: 955486179029275736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c53f46dc6e096660800000000000000
+      internalID: 7379445325038040521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128627f5b08c8ed00800000000000000
+      internalID: 1002270868261464097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7878886b743aedde0800000000000000
+      internalID: -1306427313490458745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606586944090ebd10800000000000000
+      internalID: 2143160386691028486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c855bdebf3c0880800000000000000
+      internalID: -8643463495874671487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83bb93ea0c754a7d0800000000000000
+      internalID: -2908102974306141384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e9e3b4488a32a630800000000000000
+      internalID: 3936773381217839590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876697bb7f34ca030800000000000000
+      internalID: 3507252941096052344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac019b47679a4a70800000000000000
+      internalID: 8812022090809019554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90902076e5845bbc0800000000000000
+      internalID: -3768025942933239543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214994d2f1157cab0800000000000000
+      internalID: -4987928867943902190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fba09f19dbe999e0800000000000000
+      internalID: -1613999673665606666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 47978e34f68211442aa5cd0e0183e2c6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: fb852a68db397d54b8943d954bc51371, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_0: 3783060765423054627
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_1: 8294499405509553784
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_10: 3936773381217839590
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_11: 3507252941096052344
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_12: 8812022090809019554
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_13: -3768025942933239543
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_14: -4987928867943902190
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_15: -1613999673665606666
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_16: -44068970916400112
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_17: 3797612161855410841
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_18: 860302832437692655
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_19: 2663839952612418994
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_2: 7673927000297028008
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_20: 7650888181155495483
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_21: -4403564175859900248
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_22: -5421735466987447425
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_3: 955486179029275736
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_4: 7379445325038040521
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_5: 1002270868261464097
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_6: -1306427313490458745
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_7: 2143160386691028486
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_8: -8643463495874671487
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_9: -2908102974306141384
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F01: 3783060765423054627
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F02: 8294499405509553784
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F03: 7673927000297028008
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F04: 955486179029275736
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F05: 7379445325038040521
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F06: 1002270868261464097
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F07: -1306427313490458745
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F08: 2143160386691028486
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F09: -8643463495874671487
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F10: -2908102974306141384
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F11: 3936773381217839590
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F12: 3507252941096052344
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F13: 8812022090809019554
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F14: -3768025942933239543
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F15: -4987928867943902190
+      CHAR_Hero_E1_SpearKnight_Slash_16f_Sheet_F16: -1613999673665606666
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

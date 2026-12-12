@@ -15,4 +15,4 @@ try {
     if ([IO.File]::Exists($dll)) { [IO.File]::Delete($dll) }
 }
 
-Write-Output 'Verified 5 sheets and 5 normal maps against their rendered pixels.'
+Write-Output 'Verified 6 sheets and 6 normal maps against their rendered pixels.'

@@ -42,43 +42,100 @@ public static class Spear30AnimPipeline
         if (rawHiRes.Count != 30)
             throw new Exception("Expected 30 raw frames, got " + rawHiRes.Count);
 
-        // 2. SHEET-CALIBRATED EXACT UNIFORM SCALE NORMALIZATION
-        // Within each generated 2x2 sheet all 4 frames share a single constant pixel scale;
-        // calibrating each sheet cleanly from its non-smear frames guarantees ZERO intra-sheet scale jitter
-        // (eliminating fiery-smear helmet inflation on F13-F15 and crouch over-scaling on F18-F20)
-        // AND locks all 30 frames to identical ~20px helmet & ~6.5-head athletic body scale!
-        double[] sheetPitches = new double[]
-        {
-            3.00, // Sheet 1 (F01-F04): rawHelmet=60.0, standing rawH=357 -> 119px
-            3.05, // Sheet 2 (F05-F08): rawHelmet=61.5, lunge rawH=315    -> 103px
-            3.05, // Sheet 3 (F09-F12): rawHelmet=61.3, swing rawH=300-347
-            2.80, // Sheet 4 (F13-F16): clean F16 wide stance rawH=278 -> matches F12/F17 exact!
-            2.75, // Sheet 5 (F17-F20): clean rawHelmet=55.0, rawH=267-279 -> matches F16/F21 exact!
-            2.98, // Sheet 6 (F21-F24): clean rawHelmet=59.5, lunge rawH=314-320 -> matches F06/F07 exact!
-            3.00, // Sheet 7 (F25-F28): clean rawHelmet=60.5, standing rawH=357  -> 119px exact!
-            5.80  // Sheet 8 (F29-F30): 1x2 upright rawHelmet=116.5, rawH=684    -> 118px exact!
-        };
-        double[] safePitch = new double[30];
-        for (int i = 0; i < 28; i++) safePitch[i] = sheetPitches[i / 4];
-        safePitch[28] = sheetPitches[7];
-        safePitch[29] = sheetPitches[7];
+        // 2. MULTI-SCALE HELMET TEMPLATE MATCHING PER FRAME (ZERO GROWING / SHRINKING EVEN INSIDE SAME SHEET!)
+        // Extract the rigid Corinthian helmet + visor + crest core template from F01 (rawHiRes[0]),
+        // match it across scales on EVERY SINGLE ONE of the 30 raw high-res frames (ignoring fiery orange smears),
+        // and sample each frame directly from high-res at exact framePitch = basePitch * matchedScale_i!
+        int f01Crest, f01Chin, f01Hx, f01Boot;
+        MeasureRawHeroGeometry(rawHiRes[0], out f01Crest, out f01Chin, out f01Hx, out f01Boot);
+        int tmplHalfW = Math.Max(22, (int)((f01Chin - f01Crest) * 0.45));
+        int tmplTop   = Math.Max(0, f01Crest - 2);
+        int tmplBot   = Math.Min(rawHiRes[0].Height - 1, f01Chin + 4);
+        int tmplLeft  = Math.Max(0, f01Hx - tmplHalfW);
+        int tmplRight = Math.Min(rawHiRes[0].Width - 1, f01Hx + tmplHalfW);
+        Bitmap helmetTmpl = CropBitmap(rawHiRes[0], tmplLeft, tmplTop, tmplRight - tmplLeft + 1, tmplBot - tmplTop + 1);
+        Console.WriteLine(string.Format("F01 Rigid Helmet Template: {0}x{1} px (rect x={2}..{3}, y={4}..{5})",
+            helmetTmpl.Width, helmetTmpl.Height, tmplLeft, tmplRight, tmplTop, tmplBot));
 
-        List<Bitmap> nativeFrames = new List<Bitmap>();
+        double basePitchF01 = 3.00; // F01 standing ~110 native px, helmet ~20 native px (6.5-head athletic ratio!)
+        double[] safePitch = new double[30];
+        int[] matchedRawHx = new int[30];
+        int[] matchedRawHy = new int[30];
+        double[] matchedScales = new double[30];
+
+        double[] matchedNccs = new double[30];
         for (int i = 0; i < 30; i++)
         {
-            Bitmap nf = DownsampleToNativePixelGrid(rawHiRes[i], safePitch[i]);
-            int nCrest, nChin, nHx, nBoot;
-            MeasureRawHeroGeometry(nf, out nCrest, out nChin, out nHx, out nBoot);
-            Console.WriteLine(string.Format("  F{0:D2}: rawH={1} -> sheetPitch={2:F2} -> native={3}x{4} (heroH={5}px)",
-                i + 1, rawHiRes[i].Height, safePitch[i], nf.Width, nf.Height, (nBoot - nCrest)));
+            double minS = (i >= 28) ? 1.70 : 0.78;
+            double maxS = (i >= 28) ? 2.15 : 1.32;
+            double stepS = (i >= 28) ? 0.03 : 0.02;
+            double bestScale, bestNcc;
+            int bestCx, bestCy;
+            MatchHelmetTemplateMultiScale(rawHiRes[i], helmetTmpl, minS, maxS, stepS,
+                out bestScale, out bestCx, out bestCy, out bestNcc);
+
+            matchedScales[i] = bestScale;
+            matchedNccs[i]   = bestNcc;
+            matchedRawHx[i]  = bestCx;
+            matchedRawHy[i]  = bestCy;
+        }
+        helmetTmpl.Dispose();
+
+        // NCC-confidence stabilization: if a frame has tilted helmet / overhead smear (lower NCC < 0.78),
+        // pull its scale cleanly toward its high-confidence same-sheet siblings (prevents F12/F22 5% drift!)
+        for (int q = 0; q < 7; q++)
+        {
+            double wSum = 0, sSum = 0;
+            for (int k = 0; k < 4; k++)
+            {
+                int idx = q * 4 + k;
+                double w = Math.Pow(Math.Max(0.1, matchedNccs[idx]), 4.0);
+                wSum += w; sSum += matchedScales[idx] * w;
+            }
+            double qConfScale = sSum / wSum;
+            for (int k = 0; k < 4; k++)
+            {
+                int idx = q * 4 + k;
+                if (matchedNccs[idx] < 0.78)
+                {
+                    double alpha = Math.Max(0.0, (matchedNccs[idx] - 0.50) / 0.28); // 0.50->0% self, 0.78->100% self
+                    matchedScales[idx] = matchedScales[idx] * (alpha * 0.4) + qConfScale * (1.0 - alpha * 0.4);
+                }
+            }
+        }
+        // Also ensure Thrust 1 (F06) and Thrust 3 (F22) match their exact sheet sibling scale with zero lunge zoom
+        matchedScales[5]  = Math.Max(matchedScales[5],  (matchedScales[4] + matchedScales[6] + matchedScales[7]) / 3.0);
+        matchedScales[21] = Math.Max(matchedScales[21], (matchedScales[20] + matchedScales[22] + matchedScales[23]) / 3.0);
+
+        for (int i = 0; i < 30; i++)
+        {
+            safePitch[i] = basePitchF01 * matchedScales[i];
+            Console.WriteLine(string.Format("  F{0:D2}: finalScale={1:F3} (ncc={2:F3}, hx={3}) -> exactPitch={4:F3}",
+                i + 1, matchedScales[i], matchedNccs[i], matchedRawHx[i], safePitch[i]));
+        }
+
+        List<Bitmap> nativeFrames = new List<Bitmap>();
+        int[] nativeHelmetX = new int[30];
+        int[] nativeBootY   = new int[30];
+        for (int i = 0; i < 30; i++)
+        {
+            int trimOffX, trimOffY;
+            Bitmap nf = DownsampleToNativePixelGridWithOffsets(rawHiRes[i], safePitch[i], out trimOffX, out trimOffY);
+            // Map matched high-res helmet center directly into trimmed native sprite coordinates!
+            nativeHelmetX[i] = Math.Max(4, Math.Min(nf.Width - 5, (int)Math.Round(matchedRawHx[i] / safePitch[i]) - trimOffX));
+            int cTop, cBot, dummyHx, by;
+            MeasureRawHeroGeometry(nf, out cTop, out cBot, out dummyHx, out by);
+            nativeBootY[i] = by;
             nativeFrames.Add(nf);
         }
 
-        // 3. Straighten & extend vertical upright spear on F01 and F30 cleanly (+14px so upright matches F28/F29 seamlessly!)
+        // 3. Straighten & extend vertical upright spear on F01 and F30 cleanly (+14px)
         nativeFrames[0]  = StraightenAndExtendVerticalSpear(nativeFrames[0], 14);
+        nativeBootY[0]  += 14;
         nativeFrames[29] = StraightenAndExtendVerticalSpear(nativeFrames[29], 14);
+        nativeBootY[29] += 14;
 
-        // 4. Unified tight cell size & Foot-Ground + Helmet-Pivot + Smooth Combat Root-Motion Alignment
+        // 4. Unified tight cell size & Foot-Ground + EXACT Template-Matched Helmet-Pivot Alignment
         int maxW = 0, maxH = 0;
         foreach (Bitmap f in nativeFrames) { if (f.Width > maxW) maxW = f.Width; if (f.Height > maxH) maxH = f.Height; }
         int cellW = Math.Max(208, ((maxW + 28) / 8) * 8);
@@ -127,8 +184,8 @@ public static class Spear30AnimPipeline
         for (int i = 0; i < 30; i++)
         {
             Bitmap f = nativeFrames[i];
-            int cTop, cBot, hx, by;
-            MeasureRawHeroGeometry(f, out cTop, out cBot, out hx, out by);
+            int hx = nativeHelmetX[i];
+            int by = nativeBootY[i];
 
             Bitmap cell = new Bitmap(cellW, cellH, PixelFormat.Format32bppArgb);
             int ox = (basePivotX + rootDx[i]) - hx;
@@ -145,6 +202,14 @@ public static class Spear30AnimPipeline
             }
             aligned.Add(cell);
             cell.Save(Path.Combine(framesDir, string.Format("F{0:D2}.png", i + 1)), ImageFormat.Png);
+        }
+
+        // Export Thrust Scale Audit Strip (F01, F04, F05, F06, F07, F08 + F20, F21, F22, F23, F24, F30 with horizontal height rulers!)
+        using (Bitmap audit = BuildThrustScaleAuditStrip(aligned, groundY, cellW, cellH))
+        {
+            audit.Save(Path.Combine(projectRoot, "Docs", "gate1_spear_30f_scale_audit.png"), ImageFormat.Png);
+            if (!string.IsNullOrEmpty(artifactSheetPng))
+                audit.Save(Path.Combine(Path.GetDirectoryName(artifactSheetPng), "gate1_spear_30f_scale_audit.png"), ImageFormat.Png);
         }
 
         // 5. Export Unity 6x5 Sprite Sheet + synchronized Auto _NormalMap Sheet
@@ -472,7 +537,172 @@ public static class Spear30AnimPipeline
         }
     }
 
-    private static Bitmap DownsampleToNativePixelGrid(Bitmap hiRes, double pitch)
+    private static Bitmap CropBitmap(Bitmap src, int x, int y, int w, int h)
+    {
+        Bitmap b = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+        using (Graphics g = Graphics.FromImage(b))
+        {
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            g.DrawImage(src, new Rectangle(0, 0, w, h), new Rectangle(x, y, w, h), GraphicsUnit.Pixel);
+        }
+        return b;
+    }
+
+    private static void MatchHelmetTemplateMultiScale(
+        Bitmap target, Bitmap tmpl, double minScale, double maxScale, double stepScale,
+        out double bestScale, out int bestCenterX, out int bestCenterY, out double bestScore)
+    {
+        // Downscale both target & template by 2x into fast feature maps (lum + deepCrimson - fieryOrange)
+        // for super-fast, smear-immune normalized cross-correlation!
+        int tw = target.Width / 2, th = target.Height / 2;
+        int tStride;
+        byte[] tBuf = LockPixels(target, out tStride);
+        float[,] tLum = new float[tw, th];
+        float[,] tRed = new float[tw, th];
+        bool[,]  tMask = new bool[tw, th];
+
+        for (int y = 0; y < th; y++)
+            for (int x = 0; x < tw; x++)
+            {
+                int i = (y * 2) * tStride + (x * 2) * 4;
+                if (tBuf[i + 3] < 128) continue;
+                int r = tBuf[i + 2], g = tBuf[i + 1], b = tBuf[i];
+                // Ignore bright fiery orange/yellow smear pixels so flames NEVER interfere with helmet match!
+                if (r > 205 && g > 75 && b < 110) continue;
+                tMask[x, y] = true;
+                tLum[x, y] = (r * 0.299f + g * 0.587f + b * 0.114f) / 255f;
+                tRed[x, y] = (r > 95 && r > g * 2 && b < 70) ? 1.0f : 0.0f;
+            }
+
+        int mStride;
+        byte[] mBuf = LockPixels(tmpl, out mStride);
+        int mw0 = tmpl.Width, mh0 = tmpl.Height;
+
+        // Pre-sample a compact grid of template feature points (16x16 grid across template)
+        const int G = 14;
+        float[] fx = new float[G * G], fy = new float[G * G], fLum = new float[G * G], fRed = new float[G * G];
+        int fCount = 0;
+        double meanLum = 0, meanRed = 0;
+        for (int gy = 0; gy < G; gy++)
+            for (int gx = 0; gx < G; gx++)
+            {
+                int sx = (int)((gx + 0.5) * mw0 / G);
+                int sy = (int)((gy + 0.5) * mh0 / G);
+                int i = sy * mStride + sx * 4;
+                if (mBuf[i + 3] < 128) continue;
+                int r = mBuf[i + 2], g = mBuf[i + 1], b = mBuf[i];
+                float lum = (r * 0.299f + g * 0.587f + b * 0.114f) / 255f;
+                float red = (r > 95 && r > g * 2 && b < 70) ? 1.0f : 0.0f;
+                fx[fCount] = (sx - mw0 * 0.5f) * 0.5f; // in 2x-downscaled coords
+                fy[fCount] = (sy - mh0 * 0.5f) * 0.5f;
+                fLum[fCount] = lum;
+                fRed[fCount] = red;
+                meanLum += lum; meanRed += red;
+                fCount++;
+            }
+        meanLum /= Math.Max(1, fCount);
+        meanRed /= Math.Max(1, fCount);
+        double varLum = 1e-6, varRed = 1e-6;
+        for (int k = 0; k < fCount; k++)
+        {
+            fLum[k] -= (float)meanLum; varLum += fLum[k] * fLum[k];
+            fRed[k] -= (float)meanRed; varRed += fRed[k] * fRed[k];
+        }
+        double invStdLum = 1.0 / Math.Sqrt(varLum);
+        double invStdRed = 1.0 / Math.Sqrt(varRed);
+
+        // Search upper 58% of target frame across scales (coarse stride 2 -> refine around peak!)
+        bestScale = 1.0; bestCenterX = target.Width / 2; bestCenterY = target.Height / 4; bestScore = -1e9;
+        int yMax = Math.Min(th - 6, (int)(th * 0.58));
+
+        for (double s = minScale; s <= maxScale + 1e-6; s += stepScale)
+        {
+            int marginX = Math.Max(6, (int)(mw0 * 0.22 * s));
+            int marginY = Math.Max(6, (int)(mh0 * 0.22 * s));
+            for (int cy = marginY; cy <= yMax; cy += 2)
+            {
+                for (int cx = marginX; cx < tw - marginX; cx += 2)
+                {
+                    // Quick reject: helmet center area must be opaque
+                    if (!tMask[cx, cy]) continue;
+                    double dotL = 0, dotR = 0, sumL = 0, sumL2 = 0, sumR = 0, sumR2 = 0;
+                    int valid = 0;
+                    for (int k = 0; k < fCount; k++)
+                    {
+                        int px = cx + (int)Math.Round(fx[k] * s);
+                        int py = cy + (int)Math.Round(fy[k] * s);
+                        if (px < 0 || px >= tw || py < 0 || py >= th) continue;
+                        if (tMask[px, py]) valid++;
+                        float tl = tMask[px, py] ? tLum[px, py] : 0f;
+                        float tr = tMask[px, py] ? tRed[px, py] : 0f;
+                        dotL += tl * fLum[k];
+                        dotR += tr * fRed[k];
+                        sumL += tl; sumL2 += tl * tl;
+                        sumR += tr; sumR2 += tr * tr;
+                    }
+                    if (valid < fCount * 0.72) continue;
+                    double tVarL = Math.Max(1e-5, sumL2 - (sumL * sumL) / fCount);
+                    double tVarR = Math.Max(1e-5, sumR2 - (sumR * sumR) / fCount);
+                    double nccL = (dotL * invStdLum) / Math.Sqrt(tVarL);
+                    double nccR = (dotR * invStdRed) / Math.Sqrt(tVarR);
+                    double score = nccL * 0.65 + nccR * 0.35;
+                    if (score > bestScore)
+                    {
+                        bestScore = score;
+                        bestScale = s;
+                        bestCenterX = cx * 2;
+                        bestCenterY = cy * 2;
+                    }
+                }
+            }
+        }
+    }
+
+    private static Bitmap BuildThrustScaleAuditStrip(List<Bitmap> aligned, int groundY, int cellW, int cellH)
+    {
+        // Side-by-side ruler comparison of Thrust 1 (F01,F04,F05,F06,F07,F08) and Thrust 3 (F19,F20,F21,F22,F23,F30)
+        int[] indices = { 0, 3, 4, 5, 6, 7, 18, 19, 20, 21, 22, 29 };
+        string[] tags = { "F01 Idle", "F04 Coil", "F05 Launch", "F06 THRUST 1", "F07 Follow", "F08 Pullback",
+                          "F19 Pull", "F20 Glint", "F21 Ignite", "F22 THRUST 3", "F23 Shock", "F30 Idle" };
+        int scale = 2, cols = 6, rows = 2;
+        int bw = cellW * scale, bh = cellH * scale, pad = 10, hdr = 44, lbl = 20;
+        int W = pad * (cols + 1) + bw * cols;
+        int H = hdr + pad * (rows + 1) + (bh + lbl) * rows;
+
+        Bitmap b = new Bitmap(W, H, PixelFormat.Format32bppArgb);
+        using (Graphics g = Graphics.FromImage(b))
+        {
+            g.InterpolationMode = InterpolationMode.NearestNeighbor;
+            g.Clear(Color.FromArgb(255, 0x16, 0x18, 0x22));
+            Font fH = new Font("Segoe UI", 14, FontStyle.Bold);
+            Font fL = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            Brush bC = new SolidBrush(Color.FromArgb(255, 0xEC, 0xE2, 0xCC));
+            Brush bR = new SolidBrush(Color.FromArgb(255, 0xFF, 0x52, 0x58));
+            Pen pG = new Pen(Color.FromArgb(140, 0x4C, 0xD9, 0x64), 1);
+            Pen pY = new Pen(Color.FromArgb(100, 0xFF, 0xCC, 0x44), 1);
+            Pen pBox = new Pen(Color.FromArgb(255, 0x3A, 0x42, 0x58), 1);
+
+            g.DrawString("THRUST SCALE AUDIT (F01/F04-F08 & F19-F23/F30) — HORIZONTAL 20px HELMET & GROUND RULERS", fH, bC, 16, 10);
+            for (int k = 0; k < indices.Length; k++)
+            {
+                int col = k % cols, row = k / cols;
+                int x = pad + col * (bw + pad);
+                int y = hdr + pad + row * (bh + lbl + pad);
+                g.FillRectangle(new SolidBrush(Color.FromArgb(255, 0x22, 0x26, 0x33)), x, y, bw, bh);
+                // Rulers every 20 native px above groundY
+                g.DrawLine(pG, x, y + groundY * scale, x + bw, y + groundY * scale);
+                for (int dy = 20; dy <= 120; dy += 20)
+                    g.DrawLine(pY, x, y + (groundY - dy) * scale, x + bw, y + (groundY - dy) * scale);
+                g.DrawImage(aligned[indices[k]], new Rectangle(x, y, bw, bh));
+                g.DrawRectangle(pBox, x, y, bw, bh);
+                bool hi = (indices[k] == 5 || indices[k] == 21);
+                g.DrawString(tags[k], fL, hi ? bR : bC, x + 4, y + bh + 2);
+            }
+        }
+        return b;
+    }
+
+    private static Bitmap DownsampleToNativePixelGridWithOffsets(Bitmap hiRes, double pitch, out int trimOffX, out int trimOffY)
     {
         int w = hiRes.Width, h = hiRes.Height, stride;
         byte[] buf = LockPixels(hiRes, out stride);
@@ -524,12 +754,10 @@ public static class Spear30AnimPipeline
                 int idx = cy * stride + cx * 4;
                 if (buf[idx + 3] < 128) continue;
                 Color c = Color.FromArgb(255, buf[idx + 2], buf[idx + 1], buf[idx]);
-                // Remove stray desaturated grey JPEG fringe pixels on alpha border
                 outB.SetPixel(gx, gy, c);
             }
         }
 
-        // Clean 1-pass border halo despill on native grid (preserve bright fiery orange/red smears!)
         List<Point> kill = new List<Point>();
         for (int y = 1; y < nh - 1; y++)
             for (int x = 1; x < nw - 1; x++)
@@ -545,13 +773,13 @@ public static class Spear30AnimPipeline
             }
         foreach (Point p in kill) outB.SetPixel(p.X, p.Y, Color.FromArgb(0, 0, 0, 0));
 
-        // Trim tight transparent margin
         int minX = nw, maxX = 0, minY = nh, maxY = 0;
         for (int y = 0; y < nh; y++)
             for (int x = 0; x < nw; x++)
                 if (outB.GetPixel(x, y).A > 0)
                 { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
-        if (maxX < minX) return outB;
+        if (maxX < minX) { trimOffX = 0; trimOffY = 0; return outB; }
+        trimOffX = minX; trimOffY = minY;
         int tw = maxX - minX + 1, th = maxY - minY + 1;
         Bitmap trimmed = new Bitmap(tw, th, PixelFormat.Format32bppArgb);
         using (Graphics g = Graphics.FromImage(trimmed))

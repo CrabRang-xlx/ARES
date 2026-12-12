@@ -1,8 +1,8 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 20:22 (Asia/Shanghai)
-> **当前阶段**：**Gate 1 · Batch 1（Era 1 罗马长矛全套 70 帧传统逐帧动作组 v3：自然双持微仰斜矛奔跑 `Run v3` + 贴地重心波浪 + 下劈 `F01–F08` 1:1 锁尺与落地对齐）已校验落盘并提交，待最终锁版后推进 Batch 2**
-> **最近健康提交**：`Gate 1 Batch 1 Spear Moveset v3 (natural Run v3 + grounded stride + JumpAttack F01-F08 scale lock)`
+> **最后更新**：2026-12-12 20:42 (Asia/Shanghai)
+> **当前阶段**：**Gate 1 · Batch 1（DEC-009 全动画 ≥ 12 帧升级完毕：Era 1 罗马长矛 `5×12 = 60` 帧高帧率基础动作组 + 30 帧三连击 = 90 帧全锁尺，16.7 FPS 丝滑版）已逐帧像素校验完毕，待最终锁版后推进 Batch 2**
+> **最近健康提交**：`Gate 1 Batch 1 Spear Moveset 60f (DEC-009 all clips >= 12f, 16.7 FPS)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |

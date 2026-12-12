@@ -6,11 +6,11 @@ Add-Type -TypeDefinition $src -ReferencedAssemblies System.Drawing, Presentation
 
 [SpearMovesetPipeline]::Run(
   "$art\anim_spear30_s1_f01_04_1797072079556.jpg",
-  @("$art\anim_spear_idle_a_f01_04_1797074490353.jpg",    "$art\anim_spear_idle_b_f05_08_1797074490422.jpg"),
-  @("$art\anim_spear_run_v3_a_f01_04_1797077591816.jpg", "$art\anim_spear_run_v3_b_f05_08_1797077760409.jpg"),
-  @("$art\anim_spear_dash_a_f01_04_v3_1797074737849.jpg", "$art\anim_spear_dash_b_f05_08_1797074698608.jpg"),
-  @("$art\anim_spear_jump_a_f01_04_1797074534497.jpg",    "$art\anim_spear_jump_b_f05_08_v2_1797074694024.jpg"),
-  @("$art\anim_spear_jumpatk_a_f01_04_1797074697301.jpg", "$art\anim_spear_jumpatk_b_f05_08_1797074670517.jpg"),
+  @("$art\anim_spear_idle_a_f01_04_1797074490353.jpg",       "$art\anim_spear_idle_b_f05_08_1797074490422.jpg",       "$art\anim_spear_idle12_c_f09_12_1797078560736.jpg"),
+  @("$art\anim_spear_run12_a_f01_04_1797078560086.jpg",     "$art\anim_spear_run12_b_f05_08_jpg_1797078714195.jpg",  "$art\anim_spear_run12_c_f09_12_1797078691506.jpg"),
+  @("$art\anim_spear_dash_a_f01_04_v3_1797074737849.jpg",   "$art\anim_spear_dash_b_f05_08_1797074698608.jpg",       "$art\anim_spear_dash12_mid_1797078563056.jpg"),
+  @("$art\anim_spear_jump_a_f01_04_1797074534497.jpg",      "$art\anim_spear_jump_b_f05_08_v2_1797074694024.jpg",    "$art\anim_spear_jump12_mid_1797078574477.jpg"),
+  @("$art\anim_spear_jumpatk_a_f01_04_1797074697301.jpg",   "$art\anim_spear_jumpatk_b_f05_08_1797074670517.jpg",    "$art\anim_spear_jumpatk12_mid_1797078593001.jpg"),
   $root,
   $art
 )

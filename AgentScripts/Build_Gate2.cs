@@ -263,7 +263,7 @@ public static class Build_Gate2
         existingFeature.injectionPoint2D = RenderPassEvent2D.BeforeRenderingPostProcessing;
         existingFeature.settings.waterShader = waterMat.shader;
         existingFeature.settings.overrideMaterial = waterMat;
-        existingFeature.settings.virtualResolution = new Vector2Int(640, 360);
+        existingFeature.settings.virtualResolution = new Vector2Int(960, 540);
         existingFeature.settings.fallbackWaterLineWorldY = WaterLineWorldY;
         existingFeature.settings.renderInSceneView = true;
         EditorUtility.SetDirty(existingFeature);
@@ -321,14 +321,14 @@ public static class Build_Gate2
         Sprite godRaySprite = LoadSprite(StageArtDir + "/FX_GodRay_Shaft.png");
         Sprite particleSprite = LoadSprite(StageArtDir + "/FX_Pixel_Particle.png");
 
-        // 1. Main Camera (640x360 PixelPerfectCamera + CinemachineImpulse + PixelSafeCameraRig)
+        // 1. Main Camera (960x540 PixelPerfectCamera -> 1080p exact 2x / 4K exact 4x Zero-Mixel; Hero ~18.5% screen height!)
         var camGo = new GameObject("Main Camera");
         camGo.tag = "MainCamera";
-        camGo.transform.position = new Vector3(4.0f, 3.65f, -10f);
+        camGo.transform.position = new Vector3(5.0f, 6.4f, -10f);
 
         var cam = camGo.AddComponent<Camera>();
         cam.orthographic = true;
-        cam.orthographicSize = 11.25f; // 360 / (2 * 16)
+        cam.orthographicSize = 16.875f; // 540 / (2 * 16)
         cam.backgroundColor = new Color(0.02f, 0.02f, 0.04f, 0f);
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.allowHDR = false;
@@ -340,19 +340,19 @@ public static class Build_Gate2
 
         var ppc = camGo.AddComponent<PixelPerfectCamera>();
         ppc.assetsPPU = 16;
-        ppc.refResolutionX = 640;
-        ppc.refResolutionY = 360;
+        ppc.refResolutionX = 960;
+        ppc.refResolutionY = 540;
         ppc.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
-        ppc.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
+        ppc.cropFrame = PixelPerfectCamera.CropFrame.StretchFill;
 
         var impulseSource = camGo.AddComponent<CinemachineImpulseSource>();
         var camRig = camGo.AddComponent<PixelSafeCameraRig>();
-        camRig.refResolutionX = 640;
-        camRig.refResolutionY = 360;
+        camRig.refResolutionX = 960;
+        camRig.refResolutionY = 540;
         camRig.assetsPPU = 16;
-        camRig.followOffset = new Vector2(2.4f, 3.65f);
-        camRig.minCameraPos = new Vector2(-6f, 3.65f);
-        camRig.maxCameraPos = new Vector2(36f, 12f);
+        camRig.followOffset = new Vector2(3.5f, 6.4f);
+        camRig.minCameraPos = new Vector2(-6f, 6.4f);
+        camRig.maxCameraPos = new Vector2(36f, 16f);
         camRig.impulseSource = impulseSource;
 
         // 2. Global 2D Twilight Ambient Light (low dusk intensity so braziers & slashes pop)
@@ -365,10 +365,11 @@ public static class Build_Gate2
         // 3. 7-Layer Depth Stack Backgrounds (Sky, BG3, BG2, BG1)
         var envRoot = new GameObject("Environment_Thermopylae");
 
-        // Sky backdrop (640x288 = 40u x 18u; bottom sits cleanly at y = -1.85 waterline, top reaches +16.15 above camera!)
+        // Sky backdrop (scaled up temporarily for 960x540 camera coverage until real Gate 1 Batch 4 sky locks)
         var skyRoot = new GameObject("Sky_Twilight");
         skyRoot.transform.SetParent(envRoot.transform);
-        skyRoot.transform.position = new Vector3(4f, 7.15f, 0f);
+        skyRoot.transform.position = new Vector3(5f, 11.65f, 0f);
+        skyRoot.transform.localScale = new Vector3(1.5f, 1.5f, 1f);
         PlaceTiledLayer(skyRoot.transform, "SkyTile", skySprite, mats.unlitSpriteMat, "Sky", 0, 3, 40f, 0f);
 
         // BG3 Far Kallidromos Cliffs (640x160 = 40u x 10u; sits above shoreline y = -1.85..+8.15)
@@ -653,7 +654,7 @@ public static class Build_Gate2
         txt.fontSize = 20;
         txt.color = new Color(0.94f, 0.88f, 0.76f, 0.95f);
         txt.alignment = TextAnchor.MiddleLeft;
-        txt.text = "EPOCH OF WAR  |  GATE 2 URP 2D (640x360 PPU=16 + HD UI)\n" +
+        txt.text = "EPOCH OF WAR  |  GATE 2 URP 2D (960x540 PPU=16 -> 1080p 2x Zero-Mixel + HD UI)\n" +
                    "A/D Move   Space Jump   J 30f Combo   Shift Dash   Air+J Plunge Water Shockwave";
         var txtRt = textGo.GetComponent<RectTransform>();
         txtRt.anchorMin = Vector2.zero;

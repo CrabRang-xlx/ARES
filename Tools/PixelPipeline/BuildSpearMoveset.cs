@@ -93,18 +93,18 @@ public static class SpearMovesetPipeline
         }
 
         // Proven sheet-slot surgical scale locks (applied on raw sheet indices BEFORE playback interleaving!)
-        // 1. Idle C (raw 8..11): align exact crest height to Idle A/B (raw 0..7)
-        for (int k = 8; k <= 11; k++) rawScales[k] *= 1.055;
-        // 2. Run12 A (raw 12..15) + Run12 B[0] (raw 16): align 1:1 to Run12 B/C (raw 17..23) for symmetric 12f head-bob wave
-        for (int k = 12; k <= 15; k++) rawScales[k] *= 1.05;
-        rawScales[16] *= 1.035;
-        // 3. Dash A[3] PEAK (raw 27)
+        // 1. Run12 Ink A/B/C (raw 12..23): lock ALL 12 Run frames 1:1 to each other AND to Idle/Dash/Jump (0% jump at F07->F08!)
+        for (int k = 12; k <= 15; k++) rawScales[k] *= 0.925;
+        for (int k = 16; k <= 18; k++) rawScales[k] *= 0.935;
+        rawScales[19] *= 0.985;
+        for (int k = 20; k <= 23; k++) rawScales[k] *= 0.975;
+        // 2. Dash A[3] PEAK (raw 27)
         rawScales[27] = Math.Max(rawScales[27], (rawScales[24] + rawScales[25] + rawScales[26]) / 3.0);
-        // 4. Jump A (raw 36..39) & Jump Mid ascent (raw 44..45)
+        // 3. Jump A (raw 36..39) & Jump Mid ascent (raw 44..45)
         for (int k = 36; k <= 39; k++) rawScales[k] *= 1.035;
         rawScales[44] *= 1.04;
         rawScales[45] *= 1.04;
-        // 5. JumpAttack A (raw 48..51), B[0] HOLD (raw 52), and Mid (raw 56..59)
+        // 4. JumpAttack A (raw 48..51), B[0] HOLD (raw 52), and Mid (raw 56..59)
         rawScales[48] *= 1.10;
         rawScales[49] *= 1.035;
         rawScales[50] *= 1.035;
@@ -145,12 +145,15 @@ public static class SpearMovesetPipeline
                 clipNames[i / FPC], (i % FPC) + 1, srcIdx, rawScales[srcIdx], rawNccs[srcIdx], pitch, nf.Width, nf.Height, natBy[i]));
         }
 
-        // Straighten & extend all 12 Idle vertical spears uniformly (+14px matching 30f Combo F01/F30 exact!)
-        for (int i = 0; i < FPC; i++)
-        {
-            nativeAll[i] = StraightenAndExtendVerticalSpear(nativeAll[i], 14);
-            natBy[i] += 14;
-        }
+        // Enhance Near (bright silver) vs Far (shadowed charcoal) leg contrast on Run F05..F08 (indices 16..19)
+        // where Far Left Leg swings & lands in FRONT while Near Right Leg extends & kicks BACK!
+        for (int idx = 16; idx <= 19; idx++)
+            ApplyFarFrontLegShadow(nativeAll[idx], natHx[idx]);
+
+        // Straighten & extend Idle F01 vertical spear (+14px matching 30f Combo F01/F30 exact!)
+        // Note: Idle F01..F12 will be synthesized strictly from locked Idle F01 below (ZERO scale wobble / ZERO body growing!)
+        nativeAll[0] = StraightenAndExtendVerticalSpear(nativeAll[0], 14);
+        natBy[0] += 14;
 
         // 4. Unified cell size matching our 30-frame Combo cell standard
         int maxW = 0, maxH = 0;
@@ -192,6 +195,16 @@ public static class SpearMovesetPipeline
             }
             alignedAll.Add(cell);
         }
+
+        // Replace Idle F01..F12 (indices 0..11) with ZERO-SCALE-DRIFT locked-armor Idle + subtle 1px inhale + silky 12f wind-rippling crimson cloak!
+        Bitmap lockedIdleF01 = (Bitmap)alignedAll[0].Clone();
+        List<Bitmap> crispIdle12 = SynthesizeZeroDriftIdle12(lockedIdleF01);
+        for (int k = 0; k < FPC; k++)
+        {
+            alignedAll[k].Dispose();
+            alignedAll[k] = crispIdle12[k];
+        }
+        lockedIdleF01.Dispose();
 
         // 5. Save all 5 Unity-ready 12-frame Sprite Sheets (4x3 grid) + Auto _NormalMaps + Individual PNGs
         for (int c = 0; c < 5; c++)
@@ -674,6 +687,180 @@ public static class SpearMovesetPipeline
     }
 
     // ==================== SHARED CORE CV & PIXEL UTILITIES ====================
+
+    private static void ApplyFarFrontLegShadow(Bitmap sp, int hx)
+    {
+        // Gently shadow the forward Far Left Leg (right of body center, below leather skirt) on Run F05..F08
+        // so Near Bright-Silver Right Leg (trailing back) vs Far Dark-Shadowed Left Leg (landing front) reads cleanly across all 12 frames!
+        int w = sp.Width, h = sp.Height;
+        int yStart = (int)(h * 0.62);
+        int xSplit = hx - 2;
+        for (int y = yStart; y < h; y++)
+        {
+            for (int x = Math.Max(0, xSplit); x < Math.Min(w, hx + 46); x++)
+            {
+                Color c = sp.GetPixel(x, y);
+                if (c.A < 128) continue;
+                int sat = Math.Max(c.R, Math.Max(c.G, c.B)) - Math.Min(c.R, Math.Min(c.G, c.B));
+                int lum = (c.R + c.G + c.B) / 3;
+                // Only shadow cool neutral steel/silver armor pixels (leave dark outlines & leather boots natural)
+                if (sat < 38 && lum > 55)
+                {
+                    int nr = Math.Max(22, (int)(c.R * 0.66));
+                    int ng = Math.Max(24, (int)(c.G * 0.68));
+                    int nb = Math.Max(28, (int)(c.B * 0.74));
+                    sp.SetPixel(x, y, Color.FromArgb(c.A, nr, ng, nb));
+                }
+            }
+        }
+    }
+
+    private static List<Bitmap> SynthesizeZeroDriftIdle12(Bitmap f01)
+    {
+        // 100% ZERO-SCALE-DRIFT Idle 12f:
+        // - Locked armored body, legs, boots, and planted vertical spear directly from f01 (0.00% growing/shrinking!)
+        // - Upper torso & helmet only do a subtle, dignified 1px vertical inhale rise on F04..F08 (0 -> -1px -> 0)
+        // - Crimson cloak, helmet plume tip & spear tassel animate with a silky, strictly periodic 12-frame travelling wind wave!
+        int w = f01.Width, h = f01.Height;
+        bool[,] isCloak = new bool[w, h];
+        // Locate crimson cloak region cleanly to the left of the steel armor (x in [14..73], y in [48..126])
+        for (int y = 48; y <= 126 && y < h; y++)
+        {
+            for (int x = 14; x <= 73 && x < w; x++)
+            {
+                Color c = f01.GetPixel(x, y);
+                if (c.A < 128) continue;
+                bool isRed = (c.R > 48 && c.R > c.G * 1.45 && c.R > c.B * 1.25);
+                if (isRed) isCloak[x, y] = true;
+            }
+        }
+        // Include dark outline & inner cloak lining pixels strictly belonging to the crimson cloak (left of x <= 71, not bright silver armor)
+        bool[,] cloakWithOutline = (bool[,])isCloak.Clone();
+        // Expand 3 iterations across dark lining pixels (lum <= 58) connected to red cloak so inner trailing hem shadows move solidly with cloak!
+        for (int pass = 0; pass < 3; pass++)
+        {
+            bool[,] next = (bool[,])cloakWithOutline.Clone();
+            for (int y = 48; y <= 127 && y < h; y++)
+            {
+                for (int x = 13; x <= 70 && x < w; x++)
+                {
+                    if (cloakWithOutline[x, y]) continue;
+                    Color c = f01.GetPixel(x, y);
+                    if (c.A < 128) continue;
+                    int lum = (c.R + c.G + c.B) / 3;
+                    if (lum > 62) continue;
+                    // Do not touch boots at very bottom-right (x >= 56 && y >= 122)
+                    if (x >= 56 && y >= 122) continue;
+                    bool adj = false;
+                    for (int dy = -1; dy <= 1 && !adj; dy++)
+                        for (int dx = -1; dx <= 1 && !adj; dx++)
+                        {
+                            int nx = x + dx, ny = y + dy;
+                            if (nx >= 0 && nx < w && ny >= 0 && ny < h && cloakWithOutline[nx, ny]) adj = true;
+                        }
+                    if (adj) next[x, y] = true;
+                }
+            }
+            cloakWithOutline = next;
+        }
+
+        int[] breathDy = { 0, 0, 0, -1, -1, -1, -1, -1, 0, 0, 0, 0 };
+        List<Bitmap> outFrames = new List<Bitmap>();
+
+        for (int k = 0; k < 12; k++)
+        {
+            Bitmap fr = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+            double ph = (2.0 * Math.PI * k) / 12.0;
+            int bDy = breathDy[k];
+
+            // 1. Render silky periodic 12-frame wind-rippling crimson cloak FIRST (behind locked armor!)
+            bool[,] drawnCloak = new bool[w, h];
+            for (int y = 46; y <= 130 && y < h; y++)
+            {
+                for (int x = 8; x <= 74 && x < w; x++)
+                {
+                    double s = Math.Max(0.0, Math.Min(1.0, (y - 49.0) / 74.0));
+                    double u = Math.Max(0.0, Math.Min(1.0, (73.0 - x) / 52.0));
+                    double wave = Math.Sin(s * 4.4 - ph);
+                    double dx = wave * (4.4 * s * Math.Pow(u, 0.52));
+                    double dy = Math.Cos(s * 4.4 - ph) * (2.5 * s * u) + bDy * (1.0 - s);
+                    int sx = (int)Math.Round(x - dx);
+                    int sy = (int)Math.Round(y - dy);
+                    if (sx < 0 || sx >= w || sy < 0 || sy >= h) continue;
+                    if (!cloakWithOutline[sx, sy]) continue;
+
+                    Color c = f01.GetPixel(sx, sy);
+                    // Subtle travelling cloth-fold highlight/shadow strictly on red interior pixels
+                    if (isCloak[sx, sy] && c.R > 65 && c.R > c.G * 1.6)
+                    {
+                        double fold = Math.Cos(s * 4.4 - ph) * s * u;
+                        int delta = (fold > 0.24) ? +14 : ((fold < -0.24) ? -14 : 0);
+                        if (delta != 0)
+                        {
+                            c = Color.FromArgb(255,
+                                Math.Max(32, Math.Min(215, c.R + delta)),
+                                Math.Max(8,  Math.Min(70,  c.G + delta / 4)),
+                                Math.Max(12, Math.Min(82,  c.B + delta / 4)));
+                        }
+                    }
+                    fr.SetPixel(x, y, c);
+                    drawnCloak[x, y] = true;
+                }
+            }
+            // Crisp 1px dark outline seal on any exposed outer cloak edge (zero ragged gaps!)
+            for (int y = 47; y <= 129 && y < h - 1; y++)
+            {
+                for (int x = 9; x <= 73 && x < w - 1; x++)
+                {
+                    if (!drawnCloak[x, y]) continue;
+                    Color c = fr.GetPixel(x, y);
+                    if (c.R <= 52) continue; // already dark outline
+                    bool edge = !(drawnCloak[x - 1, y] && drawnCloak[x + 1, y] && drawnCloak[x, y - 1] && drawnCloak[x, y + 1]);
+                    if (edge && x < 70)
+                        fr.SetPixel(x, y, Color.FromArgb(255, 0x16, 0x10, 0x16));
+                }
+            }
+
+            // 2. Composite 100% LOCKED ARMOR, LEGS, BOOTS, AND VERTICAL SPEAR cleanly ON TOP!
+            //    - Spear (x >= 95) & Lower Body (y >= 78) stay 100% stationary (0px drift!)
+            //    - Upper Torso + Helmet (y <= 77, x in [62..94]) shift ONLY by bDy (0 or -1px)
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    if (cloakWithOutline[x, y]) continue;
+                    Color c = f01.GetPixel(x, y);
+                    if (c.A < 128) continue;
+
+                    // Subtle 1px wind flutter on hanging crimson spear tassel (y=33..42, x=98..106)
+                    if (x >= 98 && x <= 106 && y >= 33 && y <= 42 && c.R > 85 && c.R > c.G * 1.8)
+                    {
+                        int tdx = (Math.Sin(ph) > 0.35) ? -1 : 0;
+                        int tx = Math.Max(0, Math.Min(w - 1, x + tdx));
+                        fr.SetPixel(tx, y, c);
+                        continue;
+                    }
+
+                    // Stationary spear shaft/blade (x >= 95) and grounded waist/skirt/legs/boots (y >= 78)
+                    if (x >= 95 || y >= 78)
+                    {
+                        fr.SetPixel(x, y, c);
+                    }
+                    else
+                    {
+                        // Upper torso & helmet: gentle 0 / -1px vertical inhale ONLY (0% scale drift, zero detached helmet crest slit!)
+                        int ty = Math.Max(0, y + bDy);
+                        fr.SetPixel(x, ty, c);
+                        // Seal the 1px belt seam at y=77 when torso rises by -1px
+                        if (bDy == -1 && y == 77)
+                            fr.SetPixel(x, 77, c);
+                    }
+                }
+            }
+            outFrames.Add(fr);
+        }
+        return outFrames;
+    }
 
     private static byte[] LockPixels(Bitmap bmp, out int stride)
     {

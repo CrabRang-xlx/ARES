@@ -1,8 +1,8 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 21:20 (Asia/Shanghai)
-> **当前阶段**：**Gate 1 · Batch 1（`gpt-6.3-astra` 独立重制的 12 帧持矛奔跑 `Run 12f` 已验收并无损合入 60 帧全 12f 动作组 + 30f 三连击 = 90 帧全锁尺，16.7 FPS）已校验提交，待主理人确认锁版**
-> **最近健康提交**：`Gate 1 Batch 1: integrate GPT-6.3-astra pixel-crafted Run 12f into 60f moveset pipeline`
+> **最后更新**：2026-12-12 21:35 (Asia/Shanghai)
+> **当前阶段**：**Gate 1 · Batch 1（DEC-010 全统一重甲原生像素动作引擎完成：借鉴 `gpt-6.3-astra` 工艺加厚重甲体格并统一重制 Idle/Run/DashAttack/Jump/JumpAttack 全部 5×12=60 帧 + 30f 连击 = 90 帧，0% 缩放漂移、100% 色板统一）已校验提交，待主理人最终锁版**
+> **最近健康提交**：`Gate 1 Batch 1: unified heavy-armored 60f native-pixel Spear moveset (DEC-010)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |

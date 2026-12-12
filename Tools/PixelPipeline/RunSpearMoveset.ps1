@@ -7,7 +7,7 @@ Add-Type -TypeDefinition $src -ReferencedAssemblies System.Drawing, Presentation
 [SpearMovesetPipeline]::Run(
   "$art\anim_spear30_s1_f01_04_1797072079556.jpg",
   @("$art\anim_spear_idle_a_f01_04_1797074490353.jpg",    "$art\anim_spear_idle_b_f05_08_1797074490422.jpg"),
-  @("$art\anim_spear_run_a_f01_04_v2_1797074519926.jpg",  "$art\anim_spear_run_b_f05_08_1797074562467.jpg"),
+  @("$art\anim_spear_run_v3_a_f01_04_1797077591816.jpg", "$art\anim_spear_run_v3_b_f05_08_1797077760409.jpg"),
   @("$art\anim_spear_dash_a_f01_04_v3_1797074737849.jpg", "$art\anim_spear_dash_b_f05_08_1797074698608.jpg"),
   @("$art\anim_spear_jump_a_f01_04_1797074534497.jpg",    "$art\anim_spear_jump_b_f05_08_v2_1797074694024.jpg"),
   @("$art\anim_spear_jumpatk_a_f01_04_1797074697301.jpg", "$art\anim_spear_jumpatk_b_f05_08_1797074670517.jpg"),

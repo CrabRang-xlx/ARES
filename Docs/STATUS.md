@@ -1,8 +1,8 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 19:31 (Asia/Shanghai)
-> **当前阶段**：**Gate 1 · Batch 1（Era 1 罗马长矛全套 70 帧传统逐帧动作组：30f 三连击 + 40f 待机/奔跑/冲刺/跳跃/跳跃下劈）已交付校验，待确认后正式推进 Batch 2**
-> **最近健康提交**：`Phase 0 + Gate 1 Batch 1 (pending Director sign-off)`
+> **最后更新**：2026-12-12 20:22 (Asia/Shanghai)
+> **当前阶段**：**Gate 1 · Batch 1（Era 1 罗马长矛全套 70 帧传统逐帧动作组 v3：自然双持微仰斜矛奔跑 `Run v3` + 贴地重心波浪 + 下劈 `F01–F08` 1:1 锁尺与落地对齐）已校验落盘并提交，待最终锁版后推进 Batch 2**
+> **最近健康提交**：`Gate 1 Batch 1 Spear Moveset v3 (natural Run v3 + grounded stride + JumpAttack F01-F08 scale lock)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
@@ -22,4 +22,4 @@
 
 ## 当前阻塞与下一步
 - **阻塞**：无
-- **下一步**：提交 Phase 0 初始 Git 仓库 + 产出 **Gate 1 · Batch 1** 生产级像素 PNG 与 Contact Sheet 供主理人把关。
+- **下一步**：待主理人确认锁版 **Gate 1 · Batch 1** 后，启动 **Gate 1 · Batch 2**（Era 1 温泉关/阿莱西亚 `16×16` Rule Tiles、纵向双层脚手架/梯子/箭塔/罗马攻城塔模块化建筑件、以及 3 色阶平涂石雕阿瑞斯雕像 + 独立侧火盆）。

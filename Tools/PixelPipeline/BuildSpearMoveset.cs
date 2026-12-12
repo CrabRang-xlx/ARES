@@ -89,12 +89,17 @@ public static class SpearMovesetPipeline
                 }
             }
         }
-        // Extra guard on active burst frames (Dash F04 = idx 19) AND ensure JumpAtk A (idx 32..35)
-        // matches Jump A/B (idx 24..31) & JumpAtk B (idx 36..39) scale cleanly so mid-air branch has ZERO size pop!
+        // Extra guard on active burst frames (Dash F04 = idx 19), Run F01 slight normalization so F01 matches F05 Contact height,
+        // Jump A slight normalization, and surgical pixel-measured alignment of JumpAttack F01..F04 & F05..F08!
+        scales[8]  *= 1.05;  // Run F01 Contact: smooth 41->45->39->38->42->46->39->38 symmetric head-bob wave!
         scales[19] = Math.Max(scales[19], (scales[16] + scales[17] + scales[18]) / 3.0);
-        double jumpApexScale = (scales[27] + scales[36] + scales[37] + scales[38] + scales[39]) / 5.0;
-        for (int k = 32; k <= 35; k++)
-            scales[k] = scales[k] * 0.20 + jumpApexScale * 0.80;
+        for (int k = 24; k <= 27; k++) scales[k] *= 1.035; // Normalize Jump A (F01..F04) 3.5% to exact Run/JumpB scale
+        scales[32] *= 1.10;  // JumpAttack F01 Coil: remove +10% raw oversize vs Jump F04 / JAtk F02..F08
+        scales[33] *= 1.035; // JumpAttack F02 Whip: match golden 1.00x reference
+        scales[34] *= 1.035; // JumpAttack F03 Cleave: match golden 1.00x reference
+        scales[35] *= 1.07;  // JumpAttack F04 Slam: lock 1:1 to F05..F08 so F04 -> F05 transition has 0% pop
+        double jAtkBSibScale = (scales[37] + scales[38] + scales[39]) / 3.0;
+        scales[36] = jAtkBSibScale; // Locks JumpAttack F05 identically to F06..F08!
 
         List<Bitmap> nativeAll = new List<Bitmap>();
         int[] natHx = new int[40];
@@ -105,12 +110,10 @@ public static class SpearMovesetPipeline
             int trimX, trimY;
             Bitmap nf = DownsampleToNativePixelGridWithOffsets(rawAll[i], pitch, out trimX, out trimY);
             natHx[i] = Math.Max(4, Math.Min(nf.Width - 5, (int)Math.Round(rawHx[i] / pitch) - trimX));
-            int cTop, cBot, dHx, by;
-            MeasureRawHeroGeometry(nf, out cTop, out cBot, out dHx, out by);
-            natBy[i] = by;
+            natBy[i] = MeasureBootBottomNearBody(nf, natHx[i]);
             nativeAll.Add(nf);
-            Console.WriteLine(string.Format("  {0}_F{1:D2}: scale={2:F3} (ncc={3:F3}) pitch={4:F2} -> native={5}x{6}",
-                clipNames[i / 8], (i % 8) + 1, scales[i], nccs[i], pitch, nf.Width, nf.Height));
+            Console.WriteLine(string.Format("  {0}_F{1:D2}: scale={2:F3} (ncc={3:F3}) pitch={4:F2} -> native={5}x{6} (bootY={7})",
+                clipNames[i / 8], (i % 8) + 1, scales[i], nccs[i], pitch, nf.Width, nf.Height, natBy[i]));
         }
 
         // Straighten & extend all 8 Idle vertical spears uniformly (+14px matching 30f Combo F01/F30 exact!)
@@ -130,8 +133,9 @@ public static class SpearMovesetPipeline
         Console.WriteLine(string.Format("Unified 40-frame moveset cell: {0}x{1}, groundY={2}, basePivotX={3} (maxNative={4}x{5})",
             cellW, cellH, groundY, basePivotX, maxW, maxH));
 
-        // Subtle anatomical vertical bounce for Run (Contact=0, Down=+2, Passing=0, HighPush=-3)
-        int[] runDy = { 0, +2, 0, -3, 0, +2, 0, -3 };
+        // Natural grounded athletic sprint: planted boots stay flush on groundY=136 (natural head/torso dip comes from bent knees on F02/F06!);
+        // only full-stretch glide frames (F04, F08) skim gently 1-2px off the stone floor (ZERO underground sinking, ZERO kangaroo hop!)
+        int[] runDy = { 0, 0, 0, -1, 0, 0, 0, -2 };
         // Subtle root-motion X offsets inside DashAttack cell
         int[] dashDx = { -4, +2, +8, +14, +11, +6, +2, 0 };
         // Subtle root-motion X offsets inside JumpAttack cell
@@ -284,10 +288,10 @@ public static class SpearMovesetPipeline
         add(bLower1, 8, 0, 2, 0, false, "IDLE → RUN");
         add(bLower2, 8, 0, 4, 0, false, "IDLE → RUN");
 
-        // 2. RUN (2 full cycles = 16 frames, silky 80ms/frame sprint!)
+        // 2. RUN (2 full cycles = 16 frames, silky 80ms/frame athletic stride matched to 8px/frame stone scroll!)
         for (int loop = 0; loop < 2; loop++)
             for (int k = 0; k < 8; k++)
-                add(all40[8 + k], 8, 0, 7, 0, false, "RUN · 持矛奔跑");
+                add(all40[8 + k], 8, 0, 8, 0, false, "RUN · 持矛奔跑");
 
         // 3. DASH ATTACK (8 frames straight out of Run!)
         int[] dashCs  = { 8, 7, 7, 12, 11, 10, 9, 8 };
@@ -297,7 +301,7 @@ public static class SpearMovesetPipeline
             add(all40[16 + k], dashCs[k], 0, dashScr[k], dashShk[k], (k == 3), "DASH ATTACK · 冲刺攻击");
 
         // 4. RUN (1 full cycle = 8 frames recovery sprint)
-        for (int k = 0; k < 8; k++) add(all40[8 + k], 8, 0, 7, 0, false, "RUN · 衔接奔跑");
+        for (int k = 0; k < 8; k++) add(all40[8 + k], 8, 0, 8, 0, false, "RUN · 衔接奔跑");
 
         // 5. FULL JUMP (8 frames with TRUE parabolic height arc!)
         int[] jumpCs  = { 8, 8, 9, 11, 9, 8, 10, 8 };
@@ -308,7 +312,7 @@ public static class SpearMovesetPipeline
             add(all40[24 + k], jumpCs[k], jumpY[k], jumpScr[k], jumpShk[k], false, "JUMP · 完整跳跃");
 
         // 6. SHORT RUN-UP (4 frames)
-        for (int k = 0; k < 4; k++) add(all40[8 + k], 8, 0, 7, 0, false, "RUN · 起跳助跑");
+        for (int k = 0; k < 4; k++) add(all40[8 + k], 8, 0, 8, 0, false, "RUN · 起跳助跑");
 
         // 7. JUMP TAKEOFF + ASCENT (Jump F01..F04 rising into sky!) -> SEAMLESS MID-AIR BRANCH INTO JUMP PLUNGE CLEAVE!
         for (int k = 0; k < 4; k++)
@@ -453,15 +457,21 @@ public static class SpearMovesetPipeline
 
     private static void BuildStudioTrioGif(List<Bitmap> all40, int groundY, int cellW, int cellH, string projOut, string artOut)
     {
-        // 8-frame synchronized 2x Studio Trio: Idle | Run | Dash Attack
+        // 16-tick synchronized 2x Studio Trio @ crisp 8cs (12.5 FPS) so Run plays at true athletic speed (2 full loops),
+        // Idle breathes calmly (1 full loop @ 160ms/f), and DashAttack holds impact naturally!
         int scale = 2, pad = 12, hdr = 34;
         int bw = cellW * scale, bh = cellH * scale;
         int W = pad * 4 + bw * 3, H = hdr + pad * 2 + bh;
-        int[] delays = { 11, 10, 10, 12, 11, 10, 10, 11 };
+        int[] delays = new int[16];
+        for (int t = 0; t < 16; t++) delays[t] = 8;
+        int[] idleMap = { 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7 };
+        int[] runMap  = { 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7 };
+        int[] dashMap = { 0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 0, 1, 2, 3, 4, 7 };
+        int[][] clipMaps = { idleMap, runMap, dashMap };
         string[] titles = { "1. 持矛待机 IDLE (8F)", "2. 持矛奔跑 RUN (8F)", "3. 冲刺攻击 DASH ATTACK (8F)" };
 
         List<Bitmap> frames = new List<Bitmap>();
-        for (int k = 0; k < 8; k++)
+        for (int t = 0; t < 16; t++)
         {
             Bitmap b = new Bitmap(W, H, PixelFormat.Format32bppArgb);
             using (Graphics g = Graphics.FromImage(b))
@@ -476,6 +486,7 @@ public static class SpearMovesetPipeline
 
                 for (int c = 0; c < 3; c++)
                 {
+                    int k = clipMaps[c][t];
                     int x = pad + c * (bw + pad), y = hdr;
                     g.FillRectangle(new SolidBrush(Color.FromArgb(255, 0x20, 0x24, 0x30)), x, y, bw, bh);
                     int gy = y + groundY * scale;
@@ -598,12 +609,12 @@ public static class SpearMovesetPipeline
 
     private static Bitmap BuildMovesetScaleAudit(List<Bitmap> all40, int groundY, int cellW, int cellH)
     {
-        // Key cross-state seam check with 20px yellow rulers!
-        int[] indices = { 0, 8, 11, 17, 19, 20, 24, 27, 30, 32, 34, 35 };
-        string[] tags = { "Idle F01", "Run F01", "Run F04", "Dash F02", "Dash F04 PEAK", "Dash F05 Skid",
-                          "Jump F01 Squat", "Jump F04 APEX", "Jump F07 Land", "JAtk F01 Coil", "JAtk F03 Cleave", "JAtk F04 SLAM" };
-        int scale = 2, cols = 6, rows = 2;
-        int bw = cellW * scale, bh = cellH * scale, pad = 10, hdr = 42, lbl = 20;
+        // Full 16-frame ruler audit: Row 1 = cross-state seams + new Run v2; Row 2 = ALL 8 FRAMES of JumpAttack (F01..F08) side-by-side!
+        int[] indices = { 0, 8, 9, 11, 19, 27, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 };
+        string[] tags = { "Idle F01", "RunV3 F01", "RunV3 F02 Down", "RunV3 F04 Stride", "Dash F04 PEAK", "Jump F04 APEX", "Jump F07 Land", "Jump F08 Recov",
+                          "JAtk F01 Coil", "JAtk F02 Whip", "JAtk F03 Cleave", "JAtk F04 SLAM", "JAtk F05 HOLD", "JAtk F06 Recoil", "JAtk F07 Lift", "JAtk F08 Reset" };
+        int scale = 2, cols = 8, rows = 2;
+        int bw = cellW * scale, bh = cellH * scale, pad = 8, hdr = 42, lbl = 20;
         int W = pad * (cols + 1) + bw * cols, H = hdr + pad * (rows + 1) + (bh + lbl) * rows;
 
         Bitmap b = new Bitmap(W, H, PixelFormat.Format32bppArgb);
@@ -619,7 +630,7 @@ public static class SpearMovesetPipeline
             Pen pY = new Pen(Color.FromArgb(100, 0xFF, 0xCC, 0x44), 1);
             Pen pBox = new Pen(Color.FromArgb(255, 0x3A, 0x42, 0x58), 1);
 
-            g.DrawString("CROSS-STATE SCALE AUDIT (IDLE / RUN / DASH / JUMP / PLUNGE CLEAVE) — 20px HORIZONTAL RULERS", fH, bC, 16, 10);
+            g.DrawString("FULL SCALE AUDIT: CROSS-STATE SEAMS (TOP) + ALL 8 JUMP-ATTACK FRAMES F01–F08 (BOTTOM) — 20px RULERS", fH, bC, 16, 10);
             for (int k = 0; k < indices.Length; k++)
             {
                 int col = k % cols, row = k / cols;
@@ -630,7 +641,7 @@ public static class SpearMovesetPipeline
                     g.DrawLine(pY, x, y + (groundY - dy) * scale, x + bw, y + (groundY - dy) * scale);
                 g.DrawImage(all40[indices[k]], new Rectangle(x, y, bw, bh));
                 g.DrawRectangle(pBox, x, y, bw, bh);
-                bool hi = (indices[k] == 19 || indices[k] == 27 || indices[k] == 34 || indices[k] == 35);
+                bool hi = (indices[k] == 19 || indices[k] == 35 || indices[k] == 36);
                 g.DrawString(tags[k], fL, hi ? bR : bC, x + 4, y + bh + 2);
             }
         }
@@ -778,6 +789,28 @@ public static class SpearMovesetPipeline
             g.DrawImage(src, new Rectangle(0, 0, w, h), new Rectangle(x, y, w, h), GraphicsUnit.Pixel);
         }
         return b;
+    }
+
+    private static int MeasureBootBottomNearBody(Bitmap sp, int hx)
+    {
+        int w = sp.Width, h = sp.Height, stride;
+        byte[] buf = LockPixels(sp, out stride);
+        int lx = Math.Max(0, hx - 44);
+        int rx = Math.Min(w - 1, hx + 26);
+        for (int y = h - 1; y >= h / 2; y--)
+        {
+            int cnt = 0;
+            for (int x = lx; x <= rx; x++)
+            {
+                int i = y * stride + x * 4;
+                if (buf[i + 3] < 160) continue;
+                int r = buf[i + 2], g = buf[i + 1], b = buf[i];
+                bool fiery = (r > 175 && g > 50 && b < 110);
+                if (!fiery) cnt++;
+            }
+            if (cnt >= 3) return y;
+        }
+        return h - 1;
     }
 
     private static void MeasureRawHeroGeometry(Bitmap sp, out int crestTopY, out int helmetBotY, out int helmetCenterX, out int bootBotY)

@@ -49,6 +49,9 @@ namespace EpochOfWar.Combat
         }
 
         private SpriteRenderer arrowRenderer;
+        private WeaponData defaultWeapon;
+        private WeaponData damageWeapon;
+        private GameObject attackSource;
         private Sprite defaultSprite;
         private Sprite[] arrowFrames;
         private Vector3 origin;
@@ -66,6 +69,13 @@ namespace EpochOfWar.Combat
         public void Launch(Vector3 origin, Vector2 initialVelocity, float targetY, Sprite[] arrowFrames,
             float waterShockwaveStrength = 0f)
         {
+            defaultWeapon ??= GameDataLoader.LoadAll().GetWeapon("wep_e1_recurve_bow");
+            Launch(origin, initialVelocity, targetY, arrowFrames, waterShockwaveStrength, defaultWeapon, null);
+        }
+
+        public void Launch(Vector3 origin, Vector2 initialVelocity, float targetY, Sprite[] arrowFrames,
+            float waterShockwaveStrength, WeaponData weapon, GameObject source)
+        {
             EnsureFiltersInitialized();
             if (!arrowRenderer)
             {
@@ -81,6 +91,8 @@ namespace EpochOfWar.Combat
             this.initialVelocity = initialVelocity;
             this.arrowFrames = arrowFrames;
             this.waterShockwaveStrength = waterShockwaveStrength;
+            damageWeapon = weapon;
+            attackSource = source;
             apexAge = -initialVelocity.y / Gravity;
             lastFlightAge = 0f;
             launchedAt = Time.timeAsDouble;
@@ -137,14 +149,18 @@ namespace EpochOfWar.Combat
                 origin.x + initialVelocity.x * age,
                 origin.y + initialVelocity.y * age + 0.5f * Gravity * age * age,
                 origin.z);
-            bool hitCollider = TryGetImpactPoint(previous, ref point, isDescending);
+            Collider2D hitCollider = GetImpactCollider(previous, ref point, isDescending);
             bool hitWater = !hitCollider && isDescending && TryGetWaterImpactPoint(previous, ref point);
             SetPose(point, initialVelocity.y + Gravity * age);
             SetFrame(age);
             lastFlightAge = age;
 
             if (hitCollider || hitWater)
+            {
                 Impact(now, hitWater);
+                if (hitCollider && hitCollider.gameObject.layer == enemyLayer)
+                    DamageEnemy(hitCollider, new Vector2(initialVelocity.x, initialVelocity.y + Gravity * age));
+            }
         }
 
         private void OnDisable()
@@ -153,12 +169,12 @@ namespace EpochOfWar.Combat
             flashing = false;
         }
 
-        private bool TryGetImpactPoint(Vector2 previous, ref Vector3 point, bool isDescending)
+        private Collider2D GetImpactCollider(Vector2 previous, ref Vector3 point, bool isDescending)
         {
             Vector2 travel = (Vector2)point - previous;
             float distance = travel.magnitude;
             if (distance <= 0f)
-                return false;
+                return null;
 
             EnsureFiltersInitialized();
             ContactFilter2D filter = isDescending ? descendingFilter : enemyFilter;
@@ -177,10 +193,26 @@ namespace EpochOfWar.Combat
 
                 point.x = hit.point.x;
                 point.y = hit.point.y;
-                return true;
+                return collider;
             }
 
-            return false;
+            return null;
+        }
+
+        private void DamageEnemy(Collider2D collider, Vector2 velocity)
+        {
+            if (damageWeapon == null)
+                return;
+
+            IDamageable target = collider.GetComponentInParent<IDamageable>();
+            if (target == null || !target.IsAlive)
+                return;
+
+            int[] frames = damageWeapon.hitstopFrames;
+            int hitstop = frames != null && frames.Length > 0 ? frames[0] : 0;
+            var payload = new DamagePayload(damageWeapon.baseDamage, damageWeapon.poiseBreak, velocity.normalized,
+                0f, false, damageWeapon.fervorGainPerHit, hitstop, attackSource ? attackSource : gameObject, true);
+            target.ApplyDamage(payload);
         }
 
         private static bool TryGetWaterImpactPoint(Vector2 previous, ref Vector3 point)

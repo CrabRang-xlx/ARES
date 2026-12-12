@@ -1,5 +1,6 @@
 #nullable disable
 
+using System.Collections.Generic;
 using EpochOfWar.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,30 +26,35 @@ namespace EpochOfWar.Player
     public sealed class HeroCombatController : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float dashSpeed = 14f;
-        [SerializeField, Min(0f)] private float dashLungeSeconds = 0.13f;
         [SerializeField, Min(0f)] private float plungeSpeed = 22f;
+        [SerializeField] private bool requireFervorForVolley = false;
 
-        private const double InputBufferSeconds = 0.12d;
         private const int ComboCancelFrame = 6;
-        private const float HitstopFramesPerSecond = 60f;
-        private const float PlungeHitstopSeconds = 0.06f;
-        private const float FallbackVolleyCooldownSeconds = 0.65f;
+        private const float PixelsPerUnit = 16f;
         private const float VolleyTargetDistance = 9f;
 
-        private static HeroCombatController hitstopOwner;
-        private static double hitstopUntil;
-        private static float resumeTimeScale;
+        private readonly Collider2D[] meleeHits = new Collider2D[64];
+        private readonly HashSet<EntityId> hitTargets = new HashSet<EntityId>(128);
 
         private HeroMovementController movement;
         private HeroAnimatorDriver animator;
-        private int[] weaponHitstopFrames;
+        private HeroVitalsAndFervor vitals;
+        private Collider2D heroCollider;
+        private GameDataLoader data;
+        private HeroCombatRules rules;
+        private WeaponData equippedMelee;
+        private string loadedMeleeId;
+        private ContactFilter2D enemyFilter;
+        private bool enemyFilterInitialized;
+        private int comboHitAtFrame;
+        private bool comboSwept;
+        private Vector2 swingDirection;
         private double comboBufferedUntil = double.NegativeInfinity;
         private double dashBufferedUntil = double.NegativeInfinity;
         private double dashLungeUntil;
         private bool dashLunging;
         private int comboStepCount;
         private int comboCancelAtFrame;
-        private float volleyCooldownSeconds;
         private double nextVolleyTime;
 
         public HeroCombatState CurrentState { get; private set; }
@@ -63,17 +69,11 @@ namespace EpochOfWar.Player
             movement = GetComponent<HeroMovementController>();
             animator = GetComponent<HeroAnimatorDriver>();
 
-            var data = GameDataLoader.LoadAll();
-            var weapon = data.GetWeapon("wep_e1_pilum");
-            if (weapon != null)
-            {
-                if (weapon.attackSpeed > 0f)
-                    animator.ComboSpeedMultiplier = weapon.attackSpeed;
-                weaponHitstopFrames = weapon.hitstopFrames;
-            }
-
-            float cooldown = data.GetWeapon("wep_e1_recurve_bow")?.cooldownSec ?? FallbackVolleyCooldownSeconds;
-            volleyCooldownSeconds = cooldown > 0f ? cooldown : FallbackVolleyCooldownSeconds;
+            vitals = GetComponent<HeroVitalsAndFervor>();
+            heroCollider = GetComponent<Collider2D>();
+            data = GameDataLoader.LoadAll();
+            rules = data.Stages.heroCombatRules;
+            RefreshWeapon();
         }
 
         private void OnEnable()
@@ -83,13 +83,19 @@ namespace EpochOfWar.Player
 
         private void Update()
         {
-            if (hitstopOwner == this && Time.unscaledTimeAsDouble >= hitstopUntil)
-                EndHitstop();
+            HeroCombatTime.Tick();
+            if (!vitals)
+                TryGetComponent(out vitals);
+            RefreshWeapon();
+            if (vitals && !vitals.IsAlive)
+                return;
 
             ReadAttackInput();
-            animator.SetFacingRight(movement.FacingRight);
+            bool attacking = IsCombo || CurrentState == HeroCombatState.DashAttack ||
+                CurrentState == HeroCombatState.JumpAttack;
+            animator.SetFacingRight(attacking ? swingDirection.x > 0f : movement.FacingRight);
 
-            if (hitstopOwner)
+            if (HeroCombatTime.IsInHitstop)
                 return;
 
             switch (CurrentState)
@@ -100,8 +106,12 @@ namespace EpochOfWar.Player
                     UpdateCombo();
                     break;
                 case HeroCombatState.DashAttack:
-                    if (dashLunging && Time.timeAsDouble >= dashLungeUntil)
-                        StopDashLunge();
+                    if (dashLunging)
+                    {
+                        SweepMelee();
+                        if (Time.timeAsDouble >= dashLungeUntil)
+                            StopDashLunge();
+                    }
                     if (animator.IsFinished)
                         ResumeLocomotion();
                     break;
@@ -123,12 +133,20 @@ namespace EpochOfWar.Player
         private void OnDisable()
         {
             movement.Jumped -= OnJumped;
+            ResetCombatState();
+        }
+
+        internal void ResetCombatState()
+        {
+            HeroCombatTime.Release(this);
+            if (!movement || !animator)
+                return;
+
             if (dashLunging)
                 StopDashLunge();
-            if (hitstopOwner == this)
-                EndHitstop();
 
             ClearAttackInput();
+            hitTargets.Clear();
             movement.AttackMovementLocked = false;
             movement.JumpAllowedDuringAttack = false;
             CurrentState = HeroCombatState.Idle;
@@ -143,7 +161,7 @@ namespace EpochOfWar.Player
             if (IsCombo)
             {
                 if (HasNextComboStep)
-                    comboBufferedUntil = Time.timeAsDouble + InputBufferSeconds;
+                    comboBufferedUntil = Time.timeAsDouble + rules.inputBufferSeconds;
                 return;
             }
 
@@ -163,9 +181,9 @@ namespace EpochOfWar.Player
 
             if (IsCombo)
             {
-                if (hitstopOwner || !RecoveryCancelOpen)
+                if (HeroCombatTime.IsInHitstop || !RecoveryCancelOpen)
                 {
-                    dashBufferedUntil = Time.timeAsDouble + InputBufferSeconds;
+                    dashBufferedUntil = Time.timeAsDouble + rules.inputBufferSeconds;
                     return;
                 }
             }
@@ -175,10 +193,11 @@ namespace EpochOfWar.Player
             }
 
             ClearAttackInput();
+            BeginSwing();
             SetAttackState(HeroCombatState.DashAttack, HeroAnimClip.DashAttack);
             Vector2 direction = movement.FacingRight ? Vector2.right : Vector2.left;
             movement.ApplyImpulseVelocity(direction * dashSpeed);
-            dashLungeUntil = Time.timeAsDouble + dashLungeSeconds;
+            dashLungeUntil = Time.timeAsDouble + rules.dashLungeSeconds;
             dashLunging = true;
 
             WaterShockwaveBus.EmitShockwave(transform.position.x, 4.5f, 0.55f);
@@ -187,13 +206,14 @@ namespace EpochOfWar.Player
 
         public void TriggerJumpAttack()
         {
-            if (!isActiveAndEnabled || movement.MovementLocked || movement.IsGrounded || hitstopOwner)
+            if (!isActiveAndEnabled || movement.MovementLocked || movement.IsGrounded || HeroCombatTime.IsInHitstop)
                 return;
 
             if (IsCombo ? !RecoveryCancelOpen : !CanStartAttack())
                 return;
 
             ClearAttackInput();
+            BeginSwing();
             SetAttackState(HeroCombatState.JumpAttack, HeroAnimClip.JumpAttack);
             movement.ApplyImpulseVelocity(Vector2.down * plungeSpeed);
         }
@@ -204,7 +224,14 @@ namespace EpochOfWar.Player
                 Time.timeAsDouble < nextVolleyTime)
                 return;
 
-            nextVolleyTime = Time.timeAsDouble + volleyCooldownSeconds;
+            if ((vitals && !vitals.TrySpendForRangedVolley(requireFervorForVolley)) ||
+                (!vitals && requireFervorForVolley))
+                return;
+
+            string rangedId = vitals ? vitals.EquippedRangedWeaponId : HeroVitalsAndFervor.DefaultRangedWeaponId;
+            float cooldown = data.GetWeapon(rangedId)?.cooldownSec ??
+                data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId).cooldownSec;
+            nextVolleyTime = Time.timeAsDouble + cooldown;
             ClearAttackInput();
             SetAttackState(HeroCombatState.CallVolley, HeroAnimClip.CallVolley);
             var velocity = movement.Body.linearVelocity;
@@ -214,28 +241,15 @@ namespace EpochOfWar.Player
             bool facingRight = movement.FacingRight;
             Vector2 origin = transform.position;
             Vector2 targetGroundPos = origin + new Vector2(facingRight ? VolleyTargetDistance : -VolleyTargetDistance, 0f);
-            NavalArcherVolleyBus.RequestVolley(origin, facingRight, targetGroundPos);
+            NavalArcherVolleyBus.RequestVolley(origin, facingRight, targetGroundPos, gameObject, rangedId);
             WaterShockwaveBus.RaiseHeavyImpact(0.22f, Vector2.up);
         }
 
         // The hit resolver reports a confirmed hit so missed swings do not trigger weapon hitstop.
         public void NotifyAttackHit()
         {
-            if (!isActiveAndEnabled || weaponHitstopFrames == null)
-                return;
-
-            int hitIndex;
-            if (IsCombo)
-                hitIndex = ComboIndex;
-            else if (CurrentState == HeroCombatState.DashAttack)
-                hitIndex = 0;
-            else if (CurrentState == HeroCombatState.JumpAttack)
-                hitIndex = (int)HeroCombatState.Combo3 - (int)HeroCombatState.Combo1;
-            else
-                return;
-
-            if (hitIndex < weaponHitstopFrames.Length)
-                BeginHitstop(weaponHitstopFrames[hitIndex] / HitstopFramesPerSecond);
+            if (isActiveAndEnabled)
+                HeroCombatTime.HitstopFrames(this, GetHitstopFrames());
         }
 
         private void ReadAttackInput()
@@ -257,6 +271,7 @@ namespace EpochOfWar.Player
                     (mouse != null && mouse.leftButton.wasPressedThisFrame);
                 volleyPressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame) ||
                     (mouse != null && mouse.rightButton.wasPressedThisFrame);
+                ReadFervorInput(keyboard);
             }
 
             if (volleyPressed)
@@ -269,7 +284,7 @@ namespace EpochOfWar.Player
 
         private bool CanStartAttack()
         {
-            return !hitstopOwner && (CurrentState == HeroCombatState.Idle ||
+            return !HeroCombatTime.IsInHitstop && (CurrentState == HeroCombatState.Idle ||
                 CurrentState == HeroCombatState.Run || CurrentState == HeroCombatState.Jump ||
                 (CurrentState == HeroCombatState.CallVolley && animator.IsFinished));
         }
@@ -282,6 +297,9 @@ namespace EpochOfWar.Player
             int firstFrame = step * framesPerStep;
             int lastFrame = step == comboStepCount - 1 ? clipLength - 1 : firstFrame + framesPerStep - 1;
             comboCancelAtFrame = Mathf.Min(firstFrame + ComboCancelFrame, lastFrame);
+            comboHitAtFrame = firstFrame + Mathf.Max(0, lastFrame - firstFrame) / 3;
+            comboSwept = false;
+            BeginSwing();
             SetAttackState((HeroCombatState)((int)HeroCombatState.Combo1 + step), HeroAnimClip.Combo30,
                 firstFrame, lastFrame);
 
@@ -292,6 +310,14 @@ namespace EpochOfWar.Player
 
         private void UpdateCombo()
         {
+            int frame = animator.CurrentFrameIndex;
+            if (frame >= comboHitAtFrame && (!comboSwept || frame <= comboCancelAtFrame))
+            {
+                comboSwept = true;
+                if (SweepMelee())
+                    return;
+            }
+
             movement.JumpAllowedDuringAttack = RecoveryCancelOpen;
             double now = Time.timeAsDouble;
             if (RecoveryCancelOpen && now <= dashBufferedUntil && !movement.MovementLocked)
@@ -329,9 +355,10 @@ namespace EpochOfWar.Player
 
         private void LandPlunge()
         {
-            CurrentState = HeroCombatState.PlungeRecover;
             movement.ApplyImpulseVelocity(Vector2.zero);
-            BeginHitstop(PlungeHitstopSeconds);
+            if (!SweepMelee())
+                HeroCombatTime.Hitstop(this, rules.plungeWhiffHitstopSeconds);
+            CurrentState = HeroCombatState.PlungeRecover;
             WaterShockwaveBus.EmitShockwave(transform.position.x, 8.5f, 1.15f);
             WaterShockwaveBus.RaiseHeavyImpact(0.75f, Vector2.down);
         }
@@ -386,34 +413,119 @@ namespace EpochOfWar.Player
             }
         }
 
-        private void BeginHitstop(float seconds)
+        private void ReadFervorInput(Keyboard keyboard)
         {
-            if (seconds <= 0f)
+            if (!vitals || keyboard == null || movement.MovementLocked || HeroCombatTime.IsInHitstop)
                 return;
 
-            double end = Time.unscaledTimeAsDouble + seconds;
-            if (hitstopOwner)
-            {
-                if (end > hitstopUntil)
-                    hitstopUntil = end;
-                return;
-            }
-
-            if (Time.timeScale <= 0f)
-                return;
-
-            hitstopOwner = this;
-            hitstopUntil = end;
-            resumeTimeScale = Time.timeScale;
-            Time.timeScale = 0f;
+            if (keyboard.qKey.wasPressedThisFrame || keyboard.digit1Key.wasPressedThisFrame)
+                vitals.TryCastHeal();
+            else if (keyboard.rKey.wasPressedThisFrame || keyboard.digit2Key.wasPressedThisFrame)
+                vitals.TryCastWeaponEnchant();
+            else if (keyboard.cKey.wasPressedThisFrame || keyboard.digit3Key.wasPressedThisFrame)
+                vitals.TryCastLinebreaker();
+            else if (keyboard.vKey.wasPressedThisFrame || keyboard.digit4Key.wasPressedThisFrame)
+                vitals.TryCastAresEdict();
         }
 
-        private static void EndHitstop()
+        private void RefreshWeapon()
         {
-            if (Time.timeScale == 0f)
-                Time.timeScale = resumeTimeScale;
+            string id = vitals ? vitals.EquippedMeleeWeaponId : HeroVitalsAndFervor.DefaultMeleeWeaponId;
+            if (id != loadedMeleeId)
+            {
+                equippedMelee = data.GetWeapon(id);
+                loadedMeleeId = id;
+            }
 
-            hitstopOwner = null;
+            float baseSpeed = equippedMelee != null && equippedMelee.attackSpeed > 0f ? equippedMelee.attackSpeed : 1f;
+            animator.ComboSpeedMultiplier = baseSpeed * (vitals ? vitals.ActiveAttackSpeedMultiplier : 1f);
+        }
+
+        private void BeginSwing()
+        {
+            hitTargets.Clear();
+            swingDirection = movement.FacingRight ? Vector2.right : Vector2.left;
+        }
+
+        private int GetHitstopFrames()
+        {
+            var frames = equippedMelee?.hitstopFrames;
+            if (frames == null || frames.Length == 0)
+                return 0;
+
+            int index;
+            if (IsCombo)
+                index = ComboIndex;
+            else if (CurrentState == HeroCombatState.JumpAttack)
+                index = frames.Length - 1;
+            else if (CurrentState == HeroCombatState.DashAttack)
+                index = 0;
+            else
+                return 0;
+
+            return frames[Mathf.Min(index, frames.Length - 1)];
+        }
+
+        private bool SweepMelee()
+        {
+            WeaponData weapon = equippedMelee;
+            if (weapon == null || weapon.rangePx <= 0)
+                return false;
+
+            if (!enemyFilterInitialized)
+            {
+                enemyFilter = new ContactFilter2D { useTriggers = true };
+                enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
+                enemyFilterInitialized = true;
+            }
+
+            float range = weapon.rangePx / PixelsPerUnit;
+            Bounds bounds = heroCollider ? heroCollider.bounds : new Bounds(transform.position, Vector3.one);
+            Vector2 origin = bounds.center;
+            Vector2 center = origin + swingDirection * range * 0.5f;
+            Vector2 size = new Vector2(range, Mathf.Min(range, bounds.size.y));
+            int count = Physics2D.OverlapBox(center, size, 0f, enemyFilter, meleeHits);
+            if (count == 0)
+                return false;
+
+            float[] multipliers = weapon.comboMultipliers;
+            float comboMultiplier = 1f;
+            if (multipliers != null && multipliers.Length > 0)
+            {
+                int last = multipliers.Length - 1;
+                if (IsCombo)
+                    comboMultiplier = multipliers[Mathf.Min(ComboIndex, last)];
+                else
+                    comboMultiplier = CurrentState == HeroCombatState.JumpAttack ? multipliers[last] : multipliers[0];
+            }
+            int level = vitals ? vitals.MeleeUpgradeLevel : 0;
+            float enchantMultiplier = vitals ? vitals.ActiveMeleeDamageMultiplier : 1f;
+            int scaledDamage = WeaponUpgradeCalculator.ComputeScaledDamage(weapon, level, data.Weapons.blacksmithRules);
+            int damage = Mathf.Max(1, Mathf.RoundToInt(scaledDamage * comboMultiplier * enchantMultiplier));
+            var payload = new DamagePayload(damage, weapon.poiseBreak, swingDirection, rules.meleeKnockbackImpulse,
+                false, weapon.fervorGainPerHit, GetHitstopFrames(), gameObject, true);
+
+            bool applied = false;
+            for (int i = 0; i < count; i++)
+            {
+                if (!meleeHits[i])
+                    continue;
+                IDamageable target = meleeHits[i].GetComponentInParent<IDamageable>();
+                if (target is not Component component || !component || !target.IsAlive ||
+                    !hitTargets.Add(component.GetEntityId()))
+                    continue;
+
+                if (!target.ApplyDamage(payload).Applied)
+                    continue;
+
+                applied = true;
+                NotifyAttackHit();
+                if (vitals)
+                    vitals.Fervor.AddPoints(payload.FervorGainOnHit);
+                WaterShockwaveBus.RaiseHeavyImpact(rules.meleeHitCameraShake, swingDirection);
+            }
+
+            return applied;
         }
     }
 }

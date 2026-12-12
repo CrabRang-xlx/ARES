@@ -56,6 +56,8 @@ namespace EpochOfWar.Combat
         private float volleyFps;
         private float releaseTime;
         private float arrowInterval;
+        private GameDataLoader data;
+        private WeaponData volleyWeapon;
         private double volleyStartedAt;
         private double idleStartedAt;
 
@@ -67,7 +69,8 @@ namespace EpochOfWar.Combat
             if (!crewRenderer)
                 TryGetComponent(out crewRenderer);
 
-            var rangedSkill = GameDataLoader.LoadAll().GetFervorSkill("skill_ranged_shot");
+            data = GameDataLoader.LoadAll();
+            var rangedSkill = data.GetFervorSkill("skill_ranged_shot");
             waterShockwaveStrength = rangedSkill?.waterShockwaveStrength ?? FallbackWaterShockwaveStrength;
 
             // Detached from the ship so arrows already in flight do not follow its motion or wrap.
@@ -135,6 +138,7 @@ namespace EpochOfWar.Combat
             }
 
             volley = request;
+            volleyWeapon = data.GetWeapon(request.RangedWeaponId) ?? data.GetWeapon("wep_e1_recurve_bow");
             volleyArrowIndex = 0;
             volleyStartedAt = now;
             volleyFps = Mathf.Max(1f, fps);
@@ -200,7 +204,8 @@ namespace EpochOfWar.Combat
                 float descentTime = Mathf.Sqrt(2f * (apexY - target.y) / gravityMagnitude);
                 float flightTime = Mathf.Max(0.15f, launchY / gravityMagnitude + descentTime);
                 var initialVelocity = new Vector2((target.x - origin.x) / flightTime, launchY);
-                arrow.Launch(origin, initialVelocity, target.y, fireArrowFrames, waterShockwaveStrength);
+                arrow.Launch(origin, initialVelocity, target.y, fireArrowFrames, waterShockwaveStrength,
+                    volleyWeapon, volley.Source);
                 return true;
             }
 

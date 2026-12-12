@@ -4,7 +4,9 @@
   "references": [
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
-    "EpochOfWar.Core"
+    "EpochOfWar.Core",
+    "EpochOfWar.Player",
+    "EpochOfWar.Combat"
   ],
   "includePlatforms": [
     "Editor"

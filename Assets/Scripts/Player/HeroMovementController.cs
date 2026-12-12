@@ -186,6 +186,18 @@ namespace EpochOfWar.Player
             Body.linearVelocity = velocity;
         }
 
+        internal void ResetAfterTeleport()
+        {
+            RestorePlatformCollision();
+            ClearGrounding();
+            jumpBufferedUntil = double.NegativeInfinity;
+            coyoteUntil = double.NegativeInfinity;
+            dropRequested = false;
+            canCutJump = false;
+            simulatedDashPressed = false;
+            simulatedAttackPressed = false;
+        }
+
         internal void ConsumeSimulatedAttackInput(out bool dashPressed, out bool attackPressed)
         {
             dashPressed = simulatedDashPressed;

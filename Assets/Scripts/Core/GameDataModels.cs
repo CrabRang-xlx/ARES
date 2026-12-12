@@ -182,6 +182,12 @@ namespace EpochOfWar.Core
         public float damageMultiplierOfMelee;
         public bool forceGuardBreak;
         public int shockwaveTravelPx;
+        public float shockwaveSpeedUnitsPerSec;
+        public int shockwaveHitHeightPx;
+        public int shockwaveTrailSpacingPx;
+        public float shockwaveTrailStrengthMultiplier;
+        public float sweepRangeUnits;
+        public int sweepHeightPx;
         public float skyDarkenDurationSec;
         public float timeSlowScale;
         public float timeSlowDurationSec;
@@ -192,7 +198,23 @@ namespace EpochOfWar.Core
     {
         public int schemaVersion;
         public string balancePlaceholderNote;
+        public EnemyCombatRules combatRules;
         public EnemyData[] enemies;
+    }
+
+    [Serializable]
+    public sealed class EnemyCombatRules
+    {
+        public float patrolRadius;
+        public float aggroRange;
+        public float attackRange;
+        public float windupSeconds;
+        public float recoverSeconds;
+        public float staggerSeconds;
+        public float guardRecoilSeconds;
+        public float hurtRecoilSeconds;
+        public float hitFlashSeconds;
+        public float knockbackImpulse;
     }
 
     [Serializable]
@@ -322,7 +344,21 @@ namespace EpochOfWar.Core
     public sealed class StagesDatabase
     {
         public int schemaVersion;
+        public HeroCombatRules heroCombatRules;
         public StageData[] stages;
+    }
+
+    [Serializable]
+    public sealed class HeroCombatRules
+    {
+        public int maxHp;
+        public float invulnerabilitySeconds;
+        public float hitFlashSeconds;
+        public float meleeKnockbackImpulse;
+        public float meleeHitCameraShake;
+        public float inputBufferSeconds;
+        public float dashLungeSeconds;
+        public float plungeWhiffHitstopSeconds;
     }
 
     [Serializable]

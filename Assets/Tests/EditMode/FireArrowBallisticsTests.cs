@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using EpochOfWar.Combat;
 using NUnit.Framework;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -129,15 +130,12 @@ namespace EpochOfWar.Tests.EditMode
 
         private Transform LaunchArrow(float launchY, Vector2 velocity, float targetY)
         {
-            // This test assembly references Core. Bind the Combat component by name.
-            Type projectileType = Type.GetType("EpochOfWar.Combat.FireArrowProjectile, EpochOfWar.Combat", throwOnError: true);
             GameObject arrow = CreateObject("Test fire arrow");
-            Component projectile = arrow.AddComponent(projectileType);
-            var launch = (Action<Vector3, Vector2, float, Sprite[], float>)projectileType.GetMethod("Launch")
-                .CreateDelegate(typeof(Action<Vector3, Vector2, float, Sprite[], float>), projectile);
-            stepFlight = (Action<float, double>)projectileType.GetMethod("StepFlight", BindingFlags.Instance | BindingFlags.NonPublic)
+            FireArrowProjectile projectile = arrow.AddComponent<FireArrowProjectile>();
+            stepFlight = (Action<float, double>)typeof(FireArrowProjectile)
+                .GetMethod("StepFlight", BindingFlags.Instance | BindingFlags.NonPublic)
                 .CreateDelegate(typeof(Action<float, double>), projectile);
-            launch(new Vector3(TestX, launchY), velocity, targetY, null, 0f);
+            projectile.Launch(new Vector3(TestX, launchY), velocity, targetY, null, 0f);
             Physics2D.SyncTransforms();
             return arrow.transform;
         }

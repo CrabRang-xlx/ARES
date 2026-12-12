@@ -1,6 +1,18 @@
 {
   "schemaVersion": 1,
   "balancePlaceholderNote": "DEV PHASE LOCK: All enemy attackDamage MUST stay 1 until Balance Designer tuning phase.",
+  "combatRules": {
+    "patrolRadius": 3,
+    "aggroRange": 8,
+    "attackRange": 1.4,
+    "windupSeconds": 0.36,
+    "recoverSeconds": 0.52,
+    "staggerSeconds": 0.45,
+    "guardRecoilSeconds": 0.15,
+    "hurtRecoilSeconds": 0.12,
+    "hitFlashSeconds": 0.08,
+    "knockbackImpulse": 4
+  },
   "enemies": [
     {
       "id": "enm_e1_sel_tower_shield",

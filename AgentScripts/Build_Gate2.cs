@@ -61,6 +61,22 @@ public static class Build_Gate2
         return "Gate 2 Overhauled Living Thermopylae build complete: Concept-art-faithful sunset sky, seamless hillside & mountains, uncluttered 280u pass, calm glassy water, 1.4x larger crewed Triremes, and restored half-pillar Roman Spear Hero.";
     }
 
+    public static string RebuildSceneOnly()
+    {
+        ConfigureTagAndLayerManager();
+        ConfigureQualityAndPhysics();
+
+        var materials = CreateOrUpdateMaterials();
+        WireUrpAndRenderer2D(materials.waterMat);
+
+        var scene = BuildLivingThermopylaeScene(materials);
+        EditorSceneManager.SaveScene(scene, ScenePath);
+        EnsureSceneInBuildSettings(ScenePath);
+        AssetDatabase.SaveAssets();
+
+        return "Gate 3 Foundation scene saved cleanly: interactive AresStatueSavepoints (unlit until F), HeroVitalsAndFervor, FervorSkillVfxBridge, WeaponEnchantLight2D, and KillZoneRespawnHandler wired.";
+    }
+
     private sealed class StageMaterials
     {
         public Material quantizedLitMat;
@@ -603,7 +619,7 @@ public static class Build_Gate2
             CreateDoubleTierScaffold("TimberScaffold_" + i, scaffoldSprite, mats.quantizedLitMat, s.x, s.surfaceY, propsRoot.transform);
         }
 
-        // 3 Statue of Ares Checkpoints with restrained right-side lit 16-frame braziers (clean Kingdom silhouettes!)
+        // 3 Interactive Statue of Ares Checkpoints with right-side fire-bowls (unlit until visited -> Press F to ignite & save JSON!)
         float statueHalfH = statueAres.bounds.extents.y;
         (float x, float surfaceY, string label)[] shrinePlacements =
         {
@@ -614,12 +630,22 @@ public static class Build_Gate2
         for (int i = 0; i < shrinePlacements.Length; i++)
         {
             var sh = shrinePlacements[i];
-            CreateSpriteObj(sh.label, statueAres, mats.quantizedLitMat, "PlayBack", 4,
+            var shrineSr = CreateSpriteObj(sh.label, statueAres, mats.quantizedLitMat, "PlayBack", 4,
                 new Vector3(sh.x, sh.surfaceY + statueHalfH - 0.04f, 0f), propsRoot.transform);
 
-            // Single right-side burning brazier marks checkpoint active (matches Director's statue fire-bowl rule!)
-            CreateAnimatedBrazier(sh.label + "_Brazier", brazierBowl, brazierFireFrames, mats.quantizedLitMat, mats.unlitSpriteMat,
+            // Single right-side fire-bowl marks checkpoint visited once ignited (matches Director's statue fire-bowl rule!)
+            var brazierRefs = CreateAnimatedBrazier(sh.label + "_Brazier", brazierBowl, brazierFireFrames, mats.quantizedLitMat, mats.unlitSpriteMat,
                 sh.x + 2.4f, sh.surfaceY, i * 3.1f, propsRoot.transform, brazierLights);
+
+            var savepoint = shrineSr.gameObject.AddComponent<AresStatueSavepoint>();
+            var spSo = new SerializedObject(savepoint);
+            spSo.FindProperty("checkpointId").stringValue = sh.label;
+            spSo.FindProperty("stageId").stringValue = "Era1_Thermopylae";
+            spSo.FindProperty("brazierFireObject").objectReferenceValue = brazierRefs.fireObject;
+            spSo.FindProperty("brazierPointLight").objectReferenceValue = brazierRefs.pointLight;
+            spSo.FindProperty("interactRadius").floatValue = 3.2f;
+            spSo.FindProperty("startLit").boolValue = false;
+            spSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // Restrained coastal signal braziers illuminating key landmarks (never spamming every few meters!)
@@ -662,13 +688,14 @@ public static class Build_Gate2
             shipList.Add(ship);
         }
 
-        // Bottom lethal KillZone trigger
+        // Bottom lethal KillZone trigger with automatic respawn at last lit Ares Statue
         var killZoneGo = new GameObject("KillZone_AegeanAbyss");
         killZoneGo.layer = 12;
         killZoneGo.transform.position = new Vector3(128f, -5.5f, 0f);
         var kzCol = killZoneGo.AddComponent<BoxCollider2D>();
         kzCol.isTrigger = true;
         kzCol.size = new Vector2(320f, 1.5f);
+        killZoneGo.AddComponent<KillZoneRespawnHandler>();
 
         // 7. Restored Director-Preferred Roman Spear Hero (at half-pillar scale until SpearKnight16 preview is approved!)
         var heroGo = BuildRestoredRomanSpearHero(mats.quantizedLitMat);
@@ -843,7 +870,7 @@ public static class Build_Gate2
         eff.surfaceArc = 160f;
     }
 
-    private static void CreateAnimatedBrazier(
+    private static (GameObject fireObject, Light2D pointLight) CreateAnimatedBrazier(
         string name, Sprite bowlSprite, Sprite[] fireFrames,
         Material litMat, Material unlitMat,
         float worldX, float surfaceY, float phaseOffset,
@@ -853,9 +880,10 @@ public static class Build_Gate2
         var bSr = CreateSpriteObj(name, bowlSprite, litMat, "PlayBack", 7,
             new Vector3(worldX, surfaceY + halfH - 0.04f, 0f), parent);
 
+        GameObject fireGo = null;
         if (fireFrames.Length > 0)
         {
-            var fireGo = new GameObject("BrazierFire_16f");
+            fireGo = new GameObject("BrazierFire_16f");
             fireGo.transform.SetParent(bSr.transform, false);
             fireGo.transform.localPosition = new Vector3(0f, 0.42f, 0f);
             var fSr = fireGo.AddComponent<SpriteRenderer>();
@@ -882,6 +910,7 @@ public static class Build_Gate2
         l2d.pointLightOuterRadius = 5.6f;
         l2d.falloffIntensity = 0.55f;
         lightsOut.Add(l2d);
+        return (fireGo, l2d);
     }
 
     private static BuoyantWarShip CreateEnlargedCrewedTrireme(
@@ -1074,6 +1103,26 @@ public static class Build_Gate2
         moveSo.FindProperty("groundCheckSize").vector2Value = new Vector2(0.76f, 0.22f);
         moveSo.ApplyModifiedPropertiesWithoutUndo();
 
+        var enchantLightGo = new GameObject("WeaponEnchantLight2D");
+        enchantLightGo.transform.SetParent(heroGo.transform, false);
+        enchantLightGo.transform.localPosition = new Vector3(0.6f, 1.35f, 0f);
+        var enchantLight = enchantLightGo.AddComponent<Light2D>();
+        enchantLight.lightType = Light2D.LightType.Point;
+        enchantLight.color = new Color(1f, 0.416f, 0.169f, 1f); // #FF6A2B Temper Flame
+        enchantLight.intensity = 2.4f;
+        enchantLight.pointLightInnerRadius = 0.5f;
+        enchantLight.pointLightOuterRadius = 4.2f;
+        enchantLight.enabled = false;
+
+        var vitals = heroGo.AddComponent<HeroVitalsAndFervor>();
+        var vitalsSo = new SerializedObject(vitals);
+        vitalsSo.FindProperty("equippedMeleeWeaponId").stringValue = "wep_e1_pilum";
+        vitalsSo.FindProperty("equippedRangedWeaponId").stringValue = "wep_e1_recurve_bow";
+        vitalsSo.FindProperty("weaponEnchantLight").objectReferenceValue = enchantLight;
+        vitalsSo.ApplyModifiedPropertiesWithoutUndo();
+
+        heroGo.AddComponent<FervorSkillVfxBridge>();
+
         var combatCtrl = heroGo.AddComponent<HeroCombatController>();
         var combatSo = new SerializedObject(combatCtrl);
         combatSo.FindProperty("dashSpeed").floatValue = 16.5f;
@@ -1106,18 +1155,18 @@ public static class Build_Gate2
         panelRt.anchorMax = new Vector2(0f, 1f);
         panelRt.pivot = new Vector2(0f, 1f);
         panelRt.anchoredPosition = new Vector2(24f, -20f);
-        panelRt.sizeDelta = new Vector2(940f, 62f);
+        panelRt.sizeDelta = new Vector2(1180f, 62f);
 
         var textGo = new GameObject("TelemetryText");
         textGo.transform.SetParent(panelGo.transform, false);
         var txt = textGo.AddComponent<Text>();
         txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        txt.fontSize = 17;
+        txt.fontSize = 16;
         txt.horizontalOverflow = HorizontalWrapMode.Overflow;
         txt.color = new Color(0.96f, 0.90f, 0.78f, 0.95f);
         txt.alignment = TextAnchor.MiddleLeft;
-        txt.text = "EPOCH OF WAR  |  ERA 1 THERMOPYLAE LIVING STAGE v2  (640x360 PPU=16 Zero-Mixel | 280u 7-Screen)\n" +
-                   "A/D Move  |  Space Jump  |  J/LMB Spear Combo  |  Shift Dash  |  Air+J Plunge  |  E/RMB Naval Volley";
+        txt.text = "EPOCH OF WAR  |  ERA 1 THERMOPYLAE GATE 3 FOUNDATION  (640x360 PPU=16 Zero-Mixel | 280u 7-Screen)\n" +
+                   "A/D Move | Space Jump | J/LMB Combo | Shift Dash | E/RMB Volley | Q Heal(1) | R Enchant(2) | C Cleave(3) | V Edict(4) | F Save Statue";
         var txtRt = textGo.GetComponent<RectTransform>();
         txtRt.anchorMin = Vector2.zero;
         txtRt.anchorMax = Vector2.one;

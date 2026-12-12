@@ -1,8 +1,8 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 20:54 (Asia/Shanghai)
-> **当前阶段**：**Gate 1 · Batch 1（Era 1 罗马长矛全 12 帧精修版：0 缩放漂移待机 `Idle 12f` + 步态引导重绘交错腿与大幅风浪披风奔跑 `Run 12f` + 已确认的冲刺/跳跃/下劈各 12f + 30f 三连击 = 90 帧全锁尺）已校验提交，待确认锁版后推进 Batch 2**
-> **最近健康提交**：`Gate 1 Batch 1 Spear Moveset 60f v2 (zero-drift Idle 12f + kinematic-guided Run 12f leg crossover & cloak waves)`
+> **最后更新**：2026-12-12 21:20 (Asia/Shanghai)
+> **当前阶段**：**Gate 1 · Batch 1（`gpt-6.3-astra` 独立重制的 12 帧持矛奔跑 `Run 12f` 已验收并无损合入 60 帧全 12f 动作组 + 30f 三连击 = 90 帧全锁尺，16.7 FPS）已校验提交，待主理人确认锁版**
+> **最近健康提交**：`Gate 1 Batch 1: integrate GPT-6.3-astra pixel-crafted Run 12f into 60f moveset pipeline`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |

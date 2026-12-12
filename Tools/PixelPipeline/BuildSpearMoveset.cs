@@ -206,6 +206,31 @@ public static class SpearMovesetPipeline
         }
         lockedIdleF01.Dispose();
 
+        // Replace Run F01..F12 (indices 12..23) losslessly with GPT-6.3-astra's dedicated 12-frame pixel-crafted Run
+        // (exact 1:1 native pixel copy padded into unified cellW x cellH, helmetX 81.5 -> basePivotX, groundY=136 exact!)
+        string gpt63RunDir = Path.Combine(animRoot, "Polearm_Run_12f_Gpt63");
+        if (Directory.Exists(gpt63RunDir) && File.Exists(Path.Combine(gpt63RunDir, "F01.png")))
+        {
+            int shiftX = basePivotX - 81;
+            int shiftY = groundY - 136;
+            for (int k = 0; k < FPC; k++)
+            {
+                string srcPath = Path.Combine(gpt63RunDir, string.Format("F{0:D2}.png", k + 1));
+                using (Bitmap gSrc = new Bitmap(srcPath))
+                {
+                    Bitmap padded = new Bitmap(cellW, cellH, PixelFormat.Format32bppArgb);
+                    using (Graphics g = Graphics.FromImage(padded))
+                    {
+                        g.InterpolationMode = InterpolationMode.NearestNeighbor;
+                        g.DrawImage(gSrc, shiftX, shiftY);
+                    }
+                    alignedAll[FPC + k].Dispose();
+                    alignedAll[FPC + k] = padded;
+                }
+            }
+            Console.WriteLine("Integrated GPT-6.3-astra 12f Run losslessly (shiftX=" + shiftX + ", shiftY=" + shiftY + ")!");
+        }
+
         // 5. Save all 5 Unity-ready 12-frame Sprite Sheets (4x3 grid) + Auto _NormalMaps + Individual PNGs
         for (int c = 0; c < 5; c++)
         {
@@ -668,7 +693,7 @@ public static class SpearMovesetPipeline
             Pen pY = new Pen(Color.FromArgb(100, 0xFF, 0xCC, 0x44), 1);
             Pen pBox = new Pen(Color.FromArgb(255, 0x3A, 0x42, 0x58), 1);
 
-            g.DrawString("24-FRAME 20px RULER AUDIT: ALL 12 RUN FRAMES F01–F12 (TOP) + CROSS-STATE SEAMS & NEW IN-BETWEENS (BOTTOM)", fH, bC, 16, 10);
+            g.DrawString("24-FRAME 20px RULER AUDIT: ALL 12 GPT-6.3 RUN FRAMES F01–F12 (TOP) + CROSS-STATE SEAMS (BOTTOM)", fH, bC, 16, 10);
             for (int k = 0; k < indices.Length; k++)
             {
                 int col = k % cols, row = k / cols;

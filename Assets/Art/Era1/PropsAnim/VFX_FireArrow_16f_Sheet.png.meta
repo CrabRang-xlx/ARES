@@ -1,0 +1,566 @@
+fileFormatVersion: 2
+guid: 8242facac3ffaff4496a2e48ed0afc74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7710323530877444959
+    second: VFX_FireArrow_16f_Sheet_0
+  - first:
+      213: -8265524606106925212
+    second: VFX_FireArrow_16f_Sheet_1
+  - first:
+      213: 1540347371765135761
+    second: VFX_FireArrow_16f_Sheet_2
+  - first:
+      213: 1236195908023407124
+    second: VFX_FireArrow_16f_Sheet_3
+  - first:
+      213: -5555991175852052560
+    second: VFX_FireArrow_16f_Sheet_4
+  - first:
+      213: 7157412476207129285
+    second: VFX_FireArrow_16f_Sheet_5
+  - first:
+      213: -3411886111370039970
+    second: VFX_FireArrow_16f_Sheet_6
+  - first:
+      213: -5078556315291210820
+    second: VFX_FireArrow_16f_Sheet_7
+  - first:
+      213: 8269643808540676202
+    second: VFX_FireArrow_16f_Sheet_8
+  - first:
+      213: 6274286171174126390
+    second: VFX_FireArrow_16f_Sheet_9
+  - first:
+      213: 7011412422867244470
+    second: VFX_FireArrow_16f_Sheet_10
+  - first:
+      213: 8626378312059269729
+    second: VFX_FireArrow_16f_Sheet_11
+  - first:
+      213: -8002175513151165378
+    second: VFX_FireArrow_16f_Sheet_12
+  - first:
+      213: 609311510229640457
+    second: VFX_FireArrow_16f_Sheet_13
+  - first:
+      213: 1283290284816323941
+    second: VFX_FireArrow_16f_Sheet_14
+  - first:
+      213: 6267812352404068762
+    second: VFX_FireArrow_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5329497662900b60800000000000000
+      internalID: 7710323530877444959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 36
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4670fb2d925fa4d80800000000000000
+      internalID: -8265524606106925212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 36
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19974c406c9606510800000000000000
+      internalID: 1540347371765135761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 36
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412d682f0a9d72110800000000000000
+      internalID: 1236195908023407124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf2224667725e2b0800000000000000
+      internalID: -5555991175852052560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 24
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2664bb9bc345360800000000000000
+      internalID: 7157412476207129285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 24
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d23bd98ab86a0d0800000000000000
+      internalID: -3411886111370039970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 24
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb204740f75589b0800000000000000
+      internalID: -5078556315291210820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60531bba3da3c270800000000000000
+      internalID: 8269643808540676202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 12
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633caf3b70eb21750800000000000000
+      internalID: 6274286171174126390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 12
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b553c6537a8d4160800000000000000
+      internalID: 7011412422867244470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 12
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1623d6cce5d07b770800000000000000
+      internalID: 8626378312059269729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3cab44a4cf82f090800000000000000
+      internalID: -8002175513151165378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9056bcc1795b47800800000000000000
+      internalID: 609311510229640457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565df2207b92fc110800000000000000
+      internalID: 1283290284816323941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_FireArrow_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 24
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9999df402ebbf650800000000000000
+      internalID: 6267812352404068762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 2b4a3f156b535d4468d5395e1098f176, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_FireArrow_16f_Sheet_0: 7710323530877444959
+      VFX_FireArrow_16f_Sheet_1: -8265524606106925212
+      VFX_FireArrow_16f_Sheet_10: 7011412422867244470
+      VFX_FireArrow_16f_Sheet_11: 8626378312059269729
+      VFX_FireArrow_16f_Sheet_12: -8002175513151165378
+      VFX_FireArrow_16f_Sheet_13: 609311510229640457
+      VFX_FireArrow_16f_Sheet_14: 1283290284816323941
+      VFX_FireArrow_16f_Sheet_15: 6267812352404068762
+      VFX_FireArrow_16f_Sheet_2: 1540347371765135761
+      VFX_FireArrow_16f_Sheet_3: 1236195908023407124
+      VFX_FireArrow_16f_Sheet_4: -5555991175852052560
+      VFX_FireArrow_16f_Sheet_5: 7157412476207129285
+      VFX_FireArrow_16f_Sheet_6: -3411886111370039970
+      VFX_FireArrow_16f_Sheet_7: -5078556315291210820
+      VFX_FireArrow_16f_Sheet_8: 8269643808540676202
+      VFX_FireArrow_16f_Sheet_9: 6274286171174126390
+      VFX_FireArrow_16f_Sheet_F01: 7710323530877444959
+      VFX_FireArrow_16f_Sheet_F02: -8265524606106925212
+      VFX_FireArrow_16f_Sheet_F03: 1540347371765135761
+      VFX_FireArrow_16f_Sheet_F04: 1236195908023407124
+      VFX_FireArrow_16f_Sheet_F05: -5555991175852052560
+      VFX_FireArrow_16f_Sheet_F06: 7157412476207129285
+      VFX_FireArrow_16f_Sheet_F07: -3411886111370039970
+      VFX_FireArrow_16f_Sheet_F08: -5078556315291210820
+      VFX_FireArrow_16f_Sheet_F09: 8269643808540676202
+      VFX_FireArrow_16f_Sheet_F10: 6274286171174126390
+      VFX_FireArrow_16f_Sheet_F11: 7011412422867244470
+      VFX_FireArrow_16f_Sheet_F12: 8626378312059269729
+      VFX_FireArrow_16f_Sheet_F13: -8002175513151165378
+      VFX_FireArrow_16f_Sheet_F14: 609311510229640457
+      VFX_FireArrow_16f_Sheet_F15: 1283290284816323941
+      VFX_FireArrow_16f_Sheet_F16: 6267812352404068762
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

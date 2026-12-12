@@ -18,8 +18,8 @@ MonoBehaviour:
   settings:
     waterShader: {fileID: 4800000, guid: f86bdfaaa42e5fb4cbc7705049609413, type: 3}
     overrideMaterial: {fileID: 2100000, guid: 8457f305192738b45825331ede1d8529, type: 2}
-    virtualResolution: {x: 960, y: 540}
-    fallbackWaterLineWorldY: -1.85
+    virtualResolution: {x: 640, y: 360}
+    fallbackWaterLineWorldY: -1.75
     renderInSceneView: 1
 --- !u!114 &11400000
 MonoBehaviour:

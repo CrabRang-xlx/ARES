@@ -1,0 +1,582 @@
+fileFormatVersion: 2
+guid: 1b83c95f7ad7ed84bbf5af33eb1b1050
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 345098363386729220
+    second: VFX_WatchtowerSmoke_16f_Sheet_0
+  - first:
+      213: -718722862743040423
+    second: VFX_WatchtowerSmoke_16f_Sheet_1
+  - first:
+      213: -5582387039022779963
+    second: VFX_WatchtowerSmoke_16f_Sheet_2
+  - first:
+      213: 5836765692080844391
+    second: VFX_WatchtowerSmoke_16f_Sheet_3
+  - first:
+      213: 3680578243646188166
+    second: VFX_WatchtowerSmoke_16f_Sheet_4
+  - first:
+      213: 7771220122153323028
+    second: VFX_WatchtowerSmoke_16f_Sheet_5
+  - first:
+      213: -5847477364087509106
+    second: VFX_WatchtowerSmoke_16f_Sheet_6
+  - first:
+      213: 6015574740830425553
+    second: VFX_WatchtowerSmoke_16f_Sheet_7
+  - first:
+      213: 2925792823239991397
+    second: VFX_WatchtowerSmoke_16f_Sheet_8
+  - first:
+      213: 7618591244403464538
+    second: VFX_WatchtowerSmoke_16f_Sheet_9
+  - first:
+      213: 8069187065645439726
+    second: VFX_WatchtowerSmoke_16f_Sheet_10
+  - first:
+      213: 3384322178398285026
+    second: VFX_WatchtowerSmoke_16f_Sheet_11
+  - first:
+      213: 2062715537696785664
+    second: VFX_WatchtowerSmoke_16f_Sheet_12
+  - first:
+      213: 1456389037912580242
+    second: VFX_WatchtowerSmoke_16f_Sheet_13
+  - first:
+      213: 5869435225004582529
+    second: VFX_WatchtowerSmoke_16f_Sheet_14
+  - first:
+      213: -7510063244928409292
+    second: VFX_WatchtowerSmoke_16f_Sheet_15
+  - first:
+      213: -4143771412138479108
+    second: VFX_WatchtowerSmoke_16f_Sheet_16
+  - first:
+      213: 3924324699331244945
+    second: VFX_WatchtowerSmoke_16f_Sheet_17
+  - first:
+      213: -8885513369956077431
+    second: VFX_WatchtowerSmoke_16f_Sheet_18
+  - first:
+      213: -4105411921949667882
+    second: VFX_WatchtowerSmoke_16f_Sheet_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4031c3212290ac400800000000000000
+      internalID: 345098363386729220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 216
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ecf324d559606f0800000000000000
+      internalID: -718722862743040423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 216
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c17d4490906782b0800000000000000
+      internalID: -5582387039022779963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 216
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e6aa1f87b500150800000000000000
+      internalID: 5836765692080844391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68aef8c796a041330800000000000000
+      internalID: 3680578243646188166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 144
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a0154078be8db60800000000000000
+      internalID: 7771220122153323028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 144
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f2d61915699dea0800000000000000
+      internalID: -5847477364087509106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1920bda5d9b7350800000000000000
+      internalID: 6015574740830425553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5606b9b32118a9820800000000000000
+      internalID: 2925792823239991397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 72
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59d19b2f5caab960800000000000000
+      internalID: 7618591244403464538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 72
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea19f142e28bff60800000000000000
+      internalID: 8069187065645439726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 72
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ece7e0271787fe20800000000000000
+      internalID: 3384322178398285026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00588115adc30ac10800000000000000
+      internalID: 2062715537696785664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2906d8b1d12263410800000000000000
+      internalID: 1456389037912580242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18620925d3c647150800000000000000
+      internalID: 5869435225004582529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_WatchtowerSmoke_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431235dc445e6c790800000000000000
+      internalID: -7510063244928409292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: e46d8a92fb9ea2a4da0e2f9a233e1407, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_WatchtowerSmoke_16f_Sheet_0: 345098363386729220
+      VFX_WatchtowerSmoke_16f_Sheet_1: -718722862743040423
+      VFX_WatchtowerSmoke_16f_Sheet_10: 8069187065645439726
+      VFX_WatchtowerSmoke_16f_Sheet_11: 3384322178398285026
+      VFX_WatchtowerSmoke_16f_Sheet_12: 2062715537696785664
+      VFX_WatchtowerSmoke_16f_Sheet_13: 1456389037912580242
+      VFX_WatchtowerSmoke_16f_Sheet_14: 5869435225004582529
+      VFX_WatchtowerSmoke_16f_Sheet_15: -7510063244928409292
+      VFX_WatchtowerSmoke_16f_Sheet_16: -4143771412138479108
+      VFX_WatchtowerSmoke_16f_Sheet_17: 3924324699331244945
+      VFX_WatchtowerSmoke_16f_Sheet_18: -8885513369956077431
+      VFX_WatchtowerSmoke_16f_Sheet_19: -4105411921949667882
+      VFX_WatchtowerSmoke_16f_Sheet_2: -5582387039022779963
+      VFX_WatchtowerSmoke_16f_Sheet_3: 5836765692080844391
+      VFX_WatchtowerSmoke_16f_Sheet_4: 3680578243646188166
+      VFX_WatchtowerSmoke_16f_Sheet_5: 7771220122153323028
+      VFX_WatchtowerSmoke_16f_Sheet_6: -5847477364087509106
+      VFX_WatchtowerSmoke_16f_Sheet_7: 6015574740830425553
+      VFX_WatchtowerSmoke_16f_Sheet_8: 2925792823239991397
+      VFX_WatchtowerSmoke_16f_Sheet_9: 7618591244403464538
+      VFX_WatchtowerSmoke_16f_Sheet_F01: 345098363386729220
+      VFX_WatchtowerSmoke_16f_Sheet_F02: -718722862743040423
+      VFX_WatchtowerSmoke_16f_Sheet_F03: -5582387039022779963
+      VFX_WatchtowerSmoke_16f_Sheet_F04: 5836765692080844391
+      VFX_WatchtowerSmoke_16f_Sheet_F05: 3680578243646188166
+      VFX_WatchtowerSmoke_16f_Sheet_F06: 7771220122153323028
+      VFX_WatchtowerSmoke_16f_Sheet_F07: -5847477364087509106
+      VFX_WatchtowerSmoke_16f_Sheet_F08: 6015574740830425553
+      VFX_WatchtowerSmoke_16f_Sheet_F09: 2925792823239991397
+      VFX_WatchtowerSmoke_16f_Sheet_F10: 7618591244403464538
+      VFX_WatchtowerSmoke_16f_Sheet_F11: 8069187065645439726
+      VFX_WatchtowerSmoke_16f_Sheet_F12: 3384322178398285026
+      VFX_WatchtowerSmoke_16f_Sheet_F13: 2062715537696785664
+      VFX_WatchtowerSmoke_16f_Sheet_F14: 1456389037912580242
+      VFX_WatchtowerSmoke_16f_Sheet_F15: 5869435225004582529
+      VFX_WatchtowerSmoke_16f_Sheet_F16: -7510063244928409292
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

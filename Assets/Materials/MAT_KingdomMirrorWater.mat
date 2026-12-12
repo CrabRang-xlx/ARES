@@ -25,17 +25,17 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _FireShimmerStrength: 0.95
-    - _RainIntensity: 0.32
+    - _FireShimmerStrength: 1.05
+    - _RainIntensity: 0.28
     - _ReflectionScale: 1
-    - _ReflectionStrength: 0.8
-    - _RippleAmplitudePx: 2.5
-    - _RippleSpeed: 2.1
+    - _ReflectionStrength: 0.82
+    - _RippleAmplitudePx: 2.2
+    - _RippleSpeed: 2
     - _ShockwaveDistortPx: 5.5
     m_Colors:
-    - _ShoreFoamColor: {r: 0.84, g: 0.63, b: 0.58, a: 1}
-    - _SparkleColor: {r: 0.98, g: 0.78, b: 0.56, a: 1}
-    - _WaterDeepColor: {r: 0.06, g: 0.06, b: 0.12, a: 1}
-    - _WaterShallowColor: {r: 0.18, g: 0.14, b: 0.23, a: 1}
+    - _ShoreFoamColor: {r: 0.86, g: 0.65, b: 0.58, a: 1}
+    - _SparkleColor: {r: 0.99, g: 0.8, b: 0.56, a: 1}
+    - _WaterDeepColor: {r: 0.07, g: 0.06, b: 0.13, a: 1}
+    - _WaterShallowColor: {r: 0.2, g: 0.14, b: 0.24, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

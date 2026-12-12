@@ -13,7 +13,7 @@ public static class BuildKingdomHero16
     const int W=144,H=96,PivotX=56,Ground=88;
     const double PI=Math.PI,D=PI/180;
     const int Slate=0x231D2B, Gold=0xF2CA6B;
-    static readonly string[] Names={"Idle","Run","Slash"};
+    static readonly string[] Names={"Idle","Run","Slash","Jump","DashAttack","JumpAttack","CallVolley"};
     static int R(double n){return (int)Math.Floor(n+.5);}
     static double Sin(double t){return Math.Sin(t);}
     static double Cos(double t){return Math.Cos(t);}
@@ -37,7 +37,7 @@ public static class BuildKingdomHero16
         0x5C687A,0x9BAAB8,0xDCE8F2,0xFFFFFF,0x302635
     };
     const string Shadow="0012355678aabbeefchJJKLLopqrs";
-    class Canvas {
+    internal class Canvas {
         public int w,h;
         public int[] data;
         public Canvas(int width,int height,int color=0){
@@ -56,13 +56,42 @@ public static class BuildKingdomHero16
                 int c=src.data[y*src.w+x];if(c!=0)Rect(ox+x*zoom,oy+y*zoom,zoom,zoom,c);
             }
         }
+        public Canvas Normal(double[] z){
+            Canvas n=new Canvas(w,h);
+            for(int i=w+1;i<z.Length-w-1;i++)if(data[i]!=0){
+                double dx=0,dy=0;
+                if(z[i]>0){
+                    dx=(z[i-1]-z[i+1])*.85+(z[i-w-1]+z[i+w-1]-z[i-w+1]-z[i+w+1])*.24;
+                    dy=(z[i+w]-z[i-w])*.85+(z[i+w-1]+z[i+w+1]-z[i-w-1]-z[i-w+1])*.24;
+                }
+                double k=127/Math.Sqrt(1+dx*dx+dy*dy);
+                n.data[i]=((128+R(dx*k))<<16)|((128+R(dy*k))<<8)|(128+R(k));
+            }
+            return n;
+        }
         public void Save(string path){
+            int[] pixels=new int[w*h];
+            for(int i=0;i<pixels.Length;i++)if(data[i]!=0)pixels[i]=data[i]|(-1<<24);
+            // Preserve approved files and their timestamps if already exact.
+            if(File.Exists(path)&&Matches(path,pixels))return;
             using(Bitmap b=new Bitmap(w,h,PixelFormat.Format32bppArgb)){
                 var bits=b.LockBits(new Rectangle(0,0,w,h),ImageLockMode.WriteOnly,b.PixelFormat);
-                int[] pixels=new int[w*h];
-                for(int i=0;i<pixels.Length;i++)if(data[i]!=0)pixels[i]=data[i]|(-1<<24);
                 Marshal.Copy(pixels,0,bits.Scan0,pixels.Length);b.UnlockBits(bits);
                 b.Save(path,ImageFormat.Png);
+            }
+            Check(Matches(path,pixels),"PNG round trip "+path);
+        }
+        bool Matches(string path,int[] expected){
+            using(Bitmap b=new Bitmap(path)){
+                if(b.Width!=w||b.Height!=h||b.RawFormat.Guid!=ImageFormat.Png.Guid)return false;
+                var bits=b.LockBits(new Rectangle(0,0,w,h),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+                int[] read=new int[w*h];
+                Marshal.Copy(bits.Scan0,read,0,read.Length);b.UnlockBits(bits);
+                for(int i=0;i<read.Length;i++){
+                    if(read[i]!=expected[i])return false;
+                    Check(read[i]==0||((read[i]>>24)==-1&&(read[i]&0xFFFFFF)!=0),"Alpha or black pixel "+path);
+                }
+                return true;
             }
         }
     }
@@ -83,19 +112,7 @@ public static class BuildKingdomHero16
             if(far)i=Keys.IndexOf(Shadow[i]);
             Pixel(x,y,Paint[i],(far?.38:.68)+.085*(i<10?i%5:i%4));
         }
-        public Canvas Normal(){
-            Canvas n=new Canvas(W,H);
-            for(int i=W+1;i<z.Length-W-1;i++)if(data[i]!=0){
-                double dx=0,dy=0;
-                if(z[i]>0){
-                    dx=(z[i-1]-z[i+1])*.85+(z[i-W-1]+z[i+W-1]-z[i-W+1]-z[i+W+1])*.24;
-                    dy=(z[i+W]-z[i-W])*.85+(z[i+W-1]+z[i+W+1]-z[i-W-1]-z[i-W+1])*.24;
-                }
-                double k=127/Math.Sqrt(1+dx*dx+dy*dy);
-                n.data[i]=((128+R(dx*k))<<16)|((128+R(dy*k))<<8)|(128+R(k));
-            }
-            return n;
-        }
+        public Canvas Normal(){return Normal(z);}
     }
 
     // Hand-clustered plates, from back to lit side. No perimeter stroke.
@@ -180,6 +197,80 @@ public static class BuildKingdomHero16
         { 3,69, 16, 12, 7,  20,  -9,88,15, 11,88, 0, 41,  3},
         { 0,66,  8, 10,10,  26,  -9,88, 6,  9,88, 0, 39,  9}
     };
+    // Same exposure columns as Combo, plus free hand relative to shoulder.
+    static readonly int[,] Jump={
+        { 0,67,10, 10,10, 24, -9,88, 6, 9,88, 0, 39, 9, 10, 6},
+        {-2,71,21,  6,12, 11,-10,88,10, 9,88, 0, 36, 4, 12, 3},
+        {-3,74,30, -2,13, -8,-10,88,22, 9,88, 0, 35,-3, 14, 0},
+        { 0,66,23,  9,11,  4,-10,87,44,10,83,20, 40, 5,  9,-4},
+        { 1,57,17, 14, 6, -9,-11,80,60, 9,70,43, 39,14,  1, 8},
+        { 2,50,12, 15, 2,-19,-12,72,67, 9,61,51, 36,22, -6,10},
+        { 2,44, 8, 14, 0,-24,-12,65,63, 9,54,50, 34,27, -8,10},
+        { 1,40, 5, 13, 1,-20,-13,60,59, 8,50,52, 35,26,-10, 9},
+        { 0,38, 5, 13, 4, -7,-13,57,52, 8,49,49, 38,21,-11, 8},
+        { 0,37, 7, 12, 7, 10,-12,56,49, 7,49,44, 41,13,-10, 9},
+        { 0,38,11, 10, 9, 26,-11,57,45, 7,51,40, 44, 4, -7,11},
+        { 1,40,14,  9,11, 36,-10,60,43, 8,55,34, 46,-2, -4,12},
+        { 1,44,17,  8,12, 43,-10,65,40, 9,61,28, 47,-7,  1,11},
+        { 2,49,20,  7,13, 46,-10,71,34,10,68,19, 47,-11, 6,10},
+        { 2,56,21,  8,13, 39,-10,79,30,11,77,10, 46,-13,10, 7},
+        { 2,64,20, 10,12, 29, -9,86,21,11,86, 4, 44,-10,12, 5}
+    };
+    static readonly int[,] Dash={
+        {-2,68,14,  6,12, 12,-10,88, 8,10,88, 0,40, 6, 11, 4},
+        {-5,72,23, -2,12, -4,-12,88,12,10,88, 0,36, 1, 13, 2},
+        {-7,74,30, -8,10, -9,-13,88,17,10,88, 0,33,-4, 14, 0},
+        { 1,71,40, 10, 6, -5,-16,88,46,13,88, 5,51,-6,  2,10},
+        { 6,68,47, 16, 2, -2,-14,87,58,17,85,15,61,-5, -9, 6},
+        { 9,66,50, 17, 1,  0,-12,83,65,19,81,25,66,-4,-12, 4},
+        {10,65,51, 17, 1,  0,-12,80,70,20,80,23,68,-3,-13, 3},
+        {10,65,49, 17, 1,  0,-12,80,68,21,81,17,69,-4,-13, 4},
+        {10,66,46, 17, 1,  0,-12,82,61,23,84, 4,68,-5,-12, 5},
+        { 9,68,42, 16, 2,  1,-11,85,53,25,87,-9,65,-6,-11, 6},
+        { 8,71,35, 15, 4,  6,-10,88,42,25,88,-7,61,-8, -8, 8},
+        { 7,73,28, 13, 8, 11, -9,88,32,23,88, 0,56,-9, -3,10},
+        { 5,72,21, 11,10, 15, -9,88,21,19,88, 0,51,-6,  3,10},
+        { 3,70,15,  9,12, 18, -9,88,14,15,88, 0,46, 0,  7, 8},
+        { 1,68,10,  9,11, 23, -9,88, 8,11,88, 0,41, 6,  9, 7},
+        { 0,66, 8, 10,10, 26, -9,88, 6, 9,88, 0,39, 9, 10, 6}
+    };
+    static readonly int[,] Plunge={
+        { 1,50,12, 11, 7, -30,-12,71,54, 8,64,38,44, 5,  1,12},
+        { 0,48, 4, 12,-5, -68,-13,67,59, 9,60,46,42, 7,  7,11},
+        {-1,47,-6, -6,-7,-112,-13,65,58, 9,57,51,38,10, 13, 6},
+        {-2,47,-9,-11,-7,-144,-14,65,57, 8,57,54,36,10, 15, 1},
+        {-1,48,-5,-10,-9,-124,-14,66,56, 8,59,50,39, 4, 14, 0},
+        { 0,49, 5, -6,-9, -98,-14,68,53, 8,61,47,44,-1, 13, 4},
+        { 2,51,16, 13,-7, -51,-14,71,57, 9,65,39,48,-6,  4,12},
+        { 4,55,27, 16, 1,   7,-13,76,55,11,71,29,51,-13,-6,10},
+        { 6,61,36, 10,12,  54,-11,83,47,15,79,15,51,-19,-9, 8},
+        { 7,72,41,  6,14,  24, -9,88,42,18,88, 0,49,-21,-9, 7},
+        { 7,75,38,  5,13,  18, -9,88,37,18,88, 0,47,-12,-7, 9},
+        { 6,74,32,  6,13,  19, -9,88,31,18,88, 0,44, -3,-4,11},
+        { 5,72,25,  7,12,  22, -9,88,23,17,88, 0,41,  6, 0,12},
+        { 3,70,18,  8,12,  23, -9,88,14,15,88, 0,39, 12, 4,11},
+        { 1,68,12,  9,11,  24, -9,88, 8,12,88, 0,38, 11, 8, 8},
+        { 0,66, 8, 10,10,  26, -9,88, 6, 9,88, 0,39,  9,10, 6}
+    };
+    static readonly int[,] Signal={
+        { 0,66, 8, 10,10, 26, -9,88, 6, 9,88, 0,39, 9,10, 6},
+        {-1,68,11,  9,11, 19,-10,88, 4,11,88, 0,40, 6,10, 7},
+        {-2,70,14,  8,12,  5,-11,88, 0,12,88, 0,39, 3, 9, 9},
+        {-2,69, 8, 12, 8,-13,-11,88, 0,12,88, 0,37, 4, 8,10},
+        {-2,67, 3, 15, 2,-39,-11,88, 0,12,88, 0,38, 6, 6,11},
+        {-2,66,-2, 14,-5,-65,-11,88, 0,12,88, 0,41, 3, 4,12},
+        {-2,65,-5, 15,-9,-80,-11,88, 0,12,88, 0,44,-2, 3,13},
+        {-2,65,-5, 15,-11,-86,-11,88,0,12,88, 0,45,-7, 3,13},
+        {-2,65,-5, 15,-11,-88,-11,88,0,12,88, 0,46,-9, 3,13},
+        {-2,65,-5, 15,-11,-88,-11,88,0,12,88, 0,47,-8, 3,13},
+        {-2,66,-4, 15,-10,-84,-11,88,0,12,88, 0,48,-6, 4,12},
+        { 1,67, 9, 15,-5,-34,-11,88, 6,12,88, 0,49,-5, 0,12},
+        { 4,68,21, 17, 0, -8,-11,88,19,12,88, 0,51,-6,-5,10},
+        { 3,68,19, 16, 1, -4,-11,88,15,12,88, 0,49,-4,-4,11},
+        { 1,67,12, 13, 5,  9,-10,88, 8,11,88, 0,44, 2, 5, 9},
+        { 0,66, 8, 10,10, 26, -9,88, 6, 9,88, 0,39, 9,10, 6}
+    };
+    static readonly int[][,] Actions={Combo,Jump,Dash,Plunge,Signal};
     class Pose {
         public int x=PivotX,y=66,sx,sy,gx,gy,bx,by,reach=39;
         public Foot near=new Foot(PivotX-9,88,6),far=new Foot(PivotX+9,88,0);
@@ -194,17 +285,19 @@ public static class BuildKingdomHero16
                 dx=R(-6-5*swing);dy=R(10-3*swing);angle=159+5*swing+3*Sin(2*t);
                 reach=51;lift=-6;
             }
-            if(clip==2){
-                x+=Combo[f,0];y=Combo[f,1];lean=Combo[f,2];
-                dx=Combo[f,3];dy=Combo[f,4];angle=Combo[f,5];
-                near=new Foot(PivotX+Combo[f,6],Combo[f,7],Combo[f,8]);
-                far=new Foot(PivotX+Combo[f,9],Combo[f,10],Combo[f,11]);
-                reach=Combo[f,12];lift=Combo[f,13];
+            if(clip>=2){
+                int[,] key=Actions[clip-2];
+                x+=key[f,0];y=key[f,1];lean=key[f,2];
+                dx=key[f,3];dy=key[f,4];angle=key[f,5];
+                near=new Foot(PivotX+key[f,6],key[f,7],key[f,8]);
+                far=new Foot(PivotX+key[f,9],key[f,10],key[f,11]);
+                reach=key[f,12];lift=key[f,13];
             }
             sx=x+R(12*Sin(lean*D));sy=y-R(12*Cos(lean*D));
             if(clip==0&&Cos(t)<-.15)sy++;
             gx=sx-2+dx;gy=sy+dy;
             bx=sx+10;by=sy+6;
+            if(clip>2){bx=sx+Actions[clip-2][f,14];by=sy+Actions[clip-2][f,15];}
             if(clip==1){bx=sx+R(7+7*swing);by=sy+R(7-4*swing);}
             if(clip==2){
                 bx=sx+new[]{11,12,13,9,1,-4,-3,6,15,12,6,1,-3,0,6,10}[f];
@@ -290,6 +383,16 @@ public static class BuildKingdomHero16
             double top=sy+p.lift*u+u*wave-7*hump+2.6*Sin(PI*u)+7*Sq(Math.Max(0,(u-.87)/.13));
             double depth=(5+14*Sin(2.15*u)+2*Cos(a-1.7)*u+1.3*u*Sin(d-.8));
             if(clip==0)depth+=4*Sin(PI*u);
+            if(clip==4){
+                double speed=Clamp((len-39)/22.0,0,1);
+                top+=speed*(5*hump-u*wave*.68-4*Sq(Math.Max(0,(u-.87)/.13))-2*Sin(PI*u));
+                depth*=1-.43*speed;
+            }
+            if(clip==6){
+                double gust=Clamp((9-p.lift)/14,0,1);
+                top-=gust*(5+3*Sin(d))*Sin(PI*u);
+                depth+=gust*6*Sin(PI*u);
+            }
             double fold=.28+.11*Sin(a-.4)+.07*Sin(d+1),lip=.57+.11*Sin(a-1.2);
             double end=Clamp((u-.73)/.27,0,1);
             double low=top+depth*(1-.69*end*end)-4.3*Math.Exp(-Sq((u-.928)/.062));
@@ -378,8 +481,144 @@ public static class BuildKingdomHero16
             if(!run&&i%3==0)b.FX(x+1,y,c);
         }
     }
+    const int Crimson=0xC41B26,Flare=0xFF8A2B,Heat=0xFFF4C8;
+    // The hot core travels ahead of the steel. Shear tears the two edges
+    // into separate streamers as the point accelerates.
+    static void Surge(Cell b,Pose p,int age){
+        int tip=p.gx+new[]{34,44,49,51,50,47,39}[age];
+        int length=new[]{37,61,72,77,74,67,52}[age];
+        double spread=new[]{6,9,12,13,11,9,6}[age];
+        for(int i=0;i<length;i++){
+            double t=i/(double)length;
+            double width=spread*Math.Pow(t,.72);
+            for(int side=-1;side<=1;side+=2){
+                double fringe=t*(1.6*Sin(15*t+age*1.7+side)+.9*Cos(29*t+side-age));
+                double edge=width+fringe;
+                for(int j=side<0?0:1;j<=edge+3;j++){
+                    double q=j/Math.Max(1,edge);
+                    if(j>edge){
+                        if(j-R(edge)==3&&t>.22&&t<.72&&fringe>-.35)b.FX(tip-i,p.gy+side*j,Flare);
+                        continue;
+                    }
+                    if(t>.36+.61*q+.045*Sin(17*q+age))continue;
+                    int c=q>.86||t>.73?Crimson:q>.71?0xF0362B:q>.55?Flare:q>.43?Heat:0xFFFFFF;
+                    if(t<.13)c=Heat;
+                    b.FX(tip-i,p.gy+side*j,c);
+                }
+            }
+        }
+        for(int k=0;k<25;k++){
+            int x=tip-5-(17*k+age*9)%98;
+            int y=p.gy+(k%2==0?1:-1)*(4+(11*k+age)%15);
+            int n=1+(k*7+age)%10;
+            if(x-n<2)continue;
+            Streak(b,x,y,-n,0,k%3==0?Crimson:Flare);
+            b.FX(x,y,k%4==0?0xFFFFFF:Heat);
+        }
+    }
+    static void Skid(Cell b,int age){
+        for(int i=0;i<28;i++){
+            double speed=2+Hash(i,7)*4;
+            int x=R((i%3==0?79:49)-speed*age-Hash(i,3)*12);
+            int h=R((.6+age)*Hash(i,5)*3.2-.19*age*age);
+            if(x<5||h<0||Hash(i,1)<age*.16)continue;
+            int c=i%4==0?0xD1AB84:i%2==0?0x96736A:0x71555A;
+            Streak(b,x,Ground-h,-Math.Max(0,4-age-i%3),0,c);
+            if(age<3&&i%4==0)b.FX(x,Ground-h-1,Flare);
+        }
+    }
+    static void DiveArc(Cell b,Pose p,int age){
+        double cx=p.sx-1,cy=p.sy+1;
+        double start=new[]{-139,-136,-127,-112,-83}[age];
+        double stop=new[]{-115,-82,-29,23,69}[age];
+        double ry=Math.Min(cy-3,Ground-cy);
+        double rx=new[]{37,42,46,49,48}[age];
+        for(int y=1;y<=Ground;y++)for(int x=1;x<W-1;x++){
+            double dx=(x-cx)/rx,dy=(y-cy)/ry;
+            double a=Math.Atan2(dy,dx)/D,t=(a-start)/(stop-start);
+            if(t<=0||t>=1)continue;
+            double bell=Math.Pow(Sin(t*PI),.72);
+            double w=(4+2.2*age)*bell;
+            double v=(1-Math.Sqrt(dx*dx+dy*dy))*ry;
+            if(v>=0&&v<w){
+                double q=v/w;
+                b.FX(x,y,t<.09||q>.77?Crimson:q>.62?0xF0362B:q>.49||q<.07?Flare:q>.33?Heat:0xFFFFFF);
+            }else if(t>.18&&t<.81){
+                if(Abs(v-w-2-Sin(t*8+age))<.6)b.FX(x,y,Crimson);
+                if(v<-1&&v>-2&&age>=2)b.FX(x,y,Flare);
+            }
+        }
+        for(int i=0;i<4+age*4;i++){
+            double a=(stop-Hash(i,3)*(stop-start)*.58)*D;
+            double r=2+Hash(i,9)*12;
+            int x=R(cx+(rx+r)*Cos(a)),y=R(cy+(ry+r)*Sin(a));
+            if(y<4||y>Ground-4)continue;
+            Streak(b,x,y,3*Cos(a),3*Sin(a),Flare);b.FX(x,y,Heat);
+        }
+    }
+    static void Impact(Cell b,int age){
+        const int strike=102;
+        // Ground-hugging wave, then separated flecks on ballistic paths.
+        if(age<5)for(int side=-1;side<=1;side+=2){
+            int reach=side<0?19+age*17:14+age*6;
+            for(int i=0;i<=reach;i++){
+                double t=i/(double)reach;
+                if(t<age*.21)continue;
+                int x=strike+side*i;
+                double hot=1-age*.18;
+                double curl=Sq(t)*Sq(t);
+                int baseY=Ground-R((5+age)*curl);
+                int height=R(hot*(1-t)*(4+10*Sq(1-t)+12*Sq(t)+2*Sin(i*.62)));
+                for(int j=0;j<=height;j++)
+                    b.FX(x,baseY-j,j==height?Crimson:j>=height*.6?Flare:j==0?0xFFFFFF:Heat);
+                if(t>.48&&t<.92&&age<4)b.FX(x,Ground-R(curl*2),age<2?Heat:Flare);
+            }
+        }
+        for(int i=0;i<50;i++){
+            double t=age+.45,dx=(Hash(i,4)-.63)*16,dy=4+Hash(i,6)*8;
+            int x=R(strike+dx*t),y=R(Ground-t*(dy-1.45*t));
+            if(x<6||x>137||y>Ground||Hash(i,2)<age*.085)continue;
+            if(i%3==0){
+                b.FX(x,y,0xB88C6B);b.FX(x-1,y,0x71555A);
+                if(age<4&&y<Ground)b.FX(x,y+1,0x4E3C46);
+            }else{
+                Streak(b,x,y,dx*.39,Math.Max(-5,Math.Min(Ground-y,(2.9*t-dy)*.46)),age<3?Flare:Crimson);
+                b.FX(x,y,age<4?Heat:Flare);
+            }
+        }
+    }
+    static void Command(Cell b,Pose p,int age){
+        int x=p.gx+R(27*Cos(p.angle*D)),y=p.gy+R(27*Sin(p.angle*D));
+        int r=new[]{2,3,6,9,7,10,5,3,2}[age];
+        if(age>=2&&age<=6){
+            // Ares sign: a split gold ring and a crimson spearhead.
+            int radius=r+1;
+            for(int j=-radius;j<=radius;j++)for(int i=-radius;i<=radius;i++){
+                double d=Math.Sqrt(i*i+j*j);
+                if(Abs(d-radius)>.62||Abs(i)<2||Abs(j)<2)continue;
+                b.FX(x+i,y+j,i+j<0?Gold:Crimson);
+            }
+            int n=R(radius*.91);
+            Streak(b,x,y,n,-n,Gold);
+            Streak(b,x+n,y-n,-4,0,Flare);Streak(b,x+n,y-n,0,4,Flare);
+            b.FX(x+n,y-n,Heat);
+            for(int i=0;i<10;i++){
+                int px=x+(i%2==0?1:-1)*(6+(i*7+age)%11);
+                int py=y+23-(i*13+3*age)%32;
+                b.FX(px,py,i%3==0?Crimson:Gold);
+            }
+        }
+        for(int i=-r;i<=r;i++){
+            int c=Abs(i)>.7*r?Flare:Abs(i)>.4*r?Gold:Heat;
+            b.FX(x+i,y,c);b.FX(x,y+i,c);
+            if(Abs(i)<r*.28){b.FX(x+i,y+i,Heat);b.FX(x-i,y+i,Heat);}
+        }
+        b.FX(x,y,0xFFFFFF);
+    }
     static Cell Render(int clip,int f){
         Pose p=new Pose(clip,f);Cell b=new Cell();
+        if(clip==4&&f>=3&&f<=9)Surge(b,p,f-3);
+        if(clip==5&&f>=4&&f<=8)DiveArc(b,p,f-4);
         Cape(b,p,clip);
         Sleeve(b,p.sx+3,p.sy,p.bx,p.by,true);Stamp(b,Fist,p.bx,p.by,true);
         Leg(b,p,p.far,true);Leg(b,p,p.near,false);
@@ -387,8 +626,10 @@ public static class BuildKingdomHero16
         Bone(b,Chest,p.sx,p.sy-2,p.sx-14*Sin(p.lean*D),p.sy-2+14*Cos(p.lean*D),false);
         Skirt(b,p);
         Stamp(b,Mantlet,p.sx-1,p.sy-1);
-        Head(b,p);
+        bool armBehindVisor=clip==6&&f>=5&&f<=11;
+        if(!armBehindVisor)Head(b,p);
         Sleeve(b,p.sx-2,p.sy+1,p.gx,p.gy,false);
+        if(armBehindVisor)Head(b,p);
         Stamp(b,Pauldron,p.sx-3,p.sy+1);
         Blade(b,p);Stamp(b,Fist,p.gx,p.gy);
         if(clip==1&&f%8<4)Dust(b,f%8,true);
@@ -396,9 +637,12 @@ public static class BuildKingdomHero16
             if((f>=3&&f<=5)||(f>=9&&f<=11))Arc(b,p,f);
             if(f>=12)Dust(b,f-12,false);
         }
+        if(clip==4&&f>=10)Skid(b,f-10);
+        if(clip==5&&f>=9)Impact(b,f-9);
+        if(clip==6&&f>=4&&f<=12)Command(b,p,f-4);
         return b;
     }
-    static Cell[,] frames=new Cell[3,16];
+    static Cell[,] frames=new Cell[Names.Length,16];
     // Inspect the rendered plate pixels in the final composite. Measure
     // the gold helmet shell separately from the wind-driven crest.
     static int ShellWidth(Cell b){
@@ -413,7 +657,7 @@ public static class BuildKingdomHero16
         return right-left+1;
     }
     static void Export(string dir){
-        for(int c=0;c<3;c++){
+        for(int c=0;c<Names.Length;c++){
             string tag=Names[c]+"_16f";
             string dest=Path.Combine(dir,tag);
             Directory.CreateDirectory(dest);
@@ -427,9 +671,10 @@ public static class BuildKingdomHero16
                 sheet.Blit(cell,x,y);map.Blit(cell.Normal(),x,y);
                 cell.Save(Path.Combine(dest,"F"+(f+1).ToString("00")+".png"));
                 top=Math.Min(top,cell.crest);low=Math.Max(low,cell.crest);
-                int sole=c==0?88:c==1?new[]{88,88,88,88,88,88,87,86}[f%8]:
-                    new[]{88,88,88,88,88,88,88,79,71,69,70,78,88,88,88,88}[f];
+                int sole=c==0?Ground:c==1?new[]{88,88,88,88,88,88,87,86}[f%8]:
+                    Math.Max(Actions[c-2][f,7],Actions[c-2][f,10]);
                 Check(cell.sole==sole,"Boot contact");
+                if(c>=3)Check(Array.FindLastIndex(cell.data,px=>px!=0)/W<=Ground,"Below ground "+tag+" F"+(f+1));
                 Check(ShellWidth(cell)==11,"Helmet width "+tag+" F"+(f+1));
                 Check(cell.shoulder-cell.crest==15,"Crest to shoulder");
                 if(c==0){
@@ -455,13 +700,11 @@ public static class BuildKingdomHero16
     }
     public static void Main(string[] args){
         var timer=System.Diagnostics.Stopwatch.StartNew();
-        string root=args[0],docs=Path.Combine(root,"Docs");
-        Directory.CreateDirectory(docs);
-        Export(Path.Combine(root,@"Assets\Art\Era1\Hero\Kingdom16"));
+        string dir=Path.Combine(args[0],@"Assets\Art\Era1\Hero\Kingdom16");
+        Export(dir);
         Check(frames[0,0].crest-frames[2,9].crest==18,"Leap height");
-        Console.WriteLine("48 poses | helmet width 11px | crest to shoulder 15px | scale drift 0% | leap 18px");
-        Audit(docs);
-        Previews(docs);
+        Console.WriteLine("{0} poses | helmet width 11px | crest to shoulder 15px",Names.Length*16);
+        if(args.Length>1&&args[1]=="preview-original"){Audit(dir);Previews(dir);}
         Console.WriteLine("Generation {0:F2}s",timer.Elapsed.TotalSeconds);
     }
     // Tiny 3x5 capitals keep preview type on the same pixel grid.

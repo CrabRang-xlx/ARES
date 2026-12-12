@@ -41,11 +41,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AmbientFloor: 0.3
+    - _AmbientFloor: 0.36
     - _EnableExternalAlpha: 0
     - _HitFlash: 0
     - _LightSteps: 4
-    - _RimStrength: 0.32
+    - _RimStrength: 0.3
+    - _WindAnchorTop: 0
     - _WindSpeed: 4.5
     - _WindSway: 0
     - _ZWrite: 0

@@ -1,0 +1,6 @@
+{
+    "name": "EpochOfWar.Combat",
+    "rootNamespace": "EpochOfWar.Combat",
+    "references": ["EpochOfWar.Core", "EpochOfWar.Player"],
+    "autoReferenced": true
+}

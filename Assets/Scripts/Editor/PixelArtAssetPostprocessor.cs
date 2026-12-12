@@ -54,15 +54,15 @@ namespace EpochOfWar.Editor
             }
 
             importer.textureType = TextureImporterType.Sprite;
-            bool isHeroSheet = TryGetSheetSpec(fileName, out _, out _, out _, out _, out _);
-            importer.spritePixelsPerUnit = isHeroSheet ? HeroAnimPpu : BasePpu;
+            bool isSlicedSheet = TryGetSheetSpec(fileName, out _, out _, out _, out _, out _, out float sheetPpu);
+            importer.spritePixelsPerUnit = isSlicedSheet ? sheetPpu : BasePpu;
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
             settings.spriteGenerateFallbackPhysicsShape = false;
 
-            if (isHeroSheet)
+            if (isSlicedSheet)
             {
                 settings.spriteMode = (int)SpriteImportMode.Multiple;
                 importer.spriteImportMode = SpriteImportMode.Multiple;
@@ -105,7 +105,7 @@ namespace EpochOfWar.Editor
         public static void EnsureSheetSliced(string assetPath)
         {
             string fileName = Path.GetFileName(assetPath);
-            if (!TryGetSheetSpec(fileName, out int cols, out int rows, out int cellW, out int cellH, out Vector2 pivotNorm))
+            if (!TryGetSheetSpec(fileName, out int cols, out int rows, out int cellW, out int cellH, out Vector2 pivotNorm, out _))
                 return;
 
             var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
@@ -211,9 +211,67 @@ namespace EpochOfWar.Editor
             out int rows,
             out int cellW,
             out int cellH,
-            out Vector2 pivotNorm)
+            out Vector2 pivotNorm,
+            out float pixelsPerUnit)
         {
-            // Unified 12f native-pixel sheets: 928x432 = 4x3 cells of 232x144 (PivotX=86, Ground=136 from top -> 8px from bottom)
+            // Approved Kingdom x Dead Cells 16-frame Hero sheets: 576x384 = 4x4 cells of 144x96 (PivotX=56, Ground=88 -> 8px from bottom, native PPU=16)
+            if (fileName.StartsWith("CHAR_Hero_E1_Kingdom_") && fileName.EndsWith("_16f_Sheet.png"))
+            {
+                cols = 4;
+                rows = 4;
+                cellW = 144;
+                cellH = 96;
+                pivotNorm = new Vector2(56f / 144f, 8f / 96f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            // Living Props 16-frame animated sheets (native PPU=16)
+            if (fileName == "VFX_BrazierFire_16f_Sheet.png")
+            {
+                cols = 4;
+                rows = 4;
+                cellW = 32;
+                cellH = 40;
+                pivotNorm = new Vector2(0.5f, 4f / 40f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            if (fileName == "VFX_WatchtowerSmoke_16f_Sheet.png")
+            {
+                cols = 4;
+                rows = 4;
+                cellW = 48;
+                cellH = 72;
+                pivotNorm = new Vector2(0.5f, 4f / 72f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            if (fileName.StartsWith("PROP_ShipArcherCrew_") && fileName.EndsWith("_16f_Sheet.png"))
+            {
+                cols = 4;
+                rows = 4;
+                cellW = 96;
+                cellH = 40;
+                pivotNorm = new Vector2(0.5f, 4f / 40f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            if (fileName == "VFX_FireArrow_16f_Sheet.png")
+            {
+                cols = 4;
+                rows = 4;
+                cellW = 24;
+                cellH = 12;
+                pivotNorm = new Vector2(0.5f, 0.5f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            // Legacy Polearm 12f sheets: 928x432 = 4x3 cells of 232x144 (PPU=24)
             if (fileName.StartsWith("CHAR_Hero_E1_Polearm_") && fileName.EndsWith("_12f_Sheet.png"))
             {
                 cols = 4;
@@ -221,10 +279,11 @@ namespace EpochOfWar.Editor
                 cellW = 232;
                 cellH = 144;
                 pivotNorm = new Vector2(86f / 232f, 8f / 144f);
+                pixelsPerUnit = HeroAnimPpu;
                 return true;
             }
 
-            // 30-frame 3-hit Spear Combo sheet: 1248x680 = 6x5 cells of 208x136
+            // Legacy 30-frame 3-hit Spear Combo sheet: 1248x680 = 6x5 cells of 208x136 (PPU=24)
             if (fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png")
             {
                 cols = 6;
@@ -232,11 +291,13 @@ namespace EpochOfWar.Editor
                 cellW = 208;
                 cellH = 136;
                 pivotNorm = new Vector2(76f / 208f, 6f / 136f);
+                pixelsPerUnit = HeroAnimPpu;
                 return true;
             }
 
             cols = rows = cellW = cellH = 0;
             pivotNorm = new Vector2(0.5f, 0f);
+            pixelsPerUnit = BasePpu;
             return false;
         }
 

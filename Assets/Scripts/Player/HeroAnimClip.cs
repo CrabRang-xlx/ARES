@@ -9,6 +9,7 @@ namespace EpochOfWar.Player
         DashAttack,
         Jump,
         JumpAttack,
-        Combo30
+        Combo30,
+        CallVolley
     }
 }

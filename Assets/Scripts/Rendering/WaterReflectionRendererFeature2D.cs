@@ -20,7 +20,7 @@ namespace EpochOfWar.Rendering
         {
             public Shader waterShader;
             public Material overrideMaterial;
-            public Vector2Int virtualResolution = new Vector2Int(960, 540);
+            public Vector2Int virtualResolution = new Vector2Int(640, 360);
             public float fallbackWaterLineWorldY = -1.5f;
             public bool renderInSceneView = true;
         }

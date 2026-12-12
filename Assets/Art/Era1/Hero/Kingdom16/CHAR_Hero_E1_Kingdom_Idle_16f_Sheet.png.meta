@@ -1,0 +1,566 @@
+fileFormatVersion: 2
+guid: 41e90d9f4b670d541892685c6f771e41
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3099843734542900916
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_0
+  - first:
+      213: 8932379445180856167
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_1
+  - first:
+      213: -712994645157878891
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_2
+  - first:
+      213: -5136884488414615813
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_3
+  - first:
+      213: -3529288586185886801
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_4
+  - first:
+      213: 8677080184919218449
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_5
+  - first:
+      213: 510745129732407511
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_6
+  - first:
+      213: 10739690636964852
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_7
+  - first:
+      213: 2362634793462131623
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_8
+  - first:
+      213: -547913710789450824
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_9
+  - first:
+      213: 3339676703745780903
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_10
+  - first:
+      213: 3526490428825309249
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_11
+  - first:
+      213: 3805447879886889761
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_12
+  - first:
+      213: -6918329154788790187
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_13
+  - first:
+      213: 8397290903120182712
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_14
+  - first:
+      213: -4865821593407030804
+    second: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be56a0f37bd40b20800000000000000
+      internalID: 3099843734542900916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767710597cf26fb70800000000000000
+      internalID: 8932379445180856167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593eb98d52fea16f0800000000000000
+      internalID: -712994645157878891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf625df26ce16b8b0800000000000000
+      internalID: -5136884488414615813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3bc86dab2750fc0800000000000000
+      internalID: -3529288586185886801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119d0bd747e2b6870800000000000000
+      internalID: 8677080184919218449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d0067c4df7861700800000000000000
+      internalID: 510745129732407511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 192
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3f96511b7262000800000000000000
+      internalID: 10739690636964852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abe94ea3d3c9c020800000000000000
+      internalID: 2362634793462131623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b324dc026b6568f0800000000000000
+      internalID: -547913710789450824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac2a67844ae85e20800000000000000
+      internalID: 3339676703745780903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 96
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14092f16c5c90f030800000000000000
+      internalID: 3526490428825309249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123ebe34faaafc430800000000000000
+      internalID: 3805447879886889761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550f591e9482dff90800000000000000
+      internalID: -6918329154788790187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bdf81ce59b298470800000000000000
+      internalID: 8397290903120182712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 96
+      alignment: 9
+      pivot: {x: 0.3888889, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce97c808a01297cb0800000000000000
+      internalID: -4865821593407030804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 1741a0abbdd174c46b51b05f3c84c013, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_0: 3099843734542900916
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_1: 8932379445180856167
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_10: 3339676703745780903
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_11: 3526490428825309249
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_12: 3805447879886889761
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_13: -6918329154788790187
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_14: 8397290903120182712
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_15: -4865821593407030804
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_2: -712994645157878891
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_3: -5136884488414615813
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_4: -3529288586185886801
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_5: 8677080184919218449
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_6: 510745129732407511
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_7: 10739690636964852
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_8: 2362634793462131623
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_9: -547913710789450824
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F01: 3099843734542900916
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F02: 8932379445180856167
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F03: -712994645157878891
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F04: -5136884488414615813
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F05: -3529288586185886801
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F06: 8677080184919218449
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F07: 510745129732407511
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F08: 10739690636964852
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F09: 2362634793462131623
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F10: -547913710789450824
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F11: 3339676703745780903
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F12: 3526490428825309249
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F13: 3805447879886889761
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F14: -6918329154788790187
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F15: 8397290903120182712
+      CHAR_Hero_E1_Kingdom_Idle_16f_Sheet_F16: -4865821593407030804
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

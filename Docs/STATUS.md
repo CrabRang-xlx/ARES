@@ -1,15 +1,15 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-12 22:58 (Asia/Shanghai)
-> **当前阶段**：**Gate 2（Unity 6 `6000.6.7f1` URP 2D Render Graph 引擎底座 + `640×360` Zero-Mixel 双画布 + `_WaterShockwaves[8]` 镜面水后处理 + 活战场导演 + 90 帧长矛主角实机运行）已完成多模型 `team` 协同搭建、6/6 EditMode 单测绿灯、0 报错实机 Play Mode 截图与 `gpt-6.3-astra` 跨厂深审修完闭环，待主理人 Gate 2 验收**
-> **最近健康提交**：`Gate 2 Complete: Unity 6000.6.7f1 URP 2D Render Graph, Mirror Water, 90f Hero & team Audit`
+> **最后更新**：2026-12-13 00:05 (Asia/Shanghai)
+> **当前阶段**：**Gate 2（含主理人签核的正式《王国两位君主》温泉关美术套件 + 280u 7 屏超长活战场 + `Kingdom16` 112 帧无黑边金盔主角 + 飘动云层 + 间歇阵风摇曳林木 + 全模块 16 帧火焰/烽火台浓烟 + 4 艘载人三列桨战船 5 弓箭手远程火矢齐射）已全部在 Unity 6 `6000.6.7f1` 实机跑通，7/7 EditMode 单测绿灯，0 报错，0.00% Zero-Mixel 误差，待主理人终审后进入 Gate 3**
+> **最近健康提交**：`Gate 2 Living Thermopylae Stage Complete: Formal Kingdom Art, 280u 7-Screen, 112f Hero, 16f Fire/Smoke & Crewed Trireme Naval Volley`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
 | :--- | :--- | :--- | :--- |
 | **Gate 0** | 游戏与技术设计文档 + 美术圣经 + 主控提示词 | **已批准** | `DESIGN_DOC.md` v1.0 / `ART_BIBLE_AND_ASSETS.md` v2 |
-| **Gate 1** | Era 1 全部静态/关键造型美术素材（Batch 1–5） | **Batch 1 已签核** | Batch 2–5 静态环境/敌兵/UI 待生图配额恢复后继续逐批送审 |
-| **Gate 2** | Unity 6 工程 + URP 2D 量化光影 + 水面波纹 + 活战场演出 | **待主理人验收** | 6/6 单测全绿 · 0 Console Errors · 0.00% Zero-Mixel 误差 · `gpt-6.3-astra` 审查 5 项全修 |
+| **Gate 1** | Era 1 全部静态/关键造型美术素材（Batch 1–5） | **Batch 1/2/4 已签核落地** | 19 套正式《王国》温泉关环境/建筑/雕像/战船套件已去底烘焙法线并实装；Batch 3（敌兵/精英）与 Batch 5（HUD/大富翁地图）随 Gate 3/4 送审 |
+| **Gate 2** | Unity 6 工程 + 正式《王国》280u 活战场 + 112 帧主角 + 战船齐射 | **待主理人终审验收** | 7/7 单测全绿 · 0 Console Errors · `0/199680 (0.00%)` Zero-Mixel · 28 组 16 帧火/烟循环 · 4 艘载人三列桨战船 5 矢齐射实机验证 |
 | **Gate 3** | 战斗手感 + `战意` 1–4 技 + 雕像存档 + 温泉关/阿莱西亚长关 | 待启动 | 开发期敌人与 Boss 伤害统一 `1` |
 | **Gate 4** | 古羊皮纸世界地图闭环 + 坎尼 Boss 汉尼拔与战象 | 待启动 | 无 `ROLL` 键古骨骰 + 6 点连续硝烟条 |
 | **Gate 5** | Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
@@ -22,4 +22,4 @@
 
 ## 当前阻塞与下一步
 - **阻塞**：无（Unity 6 Editor 端口 `7800` 已就绪，`com.unity.pipeline 1.1.0` + `com.unity.cinemachine 6.6.0` + URP `17.6.0` 全链路跑通）
-- **下一步**：待主理人验收 **Gate 2** 实机表现后，同步推进 **Gate 1 Batch 2–5** 正式静态美术替换临时立绘，并启动 **Gate 3**（战斗闭环、`战意` 1–4 技能、阿瑞斯雕像存档点、温泉关/阿莱西亚立体长关与敌兵精英）。
+- **下一步**：待主理人终审 **Gate 2 正式《王国》280u 活战场与海陆齐射实机表现**后，进入 **Gate 3**（Era 1 敌兵/精英 Batch 3 美术送审、完整受击/连击/顿帧/伤害=`1`、`战意` 1–4 格技能闭环、阿瑞斯雕像火盆点火 JSON 存档复活点）。

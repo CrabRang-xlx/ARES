@@ -10,8 +10,9 @@ Shader "EpochOfWar/2D/QuantizedLitSprite"
         _RimStrength("Normal Rim Highlight", Range(0, 1)) = 0.28
         _HitFlash("Hit Flash Amount", Range(0, 1)) = 0
         _HitFlashColor("Hit Flash Color", Color) = (1, 0.92, 0.85, 1)
-        _WindSway("Banner Wind Sway (px)", Range(0, 4)) = 0
-        _WindSpeed("Banner Wind Speed", Range(0, 12)) = 4.5
+        _WindSway("Wind Sway Amplitude (px)", Range(0, 6)) = 0
+        _WindSpeed("Wind Sway Speed", Range(0, 12)) = 4.5
+        _WindAnchorTop("Anchor Top (1=Banner, 0=Tree)", Range(0, 1)) = 1
         [MaterialToggle] _ZWrite("ZWrite", Float) = 0
 
         [HideInInspector] _Color("Tint", Color) = (1,1,1,1)
@@ -68,20 +69,32 @@ Shader "EpochOfWar/2D/QuantizedLitSprite"
                 half _HitFlash;
                 half _WindSway;
                 half _WindSpeed;
+                half _WindAnchorTop;
             CBUFFER_END
+
+            float _GlobalWindGust;
+            float _GlobalWindWaveX;
+
+            float ComputePixelWindOffset(float3 posOS, float2 uv)
+            {
+                if (_WindSway <= 0.001) return 0.0;
+                float worldX = unity_ObjectToWorld._m03 + posOS.x;
+                // Intermittent coastal wind gust rolling across the battlefield + gentle ambient breeze
+                float spatialGust = saturate(1.0 - abs(worldX - _GlobalWindWaveX) * 0.045);
+                float gustStrength = 0.18 + _GlobalWindGust * (0.45 + 0.55 * spatialGust);
+                float weight = (_WindAnchorTop > 0.5) ? (1.0 - uv.y) : (uv.y * uv.y);
+                float wave = sin(_Time.y * _WindSpeed + worldX * 0.42 + uv.y * 4.2) * 0.65
+                           + sin(_Time.y * (_WindSpeed * 1.85) + worldX * 0.85) * 0.35;
+                float swayPx = (wave + gustStrength * 0.55) * _WindSway * gustStrength * weight;
+                return floor(swayPx + 0.5) / 16.0;
+            }
 
             Varyings LitVertex(Attributes input)
             {
                 UNITY_SKINNED_VERTEX_COMPUTE(input);
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
-
-                if (_WindSway > 0.001h)
-                {
-                    float flutter = sin(_Time.y * _WindSpeed + input.uv.y * 5.0 + input.positionOS.x * 2.0);
-                    float swayUnits = floor(flutter * _WindSway * (1.0 - input.uv.y) + 0.5) / 16.0;
-                    input.positionOS.x += swayUnits;
-                }
+                input.positionOS.x += ComputePixelWindOffset(input.positionOS, input.uv);
 
                 Varyings o = CommonLitVertex(input);
                 o.color = input.color * _Color * unity_SpriteColor;
@@ -162,7 +175,11 @@ Shader "EpochOfWar/2D/QuantizedLitSprite"
                 half _HitFlash;
                 half _WindSway;
                 half _WindSpeed;
+                half _WindAnchorTop;
             CBUFFER_END
+
+            float _GlobalWindGust;
+            float _GlobalWindWaveX;
 
             Varyings NormalsRenderingVertex(Attributes input)
             {
@@ -170,11 +187,15 @@ Shader "EpochOfWar/2D/QuantizedLitSprite"
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
 
-                if (_WindSway > 0.001h)
+                if (_WindSway > 0.001)
                 {
-                    float flutter = sin(_Time.y * _WindSpeed + input.uv.y * 5.0 + input.positionOS.x * 2.0);
-                    float swayUnits = floor(flutter * _WindSway * (1.0 - input.uv.y) + 0.5) / 16.0;
-                    input.positionOS.x += swayUnits;
+                    float worldX = unity_ObjectToWorld._m03 + input.positionOS.x;
+                    float spatialGust = saturate(1.0 - abs(worldX - _GlobalWindWaveX) * 0.045);
+                    float gustStrength = 0.18 + _GlobalWindGust * (0.45 + 0.55 * spatialGust);
+                    float weight = (_WindAnchorTop > 0.5) ? (1.0 - input.uv.y) : (input.uv.y * input.uv.y);
+                    float wave = sin(_Time.y * _WindSpeed + worldX * 0.42 + input.uv.y * 4.2) * 0.65
+                               + sin(_Time.y * (_WindSpeed * 1.85) + worldX * 0.85) * 0.35;
+                    input.positionOS.x += floor((wave + gustStrength * 0.55) * _WindSway * gustStrength * weight + 0.5) / 16.0;
                 }
 
                 Varyings o = CommonNormalsVertex(input);
@@ -224,7 +245,11 @@ Shader "EpochOfWar/2D/QuantizedLitSprite"
                 half _HitFlash;
                 half _WindSway;
                 half _WindSpeed;
+                half _WindAnchorTop;
             CBUFFER_END
+
+            float _GlobalWindGust;
+            float _GlobalWindWaveX;
 
             Varyings UnlitVertex(Attributes input)
             {
@@ -232,11 +257,15 @@ Shader "EpochOfWar/2D/QuantizedLitSprite"
                 SetUpSpriteInstanceProperties();
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
 
-                if (_WindSway > 0.001h)
+                if (_WindSway > 0.001)
                 {
-                    float flutter = sin(_Time.y * _WindSpeed + input.uv.y * 5.0 + input.positionOS.x * 2.0);
-                    float swayUnits = floor(flutter * _WindSway * (1.0 - input.uv.y) + 0.5) / 16.0;
-                    input.positionOS.x += swayUnits;
+                    float worldX = unity_ObjectToWorld._m03 + input.positionOS.x;
+                    float spatialGust = saturate(1.0 - abs(worldX - _GlobalWindWaveX) * 0.045);
+                    float gustStrength = 0.18 + _GlobalWindGust * (0.45 + 0.55 * spatialGust);
+                    float weight = (_WindAnchorTop > 0.5) ? (1.0 - input.uv.y) : (input.uv.y * input.uv.y);
+                    float wave = sin(_Time.y * _WindSpeed + worldX * 0.42 + input.uv.y * 4.2) * 0.65
+                               + sin(_Time.y * (_WindSpeed * 1.85) + worldX * 0.85) * 0.35;
+                    input.positionOS.x += floor((wave + gustStrength * 0.55) * _WindSway * gustStrength * weight + 0.5) / 16.0;
                 }
 
                 Varyings o = CommonUnlitVertex(input);

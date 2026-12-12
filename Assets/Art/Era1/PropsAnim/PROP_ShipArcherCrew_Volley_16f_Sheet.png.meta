@@ -1,0 +1,686 @@
+fileFormatVersion: 2
+guid: f3142b7f040826c43985ea61ea2dcae5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4714060670522405786
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_0
+  - first:
+      213: 4197501491885780695
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_1
+  - first:
+      213: -311718026964180135
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_2
+  - first:
+      213: 2333563875520843592
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_3
+  - first:
+      213: 9049252233690247061
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_4
+  - first:
+      213: -4281344982813223013
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_5
+  - first:
+      213: -6647249939278103730
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_6
+  - first:
+      213: -8346224817559869441
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_7
+  - first:
+      213: 6316490975581740544
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_8
+  - first:
+      213: 4799679371629584360
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_9
+  - first:
+      213: -6780536859737703801
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_10
+  - first:
+      213: 5436290034912026210
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_11
+  - first:
+      213: 1352429729180521065
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_12
+  - first:
+      213: -8188326216946715907
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_13
+  - first:
+      213: 1559151827219637938
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_14
+  - first:
+      213: 8177174194759203094
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_15
+  - first:
+      213: -7644958837398085402
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_16
+  - first:
+      213: -9011288802510033189
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_17
+  - first:
+      213: 6683414222163826811
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_18
+  - first:
+      213: 6002363201864705819
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_19
+  - first:
+      213: 2912665556236927627
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_20
+  - first:
+      213: -3006082671109114662
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_21
+  - first:
+      213: -3928930786182369213
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_22
+  - first:
+      213: 1305419660838419457
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_23
+  - first:
+      213: 784427110298460894
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_24
+  - first:
+      213: 3011287891472135685
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_25
+  - first:
+      213: 8998706273640294112
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_26
+  - first:
+      213: -6739711635017348279
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_27
+  - first:
+      213: 4319655022562230527
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_28
+  - first:
+      213: 3888623241749658664
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_29
+  - first:
+      213: -6353661027832442409
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_30
+  - first:
+      213: -4366548783332810548
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_31
+  - first:
+      213: 3304327263303065588
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_32
+  - first:
+      213: -5811863039851601042
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_33
+  - first:
+      213: -2830758117870342656
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_34
+  - first:
+      213: 5471645200668441708
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_35
+  - first:
+      213: -2126576560863023665
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_36
+  - first:
+      213: 906497813128179341
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_37
+  - first:
+      213: -731732136077119545
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_38
+  - first:
+      213: 7660085293141610249
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_39
+  - first:
+      213: 8240921331580791765
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_40
+  - first:
+      213: -7835186889884529928
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_41
+  - first:
+      213: 8100461772810380936
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_42
+  - first:
+      213: -8012401030948540049
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_43
+  - first:
+      213: -1443951337521844726
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_44
+  - first:
+      213: 5489044655213614721
+    second: PROP_ShipArcherCrew_Volley_16f_Sheet_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 120
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93b0242435bb6140800000000000000
+      internalID: 4714060670522405786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 120
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de26081e55804a30800000000000000
+      internalID: 4197501491885780695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 120
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953e6b42b1e8cabf0800000000000000
+      internalID: -311718026964180135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 120
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f8a152bfb726020800000000000000
+      internalID: 2333563875520843592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f640826f6659d70800000000000000
+      internalID: 9049252233690247061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b975482fb6b9594c0800000000000000
+      internalID: -4281344982813223013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b771c166930c3a0800000000000000
+      internalID: -6647249939278103730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff76bc5afb04c2c80800000000000000
+      internalID: -8346224817559869441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 40
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00e928a731fa8a750800000000000000
+      internalID: 6316490975581740544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 40
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef50cd65f2eb9240800000000000000
+      internalID: 4799679371629584360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 40
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78a34e0a6a1b6e1a0800000000000000
+      internalID: -6780536859737703801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 40
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e5deaebf4917b40800000000000000
+      internalID: 5436290034912026210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9629b775cabc4c210800000000000000
+      internalID: 1352429729180521065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df27fd570b83d5e80800000000000000
+      internalID: -8188326216946715907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b6e35c735833a510800000000000000
+      internalID: 1559151827219637938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ShipArcherCrew_Volley_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619fc190b982b7170800000000000000
+      internalID: 8177174194759203094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: b7a5c5edfdb8f374d8422c6855b11175, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PROP_ShipArcherCrew_Volley_16f_Sheet_0: 4714060670522405786
+      PROP_ShipArcherCrew_Volley_16f_Sheet_1: 4197501491885780695
+      PROP_ShipArcherCrew_Volley_16f_Sheet_10: -6780536859737703801
+      PROP_ShipArcherCrew_Volley_16f_Sheet_11: 5436290034912026210
+      PROP_ShipArcherCrew_Volley_16f_Sheet_12: 1352429729180521065
+      PROP_ShipArcherCrew_Volley_16f_Sheet_13: -8188326216946715907
+      PROP_ShipArcherCrew_Volley_16f_Sheet_14: 1559151827219637938
+      PROP_ShipArcherCrew_Volley_16f_Sheet_15: 8177174194759203094
+      PROP_ShipArcherCrew_Volley_16f_Sheet_16: -7644958837398085402
+      PROP_ShipArcherCrew_Volley_16f_Sheet_17: -9011288802510033189
+      PROP_ShipArcherCrew_Volley_16f_Sheet_18: 6683414222163826811
+      PROP_ShipArcherCrew_Volley_16f_Sheet_19: 6002363201864705819
+      PROP_ShipArcherCrew_Volley_16f_Sheet_2: -311718026964180135
+      PROP_ShipArcherCrew_Volley_16f_Sheet_20: 2912665556236927627
+      PROP_ShipArcherCrew_Volley_16f_Sheet_21: -3006082671109114662
+      PROP_ShipArcherCrew_Volley_16f_Sheet_22: -3928930786182369213
+      PROP_ShipArcherCrew_Volley_16f_Sheet_23: 1305419660838419457
+      PROP_ShipArcherCrew_Volley_16f_Sheet_24: 784427110298460894
+      PROP_ShipArcherCrew_Volley_16f_Sheet_25: 3011287891472135685
+      PROP_ShipArcherCrew_Volley_16f_Sheet_26: 8998706273640294112
+      PROP_ShipArcherCrew_Volley_16f_Sheet_27: -6739711635017348279
+      PROP_ShipArcherCrew_Volley_16f_Sheet_28: 4319655022562230527
+      PROP_ShipArcherCrew_Volley_16f_Sheet_29: 3888623241749658664
+      PROP_ShipArcherCrew_Volley_16f_Sheet_3: 2333563875520843592
+      PROP_ShipArcherCrew_Volley_16f_Sheet_30: -6353661027832442409
+      PROP_ShipArcherCrew_Volley_16f_Sheet_31: -4366548783332810548
+      PROP_ShipArcherCrew_Volley_16f_Sheet_32: 3304327263303065588
+      PROP_ShipArcherCrew_Volley_16f_Sheet_33: -5811863039851601042
+      PROP_ShipArcherCrew_Volley_16f_Sheet_34: -2830758117870342656
+      PROP_ShipArcherCrew_Volley_16f_Sheet_35: 5471645200668441708
+      PROP_ShipArcherCrew_Volley_16f_Sheet_36: -2126576560863023665
+      PROP_ShipArcherCrew_Volley_16f_Sheet_37: 906497813128179341
+      PROP_ShipArcherCrew_Volley_16f_Sheet_38: -731732136077119545
+      PROP_ShipArcherCrew_Volley_16f_Sheet_39: 7660085293141610249
+      PROP_ShipArcherCrew_Volley_16f_Sheet_4: 9049252233690247061
+      PROP_ShipArcherCrew_Volley_16f_Sheet_40: 8240921331580791765
+      PROP_ShipArcherCrew_Volley_16f_Sheet_41: -7835186889884529928
+      PROP_ShipArcherCrew_Volley_16f_Sheet_42: 8100461772810380936
+      PROP_ShipArcherCrew_Volley_16f_Sheet_43: -8012401030948540049
+      PROP_ShipArcherCrew_Volley_16f_Sheet_44: -1443951337521844726
+      PROP_ShipArcherCrew_Volley_16f_Sheet_45: 5489044655213614721
+      PROP_ShipArcherCrew_Volley_16f_Sheet_5: -4281344982813223013
+      PROP_ShipArcherCrew_Volley_16f_Sheet_6: -6647249939278103730
+      PROP_ShipArcherCrew_Volley_16f_Sheet_7: -8346224817559869441
+      PROP_ShipArcherCrew_Volley_16f_Sheet_8: 6316490975581740544
+      PROP_ShipArcherCrew_Volley_16f_Sheet_9: 4799679371629584360
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F01: 4714060670522405786
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F02: 4197501491885780695
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F03: -311718026964180135
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F04: 2333563875520843592
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F05: 9049252233690247061
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F06: -4281344982813223013
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F07: -6647249939278103730
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F08: -8346224817559869441
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F09: 6316490975581740544
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F10: 4799679371629584360
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F11: -6780536859737703801
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F12: 5436290034912026210
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F13: 1352429729180521065
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F14: -8188326216946715907
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F15: 1559151827219637938
+      PROP_ShipArcherCrew_Volley_16f_Sheet_F16: 8177174194759203094
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

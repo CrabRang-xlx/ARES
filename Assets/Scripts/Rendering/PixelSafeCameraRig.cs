@@ -15,8 +15,8 @@ namespace EpochOfWar.Rendering
     public sealed class PixelSafeCameraRig : MonoBehaviour
     {
         [Header("Pixel-Perfect Virtual Canvas")]
-        public int refResolutionX = 960;
-        public int refResolutionY = 540;
+        public int refResolutionX = 640;
+        public int refResolutionY = 360;
         public int assetsPPU = 16;
 
         [Header("Follow Bounds")]

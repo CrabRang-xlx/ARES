@@ -14,12 +14,11 @@ namespace EpochOfWar.Player
         public Sprite[] jumpFrames;
         public Sprite[] jumpAttackFrames;
         public Sprite[] combo30Frames;
+        public Sprite[] callVolleyFrames;
         public SpriteRenderer targetRenderer;
         public float movesetFps = 16f;
         public float comboFps = 20f;
 
-        private const int MovesetFrameCount = 12;
-        private const int ComboFrameCount = 30;
         private static readonly int HitFlashId = Shader.PropertyToID("_HitFlash");
 
         private MaterialPropertyBlock properties;
@@ -35,6 +34,10 @@ namespace EpochOfWar.Player
         public int CurrentFrameIndex { get; private set; }
         public bool IsFinished { get; private set; }
         public bool FacingRight { get; private set; } = true;
+        public int TotalLoadedFrameCount =>
+            (idleFrames?.Length ?? 0) + (runFrames?.Length ?? 0) + (dashAttackFrames?.Length ?? 0) +
+            (jumpFrames?.Length ?? 0) + (jumpAttackFrames?.Length ?? 0) + (combo30Frames?.Length ?? 0) +
+            (callVolleyFrames?.Length ?? 0);
 
         internal float ComboSpeedMultiplier { get; set; } = 1f;
 
@@ -85,9 +88,15 @@ namespace EpochOfWar.Player
             ClearHitFlash();
         }
 
+        public int GetClipLength(HeroAnimClip clip)
+        {
+            var frames = GetFrames(clip);
+            return frames != null && frames.Length > 0 ? frames.Length : 1;
+        }
+
         public void PlayClip(HeroAnimClip clip, bool loop, int startFrame = 0, int endFrame = -1)
         {
-            int lastFrame = (clip == HeroAnimClip.Combo30 ? ComboFrameCount : MovesetFrameCount) - 1;
+            int lastFrame = GetClipLength(clip) - 1;
             firstFrame = Mathf.Clamp(startFrame, 0, lastFrame);
             int finalFrame = endFrame < 0 ? lastFrame : Mathf.Clamp(endFrame, firstFrame, lastFrame);
             frameCount = finalFrame - firstFrame + 1;
@@ -123,18 +132,23 @@ namespace EpochOfWar.Player
         private void SetFrame(int index)
         {
             CurrentFrameIndex = index;
-            var frames = CurrentClip switch
+            var frames = GetFrames(CurrentClip);
+            if (targetRenderer && frames != null && index < frames.Length && frames[index])
+                targetRenderer.sprite = frames[index];
+        }
+
+        private Sprite[] GetFrames(HeroAnimClip clip)
+        {
+            return clip switch
             {
                 HeroAnimClip.Run => runFrames,
                 HeroAnimClip.DashAttack => dashAttackFrames,
                 HeroAnimClip.Jump => jumpFrames,
                 HeroAnimClip.JumpAttack => jumpAttackFrames,
                 HeroAnimClip.Combo30 => combo30Frames,
+                HeroAnimClip.CallVolley => callVolleyFrames,
                 _ => idleFrames
             };
-
-            if (targetRenderer && frames != null && index < frames.Length && frames[index])
-                targetRenderer.sprite = frames[index];
         }
 
         private void ClearHitFlash()

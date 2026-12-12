@@ -1,4 +1,5 @@
 using System.Text;
+using EpochOfWar.Combat;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using EpochOfWar.Rendering;
@@ -7,8 +8,8 @@ using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Ephemeral Play Mode probe script (lives outside Assets/).
-/// Drives HeroMovementController, HeroCombatController, and BattlefieldStageDirector
-/// deterministically during live Play Mode and reports real engine telemetry.
+/// Drives Kingdom16 Hero (112f), NavalArcherVolleyBus, TriremeArcherCrew, DriftingCloudLayer,
+/// KingdomWindGustController, and BattlefieldStageDirector during live Play Mode.
 /// </summary>
 public static class PlayMode_Gate2_Probe
 {
@@ -20,6 +21,18 @@ public static class PlayMode_Gate2_Probe
         var camRig = Object.FindAnyObjectByType<PixelSafeCameraRig>();
         var ppc = Object.FindAnyObjectByType<PixelPerfectCamera>();
         var dir = Object.FindAnyObjectByType<BattlefieldStageDirector>();
+        var wind = Object.FindAnyObjectByType<KingdomWindGustController>();
+        var clouds = Object.FindAnyObjectByType<DriftingCloudLayer>();
+        var crews = Object.FindObjectsByType<TriremeArcherCrew>();
+        var loops = Object.FindObjectsByType<AnimatedSpriteLoop2D>();
+
+        int totalArrowsFired = 0;
+        int firingCrews = 0;
+        foreach (var c in crews)
+        {
+            totalArrowsFired += c.ArrowsFiredCount;
+            if (c.IsFiringVolley) firingCrews++;
+        }
 
         var sb = new StringBuilder();
         sb.Append("frame=").Append(Time.frameCount);
@@ -34,11 +47,13 @@ public static class PlayMode_Gate2_Probe
         {
             sb.Append(" clip=").Append(anim.CurrentClip);
             sb.Append(" animFrame=").Append(anim.CurrentFrameIndex);
-            sb.Append(" spritesLoaded=").Append(
-                (anim.idleFrames?.Length ?? 0) + (anim.runFrames?.Length ?? 0) +
-                (anim.dashAttackFrames?.Length ?? 0) + (anim.jumpFrames?.Length ?? 0) +
-                (anim.jumpAttackFrames?.Length ?? 0) + (anim.combo30Frames?.Length ?? 0));
+            sb.Append(" totalFrames=").Append(anim.TotalLoadedFrameCount);
         }
+        sb.Append(" volleysReq=").Append(NavalArcherVolleyBus.TotalVolleysRequested);
+        sb.Append(" crews=").Append(crews.Length).Append("(firing=").Append(firingCrews).Append(",arrows=").Append(totalArrowsFired).Append(")");
+        sb.Append(" animLoops=").Append(loops.Length);
+        if (wind != null) sb.Append(" windGust=").Append(wind.CurrentGustStrength.ToString("F2"));
+        if (clouds != null && clouds.transform.childCount > 0) sb.Append(" cloud0X=").Append(clouds.transform.GetChild(0).localPosition.x.ToString("F2"));
         sb.Append(" shockwaveSlots=").Append(WaterShockwaveBus.ActiveSlotCount);
         if (camRig != null) sb.Append(" trauma=").Append(camRig.CurrentTrauma.ToString("F2"));
         if (ppc != null) sb.Append(" ppcRef=").Append(ppc.refResolutionX).Append("x").Append(ppc.refResolutionY).Append(" ppu=").Append(ppc.assetsPPU).Append(" zoom=").Append(ppc.pixelRatio);
@@ -46,61 +61,53 @@ public static class PlayMode_Gate2_Probe
         return sb.ToString();
     }
 
-    public static string StartRunAndSalvo()
-    {
-        var move = Object.FindAnyObjectByType<HeroMovementController>();
-        var dir = Object.FindAnyObjectByType<BattlefieldStageDirector>();
-        if (move != null) move.SetSimulatedInput(1f, false, false, false);
-        if (dir != null) dir.TriggerDemoVolleyNow();
-        return "Triggered Run + Naval Salvo | " + SnapshotTelemetry();
-    }
-
-    public static string TriggerDashAndCombo()
-    {
-        var move = Object.FindAnyObjectByType<HeroMovementController>();
-        var combat = Object.FindAnyObjectByType<HeroCombatController>();
-        var anim = Object.FindAnyObjectByType<HeroAnimatorDriver>();
-        if (move != null) move.SetSimulatedInput(0f, false, false, false);
-        if (combat != null) combat.TriggerDashAttack();
-        if (anim != null) anim.PlayClip(HeroAnimClip.DashAttack, false, 6, 11);
-        var dir = Object.FindAnyObjectByType<BattlefieldStageDirector>();
-        if (dir != null) dir.TriggerDemoVolleyNow();
-        UnityEditor.EditorApplication.isPaused = true;
-        return "Triggered DashAttack Peak (Paused Frame 6) + Salvo | " + SnapshotTelemetry();
-    }
-
-    public static string TriggerComboClimax()
+    public static string TriggerCrescentSlashPeak()
     {
         var move = Object.FindAnyObjectByType<HeroMovementController>();
         var combat = Object.FindAnyObjectByType<HeroCombatController>();
         var anim = Object.FindAnyObjectByType<HeroAnimatorDriver>();
         if (move != null) move.SetSimulatedInput(0f, false, false, false);
         if (combat != null) combat.TriggerComboAttack();
-        if (anim != null) anim.PlayClip(HeroAnimClip.Combo30, false, 23, 29);
+        // Frame 9 (0-based = F10) is the iconic airborne blazing crimson-orange-white crescent cleave!
+        if (anim != null) anim.PlayClip(HeroAnimClip.Combo30, false, 9, 15);
         float hx = combat != null ? combat.transform.position.x : 5f;
-        WaterShockwaveBus.EmitShockwave(hx + 2.5f, 8.5f, 1.3f);
-        WaterShockwaveBus.RaiseHeavyImpact(0.55f, Vector2.right);
+        WaterShockwaveBus.EmitShockwave(hx + 2.5f, 8.0f, 1.15f);
         UnityEditor.EditorApplication.isPaused = true;
-        return "Triggered Combo30 Finisher (Paused Frame 23) + Shockwave | " + SnapshotTelemetry();
+        return "Triggered Kingdom16 Crescent Slash Peak (F10) | " + SnapshotTelemetry();
     }
 
-    public static string StartJump()
+    public static string UnpauseAndFireNavalVolley()
     {
-        var move = Object.FindAnyObjectByType<HeroMovementController>();
-        if (move != null) move.SetSimulatedInput(0.4f, true, false, false);
-        return "Triggered Jump | " + SnapshotTelemetry();
-    }
-
-    public static string TriggerPlungeAndBurst()
-    {
+        UnityEditor.EditorApplication.isPaused = false;
         var move = Object.FindAnyObjectByType<HeroMovementController>();
         var combat = Object.FindAnyObjectByType<HeroCombatController>();
         if (move != null) move.SetSimulatedInput(0f, false, false, false);
-        if (combat != null) combat.TriggerJumpAttack();
-        // Also emit a crisp coastal shockwave burst right beneath the hero's plunge impact zone
-        float hx = combat != null ? combat.transform.position.x : 4f;
-        WaterShockwaveBus.EmitShockwave(hx, 8.5f, 1.25f);
-        WaterShockwaveBus.EmitShockwave(hx + 6.5f, 9.0f, 1.10f);
-        return "Triggered Plunge + Water Shockwave | " + SnapshotTelemetry();
+        if (combat != null)
+        {
+            combat.TriggerNavalVolley();
+        }
+        return "Triggered Hero E/RMB Naval Archer Volley | " + SnapshotTelemetry();
+    }
+
+    public static string StartRunEast()
+    {
+        UnityEditor.EditorApplication.isPaused = false;
+        var move = Object.FindAnyObjectByType<HeroMovementController>();
+        if (move != null) move.SetSimulatedInput(1f, false, false, false);
+        return "Started Running East across 280u Thermopylae Pass | " + SnapshotTelemetry();
+    }
+
+    public static string TriggerJumpOntoScaffold()
+    {
+        UnityEditor.EditorApplication.isPaused = false;
+        var move = Object.FindAnyObjectByType<HeroMovementController>();
+        if (move != null) move.SetSimulatedInput(0.75f, true, false, false);
+        return "Triggered Jump | " + SnapshotTelemetry();
+    }
+
+    public static string PauseNow()
+    {
+        UnityEditor.EditorApplication.isPaused = true;
+        return "Paused | " + SnapshotTelemetry();
     }
 }

@@ -1,28 +1,29 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-13 04:18 (Asia/Shanghai)
-> **当前阶段**：**Gate 2 v10 验收提交完成 + Gate 3 战斗/战意/雕像存档底层与 Batch 3 双阵营敌兵静态预审包全部完成（主 Agent + `gpt-6.3-astra` + `gpt-6.2-sol` + `dsh` 四方协同）**：
-> - **Gate 2 v10（`e3dda73`）**：水陆湿石咬边 + 世界空间碎浪/接触阴影、船帆缺口修补与整像素防抖船员/船头火、火箭真实地形/木架/水面弹道全部修毕并通过实机验收（`0/202,240 (0.00%)` Zero-Mixel）；
-> - **Gate 3 核心系统（本提交）**：全 JSON 驱动近战连击扫击/顿帧/闪白、`战意` 1–4 格技能闭环（`止伤` / `远程击发` / `淬火` / `断阵` / `战谕`）、阿瑞斯雕像火盆点火 JSON 存档与深渊复活、敌兵状态机/正面举盾/破盾/韧性硬直（开发期所有敌兵与 Boss 伤害严格为 `1`）；**`39 / 39` Unity EditMode 单测全绿，`0` 编译报错/警告**；
-> - **Gate 1 Batch 3 静态美工预审包（严守 `DEC-003` 未入 `Assets/Art/`）**：温泉关塞琉古 5 敌（`gate3_batch3a_thermopylae_enemies_v1.jpg`）+ 阿莱西亚高卢 5 敌（`gate3_batch3b_alesia_enemies_v1.jpg`）已存 `main-ref/era1_sheets/` 待主理人醒后签核。
-> **最近健康提交**：`Gate 3 Foundation: JSON-driven combat, Fervor 1-4 skills, Ares statue savepoints, Enemy AI, 39/39 EditMode tests & Batch 3 enemy pre-approval sheets`
+> **最后更新**：2026-12-13 19:30 (Asia/Shanghai)
+> **当前阶段**：**Gate 3 温泉关全套敌兵动画（5 敌 376 帧 + 波斯冠不死军百夫长 9 动作精英）+ 主角第一时代全 4 把高帧武器动作（新增 180 帧）+ 冲刺位移增强与穿透绕背已全部接入 Unity 并通过 `61/61` 实机无头验证（主 Agent Gemini + `gpt-6.3-astra` + `gpt-6.2-sol` + `dsh` 四方协同）**：
+> - **主角造型永久锁定**：维持当前 Unity 实机长矛主角外观（`CHAR_Hero_E1_Polearm_*`，`PPU=40`，不切换 `SpearKnight16 v2`），冲刺攻击位移增强 `2.15u → 3.15u`（`dashSpeed: 18.5`, `dashLungeSeconds: 0.17`），新增 `Player ↔ Enemy` / `Enemy ↔ Enemy` 穿透碰撞层以支持流畅冲刺绕背破盾；
+> - **主角全 4 武器高帧动画落地**：保留原版长矛 16 张 PNG 零改动，新增罗马短剑（`OneHand` 84 帧含 24 帧三连斩）、青铜双刃战斧（`Heavy` 84 帧含 24 帧二段重劈+震地波）、古典反曲弓（`BowCrossbow` 12 帧拉弓射击）共 180 帧 + 13 张配对 Sobel 法线贴图，实机按 `Tab` 可实时切换近战武器并自动刷新动作与连击段数；
+> - **不死军百夫长头盔史实重绘 & 温泉关 5 敌 376 帧动画入场**：将科林斯盔重绘为波斯风格紫金凹槽 *kidaris* 王冠 + 锤纹青铜半面罩 + 靛蓝面纱 + 苹果尾直矛；由主 Agent 与 `gpt-6.3-astra` 联合审稿并产出 30 张敌兵动画表 + 30 张法线贴图（376/376 独立帧，`0` 半透明噪点/`0` 纯黑/`0` 切边），`gpt-6.2-sol` 实现 2 阶段 9 动作精英 AI 与敌方弓手抛射箭矢，并在 `Gate2_Thermopylae_Sandbox.unity` 立体布防 16 组守军（关底第 7 屏为波斯冠不死军百夫长精英）；
+> - **无头真实验证全绿**：`EpochStageWireUtility.WireGate3Foundation` 零报错落地 `weaponSets=4, shrines=3, enemies=16`；Unity 6.6 `EditMode` 单测 **`61 / 61` 全绿（`0` 失败，`0.23s`）**。
+> **最近健康提交**：即将提交 `Gate 3 Playable Combat: Thermopylae 5-enemy 376f animations, Persian Immortal 9-move Elite, Hero 4-weapon 180f pack & 61/61 tests`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
 | :--- | :--- | :--- | :--- |
 | **Gate 0** | 游戏与技术设计文档 + 美术圣经 + 主控提示词 | **已批准** | `DESIGN_DOC.md` v1.0 / `ART_BIBLE_AND_ASSETS.md` v2 |
-| **Gate 1** | Era 1 全部静态/关键造型美术素材（Batch 1–5） | **Batch 1/2/4 已落地；Batch 3A/3B 待主理人签核** | 20 套环境/船只/湿石岸线已落地；10 名 Era 1 敌兵/精英静态立绘已备妥于 `main-ref/era1_sheets/` 严禁未经签核入引擎 |
+| **Gate 1** | Era 1 全部静态/关键造型美术素材（Batch 1–5） | **Batch 1/2/3A/3B/4 已签核；Batch 5 待审** | Batch 3A/3B 静态造型已获批，不死军百夫长已重绘为波斯冠 V2；Batch 5（HUD + 羊皮纸地图）留待 Gate 4 前送审 |
 | **Gate 2** | Unity 6 工程 + 正式《王国》280u 活战场 + 载人战船齐射 | **已验收通过 (`e3dda73`)** | 15/15 门禁单测 + `0/202,240 (0.00%)` Zero-Mixel + 3 项反馈全部实机修毕 |
-| **Gate 3** | 战斗手感 + `战意` 1–4 技 + 雕像存档 + 温泉关/阿莱西亚敌兵实战 | **底层系统与单测已完成（待 Batch 3 签核入场）** | **39/39 EditMode 单测全绿** · 阿瑞斯雕像按 `F` 点火 JSON 存档已接入场景 · 待 Batch 3 签核后制作敌兵动画并投放温泉关/阿莱西亚刷怪点 |
-| **Gate 4** | 古羊皮纸世界地图闭环 + 坎尼 Boss 汉尼拔与战象 | 待启动 | 无 `ROLL` 键古骨骰 + 6 点连续硝烟条 |
+| **Gate 3** | 战斗手感 + `战意` 1–4 技 + 雕像存档 + 温泉关实战 + 全武器动作 | **温泉关实机可玩版完成（待主理人检阅）** | **61/61 EditMode 单测全绿** · 温泉关 5 敌 376 帧 + 16 组布防 + 9 动作精英已实装 · 主角 4 武器（矛/短剑/双刃斧/反曲弓）与增强冲刺已接入；下一步可选补齐阿莱西亚高卢 5 敌动画或直进 Gate 4 |
+| **Gate 4** | 古羊皮纸世界地图闭环 + 坎尼 Boss 汉尼拔与战象 | 待启动 | 无 `ROLL` 键古骨骰 + 6 点连续硝烟条 + Blasphemous×王国 HUD |
 | **Gate 5** | Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
 
 ## 环境与 `team` 工具探明结果
 - **Unity Editor**：`6000.6.7f1`（位于 `C:\Program Files\Unity\Hub\Editor\6000.6.7f1`，避开 `6000.5.0–6000.5.2`，支持 `com.unity.pipeline`）
-- **Unity CLI**：`C:\Users\Administrator\AppData\Local\Unity\bin\unity.exe`（Phase 2 启动前检查 auth/license/terms）
-- **多模型协同表**：已读取 `~/.agents/team.md`（主 Agent Gemini 负责统筹+前端/审美/生图；`codex / gpt-6.2-sol` 负责常规后端；`codex / gpt-6.2-astra` 负责攻坚/深审；`dsh` 负责低成本批量/单测/跨厂第二意见）
-- **本机像素流水线**：Windows PowerShell 5.1 + `.NET System.Drawing` 沙箱内原生可用
+- **Unity CLI**：`C:\Users\Administrator\AppData\Local\Unity\bin\unity.exe`（无头 BatchMode 绕开管理员弹窗，支持 `run` 与 `test --mode EditMode`）
+- **多模型协同表**：已读取 `~/.agents/team.md`（主 Agent Gemini 负责统筹+前端/审美/生图/验收；`codex / gpt-6.2-sol` 负责常规后端与单测；`codex / gpt-6.3-astra` 负责高精度像素动画生成与联合深审；`dsh` 负责低成本批量/单测/跨厂第二意见）
+- **本机像素流水线**：Windows PowerShell 5.1 + `.NET System.Drawing` + Python Pillow
 
 ## 当前阻塞与下一步
-- **阻塞**：无（Unity 6 Editor 端口 `7800` 已就绪，`com.unity.pipeline 1.1.0` + `com.unity.cinemachine 6.6.0` + URP `17.6.0` 全链路跑通）
-- **下一步**：待主理人终审 **Gate 2 正式《王国》280u 活战场与海陆齐射实机表现**后，进入 **Gate 3**（Era 1 敌兵/精英 Batch 3 美术送审、完整受击/连击/顿帧/伤害=`1`、`战意` 1–4 格技能闭环、阿瑞斯雕像火盆点火 JSON 存档复活点）。
+- **阻塞**：无（全链路无报错，`61/61` 单测通过）
+- **下一步**：交付《Gate 3 敌兵联合审查 + 不死军波斯冠重绘 + 主角全武器高帧动作交付报告》请主理人实机试玩签核；确认后推进 **阿莱西亚（Batch 3B 高卢 5 敌）关卡动画** 或进入 **Gate 4（羊皮纸世界地图 + HUD + 坎尼 Boss 汉尼拔与战象）**。

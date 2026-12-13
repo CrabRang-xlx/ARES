@@ -214,6 +214,32 @@ namespace EpochOfWar.Editor
             out Vector2 pivotNorm,
             out float pixelsPerUnit)
         {
+            if (fileName.StartsWith("ENM_E1_Sel_Elite_Immortal_") &&
+                (fileName.EndsWith("_12f_Sheet.png") || fileName.EndsWith("_16f_Sheet.png")))
+            {
+                cols = 4;
+                rows = fileName.EndsWith("_16f_Sheet.png") ? 4 : 3;
+                cellW = 96;
+                cellH = 80;
+                pivotNorm = new Vector2(44f / 96f, 4f / 80f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            if (fileName.EndsWith("_12f_Sheet.png") &&
+                (fileName.StartsWith("ENM_E1_Sel_Shield_") || fileName.StartsWith("ENM_E1_Sel_Spear_") ||
+                    fileName.StartsWith("ENM_E1_Sel_Archer_") || fileName.StartsWith("ENM_E1_Sel_Skirmisher_")))
+            {
+                bool spear = fileName.StartsWith("ENM_E1_Sel_Spear_");
+                cols = 4;
+                rows = 3;
+                cellW = spear ? 96 : 64;
+                cellH = 64;
+                pivotNorm = new Vector2((spear ? 40f : 32f) / cellW, 4f / 64f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
             // Refined Roman Spear Knight 16-frame sheets (576x384 = 4x4 of 144x96, PivotX=56, Ground=88, native PPU=16)
             if ((fileName.StartsWith("CHAR_Hero_E1_SpearKnight_") || fileName.StartsWith("CHAR_Hero_E1_Kingdom_"))
                 && fileName.EndsWith("_16f_Sheet.png"))
@@ -283,8 +309,9 @@ namespace EpochOfWar.Editor
                 return true;
             }
 
-            // Legacy Polearm 12f sheets: 928x432 = 4x3 cells of 232x144 (PPU=24)
-            if (fileName.StartsWith("CHAR_Hero_E1_Polearm_") && fileName.EndsWith("_12f_Sheet.png"))
+            if (fileName.EndsWith("_12f_Sheet.png") &&
+                (fileName.StartsWith("CHAR_Hero_E1_Polearm_") || fileName.StartsWith("CHAR_Hero_E1_OneHand_") ||
+                    fileName.StartsWith("CHAR_Hero_E1_Heavy_") || fileName.StartsWith("CHAR_Hero_E1_Bow_")))
             {
                 cols = 4;
                 rows = 3;
@@ -295,11 +322,12 @@ namespace EpochOfWar.Editor
                 return true;
             }
 
-            // Legacy 30-frame 3-hit Spear Combo sheet: 1248x680 = 6x5 cells of 208x136 (PPU=24)
-            if (fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png")
+            bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
+            if (polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png")
             {
                 cols = 6;
-                rows = 5;
+                rows = polearmCombo ? 5 : 4;
                 cellW = 208;
                 cellH = 136;
                 pivotNorm = new Vector2(76f / 208f, 6f / 136f);

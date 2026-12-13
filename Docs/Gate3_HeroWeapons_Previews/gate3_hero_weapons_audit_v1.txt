@@ -1,0 +1,42 @@
+EPOCH OF WAR   /   GATE 03   /   ERA I HERO WEAPONS
+PNG verification   PASS
+
+13 diffuse sheets, 13 paired Sobel maps, 180/180 distinct RGBA frame hashes.
+0 dimension failures, 0 partial alpha pixels, 0 opaque #000000 pixels.
+0 normal alpha mismatches. Recomputed 3x3 Sobel maximum channel delta 1/255.
+0 cells touching a border. Minimum transparent margin 1 px.
+0 sole baseline failures. Heights across all clips 98-104 px inclusive.
+Idle, Run and bow heights 102-104 px. Spread 2 px. At 16/40 scale, 40.8-41.6 virtual px.
+32 opaque RGB values across the pack. Polearm Run palette with #FFF2C2 in place of #190F15.
+
+Diffuse PNG                                       Dimensions   Distinct   Sole Y    Height    Margin
+CHAR_Hero_E1_OneHand_Idle_12f_Sheet.png            928 x 432    12/12     136       103-104       7
+CHAR_Hero_E1_OneHand_Run_12f_Sheet.png             928 x 432    12/12     136       102-104       5
+CHAR_Hero_E1_OneHand_Jump_12f_Sheet.png            928 x 432    12/12     136        98-104       7
+CHAR_Hero_E1_OneHand_DashAttack_12f_Sheet.png      928 x 432    12/12     136        98-102       5
+CHAR_Hero_E1_OneHand_JumpAttack_12f_Sheet.png      928 x 432    12/12     136        98-104       5
+CHAR_Hero_E1_OneHand_Combo24_Sheet.png            1248 x 544    24/24     130        98-103       2
+CHAR_Hero_E1_Heavy_Idle_12f_Sheet.png              928 x 432    12/12     136       103-104       7
+CHAR_Hero_E1_Heavy_Run_12f_Sheet.png               928 x 432    12/12     136       102-104       5
+CHAR_Hero_E1_Heavy_Jump_12f_Sheet.png              928 x 432    12/12     136        98-104       7
+CHAR_Hero_E1_Heavy_DashAttack_12f_Sheet.png        928 x 432    12/12     136        98-102       5
+CHAR_Hero_E1_Heavy_JumpAttack_12f_Sheet.png        928 x 432    12/12     136        98-104       5
+CHAR_Hero_E1_Heavy_Combo24_Sheet.png              1248 x 544    24/24     130        98-103       1
+CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png          928 x 432    12/12     136       103-104       7
+
+Method
+- Reopened delivered PNGs. Cells read left to right, then top to bottom.
+- Standard 4 x 3, cell 232 x 144, pivot (86, 8). Combo 6 x 4, cell 208 x 136, pivot (76, 6).
+- Sole and crest measured on tagged body pixels before gear and effects, then checked against
+  the assigned rows in the saved image. Airborne translation belongs to the game and the preview.
+- New Idle and bow frames match pixel for pixel on opaque pixels of sampled crest, helmet, lower cape
+  and boot regions. Gear can cover the upper cape. New Run frames preserve the opaque
+  30 x 19 helmet sample from Run F01 above the moving shoulder plate.
+- Original Polearm Idle measures 109-110 px and Run 95-99 px, excluding the spear.
+  The new poses share a normalized scale. The comparison shows the unmodified originals.
+  All 16 original top-level Polearm PNG SHA-256 hashes are unchanged.
+- Normal source is masked luminance plus 0.35 relief. Signed Sobel X and Y with factor 0.49,
+  unit Z before normalization. Alpha copied exactly. Transparent texels use neutral RGB.
+- Preview verified at 1640 x 934. Animated studio verified at 1480 x 612, 84 frames, infinite loop.
+  Each melee track plays 84 frames. The bow repeats its 12-frame shot seven times.
+- Import settings checked in PixelArtAssetPostprocessor.cs. File audit only. Unity playback untested.

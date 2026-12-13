@@ -1,0 +1,47 @@
+THERMOPYLAE    /    GATE 03     /     NATIVE SPRITE AUDIT
+
+PASS    30 sheets    30 Sobel pairs    376 poses    120 idle and walk height checks
+All RGBA files tested for binary alpha, opaque black and dimensions.
+Every cell checked for an occupied ground row, clear borders, matching alpha and Sobel direction.
+Height uses the upper headwear highlight above ground, excluding equipment.
+Pivot coordinates indicate authored registration in bottom-left pixels. Unity runtime not tested.
+
+partial alpha          0
+opaque black           0
+images                 60
+mask mismatch          0
+frames                 376
+border failures        0
+minimum clear margin   2 px
+
+Sheet                                                   Size      Pivot    Margin   Distinct  Height
+ENM_E1_Sel_Shield_Idle_12f_Sheet                        256x192   (32,4)   4 px    12/12   43-44 px
+ENM_E1_Sel_Shield_Walk_12f_Sheet                        256x192   (32,4)   4 px    12/12   43-45 px
+ENM_E1_Sel_Shield_Attack_12f_Sheet                      256x192   (32,4)   2 px    12/12
+ENM_E1_Sel_Shield_Hurt_12f_Sheet                        256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Shield_Death_12f_Sheet                       256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Shield_ShieldBlock_12f_Sheet                 256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Spear_Idle_12f_Sheet                         384x192   (40,4)   4 px    12/12   42-43 px
+ENM_E1_Sel_Spear_Walk_12f_Sheet                         384x192   (40,4)   4 px    12/12   42-44 px
+ENM_E1_Sel_Spear_Attack_12f_Sheet                       384x192   (40,4)   3 px    12/12
+ENM_E1_Sel_Spear_Hurt_12f_Sheet                         384x192   (40,4)   4 px    12/12
+ENM_E1_Sel_Spear_Death_12f_Sheet                        384x192   (40,4)   4 px    12/12
+ENM_E1_Sel_Archer_Idle_12f_Sheet                        256x192   (32,4)   4 px    12/12   40-41 px
+ENM_E1_Sel_Archer_Walk_12f_Sheet                        256x192   (32,4)   4 px    12/12   40-42 px
+ENM_E1_Sel_Archer_Attack_12f_Sheet                      256x192   (32,4)   2 px    12/12
+ENM_E1_Sel_Archer_Hurt_12f_Sheet                        256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Archer_Death_12f_Sheet                       256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Skirmisher_Idle_12f_Sheet                    256x192   (32,4)   4 px    12/12   39-40 px
+ENM_E1_Sel_Skirmisher_Walk_12f_Sheet                    256x192   (32,4)   4 px    12/12   38-40 px
+ENM_E1_Sel_Skirmisher_Attack_12f_Sheet                  256x192   (32,4)   3 px    12/12
+ENM_E1_Sel_Skirmisher_Hurt_12f_Sheet                    256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Skirmisher_Death_12f_Sheet                   256x192   (32,4)   4 px    12/12
+ENM_E1_Sel_Elite_Immortal_Idle_12f_Sheet                384x240   (44,4)   4 px    12/12   55-55 px
+ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet                384x240   (44,4)   4 px    12/12   54-56 px
+ENM_E1_Sel_Elite_Immortal_Guard_12f_Sheet               384x240   (44,4)   4 px    12/12
+ENM_E1_Sel_Elite_Immortal_ShieldBash_12f_Sheet          384x240   (44,4)   4 px    12/12
+ENM_E1_Sel_Elite_Immortal_Stagger_12f_Sheet             384x240   (44,4)   4 px    12/12
+ENM_E1_Sel_Elite_Immortal_SpearTripleThrust_16f_Sheet   384x320   (44,4)   2 px    16/16
+ENM_E1_Sel_Elite_Immortal_OverheadCleave_16f_Sheet      384x320   (44,4)   3 px    16/16
+ENM_E1_Sel_Elite_Immortal_ImperialSweep_16f_Sheet       384x320   (44,4)   3 px    16/16
+ENM_E1_Sel_Elite_Immortal_Death_16f_Sheet               384x320   (44,4)   4 px    16/16

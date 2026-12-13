@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using EpochOfWar.Combat;
 using EpochOfWar.Core;
+using EpochOfWar.Editor;
 using EpochOfWar.Player;
 using NUnit.Framework;
 using UnityEngine;
@@ -784,6 +785,317 @@ namespace EpochOfWar.Tests.EditMode
             }
         }
 
+        [TestCase(EliteImmortalId, 1)]
+        [TestCase(EliteImmortalId, 2)]
+        [TestCase("enm_e1_gaul_elite_chieftain", 1)]
+        [TestCase("enm_e1_gaul_elite_chieftain", 2)]
+        public void Elite_RotatesThroughGuardAndEveryPhaseMove(string enemyId, int phase)
+        {
+            EnemyCombatRules rules = GameDataLoader.LoadAll().Enemies.combatRules;
+            var enemy = CreateEnemy(enemyId, new Vector2(410f, 0f));
+            var hero = CreateHero(new Vector3(411f, 0f, 0f));
+            hero.gameObject.layer = LayerMask.NameToLayer("Player");
+            hero.gameObject.AddComponent<BoxCollider2D>();
+            enemy.SetTarget(hero.transform);
+            Physics2D.SyncTransforms();
+
+            if (phase == 2)
+                enemy.ApplyDamage(CreatePayload((enemy.MaxHp + 1) / 2, Vector2.right));
+            Assert.That(enemy.ElitePhase, Is.EqualTo(phase));
+
+            EnemyMoveId[] pattern = phase == 1
+                ? new[] { EnemyMoveId.None, EnemyMoveId.ShieldBash, EnemyMoveId.SpearTripleThrust,
+                    EnemyMoveId.None, EnemyMoveId.OverheadCleave }
+                : new[] { EnemyMoveId.None, EnemyMoveId.ImperialSweep, EnemyMoveId.SpearTripleThrust,
+                    EnemyMoveId.ShieldBash, EnemyMoveId.OverheadCleave };
+
+            double now = Time.timeAsDouble + 1d;
+            WaterShockwaveBus.Reset();
+            try
+            {
+                foreach (EnemyMoveId move in pattern)
+                {
+                    InvokePrivate(enemy, "TickAi", now);
+                    Assert.That(enemy.ActiveMove, Is.EqualTo(move));
+                    Assert.That(enemy.IsGuarding, Is.EqualTo(move == EnemyMoveId.None));
+                    Assert.That(enemy.AttackDamage, Is.EqualTo(1));
+
+                    if (move != EnemyMoveId.None)
+                    {
+                        EnemyMoveRules timed = move switch
+                        {
+                            EnemyMoveId.ShieldBash => rules.shieldBash,
+                            EnemyMoveId.SpearTripleThrust => rules.spearTripleThrust,
+                            EnemyMoveId.OverheadCleave => rules.overheadCleave,
+                            EnemyMoveId.ImperialSweep => rules.imperialSweep,
+                            _ => throw new ArgumentOutOfRangeException(nameof(move))
+                        };
+                        int previousHp = hero.CurrentHp;
+                        SetPrivateField(hero, "invulnerableUntil", double.NegativeInfinity);
+                        InvokePrivate(enemy, "TickAi", now + timed.contactSeconds[0] - 0.001d);
+                        Assert.That(hero.CurrentHp, Is.EqualTo(previousHp), move.ToString());
+
+                        for (int i = 0; i < timed.contactSeconds.Length; i++)
+                        {
+                            // The move's own hit budget must hold even if invulnerability has expired.
+                            SetPrivateField(hero, "invulnerableUntil", double.NegativeInfinity);
+                            InvokePrivate(enemy, "TickAi", now + timed.contactSeconds[i] + 0.001d);
+                            Assert.That(enemy.CurrentMoveFrame, Is.EqualTo(timed.contactFrames[i] - 1));
+                            Assert.That(hero.CurrentHp, Is.EqualTo(previousHp - 1), move.ToString());
+                        }
+
+                        if (move == EnemyMoveId.OverheadCleave)
+                        {
+                            Assert.That(enemy.IsGuardOpen, Is.True);
+                            Assert.That(WaterShockwaveBus.ActiveSlotCount, Is.EqualTo(1));
+                        }
+                    }
+
+                    now += enemy.MoveDurationSeconds + 0.001d;
+                    InvokePrivate(enemy, "TickAi", now);
+                    now += 0.02d;
+                }
+
+                InvokePrivate(enemy, "TickAi", now);
+                Assert.That(enemy.IsGuarding, Is.True, "The phase pattern must loop through guard again.");
+            }
+            finally
+            {
+                WaterShockwaveBus.Reset();
+            }
+        }
+
+        [Test]
+        public void Immortal_GuardBlockKeepsStanceAndStaggerCancelsPendingCleave()
+        {
+            EnemyCombatRules rules = GameDataLoader.LoadAll().Enemies.combatRules;
+            var enemy = CreateEnemy(EliteImmortalId, new Vector2(450f, 0f));
+            var hero = CreateHero(new Vector3(451f, 0f, 0f));
+            hero.gameObject.layer = LayerMask.NameToLayer("Player");
+            hero.gameObject.AddComponent<BoxCollider2D>();
+            enemy.SetTarget(hero.transform);
+            Physics2D.SyncTransforms();
+
+            EnemyReactionId reaction = EnemyReactionId.None;
+            enemy.OnReactionTriggered += value => reaction = value;
+            double now = Time.timeAsDouble + 1d;
+            InvokePrivate(enemy, "TickAi", now);
+            Assert.That(enemy.IsGuardOpen, Is.False);
+            Assert.That(enemy.ApplyDamage(CreatePayload(1, Vector2.left)).BlockedByShield, Is.True);
+            Assert.That(reaction, Is.EqualTo(EnemyReactionId.ShieldBlock));
+            Assert.That(enemy.IsGuarding, Is.True);
+
+            now += rules.eliteGuardSeconds + 0.001d;
+            InvokePrivate(enemy, "TickAi", now);
+            now += 0.02d;
+            InvokePrivate(enemy, "TickAi", now);
+            Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.ShieldBash));
+            Assert.That(enemy.IsGuardOpen, Is.False, "Shield bash protects its opening.");
+            InvokePrivate(enemy, "TickAi", now + rules.shieldBash.contactSeconds[0] + 0.001d);
+            Assert.That(enemy.IsGuardOpen, Is.True);
+
+            foreach (float duration in new[] { rules.shieldBash.durationSeconds,
+                rules.spearTripleThrust.durationSeconds, rules.eliteGuardSeconds })
+            {
+                now += duration + 0.001d;
+                InvokePrivate(enemy, "TickAi", now);
+                now += 0.02d;
+                InvokePrivate(enemy, "TickAi", now);
+            }
+
+            Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.OverheadCleave));
+            Assert.That(enemy.IsGuardOpen, Is.True);
+            int hp = hero.CurrentHp;
+            Assert.That(enemy.ApplyDamage(CreatePayload(1, Vector2.left, enemy.CurrentPoise)).Staggered, Is.True);
+            Assert.That(enemy.CurrentState, Is.EqualTo(EnemyAiState.Staggered));
+            Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.None));
+            Assert.That(enemy.IsGuardOpen, Is.True);
+            Assert.That(reaction, Is.EqualTo(EnemyReactionId.Stagger));
+            Assert.That(enemy.ApplyDamage(CreatePayload(1, Vector2.left)).Applied, Is.True);
+
+            SetPrivateField(hero, "invulnerableUntil", double.NegativeInfinity);
+            InvokePrivate(enemy, "TickAi", now + rules.overheadCleave.contactSeconds[0] + 0.001d);
+            Assert.That(hero.CurrentHp, Is.EqualTo(hp));
+        }
+
+        [Test]
+        public void ImperialSweep_HitsAnEntrantOnceDuringItsActiveWindow()
+        {
+            EnemyCombatRules rules = GameDataLoader.LoadAll().Enemies.combatRules;
+            var enemy = CreateEnemy(EliteImmortalId, new Vector2(470f, 0f));
+            var hero = CreateHero(new Vector3(471f, 0f, 0f));
+            hero.gameObject.layer = LayerMask.NameToLayer("Player");
+            hero.gameObject.AddComponent<BoxCollider2D>();
+            enemy.SetTarget(hero.transform);
+            enemy.ApplyDamage(CreatePayload(enemy.MaxHp / 2, Vector2.right));
+            Physics2D.SyncTransforms();
+
+            double now = Time.timeAsDouble + 1d;
+            InvokePrivate(enemy, "TickAi", now);
+            now += rules.eliteGuardSeconds + 0.001d;
+            InvokePrivate(enemy, "TickAi", now);
+            now += 0.02d;
+            InvokePrivate(enemy, "TickAi", now);
+            Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.ImperialSweep));
+
+            Vector3 inRange = hero.transform.position;
+            hero.transform.position = inRange + Vector3.right * rules.imperialSweep.range;
+            Physics2D.SyncTransforms();
+            InvokePrivate(enemy, "TickAi", now + 0.57d);
+            Assert.That(hero.CurrentHp, Is.EqualTo(hero.MaxHp));
+
+            hero.transform.position = inRange;
+            Physics2D.SyncTransforms();
+            InvokePrivate(enemy, "TickAi", now + 0.70d);
+            Assert.That(hero.CurrentHp, Is.EqualTo(hero.MaxHp - 1));
+
+            SetPrivateField(hero, "invulnerableUntil", double.NegativeInfinity);
+            InvokePrivate(enemy, "TickAi", now + 0.79d);
+            Assert.That(hero.CurrentHp, Is.EqualTo(hero.MaxHp - 1));
+        }
+
+        [TestCase("enm_e1_sel_fire_archer")]
+        [TestCase("enm_e1_gaul_javelin")]
+        public void RangedEnemy_ReleasesOnceAtTheAuthoritativeContactTick(string enemyId)
+        {
+            var enemy = CreateEnemy(enemyId, new Vector2(550f, 0f));
+            GameObject target = CreateObject("Distant archer target");
+            target.transform.position = new Vector3(559f, 0f, 0f);
+            enemy.SetTarget(target.transform);
+            var arrow = CreateObject("Pooled hostile arrow").AddComponent<HostileArrowProjectile>();
+            SetPrivateField(enemy, "arrowPool", new[] { arrow });
+
+            int releases = 0;
+            enemy.OnHostileProjectileReleased += (origin, facingRight, damage) =>
+            {
+                Assert.That(origin.x, Is.GreaterThan(enemy.transform.position.x));
+                Assert.That(facingRight, Is.True);
+                Assert.That(damage, Is.EqualTo(1));
+                releases++;
+            };
+
+            try
+            {
+                double now = Time.timeAsDouble + 1d;
+                InvokePrivate(enemy, "TickAi", now);
+                Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.RangedShot));
+
+                InvokePrivate(enemy, "TickAi", now + 0.359d);
+                Assert.That(releases, Is.EqualTo(0));
+                Assert.That(enemy.CurrentMoveFrame, Is.EqualTo(4));
+
+                InvokePrivate(enemy, "TickAi", now + 0.361d);
+                Assert.That(releases, Is.EqualTo(1));
+                Assert.That(enemy.CurrentMoveFrame, Is.EqualTo(5));
+                Assert.That(arrow.IsActive, Is.True);
+
+                InvokePrivate(enemy, "TickAi", now + 0.5d);
+                Assert.That(releases, Is.EqualTo(1));
+            }
+            finally
+            {
+                // The test fixture owns this manually supplied pool object.
+                SetPrivateField(enemy, "arrowPool", null);
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void HostileArrow_SweepsPastEnemiesAndStopsAtTheFirstPlayerOrWall(bool wallInPath)
+        {
+            var enemy = CreateEnemy("enm_e1_sel_phalanx", new Vector2(502f, 0f));
+            var hero = CreateHero(new Vector3(505f, 0f, 0f));
+            hero.gameObject.layer = LayerMask.NameToLayer("Player");
+            hero.gameObject.AddComponent<BoxCollider2D>().isTrigger = true;
+            if (wallInPath)
+            {
+                GameObject wall = CreateObject("Arrow test wall");
+                wall.layer = LayerMask.NameToLayer("Ground");
+                wall.transform.position = new Vector3(504f, 0f, 0f);
+                wall.AddComponent<BoxCollider2D>();
+            }
+
+            var arrow = CreateObject("Test hostile arrow").AddComponent<HostileArrowProjectile>();
+            HostileProjectileRules settings = GameDataLoader.LoadAll().Enemies.combatRules.hostileProjectile;
+            const float step = 0.5f;
+            arrow.Launch(new Vector3(500f, 0f, 0f),
+                new Vector2(settings.speed, 0.5f * settings.gravity * step), null, settings);
+            Physics2D.SyncTransforms();
+
+            InvokePrivate(arrow, "StepFlight", step);
+            InvokePrivate(arrow, "StepFlight", step);
+            Assert.That(enemy.CurrentHp, Is.EqualTo(enemy.MaxHp));
+            Assert.That(hero.CurrentHp, Is.EqualTo(hero.MaxHp - (wallInPath ? 0 : 1)));
+            Assert.That(arrow.transform.position.x, Is.LessThan(wallInPath ? 504f : 505f));
+        }
+
+        [Test]
+        public void Hero_EquippingWeaponFamiliesChangesClipsAndDataAuthoredComboLength()
+        {
+            HeroVitalsAndFervor hero = CreateHero(new Vector3(600f, 0f, 0f));
+            var library = hero.gameObject.AddComponent<HeroWeaponMovesetLibrary>();
+            var driver = hero.gameObject.AddComponent<HeroAnimatorDriver>();
+            var polearm = new WeaponAnimationSet { motionFamily = "Polearm", idleFrames = new Sprite[12],
+                comboFrames = new Sprite[30] };
+            var oneHand = new WeaponAnimationSet { motionFamily = "OneHand", idleFrames = new Sprite[12],
+                comboFrames = new Sprite[24] };
+            var heavy = new WeaponAnimationSet { motionFamily = "Heavy", idleFrames = new Sprite[12],
+                comboFrames = new Sprite[24] };
+            var bow = new WeaponAnimationSet { motionFamily = "BowCrossbow", rangedShotFrames = new Sprite[12] };
+            var legacyJump = new Sprite[4];
+            driver.jumpFrames = legacyJump;
+            SetPrivateField(library, "animationSets", new[] { polearm, oneHand, heavy, bow });
+            var combat = hero.gameObject.AddComponent<HeroCombatController>();
+            InvokePrivate(hero.GetComponent<HeroMovementController>(), "Awake");
+            InvokePrivate(combat, "Awake");
+
+            Assert.That(driver.idleFrames, Is.SameAs(polearm.idleFrames));
+            Assert.That(driver.combo30Frames, Is.SameAs(polearm.comboFrames));
+            Assert.That(combat.ComboStepCount, Is.EqualTo(3));
+
+            hero.EquippedMeleeWeaponId = "wep_e1_gladius";
+            InvokePrivate(combat, "RefreshWeapon");
+            Assert.That(driver.idleFrames, Is.SameAs(oneHand.idleFrames));
+            Assert.That(driver.combo30Frames, Is.SameAs(oneHand.comboFrames));
+            Assert.That(combat.ComboStepCount, Is.EqualTo(3));
+
+            hero.EquippedMeleeWeaponId = "wep_e1_bronze_axe";
+            InvokePrivate(combat, "RefreshWeapon");
+            Assert.That(driver.idleFrames, Is.SameAs(heavy.idleFrames));
+            Assert.That(driver.combo30Frames, Is.SameAs(heavy.comboFrames));
+            Assert.That(combat.ComboStepCount, Is.EqualTo(2));
+            Assert.That(driver.jumpFrames, Is.SameAs(legacyJump));
+            Assert.That(driver.rangedShotFrames, Is.SameAs(bow.rangedShotFrames));
+
+            combat.TriggerNavalVolley();
+            Assert.That(driver.CurrentClip, Is.EqualTo(HeroAnimClip.RangedShot));
+        }
+
+        [TestCase("ENM_E1_Sel_Shield_ShieldBlock_12f_Sheet.png", 4, 3, 64, 64, 32, 4, 16)]
+        [TestCase("ENM_E1_Sel_Spear_Attack_12f_Sheet.png", 4, 3, 96, 64, 40, 4, 16)]
+        [TestCase("ENM_E1_Sel_Archer_Attack_12f_Sheet.png", 4, 3, 64, 64, 32, 4, 16)]
+        [TestCase("ENM_E1_Sel_Skirmisher_Walk_12f_Sheet.png", 4, 3, 64, 64, 32, 4, 16)]
+        [TestCase("ENM_E1_Sel_Elite_Immortal_Guard_12f_Sheet.png", 4, 3, 96, 80, 44, 4, 16)]
+        [TestCase("ENM_E1_Sel_Elite_Immortal_OverheadCleave_16f_Sheet.png", 4, 4, 96, 80, 44, 4, 16)]
+        [TestCase("CHAR_Hero_E1_OneHand_Run_12f_Sheet.png", 4, 3, 232, 144, 86, 8, 40)]
+        [TestCase("CHAR_Hero_E1_Heavy_Run_12f_Sheet.png", 4, 3, 232, 144, 86, 8, 40)]
+        [TestCase("CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png", 4, 3, 232, 144, 86, 8, 40)]
+        [TestCase("CHAR_Hero_E1_OneHand_Combo24_Sheet.png", 6, 4, 208, 136, 76, 6, 40)]
+        [TestCase("CHAR_Hero_E1_Heavy_Combo24_Sheet.png", 6, 4, 208, 136, 76, 6, 40)]
+        public void Importer_ResolvesTheLockedSheetSpec(string name, int columns, int rows, int width, int height,
+            int pivotX, int pivotY, int ppu)
+        {
+            Assert.That(PixelArtAssetPostprocessor.TryGetSheetSpec(name, out int actualColumns, out int actualRows,
+                out int actualWidth, out int actualHeight, out Vector2 pivot, out float actualPpu), Is.True);
+            Assert.That(actualColumns, Is.EqualTo(columns));
+            Assert.That(actualRows, Is.EqualTo(rows));
+            Assert.That(actualWidth, Is.EqualTo(width));
+            Assert.That(actualHeight, Is.EqualTo(height));
+            Assert.That(pivot.x, Is.EqualTo((float)pivotX / width).Within(0.00001f));
+            Assert.That(pivot.y, Is.EqualTo((float)pivotY / height).Within(0.00001f));
+            Assert.That(actualPpu, Is.EqualTo(ppu));
+        }
+
         // ------------------------------------------------------------------ helpers
 
         private static FervorSystem CreateFervorSystem()
@@ -888,12 +1200,10 @@ namespace EpochOfWar.Tests.EditMode
             if (type != null)
                 return type;
 
-            Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            for (int i = 0; i < assemblies.Length; i++)
+            foreach (Type candidate in UnityEditor.TypeCache.GetTypesDerivedFrom<Behaviour>())
             {
-                type = assemblies[i].GetType("UnityEngine.Rendering.Universal.Light2D", false);
-                if (type != null)
-                    return type;
+                if (candidate.FullName == "UnityEngine.Rendering.Universal.Light2D")
+                    return candidate;
             }
 
             return null;
@@ -927,11 +1237,11 @@ namespace EpochOfWar.Tests.EditMode
             field.SetValue(target, value);
         }
 
-        private static void InvokePrivate(object target, string methodName)
+        private static void InvokePrivate(object target, string methodName, params object[] args)
         {
             MethodInfo method = target.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.That(method, Is.Not.Null, $"Missing private method '{methodName}' on {target.GetType().Name}.");
-            method.Invoke(target, null);
+            method.Invoke(target, args);
         }
 
         private GameObject CreateObject(string name)

@@ -11,7 +11,79 @@
     "guardRecoilSeconds": 0.15,
     "hurtRecoilSeconds": 0.12,
     "hitFlashSeconds": 0.08,
-    "knockbackImpulse": 4
+    "knockbackImpulse": 4,
+    "preferredMinRange": 4.2,
+    "rangedAttackRange": 10.5,
+    "eliteGuardSeconds": 0.72,
+    "basicAttack": {
+      "frameSeconds": [0.06, 0.06, 0.08, 0.08, 0.08, 0.10, 0.08, 0.08, 0.08, 0.06, 0.06, 0.06],
+      "contactFrames": [6]
+    },
+    "rangedShot": {
+      "durationSeconds": 0.88,
+      "contactSeconds": [0.36],
+      "activeUntilSeconds": 0.46,
+      "frameSeconds": [0.06, 0.06, 0.08, 0.08, 0.08, 0.10, 0.08, 0.08, 0.08, 0.06, 0.06, 0.06],
+      "contactFrames": [6]
+    },
+    "shieldBash": {
+      "durationSeconds": 0.96,
+      "contactSeconds": [0.40],
+      "activeUntilSeconds": 0.48,
+      "range": 1.4,
+      "frameSeconds": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "contactFrames": [6]
+    },
+    "spearTripleThrust": {
+      "durationSeconds": 1.36,
+      "contactSeconds": [0.40, 0.64, 0.88],
+      "activeUntilSeconds": 0.96,
+      "range": 2.1,
+      "frameSeconds": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.10, 0.10, 0.10, 0.10],
+      "contactFrames": [6, 9, 12]
+    },
+    "overheadCleave": {
+      "durationSeconds": 1.60,
+      "contactSeconds": [0.80],
+      "activeUntilSeconds": 0.90,
+      "range": 1.8,
+      "shockwaveRadius": 6,
+      "shockwaveStrength": 1,
+      "frameSeconds": [0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10],
+      "contactFrames": [9]
+    },
+    "imperialSweep": {
+      "durationSeconds": 1.28,
+      "contactSeconds": [0.56],
+      "activeUntilSeconds": 0.80,
+      "range": 2.6,
+      "frameSeconds": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
+      "contactFrames": [8]
+    },
+    "hostileProjectile": {
+      "speed": 12,
+      "gravity": 8,
+      "maxLifetimeSeconds": 2,
+      "impactRadius": 0.1,
+      "impactFlashSeconds": 0.10,
+      "launchOffset": 0.4,
+      "minAimDistance": 1,
+      "animationFps": 16
+    },
+    "animation": {
+      "regularWalkCyclePixels": 28,
+      "skirmisherWalkCyclePixels": 32,
+      "eliteWalkCyclePixels": 36,
+      "idleSeconds": 1.50,
+      "spearmanIdleSeconds": 1.33,
+      "skirmisherIdleSeconds": 1.00,
+      "hurtVisualSeconds": 0.48,
+      "blockVisualSeconds": 0.48,
+      "deathSeconds": 1.00,
+      "archerDeathSeconds": 0.92,
+      "skirmisherDeathSeconds": 0.83,
+      "eliteDeathSeconds": 1.60
+    }
   },
   "enemies": [
     {

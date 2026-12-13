@@ -215,6 +215,60 @@ namespace EpochOfWar.Core
         public float hurtRecoilSeconds;
         public float hitFlashSeconds;
         public float knockbackImpulse;
+        public float preferredMinRange;
+        public float rangedAttackRange;
+        public float eliteGuardSeconds;
+        public EnemyMoveRules basicAttack;
+        public EnemyMoveRules rangedShot;
+        public EnemyMoveRules shieldBash;
+        public EnemyMoveRules spearTripleThrust;
+        public EnemyMoveRules overheadCleave;
+        public EnemyMoveRules imperialSweep;
+        public HostileProjectileRules hostileProjectile;
+        public EnemyAnimationRules animation;
+    }
+
+    [Serializable]
+    public sealed class EnemyMoveRules
+    {
+        public float durationSeconds;
+        public float[] contactSeconds;
+        public float activeUntilSeconds;
+        public float range;
+        public float shockwaveRadius;
+        public float shockwaveStrength;
+        public float[] frameSeconds;
+        public int[] contactFrames;
+    }
+
+    [Serializable]
+    public sealed class HostileProjectileRules
+    {
+        public float speed;
+        public float gravity;
+        public float maxLifetimeSeconds;
+        public float impactRadius;
+        public float impactFlashSeconds;
+        public float launchOffset;
+        public float minAimDistance;
+        public float animationFps;
+    }
+
+    [Serializable]
+    public sealed class EnemyAnimationRules
+    {
+        public float regularWalkCyclePixels;
+        public float skirmisherWalkCyclePixels;
+        public float eliteWalkCyclePixels;
+        public float idleSeconds;
+        public float spearmanIdleSeconds;
+        public float skirmisherIdleSeconds;
+        public float hurtVisualSeconds;
+        public float blockVisualSeconds;
+        public float deathSeconds;
+        public float archerDeathSeconds;
+        public float skirmisherDeathSeconds;
+        public float eliteDeathSeconds;
     }
 
     [Serializable]

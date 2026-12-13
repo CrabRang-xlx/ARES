@@ -7,7 +7,7 @@
     "meleeKnockbackImpulse": 3,
     "meleeHitCameraShake": 0.12,
     "inputBufferSeconds": 0.12,
-    "dashLungeSeconds": 0.13,
+    "dashLungeSeconds": 0.17,
     "plungeWhiffHitstopSeconds": 0.06
   },
   "stages": [

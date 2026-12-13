@@ -1,0 +1,458 @@
+fileFormatVersion: 2
+guid: 293a6497ca5078e4caad7ec34ce0f7d8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2606942690737027990
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_0
+  - first:
+      213: -7358308980000937322
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_1
+  - first:
+      213: 6540127209606076989
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_2
+  - first:
+      213: 1359601105938450987
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_3
+  - first:
+      213: -1256928258002658419
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_4
+  - first:
+      213: -6226934151148970273
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_5
+  - first:
+      213: 3561246907577250539
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_6
+  - first:
+      213: -7383902173364703868
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_7
+  - first:
+      213: -7923188127457706326
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_8
+  - first:
+      213: -5788499628778700459
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_9
+  - first:
+      213: 4811016476350589191
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_10
+  - first:
+      213: 4263667046592566187
+    second: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b7e27a098bd2420800000000000000
+      internalID: 2606942690737027990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a2a7bf7f802e990800000000000000
+      internalID: -7358308980000937322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3adf6acb0333ca50800000000000000
+      internalID: 6540127209606076989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a80bb90064ed210800000000000000
+      internalID: 1359601105938450987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8bd999a86e7e8ee0800000000000000
+      internalID: -1256928258002658419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde5409916c7599a0800000000000000
+      internalID: -6226934151148970273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2b993b1371c6130800000000000000
+      internalID: 3561246907577250539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dac5c481c178990800000000000000
+      internalID: -7383902173364703868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae7a4e706e2b0290800000000000000
+      internalID: -7923188127457706326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5514a24a14e1bafa0800000000000000
+      internalID: -5788499628778700459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709ad61def924c240800000000000000
+      internalID: 4811016476350589191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba350b8c6969b2b30800000000000000
+      internalID: 4263667046592566187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 212ae30086da47845bb446c61a9436ef
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 0f35bf2247d09894fb4d942ac446d5bb, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_0: 2606942690737027990
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_1: -7358308980000937322
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_10: 4811016476350589191
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_11: 4263667046592566187
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_2: 6540127209606076989
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_3: 1359601105938450987
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_4: -1256928258002658419
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_5: -6226934151148970273
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_6: 3561246907577250539
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_7: -7383902173364703868
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_8: -7923188127457706326
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_9: -5788499628778700459
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F01: 2606942690737027990
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F02: -7358308980000937322
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F03: 6540127209606076989
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F04: 1359601105938450987
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F05: -1256928258002658419
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F06: -6226934151148970273
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F07: 3561246907577250539
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F08: -7383902173364703868
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F09: -7923188127457706326
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F10: -5788499628778700459
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F11: 4811016476350589191
+      ENM_E1_Sel_Skirmisher_Death_12f_Sheet_F12: 4263667046592566187
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

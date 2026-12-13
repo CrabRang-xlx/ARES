@@ -1,0 +1,458 @@
+fileFormatVersion: 2
+guid: a57a426150d17ec49bf0f21f2bad7020
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3572334948574064198
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_0
+  - first:
+      213: -7031328883849978071
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_1
+  - first:
+      213: -1025327411366431472
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_2
+  - first:
+      213: 7258103858333517383
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_3
+  - first:
+      213: -414337300009171948
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_4
+  - first:
+      213: -8508355676641034236
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_5
+  - first:
+      213: -34484700095973598
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_6
+  - first:
+      213: 272089005759349393
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_7
+  - first:
+      213: -3849021278168529277
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_8
+  - first:
+      213: 7172128988006541929
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_9
+  - first:
+      213: 4604220694912916512
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_10
+  - first:
+      213: 5694470345659470250
+    second: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab197839a448c6ec0800000000000000
+      internalID: -3572334948574064198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f9d2b32a3bb6e90800000000000000
+      internalID: -7031328883849978071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015780bd62e45c1f0800000000000000
+      internalID: -1025327411366431472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7468cda0107f9b460800000000000000
+      internalID: 7258103858333517383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41442cfbb6aff3af0800000000000000
+      internalID: -414337300009171948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400022f579f3ce980800000000000000
+      internalID: -8508355676641034236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227f794195c758ff0800000000000000
+      internalID: -34484700095973598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19243975287a6c300800000000000000
+      internalID: 272089005759349393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38648dd5a87859ac0800000000000000
+      internalID: -3849021278168529277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a6965a055888360800000000000000
+      internalID: 7172128988006541929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c59cbe35a75ef30800000000000000
+      internalID: 4604220694912916512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa15709db92d60f40800000000000000
+      internalID: 5694470345659470250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ed301687b578eb9438f4f37baa55378b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: e5fece43860d6ca4d9a534afb86f9e74, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_0: -3572334948574064198
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_1: -7031328883849978071
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_10: 4604220694912916512
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_11: 5694470345659470250
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_2: -1025327411366431472
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_3: 7258103858333517383
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_4: -414337300009171948
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_5: -8508355676641034236
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_6: -34484700095973598
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_7: 272089005759349393
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_8: -3849021278168529277
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_9: 7172128988006541929
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F01: -3572334948574064198
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F02: -7031328883849978071
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F03: -1025327411366431472
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F04: 7258103858333517383
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F05: -414337300009171948
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F06: -8508355676641034236
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F07: -34484700095973598
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F08: 272089005759349393
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F09: -3849021278168529277
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F10: 7172128988006541929
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F11: 4604220694912916512
+      ENM_E1_Sel_Elite_Immortal_Walk_12f_Sheet_F12: 5694470345659470250
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

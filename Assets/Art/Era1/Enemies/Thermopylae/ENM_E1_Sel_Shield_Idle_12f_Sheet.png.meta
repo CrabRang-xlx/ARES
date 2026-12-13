@@ -1,0 +1,458 @@
+fileFormatVersion: 2
+guid: 8e28fda8dd0a54c4ba4f1988d7703a66
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9148025049914334853
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_0
+  - first:
+      213: -7442379360186080404
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_1
+  - first:
+      213: 7156715574902678659
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_2
+  - first:
+      213: 4556221889148465115
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_3
+  - first:
+      213: 9158852543782338019
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_4
+  - first:
+      213: 3288371983556478670
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_5
+  - first:
+      213: 2407390789809834997
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_6
+  - first:
+      213: -1157709282720277773
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_7
+  - first:
+      213: 2054530340928550872
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_8
+  - first:
+      213: 8991059704906358270
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_9
+  - first:
+      213: -2884013728413382883
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_10
+  - first:
+      213: -629150612404820322
+    second: ENM_E1_Sel_Shield_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b712b777fafab0180800000000000000
+      internalID: -9148025049914334853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63e860476b57b890800000000000000
+      internalID: -7442379360186080404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3846490c5e2c15360800000000000000
+      internalID: 7156715574902678659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfad841ba3fa3f30800000000000000
+      internalID: 4556221889148465115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed3456ecd7ca1f70800000000000000
+      internalID: 9158852543782338019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec60b3185e4a2ad20800000000000000
+      internalID: 3288371983556478670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb892e1b25c86120800000000000000
+      internalID: 2407390789809834997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa194a8a8dfeefe0800000000000000
+      internalID: -1157709282720277773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7fe4fa578238c10800000000000000
+      internalID: 2054530340928550872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd95493a29a6cc70800000000000000
+      internalID: 8991059704906358270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17029e4bcce9f7d0800000000000000
+      internalID: -2884013728413382883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Shield_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e962465f9dec447f0800000000000000
+      internalID: -629150612404820322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 80be95fc82714974d97a34d9e232ad82
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 1ecf0dd1b65bbf14aa7c4610f9a1150d, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_0: -9148025049914334853
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_1: -7442379360186080404
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_10: -2884013728413382883
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_11: -629150612404820322
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_2: 7156715574902678659
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_3: 4556221889148465115
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_4: 9158852543782338019
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_5: 3288371983556478670
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_6: 2407390789809834997
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_7: -1157709282720277773
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_8: 2054530340928550872
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_9: 8991059704906358270
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F01: -9148025049914334853
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F02: -7442379360186080404
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F03: 7156715574902678659
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F04: 4556221889148465115
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F05: 9158852543782338019
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F06: 3288371983556478670
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F07: 2407390789809834997
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F08: -1157709282720277773
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F09: 2054530340928550872
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F10: 8991059704906358270
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F11: -2884013728413382883
+      ENM_E1_Sel_Shield_Idle_12f_Sheet_F12: -629150612404820322
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

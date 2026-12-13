@@ -1125,7 +1125,7 @@ public static class Build_Gate2
 
         var combatCtrl = heroGo.AddComponent<HeroCombatController>();
         var combatSo = new SerializedObject(combatCtrl);
-        combatSo.FindProperty("dashSpeed").floatValue = 16.5f;
+        combatSo.FindProperty("dashSpeed").floatValue = 18.5f;
         combatSo.FindProperty("plungeSpeed").floatValue = 23.0f;
         combatSo.ApplyModifiedPropertiesWithoutUndo();
 

@@ -15,6 +15,7 @@ namespace EpochOfWar.Player
         public Sprite[] jumpAttackFrames;
         public Sprite[] combo30Frames;
         public Sprite[] callVolleyFrames;
+        public Sprite[] rangedShotFrames;
         public SpriteRenderer targetRenderer;
         public float movesetFps = 16f;
         public float comboFps = 20f;
@@ -29,6 +30,8 @@ namespace EpochOfWar.Player
         private int frameCount;
         private bool loopClip;
         private bool hasClip;
+        private WeaponAnimationSet defaultSet;
+        private float rangedShotFps;
 
         public HeroAnimClip CurrentClip { get; private set; }
         public int CurrentFrameIndex { get; private set; }
@@ -37,7 +40,7 @@ namespace EpochOfWar.Player
         public int TotalLoadedFrameCount =>
             (idleFrames?.Length ?? 0) + (runFrames?.Length ?? 0) + (dashAttackFrames?.Length ?? 0) +
             (jumpFrames?.Length ?? 0) + (jumpAttackFrames?.Length ?? 0) + (combo30Frames?.Length ?? 0) +
-            (callVolleyFrames?.Length ?? 0);
+            (callVolleyFrames?.Length ?? 0) + (rangedShotFrames?.Length ?? 0);
 
         internal float ComboSpeedMultiplier { get; set; } = 1f;
 
@@ -62,7 +65,12 @@ namespace EpochOfWar.Player
             if (!hasClip || IsFinished)
                 return;
 
-            float fps = CurrentClip == HeroAnimClip.Combo30 ? comboFps * ComboSpeedMultiplier : movesetFps;
+            float fps = CurrentClip switch
+            {
+                HeroAnimClip.Combo30 => comboFps * ComboSpeedMultiplier,
+                HeroAnimClip.RangedShot when rangedShotFps > 0f => rangedShotFps,
+                _ => movesetFps
+            };
             if (fps <= 0f)
                 return;
 
@@ -87,6 +95,47 @@ namespace EpochOfWar.Player
         {
             ClearHitFlash();
         }
+
+        public bool HasClip(HeroAnimClip clip) => GetFrames(clip) is { Length: > 0 };
+
+        internal void ApplyWeaponAnimationSets(WeaponAnimationSet melee, WeaponAnimationSet ranged)
+        {
+            defaultSet ??= new WeaponAnimationSet
+            {
+                idleFrames = idleFrames,
+                runFrames = runFrames,
+                jumpFrames = jumpFrames,
+                dashAttackFrames = dashAttackFrames,
+                jumpAttackFrames = jumpAttackFrames,
+                comboFrames = combo30Frames,
+                rangedShotFrames = rangedShotFrames,
+                movesetFps = movesetFps,
+                comboFps = comboFps
+            };
+
+            Sprite[] previousFrames = GetFrames(CurrentClip);
+            idleFrames = UseFrames(melee?.idleFrames, defaultSet.idleFrames);
+            runFrames = UseFrames(melee?.runFrames, defaultSet.runFrames);
+            jumpFrames = UseFrames(melee?.jumpFrames, defaultSet.jumpFrames);
+            dashAttackFrames = UseFrames(melee?.dashAttackFrames, defaultSet.dashAttackFrames);
+            jumpAttackFrames = UseFrames(melee?.jumpAttackFrames, defaultSet.jumpAttackFrames);
+            combo30Frames = UseFrames(melee?.comboFrames, defaultSet.comboFrames);
+            rangedShotFrames = UseFrames(ranged?.rangedShotFrames, defaultSet.rangedShotFrames);
+            movesetFps = melee != null && melee.movesetFps > 0f ? melee.movesetFps : defaultSet.movesetFps;
+            comboFps = melee != null && melee.comboFps > 0f ? melee.comboFps : defaultSet.comboFps;
+            rangedShotFps = ranged != null && ranged.rangedShotFrames is { Length: > 0 } && ranged.movesetFps > 0f
+                ? ranged.movesetFps : defaultSet.movesetFps;
+
+            if (hasClip && previousFrames != GetFrames(CurrentClip) &&
+                (CurrentClip == HeroAnimClip.Idle || CurrentClip == HeroAnimClip.Run ||
+                CurrentClip == HeroAnimClip.Jump))
+            {
+                PlayClip(CurrentClip, loopClip);
+            }
+        }
+
+        private static Sprite[] UseFrames(Sprite[] frames, Sprite[] fallback) =>
+            frames is { Length: > 0 } ? frames : fallback;
 
         public int GetClipLength(HeroAnimClip clip)
         {
@@ -147,6 +196,7 @@ namespace EpochOfWar.Player
                 HeroAnimClip.JumpAttack => jumpAttackFrames,
                 HeroAnimClip.Combo30 => combo30Frames,
                 HeroAnimClip.CallVolley => callVolleyFrames,
+                HeroAnimClip.RangedShot => rangedShotFrames,
                 _ => idleFrames
             };
         }

@@ -29,6 +29,8 @@ namespace EpochOfWar.Player
         [SerializeField, Min(0f)] private float plungeSpeed = 22f;
         [SerializeField] private bool requireFervorForVolley = false;
 
+        private const string GladiusId = "wep_e1_gladius";
+        private const string BronzeAxeId = "wep_e1_bronze_axe";
         private const int ComboCancelFrame = 6;
         private const float PixelsPerUnit = 16f;
         private const float VolleyTargetDistance = 9f;
@@ -43,7 +45,9 @@ namespace EpochOfWar.Player
         private GameDataLoader data;
         private HeroCombatRules rules;
         private WeaponData equippedMelee;
+        private HeroWeaponMovesetLibrary movesetLibrary;
         private string loadedMeleeId;
+        private string loadedRangedId;
         private ContactFilter2D enemyFilter;
         private bool enemyFilterInitialized;
         private int comboHitAtFrame;
@@ -58,6 +62,7 @@ namespace EpochOfWar.Player
         private double nextVolleyTime;
 
         public HeroCombatState CurrentState { get; private set; }
+        public int ComboStepCount => comboStepCount;
 
         private bool IsCombo => CurrentState >= HeroCombatState.Combo1 && CurrentState <= HeroCombatState.Combo3;
         private int ComboIndex => (int)CurrentState - (int)HeroCombatState.Combo1;
@@ -68,11 +73,19 @@ namespace EpochOfWar.Player
         {
             movement = GetComponent<HeroMovementController>();
             animator = GetComponent<HeroAnimatorDriver>();
+            movesetLibrary = GetComponent<HeroWeaponMovesetLibrary>();
 
             vitals = GetComponent<HeroVitalsAndFervor>();
             heroCollider = GetComponent<Collider2D>();
             data = GameDataLoader.LoadAll();
             rules = data.Stages.heroCombatRules;
+            int playerLayer = LayerMask.NameToLayer("Player");
+            int enemyLayer = LayerMask.NameToLayer("Enemy");
+            if (playerLayer >= 0 && enemyLayer >= 0)
+            {
+                Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, true);
+                Physics2D.IgnoreLayerCollision(enemyLayer, enemyLayer, true);
+            }
             RefreshWeapon();
         }
 
@@ -168,6 +181,7 @@ namespace EpochOfWar.Player
             if (!CanStartAttack())
                 return;
 
+            RefreshWeapon();
             if (movement.IsGrounded)
                 StartCombo(0);
             else
@@ -192,6 +206,7 @@ namespace EpochOfWar.Player
                 return;
             }
 
+            RefreshWeapon();
             ClearAttackInput();
             BeginSwing();
             SetAttackState(HeroCombatState.DashAttack, HeroAnimClip.DashAttack);
@@ -212,6 +227,7 @@ namespace EpochOfWar.Player
             if (IsCombo ? !RecoveryCancelOpen : !CanStartAttack())
                 return;
 
+            RefreshWeapon();
             ClearAttackInput();
             BeginSwing();
             SetAttackState(HeroCombatState.JumpAttack, HeroAnimClip.JumpAttack);
@@ -224,6 +240,7 @@ namespace EpochOfWar.Player
                 Time.timeAsDouble < nextVolleyTime)
                 return;
 
+            RefreshWeapon();
             if ((vitals && !vitals.TrySpendForRangedVolley(requireFervorForVolley)) ||
                 (!vitals && requireFervorForVolley))
                 return;
@@ -233,7 +250,9 @@ namespace EpochOfWar.Player
                 data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId).cooldownSec;
             nextVolleyTime = Time.timeAsDouble + cooldown;
             ClearAttackInput();
-            SetAttackState(HeroCombatState.CallVolley, HeroAnimClip.CallVolley);
+            HeroAnimClip clip = animator.HasClip(HeroAnimClip.RangedShot) ? HeroAnimClip.RangedShot :
+                animator.HasClip(HeroAnimClip.CallVolley) ? HeroAnimClip.CallVolley : HeroAnimClip.Idle;
+            SetAttackState(HeroCombatState.CallVolley, clip, lastFrame: clip == HeroAnimClip.Idle ? 0 : -1);
             var velocity = movement.Body.linearVelocity;
             velocity.x = 0f;
             movement.Body.linearVelocity = velocity;
@@ -271,6 +290,16 @@ namespace EpochOfWar.Player
                     (mouse != null && mouse.leftButton.wasPressedThisFrame);
                 volleyPressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame) ||
                     (mouse != null && mouse.rightButton.wasPressedThisFrame);
+                if (keyboard != null && keyboard.tabKey.wasPressedThisFrame && vitals && !movement.MovementLocked)
+                {
+                    vitals.EquippedMeleeWeaponId = vitals.EquippedMeleeWeaponId switch
+                    {
+                        HeroVitalsAndFervor.DefaultMeleeWeaponId => GladiusId,
+                        GladiusId => BronzeAxeId,
+                        _ => HeroVitalsAndFervor.DefaultMeleeWeaponId
+                    };
+                    RefreshWeapon();
+                }
                 ReadFervorInput(keyboard);
             }
 
@@ -292,10 +321,8 @@ namespace EpochOfWar.Player
         private void StartCombo(int step)
         {
             int clipLength = animator.GetClipLength(HeroAnimClip.Combo30);
-            comboStepCount = clipLength switch { 16 => 2, 30 => 3, _ => 1 };
-            int framesPerStep = clipLength == 16 ? 7 : clipLength / comboStepCount;
-            int firstFrame = step * framesPerStep;
-            int lastFrame = step == comboStepCount - 1 ? clipLength - 1 : firstFrame + framesPerStep - 1;
+            int firstFrame = GetComboBoundary(clipLength, step);
+            int lastFrame = Mathf.Max(firstFrame, GetComboBoundary(clipLength, step + 1) - 1);
             comboCancelAtFrame = Mathf.Min(firstFrame + ComboCancelFrame, lastFrame);
             comboHitAtFrame = firstFrame + Mathf.Max(0, lastFrame - firstFrame) / 3;
             comboSwept = false;
@@ -306,6 +333,14 @@ namespace EpochOfWar.Player
             Vector2 velocity = movement.Body.linearVelocity;
             velocity.x = 0f;
             movement.ApplyImpulseVelocity(velocity);
+        }
+
+        private int GetComboBoundary(int clipLength, int step)
+        {
+            if (clipLength == 16 && comboStepCount == 2 && step == 1)
+                return 7; // The legacy two-hit clip includes two extra frames of final recovery.
+
+            return step * clipLength / comboStepCount;
         }
 
         private void UpdateCombo()
@@ -431,10 +466,19 @@ namespace EpochOfWar.Player
         private void RefreshWeapon()
         {
             string id = vitals ? vitals.EquippedMeleeWeaponId : HeroVitalsAndFervor.DefaultMeleeWeaponId;
-            if (id != loadedMeleeId)
+            string rangedId = vitals ? vitals.EquippedRangedWeaponId : HeroVitalsAndFervor.DefaultRangedWeaponId;
+            // Finish a committed move with the same weapon data and frame ranges it started with.
+            if ((id != loadedMeleeId || rangedId != loadedRangedId || comboStepCount == 0) &&
+                (CurrentState <= HeroCombatState.Jump ||
+                    (CurrentState == HeroCombatState.CallVolley && animator.IsFinished)))
             {
                 equippedMelee = data.GetWeapon(id);
                 loadedMeleeId = id;
+                loadedRangedId = rangedId;
+                int maxComboSteps = (int)HeroCombatState.Combo3 - (int)HeroCombatState.Combo1 + 1;
+                comboStepCount = Mathf.Clamp(equippedMelee?.comboMultipliers?.Length ?? 1, 1, maxComboSteps);
+                if (movesetLibrary)
+                    movesetLibrary.ApplyForWeapon(equippedMelee, data.GetWeapon(rangedId), animator);
             }
 
             float baseSpeed = equippedMelee != null && equippedMelee.attackSpeed > 0f ? equippedMelee.attackSpeed : 1f;

@@ -1,0 +1,458 @@
+fileFormatVersion: 2
+guid: 307eae340247b4442bd6af4c0d539834
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5827428463406757016
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_0
+  - first:
+      213: -7354339495903206234
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_1
+  - first:
+      213: 8472042563823045332
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_2
+  - first:
+      213: 1622106922195570097
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_3
+  - first:
+      213: 7258672330018831988
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_4
+  - first:
+      213: 9110906942959052709
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_5
+  - first:
+      213: 4904402604210368824
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_6
+  - first:
+      213: -4446423093190192648
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_7
+  - first:
+      213: 4648271633741933803
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_8
+  - first:
+      213: 7815477848128914300
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_9
+  - first:
+      213: 2323967702766932287
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_10
+  - first:
+      213: 4712130119794818895
+    second: ENM_E1_Sel_Spear_Death_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86bc3a400b0d02fa0800000000000000
+      internalID: -5827428463406757016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a46015813320f990800000000000000
+      internalID: -7354339495903206234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da89a233ddb29570800000000000000
+      internalID: 8472042563823045332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd4b25c6a1e28610800000000000000
+      internalID: 1622106922195570097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ebabba60cfbb460800000000000000
+      internalID: 7258672330018831988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7e6bcc791707e70800000000000000
+      internalID: 9110906942959052709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831b5731f20ff0440800000000000000
+      internalID: 4904402604210368824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f11e4141c12b42c0800000000000000
+      internalID: -4446423093190192648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec66bc5c6af18040800000000000000
+      internalID: 4648271633741933803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7388a7d1b7267c60800000000000000
+      internalID: 7815477848128914300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3157e01054604020800000000000000
+      internalID: 2323967702766932287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Death_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ff9c5c069d46140800000000000000
+      internalID: 4712130119794818895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 10efd0121fa8da141b22a1f4780e590c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 82ad687e6fc677d4bbd25ded52f0b4a3, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Sel_Spear_Death_12f_Sheet_0: -5827428463406757016
+      ENM_E1_Sel_Spear_Death_12f_Sheet_1: -7354339495903206234
+      ENM_E1_Sel_Spear_Death_12f_Sheet_10: 2323967702766932287
+      ENM_E1_Sel_Spear_Death_12f_Sheet_11: 4712130119794818895
+      ENM_E1_Sel_Spear_Death_12f_Sheet_2: 8472042563823045332
+      ENM_E1_Sel_Spear_Death_12f_Sheet_3: 1622106922195570097
+      ENM_E1_Sel_Spear_Death_12f_Sheet_4: 7258672330018831988
+      ENM_E1_Sel_Spear_Death_12f_Sheet_5: 9110906942959052709
+      ENM_E1_Sel_Spear_Death_12f_Sheet_6: 4904402604210368824
+      ENM_E1_Sel_Spear_Death_12f_Sheet_7: -4446423093190192648
+      ENM_E1_Sel_Spear_Death_12f_Sheet_8: 4648271633741933803
+      ENM_E1_Sel_Spear_Death_12f_Sheet_9: 7815477848128914300
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F01: -5827428463406757016
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F02: -7354339495903206234
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F03: 8472042563823045332
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F04: 1622106922195570097
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F05: 7258672330018831988
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F06: 9110906942959052709
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F07: 4904402604210368824
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F08: -4446423093190192648
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F09: 4648271633741933803
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F10: 7815477848128914300
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F11: 2323967702766932287
+      ENM_E1_Sel_Spear_Death_12f_Sheet_F12: 4712130119794818895
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

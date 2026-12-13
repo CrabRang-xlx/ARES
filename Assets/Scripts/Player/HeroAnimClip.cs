@@ -10,6 +10,7 @@ namespace EpochOfWar.Player
         Jump,
         JumpAttack,
         Combo30,
-        CallVolley
+        CallVolley,
+        RangedShot
     }
 }

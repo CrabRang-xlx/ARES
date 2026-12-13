@@ -6,7 +6,8 @@
     "UnityEditor.TestRunner",
     "EpochOfWar.Core",
     "EpochOfWar.Player",
-    "EpochOfWar.Combat"
+    "EpochOfWar.Combat",
+    "EpochOfWar.Editor"
   ],
   "includePlatforms": [
     "Editor"

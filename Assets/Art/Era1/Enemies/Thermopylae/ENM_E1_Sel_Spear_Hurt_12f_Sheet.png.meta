@@ -1,0 +1,458 @@
+fileFormatVersion: 2
+guid: ff09b474f6c90c74d9d8b10a70dac66d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 854622923563201683
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_0
+  - first:
+      213: 5181452107158578668
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_1
+  - first:
+      213: 2813899321126541611
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_2
+  - first:
+      213: -6130023578782893601
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_3
+  - first:
+      213: 7077603636125357260
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_4
+  - first:
+      213: 4881560399731888068
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_5
+  - first:
+      213: 2161832174201208300
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_6
+  - first:
+      213: -3604802225034006384
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_7
+  - first:
+      213: 5341064000244237213
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_8
+  - first:
+      213: -1904004625975586434
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_9
+  - first:
+      213: 1507977505221587723
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_10
+  - first:
+      213: 6298882968066235950
+    second: ENM_E1_Sel_Spear_Hurt_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394f3ef550b3cdb00800000000000000
+      internalID: 854622923563201683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5e2eb2d3738e740800000000000000
+      internalID: 5181452107158578668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29d57d168afc0720800000000000000
+      internalID: 2813899321126541611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd970e98808cdeaa0800000000000000
+      internalID: -6130023578782893601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4d3402203b83260800000000000000
+      internalID: 7077603636125357260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf02a7e159ceb340800000000000000
+      internalID: 4881560399731888068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cedf54798ee500e10800000000000000
+      internalID: 2161832174201208300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0907f43b97b29fdc0800000000000000
+      internalID: -3604802225034006384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d934f29f8654f1a40800000000000000
+      internalID: 5341064000244237213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71560a61ed9395e0800000000000000
+      internalID: -1904004625975586434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0333082d896de410800000000000000
+      internalID: 1507977505221587723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Sel_Spear_Hurt_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e9851cfa02a6750800000000000000
+      internalID: 6298882968066235950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 939cdb44e3a085a47b0a48f31657e50e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 2995347e82fae32429728b09c372cd95, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_0: 854622923563201683
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_1: 5181452107158578668
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_10: 1507977505221587723
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_11: 6298882968066235950
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_2: 2813899321126541611
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_3: -6130023578782893601
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_4: 7077603636125357260
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_5: 4881560399731888068
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_6: 2161832174201208300
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_7: -3604802225034006384
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_8: 5341064000244237213
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_9: -1904004625975586434
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F01: 854622923563201683
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F02: 5181452107158578668
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F03: 2813899321126541611
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F04: -6130023578782893601
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F05: 7077603636125357260
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F06: 4881560399731888068
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F07: 2161832174201208300
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F08: -3604802225034006384
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F09: 5341064000244237213
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F10: -1904004625975586434
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F11: 1507977505221587723
+      ENM_E1_Sel_Spear_Hurt_12f_Sheet_F12: 6298882968066235950
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

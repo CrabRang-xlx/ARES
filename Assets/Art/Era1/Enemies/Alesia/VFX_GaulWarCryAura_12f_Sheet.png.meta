@@ -1,0 +1,563 @@
+fileFormatVersion: 2
+guid: 58cda3588c9442b4dba936ba14ef91ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6808709286502019596
+    second: VFX_GaulWarCryAura_12f_Sheet_0
+  - first:
+      213: 7213012412747634740
+    second: VFX_GaulWarCryAura_12f_Sheet_1
+  - first:
+      213: 2016589613139103428
+    second: VFX_GaulWarCryAura_12f_Sheet_2
+  - first:
+      213: -3458327944133662555
+    second: VFX_GaulWarCryAura_12f_Sheet_3
+  - first:
+      213: -7355832635141434354
+    second: VFX_GaulWarCryAura_12f_Sheet_4
+  - first:
+      213: -4060790858306994494
+    second: VFX_GaulWarCryAura_12f_Sheet_5
+  - first:
+      213: 6884532162872469868
+    second: VFX_GaulWarCryAura_12f_Sheet_6
+  - first:
+      213: 8878958031964154499
+    second: VFX_GaulWarCryAura_12f_Sheet_7
+  - first:
+      213: 8430951696900777714
+    second: VFX_GaulWarCryAura_12f_Sheet_8
+  - first:
+      213: 1195839683408271051
+    second: VFX_GaulWarCryAura_12f_Sheet_9
+  - first:
+      213: -2533705612500890855
+    second: VFX_GaulWarCryAura_12f_Sheet_10
+  - first:
+      213: 1331492059618110184
+    second: VFX_GaulWarCryAura_12f_Sheet_11
+  - first:
+      213: -9026945977104829417
+    second: VFX_GaulWarCryAura_12f_Sheet_12
+  - first:
+      213: -6679986407922757457
+    second: VFX_GaulWarCryAura_12f_Sheet_13
+  - first:
+      213: 6248986446522684464
+    second: VFX_GaulWarCryAura_12f_Sheet_14
+  - first:
+      213: -4451994498448890334
+    second: VFX_GaulWarCryAura_12f_Sheet_15
+  - first:
+      213: -2834633531106939226
+    second: VFX_GaulWarCryAura_12f_Sheet_16
+  - first:
+      213: 5416597260719682476
+    second: VFX_GaulWarCryAura_12f_Sheet_17
+  - first:
+      213: -3010461220710020478
+    second: VFX_GaulWarCryAura_12f_Sheet_18
+  - first:
+      213: 1679015174249435068
+    second: VFX_GaulWarCryAura_12f_Sheet_19
+  - first:
+      213: 3312855772495266583
+    second: VFX_GaulWarCryAura_12f_Sheet_20
+  - first:
+      213: -6437194728221060639
+    second: VFX_GaulWarCryAura_12f_Sheet_21
+  - first:
+      213: 5275078895594919182
+    second: VFX_GaulWarCryAura_12f_Sheet_22
+  - first:
+      213: -4358799499665780236
+    second: VFX_GaulWarCryAura_12f_Sheet_23
+  - first:
+      213: -8481268312742145754
+    second: VFX_GaulWarCryAura_12f_Sheet_24
+  - first:
+      213: 442648466961597226
+    second: VFX_GaulWarCryAura_12f_Sheet_25
+  - first:
+      213: 5620822681769681580
+    second: VFX_GaulWarCryAura_12f_Sheet_26
+  - first:
+      213: 6572993640330715296
+    second: VFX_GaulWarCryAura_12f_Sheet_27
+  - first:
+      213: -5434909277336810793
+    second: VFX_GaulWarCryAura_12f_Sheet_28
+  - first:
+      213: 1244273135505111669
+    second: VFX_GaulWarCryAura_12f_Sheet_29
+  - first:
+      213: -7433501810543371725
+    second: VFX_GaulWarCryAura_12f_Sheet_30
+  - first:
+      213: -4650057399691142702
+    second: VFX_GaulWarCryAura_12f_Sheet_31
+  - first:
+      213: 1981073922644083923
+    second: VFX_GaulWarCryAura_12f_Sheet_32
+  - first:
+      213: 838112588930522568
+    second: VFX_GaulWarCryAura_12f_Sheet_33
+  - first:
+      213: -5704084757922816641
+    second: VFX_GaulWarCryAura_12f_Sheet_34
+  - first:
+      213: 960995571096389466
+    second: VFX_GaulWarCryAura_12f_Sheet_35
+  - first:
+      213: -2507007979111337112
+    second: VFX_GaulWarCryAura_12f_Sheet_36
+  - first:
+      213: -1425202997292272648
+    second: VFX_GaulWarCryAura_12f_Sheet_37
+  - first:
+      213: -6720240523405198889
+    second: VFX_GaulWarCryAura_12f_Sheet_38
+  - first:
+      213: -9177584298623040
+    second: VFX_GaulWarCryAura_12f_Sheet_39
+  - first:
+      213: -8919135748633099133
+    second: VFX_GaulWarCryAura_12f_Sheet_40
+  - first:
+      213: 836631989218073555
+    second: VFX_GaulWarCryAura_12f_Sheet_41
+  - first:
+      213: 182148786214434204
+    second: VFX_GaulWarCryAura_12f_Sheet_42
+  - first:
+      213: 753386370383758569
+    second: VFX_GaulWarCryAura_12f_Sheet_43
+  - first:
+      213: -8461181340838911813
+    second: VFX_GaulWarCryAura_12f_Sheet_44
+  - first:
+      213: -1942096999141248414
+    second: VFX_GaulWarCryAura_12f_Sheet_45
+  - first:
+      213: -8206976509769378496
+    second: VFX_GaulWarCryAura_12f_Sheet_46
+  - first:
+      213: 8646014644914565906
+    second: VFX_GaulWarCryAura_12f_Sheet_47
+  - first:
+      213: 2306120544810199067
+    second: VFX_GaulWarCryAura_12f_Sheet_48
+  - first:
+      213: -8623035054069909214
+    second: VFX_GaulWarCryAura_12f_Sheet_49
+  - first:
+      213: -6522805111257815285
+    second: VFX_GaulWarCryAura_12f_Sheet_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c023bd0a5056d7e50800000000000000
+      internalID: 6808709286502019596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4385e4eb294c91460800000000000000
+      internalID: 7213012412747634740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce06ec919d5cfb10800000000000000
+      internalID: 2016589613139103428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a82b1dce0d8100d0800000000000000
+      internalID: -3458327944133662555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e045b23f035dae990800000000000000
+      internalID: -7355832635141434354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce3577ba3c25a7c0800000000000000
+      internalID: -4060790858306994494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c69e3ccb685ca8f50800000000000000
+      internalID: 6884532162872469868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a23de8945683b70800000000000000
+      internalID: 8878958031964154499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f66f3436e1c00570800000000000000
+      internalID: 8430951696900777714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc69dd13bd9789010800000000000000
+      internalID: 1195839683408271051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b88796b2876dcd0800000000000000
+      internalID: -2533705612500890855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_GaulWarCryAura_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea6ac249f86a7210800000000000000
+      internalID: 1331492059618110184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ecf2d0fa05b37fa49b7c5bc43075d602
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: c5fd1f4ae99d8b842ba96d776b6617cb, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_GaulWarCryAura_12f_Sheet_F01: 6808709286502019596
+      VFX_GaulWarCryAura_12f_Sheet_F02: 7213012412747634740
+      VFX_GaulWarCryAura_12f_Sheet_F03: 2016589613139103428
+      VFX_GaulWarCryAura_12f_Sheet_F04: -3458327944133662555
+      VFX_GaulWarCryAura_12f_Sheet_F05: -7355832635141434354
+      VFX_GaulWarCryAura_12f_Sheet_F06: -4060790858306994494
+      VFX_GaulWarCryAura_12f_Sheet_F07: 6884532162872469868
+      VFX_GaulWarCryAura_12f_Sheet_F08: 8878958031964154499
+      VFX_GaulWarCryAura_12f_Sheet_F09: 8430951696900777714
+      VFX_GaulWarCryAura_12f_Sheet_F10: 1195839683408271051
+      VFX_GaulWarCryAura_12f_Sheet_F11: -2533705612500890855
+      VFX_GaulWarCryAura_12f_Sheet_F12: 1331492059618110184
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

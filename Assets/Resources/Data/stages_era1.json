@@ -43,7 +43,7 @@
       "cameraVerticalFollow": true,
       "bottomBandEnabled": true,
       "bottomBandType": "TrenchMoatWater",
-      "waterLineWorldY": -1.8,
+      "waterLineWorldY": -2.90,
       "killZoneWorldY": -4.2,
       "checkpointCount": 2,
       "stageEndEliteId": "enm_e1_gaul_elite_chieftain",

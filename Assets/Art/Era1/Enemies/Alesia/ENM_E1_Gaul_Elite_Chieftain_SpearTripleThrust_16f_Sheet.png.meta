@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: 32e8cdef5a1892b48bee29f60abaf35d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8114599285293005540
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_0
+  - first:
+      213: -7552359676900561104
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_1
+  - first:
+      213: 1767782188646717287
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_2
+  - first:
+      213: -4059933956657687961
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_3
+  - first:
+      213: 6273811287702161792
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_4
+  - first:
+      213: -4675053255391797882
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_5
+  - first:
+      213: 5946271798078432014
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_6
+  - first:
+      213: 3731613184534611171
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_7
+  - first:
+      213: -2895155636800746256
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_8
+  - first:
+      213: -625859496835254340
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_9
+  - first:
+      213: -2107090824481349966
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_10
+  - first:
+      213: -6200733520489324159
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_11
+  - first:
+      213: 7427340306782941906
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_12
+  - first:
+      213: 1794184169170154363
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_13
+  - first:
+      213: -6582069476007599492
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_14
+  - first:
+      213: -8312487657842715392
+    second: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea37869e09dc9070800000000000000
+      internalID: 8114599285293005540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fab5253e0a03790800000000000000
+      internalID: -7552359676900561104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767dc82d88c688810800000000000000
+      internalID: 1767782188646717287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7625fdda39738a7c0800000000000000
+      internalID: -4059933956657687961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089c257402e011750800000000000000
+      internalID: 6273811287702161792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d965e65dfde1fb0800000000000000
+      internalID: -4675053255391797882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03636612b6658250800000000000000
+      internalID: 5946271798078432014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4895f9b6a59c330800000000000000
+      internalID: 3731613184534611171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fc850b994752d7d0800000000000000
+      internalID: -2895155636800746256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb774d38a108057f0800000000000000
+      internalID: -625859496835254340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bedd491f0c12c2e0800000000000000
+      internalID: -2107090824481349966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181606c47b192f9a0800000000000000
+      internalID: -6200733520489324159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2fcb348a6331760800000000000000
+      internalID: 7427340306782941906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b733401fef836e810800000000000000
+      internalID: 1794184169170154363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7220a35faac7a4a0800000000000000
+      internalID: -6582069476007599492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0055772448c14ac80800000000000000
+      internalID: -8312487657842715392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: da1d4920ea35c354392ce03bd2dafffc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 468bf613a4e21f24795ffbef63a82633, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F01: 8114599285293005540
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F02: -7552359676900561104
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F03: 1767782188646717287
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F04: -4059933956657687961
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F05: 6273811287702161792
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F06: -4675053255391797882
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F07: 5946271798078432014
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F08: 3731613184534611171
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F09: -2895155636800746256
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F10: -625859496835254340
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F11: -2107090824481349966
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F12: -6200733520489324159
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F13: 7427340306782941906
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F14: 1794184169170154363
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F15: -6582069476007599492
+      ENM_E1_Gaul_Elite_Chieftain_SpearTripleThrust_16f_Sheet_F16: -8312487657842715392
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

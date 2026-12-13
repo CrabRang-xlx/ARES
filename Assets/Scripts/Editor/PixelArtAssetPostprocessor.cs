@@ -75,6 +75,11 @@ namespace EpochOfWar.Editor
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = new Vector2(0.5f, 1f / 32f);
                 }
+                if (TryGetAlesiaStagePivot(assetPath, out Vector2 stagePivot))
+                {
+                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                    settings.spritePivot = stagePivot;
+                }
                 importer.spriteImportMode = SpriteImportMode.Single;
             }
 
@@ -214,6 +219,60 @@ namespace EpochOfWar.Editor
             importer.SaveAndReimport();
         }
 
+        public static bool TryGetAlesiaStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            if (!path.Replace('\\', '/').StartsWith("Assets/Art/Era1/StageAlesia/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(path);
+            if (fileName == "TILE_Alesia_RoadStrip.png" || fileName == "TILE_Alesia_StoneRampart.png")
+            {
+                pivot = new Vector2(0.5f, 1f);
+                return true;
+            }
+
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            pivot = new Vector2(0.5f, 0f);
+            return fileName.StartsWith("PROP_Alesia_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("LM_Alesia_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG3_Alesia_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Alesia_", System.StringComparison.Ordinal);
+        }
+
+        private static (int rows, int width, int height, int pivotX, int pivotY) AlesiaSheetSpec(string fileName)
+        {
+            switch (fileName)
+            {
+                case "VFX_GaulJavelin_8f_Sheet.png": return (2, 28, 12, 14, 6);
+                case "VFX_GaulWarCryAura_12f_Sheet.png": return (3, 64, 64, 32, 6);
+                case "VFX_CatapultFireBoulder_8f_Sheet.png": return (2, 24, 24, 12, 12);
+            }
+
+            bool chieftain = fileName.StartsWith("ENM_E1_Gaul_Elite_Chieftain_", System.StringComparison.Ordinal);
+            if (chieftain && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 96, 80, 44, 4);
+
+            if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return default;
+
+            if (chieftain)
+                return (3, 96, 80, 44, 4);
+            if (fileName.StartsWith("ENM_E1_Gaul_Berserker_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("ENM_E1_Gaul_Javelin_", System.StringComparison.Ordinal))
+                return (3, 64, 64, 32, 4);
+            if (fileName.StartsWith("ENM_E1_Gaul_HeavyAxe_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 36, 4);
+            if (fileName.StartsWith("ENM_E1_Gaul_Drummer_", System.StringComparison.Ordinal))
+                return (3, 64, 72, 32, 4);
+
+            return default;
+        }
+
         public static bool TryGetSheetSpec(
             string path,
             out int cols,
@@ -225,6 +284,20 @@ namespace EpochOfWar.Editor
         {
             string fileName = Path.GetFileName(path);
             string normalizedPath = path.Replace('\\', '/');
+            if (normalizedPath.StartsWith("Assets/Art/Era1/Enemies/Alesia/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era1/StageAlesia/", System.StringComparison.Ordinal))
+            {
+                var alesia = AlesiaSheetSpec(fileName);
+                if (alesia.rows > 0)
+                {
+                    cols = 4;
+                    (rows, cellW, cellH) = (alesia.rows, alesia.width, alesia.height);
+                    pivotNorm = new Vector2((float)alesia.pivotX / cellW, (float)alesia.pivotY / cellH);
+                    pixelsPerUnit = BasePpu;
+                    return true;
+                }
+            }
+
             bool heroSheet = fileName.StartsWith("CHAR_Hero_E1_") && fileName.EndsWith("_12f_Sheet.png");
             bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
             bool heroCombo = polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||

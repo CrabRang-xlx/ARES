@@ -33,6 +33,7 @@ namespace EpochOfWar.Combat
         private float previousX;
         private float walkPixels;
         private bool hasWalkPose;
+        private bool hasWarCryTint;
 
         private void Awake()
         {
@@ -54,6 +55,7 @@ namespace EpochOfWar.Combat
         private void OnDisable()
         {
             unit.OnReactionTriggered -= OnReaction;
+            UpdateWarCryTint(false);
         }
 
         private void OnReaction(EnemyReactionId value)
@@ -82,6 +84,7 @@ namespace EpochOfWar.Combat
             EnemyAnimationRules animation = combat.animation;
             UpdateWalkDistance(enemy, animation);
             spriteRenderer.flipX = !unit.FacingRight;
+            UpdateWarCryTint(state != EnemyAiState.Dead && unit.IsWarCryBuffed);
 
             if (state == EnemyAiState.Dead)
             {
@@ -141,6 +144,24 @@ namespace EpochOfWar.Combat
                 _ => animation.idleSeconds
             };
             PlayTimed(idleFrames, stateSeconds, idleDuration, true);
+        }
+
+        private void UpdateWarCryTint(bool active)
+        {
+            if (!active && !hasWarCryTint)
+                return;
+
+            hasWarCryTint = active;
+            if (!spriteRenderer || !unit)
+                return;
+
+            Color tint = unit.StateTint;
+            if (active)
+            {
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 8f);
+                tint *= Color.Lerp(new Color(0.87f, 1f, 0.88f), new Color(1f, 0.97f, 0.72f), pulse);
+            }
+            spriteRenderer.color = tint;
         }
 
         private void UpdateWalkDistance(EnemyData enemy, EnemyAnimationRules animation)

@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: 2835a7c9f602bd64b9a59edd6e1cd6cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 361143635144816770
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_0
+  - first:
+      213: 1706565153870040399
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_1
+  - first:
+      213: -1243060933674968952
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_2
+  - first:
+      213: 3950223413573048719
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_3
+  - first:
+      213: 6502464511494733585
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_4
+  - first:
+      213: 2692106423922238270
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_5
+  - first:
+      213: 2744203968496628971
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_6
+  - first:
+      213: 5465851825733516225
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_7
+  - first:
+      213: -1877180045231038771
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_8
+  - first:
+      213: 8522126915021061485
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_9
+  - first:
+      213: 6453287857291471691
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_10
+  - first:
+      213: 2953903641999179390
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_11
+  - first:
+      213: 8625123786047140665
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_12
+  - first:
+      213: -7895497911221853451
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_13
+  - first:
+      213: -3215484269214871724
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_14
+  - first:
+      213: 8787829416803376049
+    second: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28833b5093a030500800000000000000
+      internalID: 361143635144816770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4dcb7637ffeea710800000000000000
+      internalID: 1706565153870040399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8885326baa2cfbee0800000000000000
+      internalID: -1243060933674968952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89d375f34302d630800000000000000
+      internalID: 3950223413573048719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f3a3c85056d3a50800000000000000
+      internalID: 6502464511494733585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33ae6777884c5520800000000000000
+      internalID: 2692106423922238270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4757d48fe551620800000000000000
+      internalID: 2744203968496628971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb34c3b64b9adb40800000000000000
+      internalID: 5465851825733516225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce5d80d1bae2f5e0800000000000000
+      internalID: -1877180045231038771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d30ace64da44670800000000000000
+      internalID: 8522126915021061485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b233f7d1fae8950800000000000000
+      internalID: 6453287857291471691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ef71246bf5ef820800000000000000
+      internalID: 2953903641999179390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933bc13b26892b770800000000000000
+      internalID: 8625123786047140665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f268cc5b7e8d6290800000000000000
+      internalID: -7895497911221853451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f4790f71e4063d0800000000000000
+      internalID: -3215484269214871724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb1b4f6b44a4f970800000000000000
+      internalID: 8787829416803376049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9e7ff8415d83411469baca9f8203a15b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: c10984917546f4245ae02e509dec0df2, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F01: 361143635144816770
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F02: 1706565153870040399
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F03: -1243060933674968952
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F04: 3950223413573048719
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F05: 6502464511494733585
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F06: 2692106423922238270
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F07: 2744203968496628971
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F08: 5465851825733516225
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F09: -1877180045231038771
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F10: 8522126915021061485
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F11: 6453287857291471691
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F12: 2953903641999179390
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F13: 8625123786047140665
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F14: -7895497911221853451
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F15: -3215484269214871724
+      ENM_E1_Gaul_Elite_Chieftain_ImperialSweep_16f_Sheet_F16: 8787829416803376049
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -5,6 +5,7 @@
     "patrolRadius": 3,
     "aggroRange": 8,
     "attackRange": 1.4,
+    "heavyAttackRange": 1.95,
     "windupSeconds": 0.36,
     "recoverSeconds": 0.52,
     "staggerSeconds": 0.45,
@@ -16,6 +17,15 @@
     "rangedAttackRange": 10.5,
     "rangedCooldownSeconds": 2.0,
     "eliteGuardSeconds": 0.72,
+    "warCryBuff": {
+      "cooldownSeconds": 5.2,
+      "durationSeconds": 4.5,
+      "radius": 10.5,
+      "speedMultiplier": 1.32,
+      "poiseBonus": 18,
+      "preferredMinRange": 3.8,
+      "preferredMaxRange": 9.0
+    },
     "basicAttack": {
       "frameSeconds": [0.06, 0.06, 0.08, 0.08, 0.08, 0.10, 0.08, 0.08, 0.08, 0.06, 0.06, 0.06],
       "contactFrames": [6]

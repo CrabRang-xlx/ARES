@@ -99,9 +99,14 @@ namespace EpochOfWar.Combat
         private int patternIndex;
         private HostileArrowProjectile[] arrowPool;
         private double nextRangedShotAt;
+        private double nextWarCryAt;
+        private double warCryEndsAt = double.NegativeInfinity;
+        private float warCrySpeedMultiplier = 1f;
+        private int warCryPoiseBonus;
         private bool isSettlingCorpse;
         private double corpseSettleDeadline;
 
+        private bool IsSupport => data.role == "SupportBuffer" && rules.warCryBuff != null;
         private bool IsRanged => data.role == "HighGroundRanged";
         private bool UsesEliteRotation => data.isElite && data.eraOrder == 1 && data.role == "StageEndElite";
 
@@ -115,7 +120,9 @@ namespace EpochOfWar.Combat
         public bool IsAlive => CurrentHp > 0;
         public bool IsElite { get { EnsureInitialized(); return data.isElite; } }
         public string DisplayName { get { EnsureInitialized(); return data.nameZh; } }
-        public int MaxPoise { get { EnsureInitialized(); return data.poise; } }
+        public int MaxPoise { get { EnsureInitialized(); return data.poise + warCryPoiseBonus; } }
+        public bool IsWarCryBuffed => warCryEndsAt > double.NegativeInfinity;
+        public float WarCrySpeedMultiplier => IsWarCryBuffed ? warCrySpeedMultiplier : 1f;
         public EnemyMoveId ActiveMove { get; private set; }
         public bool IsGuarding => CurrentState == EnemyAiState.Guard;
         public bool IsGuardOpen { get { EnsureInitialized(); return !CanBlockFront(); } }
@@ -125,14 +132,19 @@ namespace EpochOfWar.Combat
         public int CurrentMoveFrame { get; private set; }
         public int ElitePhase => data != null && data.isElite && currentHp * 2 <= data.maxHp ? 2 : 1;
 
+        public static event Action<Vector3, float> OnWarCryCast;
         public event Action<EnemyReactionId> OnReactionTriggered;
         public event Action<Vector3, bool, int> OnHostileProjectileReleased;
 
+        internal Color StateTint => CurrentState == EnemyAiState.Windup ? normalTint * windupTint : normalTint;
         internal EnemyData AnimationData { get { EnsureInitialized(); return data; } }
         internal EnemyCombatRules CombatRules { get { EnsureInitialized(); return rules; } }
         internal bool IsWalking => CurrentState == EnemyAiState.Patrol || CurrentState == EnemyAiState.Chase;
         internal bool IsContactPose => nextContact > 0 &&
             CurrentMoveFrame == activeMoveRules.contactFrames[nextContact - 1] - 1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetWarCryEvent() => OnWarCryCast = null;
 
         private void Awake() => EnsureInitialized();
 
@@ -216,6 +228,8 @@ namespace EpochOfWar.Combat
             patrolRight = facingRight;
             recoilEndsAt = double.NegativeInfinity;
             nextRangedShotAt = double.NegativeInfinity;
+            nextWarCryAt = double.NegativeInfinity;
+            ClearWarCryBuff();
             isSettlingCorpse = false;
             CancelMove();
             lastOffensiveMove = EnemyMoveId.None;
@@ -247,6 +261,7 @@ namespace EpochOfWar.Combat
 
         private void TickAi(double now)
         {
+            ExpireWarCryBuff(now);
             if (!IsAlive)
             {
                 if (isSettlingCorpse)
@@ -265,7 +280,7 @@ namespace EpochOfWar.Combat
                 if (now < stateEndsAt)
                     return;
 
-                currentPoise = data.poise;
+                currentPoise = MaxPoise;
                 EnterState(EnemyAiState.Idle, now);
             }
 
@@ -276,6 +291,8 @@ namespace EpochOfWar.Combat
             {
                 Vector2 offset = playerTarget.position - transform.position;
                 float aggroRange = IsRanged ? rules.rangedAttackRange : rules.aggroRange;
+                if (IsSupport)
+                    aggroRange += 4f;
                 if (offset.sqrMagnitude <= aggroRange * aggroRange)
                 {
                     Chase(offset, now);
@@ -288,12 +305,14 @@ namespace EpochOfWar.Combat
 
         private void Update()
         {
+            ExpireWarCryBuff(Time.timeAsDouble);
             if (flashing && Time.timeAsDouble >= flashEndsAt)
                 SetHitFlash(false);
         }
 
         private void OnDisable()
         {
+            ClearWarCryBuff();
             if (flashing)
                 SetHitFlash(false);
         }
@@ -336,6 +355,12 @@ namespace EpochOfWar.Combat
                 return;
             }
 
+            if (IsSupport)
+            {
+                PositionForWarCry(distance, now);
+                return;
+            }
+
             EnemyMoveId move = UsesEliteRotation ? SelectEliteMove() : EnemyMoveId.BasicAttack;
             Bounds bounds = BodyBounds;
             Vector2 targetCenter = targetCollider ? targetCollider.bounds.center : playerTarget.position;
@@ -355,6 +380,24 @@ namespace EpochOfWar.Combat
                 patternIndex = (patternIndex + 1) % length;
             }
             BeginMove(move, now);
+        }
+
+        private void PositionForWarCry(float distance, double now)
+        {
+            WarCryBuffRules buff = rules.warCryBuff;
+            // The caster counts as a living faction member in its own radius.
+            if (now >= nextWarCryAt)
+            {
+                BeginMove(EnemyMoveId.BasicAttack, now);
+                return;
+            }
+
+            if (distance < buff.preferredMinRange)
+                TryMove(!facingRight, faceTravel: false);
+            else if (distance > buff.preferredMaxRange)
+                TryMove(facingRight);
+            else
+                SetHorizontalSpeed(0f);
         }
 
         private EnemyMoveId SelectEliteMove()
@@ -391,7 +434,10 @@ namespace EpochOfWar.Combat
                 move = pattern[(patternIndex + 1) % pattern.Length];
             }
 
-            return move == EnemyMoveId.BasicAttack ? rules.attackRange : GetMoveRules(move).range;
+            if (move != EnemyMoveId.BasicAttack)
+                return GetMoveRules(move).range;
+
+            return data.role == "Heavy" ? Mathf.Max(rules.attackRange, rules.heavyAttackRange) : rules.attackRange;
         }
 
         private void BeginMove(EnemyMoveId move, double now)
@@ -432,7 +478,7 @@ namespace EpochOfWar.Combat
                 while (nextContact < contactCount && MoveElapsedSeconds >=
                        (basic ? firstContact : activeMoveRules.contactSeconds[nextContact]))
                 {
-                    nextContact++;
+                    CurrentMoveFrame = activeMoveRules.contactFrames[nextContact++] - 1;
                     ResolveContact(now);
                     if (ActiveMove == EnemyMoveId.None)
                         return; // A damage or projectile callback interrupted this move.
@@ -486,12 +532,64 @@ namespace EpochOfWar.Combat
                 return;
             }
 
+            if (ActiveMove == EnemyMoveId.BasicAttack && IsSupport)
+            {
+                BroadcastWarCry(now);
+                return;
+            }
+
             if (activeMoveRules.shockwaveStrength > 0f)
                 WaterShockwaveBus.EmitShockwave(BodyBounds.center.x +
                     (facingRight ? activeMoveRules.range : -activeMoveRules.range), activeMoveRules.shockwaveRadius,
                     activeMoveRules.shockwaveStrength, (float)now);
 
             TryApplyMeleeContact(GetMoveRange(ActiveMove));
+        }
+
+        private void BroadcastWarCry(double now)
+        {
+            WarCryBuffRules buff = rules.warCryBuff;
+            nextWarCryAt = now + buff.cooldownSeconds;
+            Vector3 origin = transform.position;
+            float radiusSquared = buff.radius * buff.radius;
+            foreach (EnemyUnitController ally in FindObjectsByType<EnemyUnitController>())
+            {
+                if (ally.gameObject.scene != gameObject.scene || !ally.IsAlive ||
+                    ally.data.faction != data.faction ||
+                    ((Vector2)(ally.transform.position - origin)).sqrMagnitude > radiusSquared)
+                    continue;
+
+                ally.ApplyWarCryBuff(buff.durationSeconds, buff.speedMultiplier, buff.poiseBonus, now);
+            }
+
+            if (Application.isPlaying)
+                CombatEventBus.RaiseCombatSound(CombatSound.NavalHorn);
+            OnWarCryCast?.Invoke(origin, buff.radius);
+        }
+
+        private void ApplyWarCryBuff(float duration, float speedMultiplier, int poiseBonus, double now)
+        {
+            ExpireWarCryBuff(now);
+            // Overlapping horns extend the buff without repeatedly granting bonus poise.
+            currentPoise = Mathf.Clamp(currentPoise + poiseBonus - warCryPoiseBonus, 0, data.poise + poiseBonus);
+            warCryPoiseBonus = poiseBonus;
+            warCrySpeedMultiplier = speedMultiplier;
+            warCryEndsAt = now + duration;
+        }
+
+        private void ExpireWarCryBuff(double now)
+        {
+            if (IsWarCryBuffed && now >= warCryEndsAt)
+                ClearWarCryBuff();
+        }
+
+        private void ClearWarCryBuff()
+        {
+            warCryEndsAt = double.NegativeInfinity;
+            warCrySpeedMultiplier = 1f;
+            warCryPoiseBonus = 0;
+            if (data != null)
+                currentPoise = Mathf.Min(currentPoise, data.poise);
         }
 
         private void TryApplyMeleeContact(float range)
@@ -561,7 +659,7 @@ namespace EpochOfWar.Combat
         {
             if (faceTravel)
                 SetFacing(right);
-            float speed = data.moveSpeedPx / PixelsPerUnit;
+            float speed = data.moveSpeedPx / PixelsPerUnit * WarCrySpeedMultiplier;
             float sign = right ? 1f : -1f;
             Bounds bounds = BodyBounds;
             // Probe one pixel beyond the leading edge and the next physics step.
@@ -646,6 +744,7 @@ namespace EpochOfWar.Combat
 
             float relativeDirection = payload.Direction.x * (facingRight ? 1f : -1f);
             double now = Time.timeAsDouble;
+            ExpireWarCryBuff(now);
             if (CanBlockFront() && relativeDirection < 0f && !payload.GuardBreak)
             {
                 RecoilFromShield(now);
@@ -695,6 +794,7 @@ namespace EpochOfWar.Combat
 
         private void Die(in DamagePayload payload)
         {
+            ClearWarCryBuff();
             CancelMove();
             EnterState(EnemyAiState.Dead, Time.timeAsDouble);
             isSettlingCorpse = body && body.simulated && mainCollider && !mainCollider.isTrigger;

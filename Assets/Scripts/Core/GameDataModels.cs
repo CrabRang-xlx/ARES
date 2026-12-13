@@ -211,6 +211,7 @@ namespace EpochOfWar.Core
         public float patrolRadius;
         public float aggroRange;
         public float attackRange;
+        public float heavyAttackRange;
         public float windupSeconds;
         public float recoverSeconds;
         public float staggerSeconds;
@@ -222,6 +223,7 @@ namespace EpochOfWar.Core
         public float rangedAttackRange;
         public float rangedCooldownSeconds = 2f;
         public float eliteGuardSeconds;
+        public WarCryBuffRules warCryBuff;
         public EnemyMoveRules basicAttack;
         public EnemyMoveRules rangedShot;
         public EnemyMoveRules shieldBash;
@@ -230,6 +232,18 @@ namespace EpochOfWar.Core
         public EnemyMoveRules imperialSweep;
         public HostileProjectileRules hostileProjectile;
         public EnemyAnimationRules animation;
+    }
+
+    [Serializable]
+    public sealed class WarCryBuffRules
+    {
+        public float cooldownSeconds;
+        public float durationSeconds;
+        public float radius;
+        public float speedMultiplier;
+        public int poiseBonus;
+        public float preferredMinRange;
+        public float preferredMaxRange;
     }
 
     [Serializable]

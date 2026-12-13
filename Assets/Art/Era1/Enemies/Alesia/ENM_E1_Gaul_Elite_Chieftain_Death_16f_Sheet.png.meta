@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: e391a3d852e23e841afca1991e636236
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5663957975230826040
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_0
+  - first:
+      213: -5215794887497628178
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_1
+  - first:
+      213: 6455365486926889183
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_2
+  - first:
+      213: 3343357209252284297
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_3
+  - first:
+      213: -1553790148040293025
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_4
+  - first:
+      213: -8734350134551648317
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_5
+  - first:
+      213: 5364313100500655646
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_6
+  - first:
+      213: 5962410706874998601
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_7
+  - first:
+      213: 2989198520149565488
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_8
+  - first:
+      213: -7170172056550326712
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_9
+  - first:
+      213: -2773570643429998479
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_10
+  - first:
+      213: -8195370395848466464
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_11
+  - first:
+      213: 8934000508002662803
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_12
+  - first:
+      213: -7626313111725963841
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_13
+  - first:
+      213: 1410740613176560820
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_14
+  - first:
+      213: -2284865604818583538
+    second: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836cf5005cb6a9e40800000000000000
+      internalID: 5663957975230826040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5c76d2f26cd97b0800000000000000
+      internalID: -5215794887497628178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0089755b0169950800000000000000
+      internalID: 6455365486926889183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98749befaadf56e20800000000000000
+      internalID: 3343357209252284297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f558e8ab714df6ae0800000000000000
+      internalID: -1553790148040293025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c7e92644da59c680800000000000000
+      internalID: -8734350134551648317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ed053f75ed17a40800000000000000
+      internalID: 5364313100500655646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f154c92fcbeb250800000000000000
+      internalID: 5962410706874998601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03063a47734cb7920800000000000000
+      internalID: 2989198520149565488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84eb2e6f08e6e7c90800000000000000
+      internalID: -7170172056550326712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17047eed13c4289d0800000000000000
+      internalID: -2773570643429998479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ef13b0cb02344e80800000000000000
+      internalID: -8195370395848466464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39978aea022fbfb70800000000000000
+      internalID: 8934000508002662803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb58bad71a4e92690800000000000000
+      internalID: -7626313111725963841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc0b9efc15f39310800000000000000
+      internalID: 1410740613176560820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00c74196d68a40e0800000000000000
+      internalID: -2284865604818583538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e32c124b6cee9540a0ec4688a5f82c5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: d6cc29cdb137bbb48b189e249a2b070b, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F01: 5663957975230826040
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F02: -5215794887497628178
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F03: 6455365486926889183
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F04: 3343357209252284297
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F05: -1553790148040293025
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F06: -8734350134551648317
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F07: 5364313100500655646
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F08: 5962410706874998601
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F09: 2989198520149565488
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F10: -7170172056550326712
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F11: -2773570643429998479
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F12: -8195370395848466464
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F13: 8934000508002662803
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F14: -7626313111725963841
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F15: 1410740613176560820
+      ENM_E1_Gaul_Elite_Chieftain_Death_16f_Sheet_F16: -2284865604818583538
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

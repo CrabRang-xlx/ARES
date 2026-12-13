@@ -96,6 +96,7 @@ namespace EpochOfWar.Combat
         private Text meleeFallback;
         private Text goldLabel;
         private Text bossName;
+        private Text phaseBadgeLabel;
         private GameObject phaseBadge;
         private Text toast;
         private GameObject bossPanel;
@@ -288,10 +289,13 @@ namespace EpochOfWar.Combat
             if (shownElite != elite)
             {
                 shownElite = elite;
-                bossName.text = elite.EnemyId == "enm_e1_sel_elite_immortal"
-                    ? "不死军百夫长 · IMMORTAL CENTURION" : elite.DisplayName;
                 bossHpBar.ResetFill(BossHealthRatio);
             }
+            bool isChieftain = elite.EnemyId == "enm_e1_gaul_elite_chieftain";
+            bossName.text = isChieftain
+                ? "高卢部族战酋 · GAUL TRIBAL CHIEFTAIN"
+                : "不死军百夫长 · IMMORTAL CENTURION";
+            phaseBadgeLabel.text = isChieftain ? "二阶段 · 部族狂怒" : "二阶段 · 帝王狂怒";
             phaseBadge.SetActive(BossPhaseTwo);
             bossHpBar.UpdateFill(BossHealthRatio);
             poiseBar.UpdateFill((float)elite.CurrentPoise / Mathf.Max(1, elite.MaxPoise));
@@ -545,8 +549,9 @@ namespace EpochOfWar.Combat
             RectTransform phase = Mount(boss, "Phase Two Badge", Vector2.one * 0.5f,
                 new Vector2(0f, 72f), new Vector2(240f, 35f), toastRibbon);
             phaseBadge = phase.gameObject;
-            Label(phase, "Phase", "二阶段 · 帝王狂怒", Vector2.zero,
-                new Vector2(220f, 32f), 21).color = new Color32(255, 175, 103, 255);
+            phaseBadgeLabel = Label(phase, "Phase", "二阶段 · 帝王狂怒", Vector2.zero,
+                new Vector2(220f, 32f), 21);
+            phaseBadgeLabel.color = new Color32(255, 175, 103, 255);
             phaseBadge.SetActive(false);
             bossPanel.SetActive(false);
         }

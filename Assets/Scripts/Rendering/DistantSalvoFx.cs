@@ -16,6 +16,9 @@ namespace EpochOfWar.Rendering
         private float m_FlightDuration;
         private float m_Elapsed;
         private bool m_ImpactTriggered;
+        private Sprite[] m_AnimatedFrames;
+        private float m_ArcHeight;
+        private bool m_EmitImpactShockwave;
 
         private Light2D m_MuzzleLight;
         private SpriteRenderer m_ProjectileRenderer;
@@ -29,7 +32,10 @@ namespace EpochOfWar.Rendering
             Sprite pixelSprite,
             string sortingLayerName,
             float flightDuration = 0.85f,
-            float traumaAmount = 0.58f)
+            float traumaAmount = 0.58f,
+            Sprite[] animatedFrames = null,
+            float arcHeight = 3.8f,
+            bool emitImpactShockwave = false)
         {
             m_Origin = origin;
             m_ImpactPoint = impactPoint;
@@ -37,6 +43,10 @@ namespace EpochOfWar.Rendering
             m_TraumaAmount = traumaAmount;
             m_Elapsed = 0f;
             m_ImpactTriggered = false;
+            m_AnimatedFrames = animatedFrames;
+            m_ArcHeight = arcHeight;
+            m_EmitImpactShockwave = emitImpactShockwave;
+            bool animated = m_AnimatedFrames is { Length: > 0 };
 
             transform.position = origin;
 
@@ -54,11 +64,12 @@ namespace EpochOfWar.Rendering
             var projGo = new GameObject("FireShot");
             projGo.transform.SetParent(transform, false);
             m_ProjectileRenderer = projGo.AddComponent<SpriteRenderer>();
-            m_ProjectileRenderer.sprite = pixelSprite;
-            m_ProjectileRenderer.color = new Color(1f, 0.72f, 0.24f, 1f);
+            m_ProjectileRenderer.sprite = animated ? m_AnimatedFrames[0] : pixelSprite;
+            m_ProjectileRenderer.color = animated ? Color.white : new Color(1f, 0.72f, 0.24f, 1f);
             m_ProjectileRenderer.sortingLayerName = sortingLayerName;
             m_ProjectileRenderer.sortingOrder = 15;
-            projGo.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
+            if (!animated)
+                projGo.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
 
             // 3. Drifting pixel smoke puffs (wind-blown gunpowder / fire smoke)
             const int puffCount = 6;
@@ -81,9 +92,10 @@ namespace EpochOfWar.Rendering
             }
         }
 
-        private void Update()
+        private void Update() => Advance(Time.deltaTime);
+
+        private void Advance(float dt)
         {
-            float dt = Time.deltaTime;
             m_Elapsed += dt;
 
             // Muzzle flash decays sharply after ~0.10s (2-3 frames punchy flash)
@@ -98,13 +110,17 @@ namespace EpochOfWar.Rendering
             {
                 float u = Mathf.Clamp01(m_Elapsed / m_FlightDuration);
                 Vector3 pos = Vector3.Lerp(m_Origin, m_ImpactPoint, u);
-                pos.y += Mathf.Sin(u * Mathf.PI) * 3.8f;
+                pos.y += Mathf.Sin(u * Mathf.PI) * m_ArcHeight;
                 m_ProjectileRenderer.transform.position = pos;
+                if (m_AnimatedFrames is { Length: > 0 })
+                    m_ProjectileRenderer.sprite = m_AnimatedFrames[Mathf.FloorToInt(m_Elapsed * 14f) % m_AnimatedFrames.Length];
 
                 if (u >= 1f)
                 {
                     m_ImpactTriggered = true;
                     m_ProjectileRenderer.enabled = false;
+                    if (m_EmitImpactShockwave)
+                        WaterShockwaveBus.EmitShockwave(m_ImpactPoint.x, 4.4f, 0.58f);
                     WaterShockwaveBus.RaiseHeavyImpact(m_TraumaAmount, new Vector2(0.25f, -1f));
 
                     // Brief impact splash glow
@@ -141,7 +157,10 @@ namespace EpochOfWar.Rendering
 
             if (m_Elapsed >= 2.35f)
             {
-                Destroy(gameObject);
+                if (Application.isPlaying)
+                    Destroy(gameObject);
+                else
+                    DestroyImmediate(gameObject);
             }
         }
     }

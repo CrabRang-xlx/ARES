@@ -2,6 +2,7 @@ using System;
 using EpochOfWar.Core;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 namespace EpochOfWar.Rendering
 {
@@ -46,10 +47,18 @@ namespace EpochOfWar.Rendering
         public bool autoFireSalvos = true;
         public Sprite fxPixelSprite;
 
+        [Header("Alesia Catapult Salvos")]
+        public bool enableCatapultSalvos = false;
+        public Transform[] catapultAnchors;
+        public Sprite[] catapultBoulderFrames;
+        public float catapultIntervalSec = 7.5f;
+
         private Vector3 m_InitialCamPos;
         private bool m_CamCaptured;
         private float m_SalvoTimer;
         private int m_SalvoCounter;
+        private float m_CatapultTimer;
+        private int m_CatapultCounter;
         private float[] m_BaseBrazierIntensities;
 
         private void OnEnable()
@@ -137,6 +146,13 @@ namespace EpochOfWar.Rendering
                 }
             }
 
+            if (enableCatapultSalvos)
+            {
+                m_CatapultTimer += Time.deltaTime;
+                if (m_CatapultTimer >= catapultIntervalSec && TryLaunchCatapultSalvo())
+                    m_CatapultTimer = 0f;
+            }
+
             // Periodic naval fire-ball / cannon salvos
             if (autoFireSalvos)
             {
@@ -212,6 +228,42 @@ namespace EpochOfWar.Rendering
                 "PlayFront",
                 flightDuration: 0.72f,
                 traumaAmount: 0.55f);
+        }
+
+        private bool TryLaunchCatapultSalvo()
+        {
+            if (!trackedCamera || catapultAnchors == null || catapultBoulderFrames is not { Length: > 0 })
+                return false;
+
+            float camX = trackedCamera.transform.position.x;
+            float halfWidth = trackedCamera.orthographicSize * trackedCamera.aspect;
+            // Allow offscreen launch points while keeping the trench impact inside the frame.
+            Transform nearest = null;
+            float nearestDistance = halfWidth + 28f;
+            foreach (Transform anchor in catapultAnchors)
+            {
+                if (!anchor)
+                    continue;
+
+                float distance = Mathf.Abs(anchor.position.x - camX);
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = anchor;
+                }
+            }
+            if (!nearest)
+                return false;
+
+            float impactX = camX + Mathf.Min(halfWidth * 0.45f, 7f) * (++m_CatapultCounter % 2 == 0 ? 1f : -1f);
+            Vector3 impact = new Vector3(impactX, waterLineWorldY, 0f);
+            var go = new GameObject("AlesiaCatapultSalvo_" + m_CatapultCounter);
+            SceneManager.MoveGameObjectToScene(go, gameObject.scene);
+            var salvo = go.AddComponent<DistantSalvoFx>();
+            Sprite pixel = fxPixelSprite ? fxPixelSprite : CreateFallbackPixelSprite();
+            salvo.Initialize(nearest.position, impact, pixel, "PlayFront", flightDuration: 1.2f,
+                animatedFrames: catapultBoulderFrames, arcHeight: 6.2f, emitImpactShockwave: true);
+            return true;
         }
 
         private static Sprite s_FallbackSprite;

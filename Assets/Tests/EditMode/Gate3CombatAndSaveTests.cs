@@ -1430,6 +1430,82 @@ namespace EpochOfWar.Tests.EditMode
         public void Importer_ResolvesNative16AndCombatVfx(string path, int cols, int rows, int width, int height,
             int pivotX, int pivotY) => Importer_ResolvesTheLockedSheetSpec(path, cols, rows, width, height, pivotX, pivotY, 16);
 
+        [TestCase(1f)]
+        [TestCase(-1f)]
+        public void LongSpear_ThrustHitsAtChestAndAtThreePointSixUnits(float facing)
+        {
+            var hero = CreateCombatHero(new Vector3(800f, 0f), out var combat, out _);
+            var chestCollider = hero.gameObject.AddComponent<BoxCollider2D>();
+            chestCollider.offset = Vector2.up;
+            InvokePrivate(combat, "Awake");
+            var movement = hero.GetComponent<HeroMovementController>();
+            InvokePrivate(movement, "Face", facing > 0f);
+            Physics2D.SyncTransforms();
+            Vector2 chest = chestCollider.bounds.center;
+            var distantEnemy = CreateEnemy("enm_e1_sel_fire_archer", chest + Vector2.right * (3.6f * facing));
+            distantEnemy.GetComponent<BoxCollider2D>().size = new Vector2(0.2f, 1f);
+            Physics2D.SyncTransforms();
+
+            var data = GameDataLoader.LoadAll();
+            var pilum = data.GetWeapon("wep_e1_pilum");
+            Assert.That(pilum.rangePx, Is.EqualTo(64));
+            Assert.That(data.GetWeapon("wep_e2_halberd").rangePx, Is.GreaterThanOrEqualTo(pilum.rangePx));
+
+            hero.EquippedMeleeWeaponId = "wep_e1_gladius";
+            InvokePrivate(combat, "RefreshWeapon");
+            InvokePrivate(combat, "StartCombo", 0);
+            InvokePrivate(combat, "SweepMelee");
+            Assert.That(distantEnemy.CurrentHp, Is.EqualTo(distantEnemy.MaxHp));
+            combat.InterruptAttack();
+
+            var closeEnemy = CreateEnemy("enm_e1_sel_fire_archer", chest + Vector2.right * (0.15f * facing));
+            hero.EquippedMeleeWeaponId = pilum.id;
+            InvokePrivate(combat, "RefreshWeapon");
+            InvokePrivate(combat, "StartCombo", 0);
+            Assert.That(movement.Body.linearVelocity.x, Is.EqualTo(pilum.forwardImpulse * facing).Within(0.001f));
+            Assert.That(pilum.forwardImpulse, Is.Positive);
+            InvokePrivate(combat, "SweepMelee");
+
+            Assert.That(closeEnemy.CurrentHp, Is.LessThan(closeEnemy.MaxHp));
+            Assert.That(distantEnemy.CurrentHp, Is.LessThan(distantEnemy.MaxHp));
+        }
+
+        [TestCase("CHAR_Hero_E1_Polearm_Idle_12f_Sheet.png", 4, 3, 200, 120)]
+        [TestCase("CHAR_Hero_E1_Common_Death_12f_Sheet.png", 4, 3, 200, 120)]
+        [TestCase("CHAR_Hero_E1_Polearm_Combo30_Sheet.png", 6, 5, 248, 136)]
+        [TestCase("CHAR_Hero_E1_OneHand_Combo24_Sheet.png", 6, 4, 248, 136)]
+        [TestCase("CHAR_Hero_E1_Heavy_Combo24_Sheet.png", 6, 4, 248, 136)]
+        public void Importer_ResolvesHiRes32Sheets(string file, int cols, int rows, int width, int height)
+        {
+            Importer_ResolvesTheLockedSheetSpec("Assets/Art/Era1/Hero/HiRes32/" + file, cols, rows, width, height, 72, 8, 32);
+        }
+
+        [Test]
+        public void KingdomWater_ShaderHasNoRandomSparklesOrRain()
+        {
+            string shader = File.ReadAllText(Path.Combine(Application.dataPath, "Shaders", "KingdomMirrorWater2D.shader"));
+            Assert.That(shader, Does.Not.Contain("sparkleLine"));
+            Assert.That(shader, Does.Not.Contain("_RainIntensity"));
+            Assert.That(shader, Does.Contain("_WaterShockwaves[8]"));
+        }
+
+        [Test]
+        public void CombatAudio_ResolvesAndCachesEverySound()
+        {
+            foreach (CombatSound sound in Enum.GetValues(typeof(CombatSound)))
+            {
+                string stem = System.Text.RegularExpressions.Regex.Replace(sound.ToString(), "(?<!^)[A-Z]", "_$0")
+                    .ToLowerInvariant();
+                AudioClip recording = Resources.Load<AudioClip>("Audio/SFX/sfx_" + stem);
+                AudioClip clip = ProceduralCombatAudio.GetClip(sound);
+                Assert.That(clip, Is.Not.Null, sound.ToString());
+                Assert.That(clip.samples, Is.Positive, sound.ToString());
+                if (recording)
+                    Assert.That(clip, Is.SameAs(recording), sound.ToString());
+                Assert.That(ProceduralCombatAudio.GetClip(sound), Is.SameAs(clip), sound.ToString());
+            }
+        }
+
         private HeroVitalsAndFervor CreateCombatHero(Vector3 position, out HeroCombatController combat,
             out HeroAnimatorDriver driver)
         {

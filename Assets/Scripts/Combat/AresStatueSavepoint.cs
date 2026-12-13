@@ -108,7 +108,6 @@ namespace EpochOfWar.Combat
                 Vector3 brazierPosition = brazierAnchor ? brazierAnchor.position : position;
                 if (Application.isPlaying)
                     hero.BeginIgnite(brazierPosition);
-                WaterShockwaveBus.EmitShockwave(brazierPosition.x, 4.0f, 0.45f);
                 CombatEventBus.RaiseBrazierIgnited(brazierPosition);
                 CombatEventBus.RaiseCheckpointLit(CheckpointId, position);
                 CombatEventBus.RaiseToast("阿瑞斯圣火已燃 · 血量与箭矢已补满 · 进度已存档");

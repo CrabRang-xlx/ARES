@@ -19,7 +19,37 @@ namespace EpochOfWar.Core
             if (Clips.TryGetValue(sound, out AudioClip clip) && clip)
                 return clip;
 
-            // The pulse and filtered noise beds share a short envelope to keep transient sounds crisp.
+            string resourceName = sound switch
+            {
+                CombatSound.SwingLight => "sfx_swing_light",
+                CombatSound.SwingHeavy => "sfx_swing_heavy",
+                CombatSound.HitFlesh => "sfx_hit_flesh",
+                CombatSound.HitHeavy => "sfx_hit_heavy",
+                CombatSound.ShieldClang => "sfx_shield_clang",
+                CombatSound.BowRelease => "sfx_bow_release",
+                CombatSound.NavalHorn => "sfx_naval_horn",
+                CombatSound.HeroHurt => "sfx_hero_hurt",
+                CombatSound.HeroDeath => "sfx_hero_death",
+                CombatSound.BrazierIgnite => "sfx_brazier_ignite",
+                CombatSound.QuiverPickup => "sfx_quiver_pickup",
+                CombatSound.SkillHeal => "sfx_skill_heal",
+                CombatSound.SkillEnchant => "sfx_skill_enchant",
+                CombatSound.SkillLinebreaker => "sfx_skill_linebreaker",
+                CombatSound.SkillAresEdict => "sfx_skill_ares_edict",
+                _ => null
+            };
+            if (resourceName != null)
+                clip = Resources.Load<AudioClip>("Audio/SFX/" + resourceName);
+            if (!clip)
+                clip = CreateFallback(sound);
+
+            Clips[sound] = clip;
+            return clip;
+        }
+
+        private static AudioClip CreateFallback(CombatSound sound)
+        {
+            // A softly filtered transient keeps the event audible while its recording is unavailable.
             (float length, float startHz, float endHz, float grit, float overtone) = sound switch
             {
                 CombatSound.SwingLight => (0.13f, 480f, 160f, 0.85f, 1.4f),
@@ -50,13 +80,12 @@ namespace EpochOfWar.Core
                 float envelope = Mathf.Min(1f, t * 60f) * (1f - t) * (1f - t);
                 noise = Mathf.Lerp(noise, 2f * (float)random.NextDouble() - 1f, 0.38f);
                 float tone = (Mathf.Sin(phase) + 0.42f * Mathf.Sin(phase * overtone)) / 1.42f;
-                pcm[i] = Mathf.Lerp(tone, noise, grit) * envelope * 0.73f;
+                pcm[i] = Mathf.Lerp(tone, noise, grit) * envelope * 0.28f;
             }
 
-            clip = AudioClip.Create(sound.ToString(), pcm.Length, 1, SampleRate, false);
+            var clip = AudioClip.Create(sound.ToString(), pcm.Length, 1, SampleRate, false);
             clip.hideFlags = HideFlags.HideAndDontSave;
             clip.SetData(pcm, 0);
-            Clips[sound] = clip;
             return clip;
         }
     }

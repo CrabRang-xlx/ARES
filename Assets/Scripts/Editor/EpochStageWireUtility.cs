@@ -22,6 +22,8 @@ namespace EpochOfWar.Editor
     {
         private const string ScenePath = "Assets/Scenes/Gate2_Thermopylae_Sandbox.unity";
         private const string HeroNativeDir = "Assets/Art/Era1/Hero/Native16";
+        private const string HeroHiResDir = "Assets/Art/Era1/Hero/HiRes32";
+        private const string UiArtDir = "Assets/Art/Era1/UI";
         private const string VfxDir = "Assets/Art/Era1/VFX";
         private const string HeroAnimDir = "Assets/Art/Era1/Hero/Anim";
         private const string EnemyAnimDir = "Assets/Art/Era1/Enemies/Thermopylae";
@@ -30,7 +32,7 @@ namespace EpochOfWar.Editor
         [MenuItem("EpochOfWar/Wire Gate 3 Full Combat & Enemies In Thermopylae Scene")]
         public static void WireGate3Foundation()
         {
-            ReimportEnemyAndWeaponSheets();
+            ReimportStageArt();
 
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             var litMat = AssetDatabase.LoadAssetAtPath<Material>(LitMatPath);
@@ -70,7 +72,7 @@ namespace EpochOfWar.Editor
             vitalsSo.FindProperty("weaponEnchantLight").objectReferenceValue = enchantLight;
             vitalsSo.ApplyModifiedPropertiesWithoutUndo();
 
-            WireCombatPresentation(heroGo);
+            var hud = WireCombatPresentation(heroGo);
             Camera stageCamera = Camera.main;
             if (stageCamera && !UnityEngine.Object.FindAnyObjectByType<AudioListener>())
                 stageCamera.gameObject.AddComponent<AudioListener>();
@@ -128,26 +130,26 @@ namespace EpochOfWar.Editor
             int enemiesSpawned = DeployThermopylaeEnemies(heroGo.transform, litMat);
 
             // 5. Anchor HD Telemetry control legend cleanly to Top-Right so Top-Left Hero Vitals HUD has zero overlap
-            var badgeGo = GameObject.Find("Gate2Badge");
-            if (badgeGo != null)
+            var badgeGo = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<RectTransform>(true))
+                .FirstOrDefault(rect => rect.name == "Gate2Badge");
+            if (badgeGo)
             {
-                var rt = badgeGo.GetComponent<RectTransform>();
-                if (rt != null)
-                {
-                    rt.anchorMin = new Vector2(1f, 1f);
-                    rt.anchorMax = new Vector2(1f, 1f);
-                    rt.pivot = new Vector2(1f, 1f);
-                    rt.anchoredPosition = new Vector2(-14f, -12f);
-                    rt.sizeDelta = new Vector2(1180f, 52f);
-                }
+                badgeGo.anchorMin = badgeGo.anchorMax = Vector2.one;
+                badgeGo.pivot = Vector2.one;
+                badgeGo.anchoredPosition = new Vector2(-14f, -12f);
+                badgeGo.sizeDelta = new Vector2(1180f, 52f);
+                var hudSettings = new SerializedObject(hud);
+                hudSettings.FindProperty("keybindStrip").objectReferenceValue = badgeGo.gameObject;
+                hudSettings.ApplyModifiedPropertiesWithoutUndo();
             }
-            var txtGo = GameObject.Find("TelemetryText");
-            if (txtGo != null && txtGo.TryGetComponent<Text>(out var txt))
+            Text txt = badgeGo ? badgeGo.GetComponentsInChildren<Text>(true).FirstOrDefault(text => text.name == "TelemetryText") : null;
+            if (txt)
             {
                 txt.fontSize = 14;
                 txt.alignment = TextAnchor.MiddleRight;
                 txt.text = "ERA 1 THERMOPYLAE  |  A/D Move  Space Jump  J/LMB Combo  Shift Dash  Tab Weapon\n" +
-                           "RMB/U Bow  |  E Naval Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine";
+                           "RMB/U Bow  |  E Naval Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide";
             }
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -158,9 +160,19 @@ namespace EpochOfWar.Editor
             Debug.Log($"[EpochStageWireUtility] Gate 3 Combat wired into {ScenePath}: weaponSets={weaponSetsLoaded}, shrines={shrinesWired}, enemies={enemiesSpawned}.");
         }
 
-        private static void ReimportEnemyAndWeaponSheets()
+        private static void ReimportStageArt()
         {
-            string[] dirs = { EnemyAnimDir, HeroAnimDir, HeroNativeDir, VfxDir };
+            string arrowPath = HeroNativeDir + "/VFX_HeroWarArrow_8f_Sheet.png";
+            if (File.Exists(arrowPath))
+                AssetDatabase.ImportAsset(arrowPath, ImportAssetOptions.ForceUpdate);
+
+            if (Directory.Exists(UiArtDir))
+            {
+                foreach (string file in Directory.GetFiles(UiArtDir, "UI_HUD_*.png"))
+                    AssetDatabase.ImportAsset(file.Replace('\\', '/'), ImportAssetOptions.ForceUpdate);
+            }
+
+            string[] dirs = { EnemyAnimDir, HeroAnimDir, HeroHiResDir, VfxDir };
             foreach (string dir in dirs)
             {
                 if (!Directory.Exists(dir)) continue;
@@ -230,8 +242,7 @@ namespace EpochOfWar.Editor
                 if (polearmCombo.Length > 0) driver.combo30Frames = polearmCombo;
                 if (bowRanged.Length > 0)
                     driver.rangedShotFrames = bowRanged;
-                if (callVolley.Length > 0)
-                    driver.callVolleyFrames = callVolley;
+                driver.callVolleyFrames = callVolley;
                 driver.hurtFrames = hurt;
                 driver.deathFrames = death;
                 driver.igniteFrames = ignite;
@@ -449,7 +460,7 @@ namespace EpochOfWar.Editor
 
         private static Sprite[] LoadHeroSheet(string name)
         {
-            Sprite[] frames = LoadSheet(HeroNativeDir + "/" + name);
+            Sprite[] frames = LoadSheet(HeroHiResDir + "/" + name);
             return frames.Length > 0 ? frames : LoadSheet(HeroAnimDir + "/" + name);
         }
 
@@ -476,10 +487,47 @@ namespace EpochOfWar.Editor
             driver.targetRenderer = renderer;
         }
 
-        private static void WireCombatPresentation(GameObject hero)
+        private static CombatHudController WireCombatPresentation(GameObject hero)
         {
             GetOrAdd<CombatFeedbackDirector>(hero);
-            GetOrAdd<CombatHudController>(hero);
+            var hud = GetOrAdd<CombatHudController>(hero);
+            var hudSettings = new SerializedObject(hud);
+            (string field, string asset)[] hudSprites =
+            {
+                ("portraitMedallion", "HeroPortraitMedallion"),
+                ("hpBarFrame", "HpBarFrame"),
+                ("hpBarFill", "HpBarFill"),
+                ("fervorBarFrame", "FervorBarFrame"),
+                ("fervorSegmentFill", "FervorSegmentFill"),
+                ("roundSlotFrame", "RoundSlotFrame"),
+                ("squareItemSlot", "SquareItemSlot"),
+                ("iconPilum", "Icon_Pilum"),
+                ("iconGladius", "Icon_Gladius"),
+                ("iconLabrys", "Icon_Labrys"),
+                ("iconBow", "Icon_Bow"),
+                ("iconGoldCoin", "Icon_GoldCoin"),
+                ("bossBarFrame", "BossBarFrame"),
+                ("bossPoiseFrame", "BossPoiseFrame"),
+                ("sanctuaryTablet", "SanctuaryTablet"),
+                ("toastRibbon", "ToastRibbon")
+            };
+
+            // Artwork filenames may capitalize HP; match stems independently of filesystem casing.
+            if (Directory.Exists(UiArtDir))
+            {
+                var artPaths = Directory.EnumerateFiles(UiArtDir, "UI_HUD_*.png")
+                    .ToDictionary(Path.GetFileNameWithoutExtension, StringComparer.OrdinalIgnoreCase);
+                foreach (var (field, asset) in hudSprites)
+                {
+                    if (!artPaths.TryGetValue("UI_HUD_" + asset, out string path))
+                        continue;
+
+                    var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path.Replace('\\', '/'));
+                    if (sprite)
+                        hudSettings.FindProperty(field).objectReferenceValue = sprite;
+                }
+            }
+            hudSettings.ApplyModifiedPropertiesWithoutUndo();
 
             var bridge = GetOrAdd<FervorSkillVfxBridge>(hero);
             var settings = new SerializedObject(bridge);
@@ -491,6 +539,7 @@ namespace EpochOfWar.Editor
             AssignSprites(settings.FindProperty("hitSparkFrames"), LoadSheet(VfxDir + "/VFX_HitSlashSpark_8f_Sheet.png"));
             AssignSprites(settings.FindProperty("shieldClangFrames"), LoadSheet(VfxDir + "/VFX_ShieldClangSpark_8f_Sheet.png"));
             settings.ApplyModifiedPropertiesWithoutUndo();
+            return hud;
         }
 
         private static void WireQuivers(Material material)
@@ -499,17 +548,16 @@ namespace EpochOfWar.Editor
             if (!root) root = new GameObject("ArrowQuivers");
             Sprite full = LoadSheet(VfxDir + "/PROP_ArrowQuiver_Full.png").FirstOrDefault();
             Sprite empty = LoadSheet(VfxDir + "/PROP_ArrowQuiver_Empty.png").FirstOrDefault();
-            Vector2[] positions = { new Vector2(22.8f, 0.04f), new Vector2(53.5f, 2.04f),
-                new Vector2(154f, 2.04f), new Vector2(240f, 2.04f) };
+            Vector2[] positions = { new Vector2(22.8f, -0.02f), new Vector2(53.5f, 1.98f),
+                new Vector2(154f, 1.98f), new Vector2(240f, 1.98f) };
 
-            float quiverFootLift = full ? Mathf.Max(0f, -full.bounds.min.y - 2f / 16f) : 0.875f;
             for (int i = 0; i < positions.Length; i++)
             {
                 string name = $"ArrowQuiver_{i + 1}";
                 Transform existing = root.transform.Find(name);
                 var go = existing ? existing.gameObject : new GameObject(name);
                 go.transform.SetParent(root.transform, false);
-                go.transform.position = new Vector3(positions[i].x, positions[i].y + quiverFootLift, 0f);
+                go.transform.position = positions[i];
                 var renderer = GetOrAdd<SpriteRenderer>(go);
                 renderer.sharedMaterial = material;
                 renderer.sortingLayerName = "Play";

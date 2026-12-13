@@ -7,7 +7,7 @@ namespace EpochOfWar.Rendering
     /// <summary>
     /// Scripted distant naval siege cannon / Greek-fire salvo visual & physical coupling:
     /// 1-2f intense muzzle Point Light 2D flash -> wind-drifting pixel smoke puffs ->
-    /// arcing fiery shot -> delayed camera trauma shake + _WaterShockwaves[8] concentric splash!
+    /// arcing fiery shot -> delayed camera shake and impact light.
     /// </summary>
     public sealed class DistantSalvoFx : MonoBehaviour
     {
@@ -21,7 +21,6 @@ namespace EpochOfWar.Rendering
         private SpriteRenderer m_ProjectileRenderer;
         private SpriteRenderer[] m_SmokePuffs;
         private Vector3[] m_SmokeVelocities;
-        private float m_ShockwaveStrength;
         private float m_TraumaAmount;
 
         public void Initialize(
@@ -30,13 +29,11 @@ namespace EpochOfWar.Rendering
             Sprite pixelSprite,
             string sortingLayerName,
             float flightDuration = 0.85f,
-            float shockwaveStrength = 1.15f,
             float traumaAmount = 0.58f)
         {
             m_Origin = origin;
             m_ImpactPoint = impactPoint;
             m_FlightDuration = Mathf.Max(0.25f, flightDuration);
-            m_ShockwaveStrength = shockwaveStrength;
             m_TraumaAmount = traumaAmount;
             m_Elapsed = 0f;
             m_ImpactTriggered = false;
@@ -108,7 +105,6 @@ namespace EpochOfWar.Rendering
                 {
                     m_ImpactTriggered = true;
                     m_ProjectileRenderer.enabled = false;
-                    WaterShockwaveBus.EmitShockwave(m_ImpactPoint.x, 9.5f, m_ShockwaveStrength);
                     WaterShockwaveBus.RaiseHeavyImpact(m_TraumaAmount, new Vector2(0.25f, -1f));
 
                     // Brief impact splash glow

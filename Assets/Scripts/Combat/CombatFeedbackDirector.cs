@@ -241,8 +241,35 @@ namespace EpochOfWar.Combat
 
         private void Play(CombatSound sound)
         {
-            if (audioSource && Application.isPlaying)
-                audioSource.PlayOneShot(ProceduralCombatAudio.GetClip(sound), 0.72f);
+            if (!audioSource || !Application.isPlaying)
+                return;
+
+            AudioClip clip = ProceduralCombatAudio.GetClip(sound);
+            if (!clip)
+                return;
+
+            // Leave headroom for swing, contact and skill cues playing together.
+            float volume = sound switch
+            {
+                CombatSound.SwingLight => 0.25f,
+                CombatSound.SwingHeavy => 0.34f,
+                CombatSound.HitFlesh => 0.38f,
+                CombatSound.HitHeavy => 0.47f,
+                CombatSound.ShieldClang => 0.42f,
+                CombatSound.BowRelease => 0.36f,
+                CombatSound.NavalHorn => 0.43f,
+                CombatSound.HeroHurt => 0.45f,
+                CombatSound.HeroDeath => 0.48f,
+                CombatSound.BrazierIgnite => 0.36f,
+                CombatSound.QuiverPickup => 0.30f,
+                CombatSound.SkillHeal => 0.34f,
+                CombatSound.SkillEnchant => 0.37f,
+                CombatSound.SkillLinebreaker => 0.44f,
+                CombatSound.SkillAresEdict => 0.49f,
+                _ => 0.35f
+            };
+            audioSource.pitch = Random.Range(0.94f, 1.06f);
+            audioSource.PlayOneShot(clip, volume);
         }
 
         private void ShowPopup(string message, Vector3 position, Color color, float size)

@@ -1,0 +1,149 @@
+EPOCH OF WAR    /    GATE 3    /    H1 + HUD    /    OFFLINE PNG AUDIT
+2026-12-14T00:52:22+08:00
+
+PASS   23 diffuse sheets + 23 paired normal maps + 16 HUD sprites. All 62 PNG dimensions verified.
+PASS   318 / 318 distinct RGBA cell hashes across the entire set (100%).
+PASS   0 partial-alpha pixels and 0 opaque #000000 across all 62 PNGs.
+PASS   0 cell-border contacts. All 318 bottommost opaque rows are 111 or 127 with eight transparent rows below.
+PASS   72 idle/run poses within 82-86 px. Measured 83-86 px. All six first frames are 84 px.
+PASS   100% normal alpha parity over 8,390,784 pixel pairs, 0 mismatches. Every transparent normal is RGBA(128,128,255,0).
+PASS   3x3 Sobel recomputation for all 318 cells, RGB tolerance 1 code value for floating point rounding.
+PASS   All seven HUD windows clear. All three Fervor dividers opaque. Only the two full-bleed fills touch their texture borders.
+PASS   Both review PNGs decoded and 36 distinct animated GIF frames decoded. GIF loops indefinitely.
+
+Measurement notes
+* Coordinates are zero-based. Idle/run height is the distance from the uppermost plume red in x=47..83 to the baseline, inclusive.
+  Plume mask uses R>=50, R>2G, R>1.4B, G<60. The upright spear, high axe, and aerial or crouched poses do not define standing height.
+* Normal height is alpha coverage times (0.36 + 0.64 times normalized Rec.601 luma). Sobel vector is (-0.49 Gx, 0.49 Gy, 1), normalized.
+* All three polearm strikes extend past x=200 (pivot 72 + 128). The 200-wide dash ends at x=198 to preserve the last transparent column.
+  The 160-degree cleave uses authored arc angles -108 to +52 at F09. Combat timing and colliders are outside this PNG audit.
+* Hero sources are the original Anim sheets and the existing H1 common-action contact sheet, preserved as gate3_h1_common_poses_source.png.
+  Common clips were extracted at native pixel resolution from the 2x pose study with flat background removal and effect refinements.
+* Importer source checked for 32 PPU and pivot (72,8) from bottom left in both grids. Target 16 PPU camera gives a 2:1 ratio.
+  Unity import, bindings, EditMode, Console, live camera sampling and play-mode screenshots are unverified. Review images are offline composites.
+
+SHEETS / filename, size, grid, frame count, baseline and normal validation
+CHAR_Hero_E1_Polearm_Idle_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Plume to sole, px   84 84 84 85 85 85 85 85 84 84 84 84
+CHAR_Hero_E1_Polearm_Run_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Plume to sole, px   84 83 83 84 86 84 84 83 83 84 86 84
+CHAR_Hero_E1_Polearm_Jump_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Rightmost opaque x, F01-F12   129 128 146 161 181 198 191 177 138 135 130 132
+CHAR_Hero_E1_Polearm_JumpAttack_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Heavy_Idle_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Plume to sole, px   84 84 84 85 85 85 85 85 84 84 84 84
+CHAR_Hero_E1_Heavy_Run_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Plume to sole, px   84 83 83 84 85 85 84 83 83 84 85 85
+CHAR_Hero_E1_Heavy_Jump_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Heavy_DashAttack_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Heavy_JumpAttack_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_OneHand_Idle_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Plume to sole, px   84 84 84 85 85 85 85 85 84 84 84 84
+CHAR_Hero_E1_OneHand_Run_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+    Plume to sole, px   84 83 83 84 85 85 84 83 83 84 85 85
+CHAR_Hero_E1_OneHand_Jump_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_OneHand_DashAttack_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_OneHand_JumpAttack_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Common_Hurt_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Common_Death_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Common_Ignite_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Common_CallVolley_12f_Sheet.png  800x360  4x3  12 unique  baseline 111  normal PASS
+CHAR_Hero_E1_Polearm_Combo30_Sheet.png  1488x680  6x5  30 unique  baseline 127  normal PASS
+    Rightmost opaque x, F01-F30   93 99 131 153 173 219 207 140 104 116 108 148 177 234 230 139 139 132 127 148 180 233 214 178 151 140 120 99 99 94
+CHAR_Hero_E1_Heavy_Combo24_Sheet.png  1488x544  6x4  24 unique  baseline 127  normal PASS
+CHAR_Hero_E1_OneHand_Combo24_Sheet.png  1488x544  6x4  24 unique  baseline 127  normal PASS
+
+HUD / inclusive window bounds in PNG coordinates, origin top left
+UI_HUD_HeroPortraitMedallion.png  96x96  PASS
+UI_HUD_HpBarFrame.png  320x34  PASS
+    Clear  x=12..268  y=10..24
+UI_HUD_HpBarFill.png  256x14  PASS
+UI_HUD_FervorBarFrame.png  248x26  PASS
+    Clear  x=5..56  y=7..18
+    Clear  x=60..111  y=7..18
+    Clear  x=115..166  y=7..18
+    Clear  x=170..221  y=7..18
+UI_HUD_FervorSegmentFill.png  52x12  PASS
+UI_HUD_RoundSlotFrame.png  56x56  PASS
+UI_HUD_SquareItemSlot.png  44x44  PASS
+UI_HUD_Icon_GoldCoin.png  28x28  PASS
+UI_HUD_BossBarFrame.png  560x38  PASS
+    Clear  x=48..512  y=12..26
+UI_HUD_BossPoiseFrame.png  360x18  PASS
+    Clear  x=24..336  y=6..12
+UI_HUD_SanctuaryTablet.png  420x280  PASS
+UI_HUD_ToastRibbon.png  460x44  PASS
+UI_HUD_Icon_Pilum.png  36x36  PASS
+UI_HUD_Icon_Gladius.png  36x36  PASS
+UI_HUD_Icon_Labrys.png  36x36  PASS
+UI_HUD_Icon_Bow.png  36x36  PASS
+
+SHA-256 / exported assets and previews
+13af566be93d21b6cee75b02f875f6b945fa0427fdfb78d3e9f9df86b044d483  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png
+349f273da94bf0e033e100c6a8a3d50f02d5d0ada77ece1bac56b2c1a0f15913  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Bow_RangedShot_12f_Sheet_NormalMap.png
+10a0825cb13f8c8f4c3007e0a9cc7055a36de528d44a8bdf63c5bb5f43fb5f81  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_CallVolley_12f_Sheet.png
+4e7b47d3fda5618ca346927e6567d24faa7c46e37561f3d6792f6b852b62c387  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_CallVolley_12f_Sheet_NormalMap.png
+18d1e29c1b92f158d2f86628ab4aa65ffb135459932a95325fb41890f8db492d  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_Death_12f_Sheet.png
+95f63eecc9c73bb9d3b27531e3e446bfbd80bbddba749234b664a774fd41e166  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_Death_12f_Sheet_NormalMap.png
+ca26354061bb0b64a93e4657b38d4e9457ba92c549a0a891d25ff51b8dc2126e  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_Hurt_12f_Sheet.png
+852adaedd30c3c9b8b88a71ea0917120a22a5a0cd19aa97de8e22a45b415c0c9  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_Hurt_12f_Sheet_NormalMap.png
+f839d97b9d002dc54651454cc3872757f3fb8ee596c46cc7732c033aec93fc98  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_Ignite_12f_Sheet.png
+77e62771d420cca7ba0e304a41e55aff85d85672826cb7abd51ec0e6f15f7ba3  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Common_Ignite_12f_Sheet_NormalMap.png
+fafefa723a9c0dd8f011d8d4d1c4b59cf13a885cbeddd37886cde190503f5576  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Combo24_Sheet.png
+0ab27f5018abf03a755cae0ca85ebe59be9200979bb07da72d2cf91edabb10d6  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Combo24_Sheet_NormalMap.png
+ab21e653a09ad5c3a8d30ae7d54a49d23cde76e86e40fd3c1b2347ee76e6ae9e  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_DashAttack_12f_Sheet.png
+05bbc78420b83944dc2e0b42057d5e943e58d7b94a578a45bbda928ee8e9bf5d  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_DashAttack_12f_Sheet_NormalMap.png
+a6f750dca98de8e755e9a3d6e8b2967c42428974412339440e768e0b5674c3e2  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Idle_12f_Sheet.png
+3f26d626f9d6a4dba883a5510cc8d1f0ec16b8719fd22aed11f2ae08a3d8dfaa  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Idle_12f_Sheet_NormalMap.png
+58c724269811bfba8229cba3d24c538bbf01ca9f7ebc56902b91df90f4ed3c33  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Jump_12f_Sheet.png
+15ba6a3809d8ae91f363b97002fe4324308d0f301f586b22df3d9b7abeaf6380  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Jump_12f_Sheet_NormalMap.png
+0f139b610c40982bebb547276d35295ba06c31b3e5ca55da47c0ff881383ec9f  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_JumpAttack_12f_Sheet.png
+7d0d327fdcbb8347d20a6055ec614912ba7b07dd974dd6709c809610b3befdf9  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_JumpAttack_12f_Sheet_NormalMap.png
+a0725a52da03fd72f0629ab644541c3627357a7a1cba3ff60e3acba420d9b510  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Run_12f_Sheet.png
+cd1e62d1a387fd4b246d501b882351e220d7dd8ac50626f52be47f766dfb4a49  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Heavy_Run_12f_Sheet_NormalMap.png
+1a59590c0e67c10b9b6d4ece1ce72937a3155289097d0dbbd5449936f4b4c3b3  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Combo24_Sheet.png
+47c3ee9a3986e8331899c32c6640b049d05436c621505a09ef76dfdc8890cfab  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Combo24_Sheet_NormalMap.png
+d0f5a0b6e69aa629cffb1830edb052db358a2c1ada357a07c8d6e2bd509e36ba  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_DashAttack_12f_Sheet.png
+76e60d346c95ef38ca307a53c192cca947d2b1c9c08c0bb64575575c920bb746  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_DashAttack_12f_Sheet_NormalMap.png
+252b4f36dc12ca8bde0c2dd6fcd9b474bd1d1fe4fa29e179f24ef8d468045d0a  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Idle_12f_Sheet.png
+7ae3c239dacf9f58125142a04def39962347e94c73e440237f47958eea84d2f9  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Idle_12f_Sheet_NormalMap.png
+10637ab9dd881742e78686c6f2463de450092d31cf8b8ed40fcde6c10fabf27a  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Jump_12f_Sheet.png
+41bd9aa36e4bbb31857e66e8a078e84b6547f0ef0d88f304626d3c9d62fdcf61  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Jump_12f_Sheet_NormalMap.png
+8a246c42d6d26f2347cc3b44f2be4b73c1f80198cc8d303ab07f9c6e7e2e3323  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_JumpAttack_12f_Sheet.png
+af00cb56a05c2dd60562966fd2169e2631c40e00471010e4c156acac8c4af0bf  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_JumpAttack_12f_Sheet_NormalMap.png
+43981f71c43413b2a71a8524182ec31e0d6b1ef6fa305b02bede5ee1068e857e  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Run_12f_Sheet.png
+a1e189b5ce69465100999743c20321596b37e86483e24bde427265febb0b6822  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_OneHand_Run_12f_Sheet_NormalMap.png
+aac7ecddfcdd803c23063183957b350caadbb8fb389608dcabbb50eba657829d  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Combo30_Sheet.png
+425dfdf6da668994489d0619a61dca6e13292bbc03db6863d21c3faa81dcde57  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Combo30_Sheet_NormalMap.png
+7b2548300e7445434279449d57a0ae376eb2cc8d1ff3eaa7a27d37155ab117e4  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet.png
+9fbe986596018a86f4aef0ccb7b57ad08fec6e2c6416087e7bb02daecd63d252  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet_NormalMap.png
+e6b5d2bf8c0df643168b3b3695cf546bbfc9c0e5165424ed0f00e14a033bcc9e  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Idle_12f_Sheet.png
+9d920dfa6954c66a83056f8d73724a4e3c2870c98e733b2ee7e17a63fe28c2bd  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Idle_12f_Sheet_NormalMap.png
+affd621bc12b895ccf535e52c05a41b44afd7d13608d32204cffb587726eeaa1  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Jump_12f_Sheet.png
+09efed83e7a183dedeee5a032276a2d9893c44ae737c4b533e2b990a47c82e38  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Jump_12f_Sheet_NormalMap.png
+983133099538436f09174a211fc2b8ba5bfd487a2a50892e7afac338a5104d11  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_JumpAttack_12f_Sheet.png
+d3e729490dc60234f64f6d2f2a2eec21fe3b12a48682bf07faa8d84625bbbb28  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_JumpAttack_12f_Sheet_NormalMap.png
+ec73a442222cef0c4fcae27ce0b09f019cce96f74eeb19294cccc14052aec882  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Run_12f_Sheet.png
+247cb797cf8b089c99cfee760296b3f7a583ac54e2fbdf6c5abe3eb0bc5862b9  Assets/Art/Era1/Hero/HiRes32/CHAR_Hero_E1_Polearm_Run_12f_Sheet_NormalMap.png
+da7fee3002933e50f990b35c9eafb57259c2de6d536efcb4a5449839b5581a1c  Assets/Art/Era1/UI/UI_HUD_BossBarFrame.png
+cdbb82988cd82ab4fe395134c5209b87dd03369e75b44ac9a43142b036eb98b5  Assets/Art/Era1/UI/UI_HUD_BossPoiseFrame.png
+143a10a5e015eb57eaf27fc7a1218d85af74cc345aa67fb8d45a1fc48cafd4c5  Assets/Art/Era1/UI/UI_HUD_FervorBarFrame.png
+8ed798e3ef8665918574fbfeecc60651853d24ad3544575adfa53824ccd0b8a9  Assets/Art/Era1/UI/UI_HUD_FervorSegmentFill.png
+c34078e50053f4e195247d5e121eddb6da66ed76721e0534031edec4567397e7  Assets/Art/Era1/UI/UI_HUD_HeroPortraitMedallion.png
+7012224e41281cd62eefd137301e47062082f1d7a7d4460f31fde125b42b6a2f  Assets/Art/Era1/UI/UI_HUD_HpBarFill.png
+658c2dbc6f26f42fb9946a17a340c09955f236110eef80d88f4edaa5f6c799d7  Assets/Art/Era1/UI/UI_HUD_HpBarFrame.png
+dcff9071503b41dca0374228388375630df3ef417685f47351525572a1ade41b  Assets/Art/Era1/UI/UI_HUD_Icon_Bow.png
+86a00bcc6e0518e894f3403eab8290551511efa2cccb157328ddf9a0e76e53d7  Assets/Art/Era1/UI/UI_HUD_Icon_Gladius.png
+447bfdda636eec52b12b3087eebc28bc5b2e86676c2156f908ec47eb6cf62ec2  Assets/Art/Era1/UI/UI_HUD_Icon_GoldCoin.png
+2fd54654e94f8397207070fc02d4f59521dd773b547faaa69c72658d10a1a9cd  Assets/Art/Era1/UI/UI_HUD_Icon_Labrys.png
+6671dd89eec0aaf36438bdae2c581f11d4956debac6724d2ed3c66f742e15243  Assets/Art/Era1/UI/UI_HUD_Icon_Pilum.png
+0438b1d8fe80d66a83859fe08a57cd1e52e12bb5902a4aab6efadaf84408ff21  Assets/Art/Era1/UI/UI_HUD_RoundSlotFrame.png
+6c7dcf8b39f0166ceb096017438de7b84051cbc4a58ea247a562b8846f6eb034  Assets/Art/Era1/UI/UI_HUD_SanctuaryTablet.png
+728c4cc063628af6da7d7bb44ea1813cb26a28d6b9fdffdaa0ec7d7b952bd965  Assets/Art/Era1/UI/UI_HUD_SquareItemSlot.png
+f171b2e60f6307ae6055d9f44f0e14ad2b57113fa6b28bbd9ea1abeae9e2d881  Assets/Art/Era1/UI/UI_HUD_ToastRibbon.png
+5cdd457a4799b9d963646e562de6512059cddddb2ca6d48dd49b16547def4df0  Docs/Gate3_H1_Previews/gate3_h1_common_poses_source.png
+1a5db53323a83ef6e29d942ffaad80fcd31be87eed3fe516ae79e0dc1c55d980  Docs/Gate3_H1_Previews/gate3_h1_hero_fidelity_compare_v1.png
+93de1a607b5d9f8bc36ee0462af92a2bc8ac8b258f9568026d46f4e4d96c777f  Docs/Gate3_H1_Previews/gate3_h1_hero_studio_v1.gif
+c6c1bbe7004828ab77d935e22383d0b48403b8e755569781ce328f5ef48eb0e2  Docs/Gate3_H1_Previews/gate3_hud_kit_preview_v1.png

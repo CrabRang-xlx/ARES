@@ -30,13 +30,17 @@ namespace EpochOfWar.Combat
                 else if (Time.unscaledTime >= HoldUntil)
                     TrailRatio = Mathf.MoveTowards(TrailRatio, ratio, Time.unscaledDeltaTime * 0.75f);
                 Ratio = ratio;
-                SetWidth(Fill, ratio);
+                Fill.fillAmount = ratio;
                 if (Trail)
-                    SetWidth(Trail, TrailRatio);
+                    Trail.fillAmount = TrailRatio;
             }
 
-            private static void SetWidth(Image image, float ratio) =>
-                image.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(ratio), 1f);
+            public void ResetFill(float ratio)
+            {
+                Ratio = TrailRatio = ratio;
+                HoldUntil = 0f;
+                UpdateFill(ratio);
+            }
         }
 
         private sealed class MiniBar
@@ -45,14 +49,35 @@ namespace EpochOfWar.Combat
             public SpriteRenderer Fill;
         }
 
+        [Header("Forged Bronze HUD")]
+        [SerializeField] private Sprite portraitMedallion;
+        [SerializeField] private Sprite hpBarFrame;
+        [SerializeField] private Sprite hpBarFill;
+        [SerializeField] private Sprite fervorBarFrame;
+        [SerializeField] private Sprite fervorSegmentFill;
+        [SerializeField] private Sprite roundSlotFrame;
+        [SerializeField] private Sprite squareItemSlot;
+        [SerializeField] private Sprite iconPilum;
+        [SerializeField] private Sprite iconGladius;
+        [SerializeField] private Sprite iconLabrys;
+        [SerializeField] private Sprite iconBow;
+        [SerializeField] private Sprite iconGoldCoin;
+        [SerializeField] private Sprite bossBarFrame;
+        [SerializeField] private Sprite bossPoiseFrame;
+        [SerializeField] private Sprite sanctuaryTablet;
+        [SerializeField] private Sprite toastRibbon;
+        [SerializeField] private GameObject keybindStrip;
+
         private static readonly Color Obsidian = new Color32(22, 16, 19, 240);
         private static readonly Color Bronze = new Color32(124, 82, 51, 255);
         private static readonly Color Cream = new Color32(250, 226, 181, 255);
+        private static readonly Color Ember = new Color32(189, 81, 46, 255);
         private static readonly Color Gold = new Color32(238, 173, 67, 255);
         private static readonly Color Crimson = new Color32(173, 38, 52, 255);
         private readonly Dictionary<EnemyUnitController, MiniBar> miniBars = new Dictionary<EnemyUnitController, MiniBar>();
         private readonly Image[] fervorPips = new Image[4];
         private static Sprite vignetteSprite;
+        private static Font bossTitleFont;
 
         private HeroVitalsAndFervor hero;
         private HeroCombatController combat;
@@ -67,11 +92,14 @@ namespace EpochOfWar.Combat
         private Bar poiseBar;
         private Text hpLabel;
         private Text ammoLabel;
-        private Text weaponLabel;
+        private Image meleeIcon;
+        private Text meleeFallback;
+        private Text goldLabel;
         private Text bossName;
-        private Text phaseLabel;
+        private GameObject phaseBadge;
         private Text toast;
-        private CanvasGroup bossPanel;
+        private GameObject bossPanel;
+        private EnemyUnitController shownElite;
         private Image hurtOverlay;
         private Image deathOverlay;
         private Image skyOverlay;
@@ -124,7 +152,14 @@ namespace EpochOfWar.Combat
                 bar.Root.gameObject.SetActive(false);
         }
 
-        private void Start() => BuildHud();
+        private void Start()
+        {
+            if (!keybindStrip)
+                keybindStrip = GameObject.Find("Gate2Badge");
+            if (keybindStrip)
+                keybindStrip.SetActive(false);
+            BuildHud();
+        }
 
         private void Update()
         {
@@ -143,6 +178,9 @@ namespace EpochOfWar.Combat
             UpdateHero();
             UpdateBoss();
             UpdateOverlays(now);
+            var keyboard = Keyboard.current;
+            if (keybindStrip && keyboard != null && keyboard.hKey.wasPressedThisFrame)
+                keybindStrip.SetActive(!keybindStrip.activeSelf);
             ReadSanctuaryInput();
         }
 
@@ -183,17 +221,16 @@ namespace EpochOfWar.Combat
         public void TrackEnemies()
         {
             enemies = FindObjectsByType<EnemyUnitController>();
-            if (elite && elite.IsAlive)
-                return;
-
             if (!hero)
-                hero = GetComponent<HeroVitalsAndFervor>();
+                TryGetComponent(out hero);
+
+            elite = null;
             float nearest = float.PositiveInfinity;
             foreach (EnemyUnitController candidate in enemies)
             {
-                if (!candidate.IsElite || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene)
+                if (!candidate || !candidate.IsElite || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene)
                     continue;
-                float distance = Mathf.Abs(candidate.transform.position.x - hero.transform.position.x);
+                float distance = ((Vector2)(candidate.transform.position - hero.transform.position)).sqrMagnitude;
                 if (distance < nearest)
                 {
                     elite = candidate;
@@ -205,32 +242,57 @@ namespace EpochOfWar.Combat
         private void UpdateHero()
         {
             hpBar.UpdateFill((float)hero.CurrentHp / hero.MaxHp);
-            hpLabel.text = $"HP  {hero.CurrentHp}/{hero.MaxHp}";
-            ammoLabel.text = $"反曲弓箭矢  {hero.CurrentArrows} / {hero.MaxArrows}";
+            hpLabel.text = $"{hero.CurrentHp}/{hero.MaxHp}";
+            ammoLabel.text = hero.CurrentArrows.ToString();
             ammoLabel.color = hero.CurrentArrows > 0 ? Cream :
-                Color.Lerp(Crimson, Color.white, (Mathf.Sin(Time.unscaledTime * 14f) + 1f) * 0.32f);
-            weaponLabel.text = combat && !string.IsNullOrEmpty(combat.CurrentMeleeWeaponName)
-                ? combat.CurrentMeleeWeaponName : "百夫长重矛";
+                Color.Lerp(new Color32(255, 70, 54, 255), Crimson, (Mathf.Sin(Time.unscaledTime * 10f) + 1f) * 0.5f);
+            goldLabel.text = hero.Gold.ToString();
+
+            string weaponId = hero.EquippedMeleeWeaponId;
+            Sprite equippedIcon = weaponId switch
+            {
+                "wep_e1_gladius" => iconGladius,
+                "wep_e1_bronze_axe" => iconLabrys,
+                _ => iconPilum
+            };
+            meleeIcon.sprite = equippedIcon;
+            meleeIcon.enabled = equippedIcon;
+            meleeFallback.enabled = !equippedIcon;
+            if (!equippedIcon)
+            {
+                meleeFallback.text = weaponId switch
+                {
+                    "wep_e1_gladius" => "剑",
+                    "wep_e1_bronze_axe" => "斧",
+                    _ => "矛"
+                };
+            }
+
             for (int i = 0; i < fervorPips.Length; i++)
             {
                 float charge = Mathf.Clamp01((float)hero.Fervor.Points / hero.Fervor.PointsPerSegment - i);
-                fervorPips[i].rectTransform.anchorMax = new Vector2(charge, 1f);
-                fervorPips[i].color = charge >= 1f ? Gold : Crimson;
+                fervorPips[i].fillAmount = charge;
+                fervorPips[i].color = charge >= 1f ? (fervorSegmentFill ? Color.white : Gold) : Ember;
             }
         }
 
         private void UpdateBoss()
         {
+            const float displayDistance = 24f;
             bool visible = elite && elite.IsAlive &&
-                Mathf.Abs(hero.transform.position.x - elite.transform.position.x) <= 24f;
-            bossPanel.alpha = Mathf.MoveTowards(bossPanel.alpha, visible ? 1f : 0f, Time.unscaledDeltaTime * 4f);
-            if (!elite)
+                ((Vector2)(hero.transform.position - elite.transform.position)).sqrMagnitude <= displayDistance * displayDistance;
+            bossPanel.SetActive(visible);
+            if (!visible)
                 return;
 
-            string name = elite.EnemyId == "enm_e1_sel_elite_immortal"
-                ? "不死军百夫长 · IMMORTAL CENTURION" : elite.DisplayName;
-            bossName.text = $"{name}   {elite.CurrentHp}/{elite.MaxHp}";
-            phaseLabel.text = BossPhaseTwo ? "二阶段 · 帝王狂怒" : "";
+            if (shownElite != elite)
+            {
+                shownElite = elite;
+                bossName.text = elite.EnemyId == "enm_e1_sel_elite_immortal"
+                    ? "不死军百夫长 · IMMORTAL CENTURION" : elite.DisplayName;
+                bossHpBar.ResetFill(BossHealthRatio);
+            }
+            phaseBadge.SetActive(BossPhaseTwo);
             bossHpBar.UpdateFill(BossHealthRatio);
             poiseBar.UpdateFill((float)elite.CurrentPoise / Mathf.Max(1, elite.MaxPoise));
         }
@@ -374,49 +436,33 @@ namespace EpochOfWar.Combat
             hurtOverlay.sprite = CreateVignette();
             deathOverlay = Overlay(root, "Death Fade");
 
-            RectTransform vitals = Panel(root, "Hero Vitals", Vector2.up, new Vector2(276f, -138f), new Vector2(512f, 238f));
-            hpBar = CreateBar(vitals, new Vector2(0f, 70f), new Vector2(464f, 34f), Crimson, true);
-            hpLabel = Label(hpBar.Fill.transform.parent, "HP", "", Vector2.zero, new Vector2(450f, 34f), 22);
-            Label(vitals, "Fervor", "战意 · 1 止伤/齐射  2 淬火  3 断阵  4 战谕",
-                new Vector2(0f, 28f), new Vector2(480f, 28f), 19);
-            for (int i = 0; i < fervorPips.Length; i++)
-            {
-                var pip = CreateBar(vitals, new Vector2(-174f + i * 116f, -4f), new Vector2(106f, 16f), Gold, false);
-                fervorPips[i] = pip.Fill;
-            }
-            weaponLabel = Label(vitals, "Weapon", "", new Vector2(0f, -42f), new Vector2(470f, 32f), 24);
-            ammoLabel = Label(vitals, "Arrows", "", new Vector2(0f, -82f), new Vector2(470f, 34f), 25);
+            BuildHeroCluster(root);
+            BuildBossCluster(root);
 
-            RectTransform boss = Panel(root, "Elite Status", new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(890f, 142f));
-            bossPanel = boss.gameObject.AddComponent<CanvasGroup>();
-            bossPanel.alpha = 0f;
-            bossPanel.blocksRaycasts = false;
-            bossName = Label(boss, "Elite Name", "", new Vector2(0f, 40f), new Vector2(850f, 34f), 26);
-            bossHpBar = CreateBar(boss, new Vector2(0f, 4f), new Vector2(820f, 24f), Crimson, true);
-            Label(boss, "Poise", "韧性", new Vector2(-372f, -28f), new Vector2(72f, 24f), 19);
-            poiseBar = CreateBar(boss, new Vector2(34f, -28f), new Vector2(746f, 10f), Gold, false);
-            phaseLabel = Label(boss, "Phase", "", new Vector2(0f, -52f), new Vector2(680f, 26f), 21);
-            phaseLabel.color = Gold;
-
-            RectTransform notification = Panel(root, "Toast", new Vector2(0.5f, 1f), new Vector2(0f, -104f), new Vector2(860f, 58f));
-            toast = Label(notification, "Message", "", Vector2.zero, new Vector2(830f, 52f), 27);
+            RectTransform notification = Mount(root, "Toast", new Vector2(0.5f, 1f),
+                new Vector2(0f, -100f), new Vector2(860f, 58f), toastRibbon);
+            toast = Label(notification, "Message", "", Vector2.zero, new Vector2(790f, 48f), 27);
             notification.gameObject.SetActive(false);
 
-            RectTransform sanctuaryRect = Panel(root, "Ares Sanctuary", Vector2.one * 0.5f, Vector2.zero, new Vector2(680f, 410f));
+            RectTransform sanctuaryRect = Mount(root, "Ares Sanctuary", Vector2.one * 0.5f,
+                Vector2.zero, new Vector2(680f, 410f), sanctuaryTablet);
             sanctuaryPanel = sanctuaryRect.gameObject;
-            Label(sanctuaryRect, "Title", "阿瑞斯神龛", new Vector2(0f, 154f), new Vector2(620f, 50f), 38).color = Gold;
+            if (!sanctuaryTablet)
+                Graphic(sanctuaryRect, Obsidian);
+            Label(sanctuaryRect, "Title", "阿瑞斯神龛", new Vector2(0f, 108f), new Vector2(620f, 42f), 34).color = Gold;
             string[] options = { "1  战神休整 · 补给并存档", "2  切换武器", "3  战意试炼补满", "4  离开神龛" };
             for (int i = 0; i < options.Length; i++)
             {
                 int option = i + 1;
                 RectTransform row = Rect(sanctuaryRect, "Sanctuary Option", Vector2.one * 0.5f,
-                    new Vector2(0f, 76f - i * 70f), new Vector2(590f, 54f));
-                var image = Graphic(row, new Color32(75, 44, 38, 255));
+                    new Vector2(0f, 58f - i * 52f), new Vector2(516f, 46f));
+                Image image = Graphic(row, toastRibbon ? Color.white : Bronze);
+                image.sprite = toastRibbon;
                 image.raycastTarget = true;
                 var button = row.gameObject.AddComponent<Button>();
                 button.targetGraphic = image;
                 button.onClick.AddListener(() => SelectSanctuaryOption(option));
-                Label(row, "Option Label", options[i], Vector2.zero, new Vector2(560f, 48f), 28);
+                Label(row, "Option Label", options[i], Vector2.zero, new Vector2(470f, 39f), 24);
             }
             sanctuaryPanel.SetActive(false);
 
@@ -425,6 +471,84 @@ namespace EpochOfWar.Combat
                 var events = new GameObject("Combat UI Events", typeof(EventSystem), typeof(InputSystemUIInputModule));
                 events.transform.SetParent(uiRoot.transform, false);
             }
+        }
+
+        private void BuildHeroCluster(RectTransform root)
+        {
+            RectTransform vitals = Rect(root, "Hero Vitals", Vector2.up, Vector2.zero, Vector2.zero);
+            RectTransform health = Mount(vitals, "Hero HP Frame", Vector2.one * 0.5f,
+                new Vector2(390f, -119f), new Vector2(440f, 46f), hpBarFrame);
+            hpBar = CreateBar(health, new Vector2(-30f, 0f), new Vector2(348f, 25f), Crimson, hpBarFill);
+            hpLabel = Label(health, "HP", "", new Vector2(-26f, 0f), new Vector2(100f, 32f), 22);
+
+            RectTransform fervor = Mount(vitals, "Fervor Frame", Vector2.one * 0.5f,
+                new Vector2(350f, -162f), new Vector2(340f, 36f), fervorBarFrame);
+            for (int i = 0; i < fervorPips.Length; i++)
+            {
+                RectTransform slot = Rect(fervor, $"Fervor Segment {i + 1}", Vector2.one * 0.5f,
+                    new Vector2(-128f + i * 76f, 0f), new Vector2(67f, 17f));
+                Image bed = Graphic(slot, new Color32(154, 69, 33, 110));
+                bed.sprite = fervorSegmentFill;
+                fervorPips[i] = FilledImage(slot, "Charge", fervorSegmentFill, Ember);
+            }
+
+            Mount(vitals, "Roman Helmet Medallion", Vector2.one * 0.5f, new Vector2(132f, -130f),
+                new Vector2(112f, 112f), portraitMedallion);
+            RectTransform melee = Mount(vitals, "Melee Weapon Slot", Vector2.one * 0.5f,
+                new Vector2(130f, -225f), new Vector2(64f, 64f), roundSlotFrame);
+            meleeIcon = Graphic(Rect(melee, "Weapon Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(46f, 46f)), Color.white);
+            meleeIcon.preserveAspect = true;
+            meleeFallback = Label(melee, "Weapon", "", Vector2.zero, new Vector2(46f, 46f), 23);
+            RectTransform bow = Mount(vitals, "Bow Slot", Vector2.one * 0.5f, new Vector2(204f, -225f),
+                new Vector2(64f, 64f), roundSlotFrame);
+            Mount(bow, "Bow Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(46f, 46f), iconBow);
+            if (!iconBow)
+                Label(bow, "Bow", "弓", Vector2.zero, new Vector2(44f, 44f), 22);
+            RectTransform ammoBadge = Rect(bow, "Arrow Badge", Vector2.one * 0.5f, new Vector2(20f, -20f), new Vector2(36f, 24f));
+            Graphic(ammoBadge, Bronze);
+            Graphic(Rect(ammoBadge, "Inset", Vector2.one * 0.5f, Vector2.zero, new Vector2(32f, 20f)), Obsidian);
+            ammoLabel = Label(ammoBadge, "Arrow Count", "", Vector2.zero, new Vector2(32f, 22f), 19);
+
+            Mount(vitals, "Item Slot 1", Vector2.one * 0.5f, new Vector2(270f, -225f),
+                new Vector2(48f, 48f), squareItemSlot);
+            Mount(vitals, "Item Slot 2", Vector2.one * 0.5f, new Vector2(326f, -225f),
+                new Vector2(48f, 48f), squareItemSlot);
+            RectTransform coin = Mount(vitals, "Gold Coin", Vector2.one * 0.5f, new Vector2(383f, -225f),
+                new Vector2(32f, 32f), iconGoldCoin);
+            if (!iconGoldCoin)
+                Label(coin, "Gold", "金", Vector2.zero, new Vector2(30f, 30f), 19);
+            goldLabel = Label(coin, "Gold Count", "", new Vector2(72f, 0f), new Vector2(100f, 32f), 23);
+            goldLabel.alignment = TextAnchor.MiddleLeft;
+        }
+
+        private void BuildBossCluster(RectTransform root)
+        {
+            RectTransform boss = Rect(root, "Elite Status", new Vector2(0.5f, 0f),
+                new Vector2(0f, 81f), new Vector2(760f, 140f));
+            bossPanel = boss.gameObject;
+            RectTransform namePlate = Rect(boss, "Elite Name Backing", Vector2.one * 0.5f,
+                new Vector2(0f, 40f), new Vector2(540f, 34f));
+            Graphic(namePlate, new Color32(12, 8, 12, 178));
+            bossName = Label(boss, "Elite Name", "", new Vector2(0f, 40f), new Vector2(760f, 34f), 27);
+            if (!bossTitleFont)
+                bossTitleFont = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "SimSun", "Noto Serif CJK SC" }, 27);
+            if (bossTitleFont)
+                bossName.font = bossTitleFont;
+            bossName.color = Gold;
+            RectTransform health = Mount(boss, "Elite HP Frame", Vector2.one * 0.5f,
+                Vector2.zero, new Vector2(760f, 52f), bossBarFrame);
+            bossHpBar = CreateBar(health, Vector2.zero, new Vector2(630f, 22f), Crimson, hpBarFill);
+            RectTransform poise = Mount(boss, "Elite Poise Frame", Vector2.one * 0.5f,
+                new Vector2(0f, -40f), new Vector2(490f, 24f), bossPoiseFrame);
+            poiseBar = CreateBar(poise, Vector2.zero, new Vector2(426f, 8f), Gold, fervorSegmentFill, false);
+
+            RectTransform phase = Mount(boss, "Phase Two Badge", Vector2.one * 0.5f,
+                new Vector2(0f, 72f), new Vector2(240f, 35f), toastRibbon);
+            phaseBadge = phase.gameObject;
+            Label(phase, "Phase", "二阶段 · 帝王狂怒", Vector2.zero,
+                new Vector2(220f, 32f), 21).color = new Color32(255, 175, 103, 255);
+            phaseBadge.SetActive(false);
+            bossPanel.SetActive(false);
         }
 
         private static RectTransform Rect(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size)
@@ -437,11 +561,11 @@ namespace EpochOfWar.Combat
             return rect;
         }
 
-        private static RectTransform Panel(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size)
+        private static RectTransform Mount(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size, Sprite sprite)
         {
             RectTransform rect = Rect(parent, name, anchor, pos, size);
-            Graphic(rect, Bronze);
-            Graphic(Rect(rect, "Panel Inset", Vector2.one * 0.5f, Vector2.zero, size - Vector2.one * 6f), Obsidian);
+            if (sprite)
+                Graphic(rect, Color.white).sprite = sprite;
             return rect;
         }
 
@@ -465,6 +589,9 @@ namespace EpochOfWar.Combat
             label.raycastTarget = false;
             label.color = Cream;
             label.text = value;
+            var shadow = label.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color32(24, 13, 15, 230);
+            shadow.effectDistance = new Vector2(1f, -2f);
             return label;
         }
 
@@ -475,16 +602,26 @@ namespace EpochOfWar.Combat
             return Graphic(rect, Color.clear);
         }
 
-        private static Bar CreateBar(Transform parent, Vector2 pos, Vector2 size, Color tint, bool trail)
+        private static Bar CreateBar(Transform parent, Vector2 pos, Vector2 size, Color tint, Sprite sprite, bool trail = true)
         {
-            RectTransform frame = Rect(parent, "Bar", Vector2.one * 0.5f, pos, size);
-            Graphic(frame, new Color32(50, 29, 34, 255));
-            Image trailImage = trail ? Overlay(frame, "Damage Trail") : null;
-            if (trailImage)
-                trailImage.color = Color.white;
-            Image fill = Overlay(frame, "Fill");
-            fill.color = tint;
-            return new Bar { Fill = fill, Trail = trailImage };
+            RectTransform trough = Rect(parent, "Bar Trough", Vector2.one * 0.5f, pos, size);
+            Graphic(trough, new Color32(58, 27, 32, 200));
+            return new Bar
+            {
+                Trail = trail ? FilledImage(trough, "Damage Trail", null, Color.white) : null,
+                Fill = FilledImage(trough, "Fill", sprite, sprite ? Color.white : tint)
+            };
+        }
+
+        private static Image FilledImage(RectTransform parent, string name, Sprite sprite, Color tint)
+        {
+            Image image = Overlay(parent, name);
+            image.sprite = sprite ? sprite : CombatFeedbackDirector.Pixel;
+            image.color = tint;
+            image.type = Image.Type.Filled;
+            image.fillMethod = Image.FillMethod.Horizontal;
+            image.fillOrigin = (int)Image.OriginHorizontal.Left;
+            return image;
         }
 
         private static MiniBar CreateMiniBar(EnemyUnitController enemy)

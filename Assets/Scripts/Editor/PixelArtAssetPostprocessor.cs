@@ -8,7 +8,7 @@ namespace EpochOfWar.Editor
 {
     /// <summary>
     /// Enforces EpochOfWar zero-mixel pixel-art texture import rules across Assets/Art/:
-    /// - TextureImporterType.Sprite, FilterMode.Point, Uncompressed, mipmapEnabled=false, FullRect, PPU=16
+    /// - Point-filtered, uncompressed FullRect sprites at PPU 16, or PPU 32 for HiRes32 hero sheets
     /// - Automatic grid slicing for Era 1 Spear 12f sheets (4x3, 232x144, PivotX=86, Ground=136)
     ///   and Combo30 sheet (6x5, 208x136, ground-aligned pivot)
     /// - Automatic Secondary Texture binding of matching *_NormalMap.png -> "_NormalMap"
@@ -71,7 +71,10 @@ namespace EpochOfWar.Editor
             {
                 settings.spriteMode = (int)SpriteImportMode.Single;
                 if (fileName == "PROP_ArrowQuiver_Full.png" || fileName == "PROP_ArrowQuiver_Empty.png")
-                    settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+                {
+                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                    settings.spritePivot = new Vector2(0.5f, 1f / 32f);
+                }
                 importer.spriteImportMode = SpriteImportMode.Single;
             }
 
@@ -140,6 +143,7 @@ namespace EpochOfWar.Editor
                 return;
 
             var rects = new List<SpriteRect>(expectedCount);
+            var nameIds = new List<SpriteNameFileIdPair>(expectedCount);
             int frameIndex = 0;
             for (int r = 0; r < rows; r++)
             {
@@ -151,9 +155,11 @@ namespace EpochOfWar.Editor
                         ? existing[frameIndex - 1].spriteID
                         : GUID.Generate();
 
+                    string name = $"{baseName}_F{frameIndex:D2}";
+                    nameIds.Add(new SpriteNameFileIdPair(name, spriteId));
                     rects.Add(new SpriteRect
                     {
-                        name = $"{baseName}_F{frameIndex:D2}",
+                        name = name,
                         rect = new Rect(c * cellW, yBottom, cellW, cellH),
                         alignment = SpriteAlignment.Custom,
                         pivot = pivotNorm,
@@ -163,6 +169,7 @@ namespace EpochOfWar.Editor
             }
 
             dataProvider.SetSpriteRects(rects.ToArray());
+            dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(nameIds);
             dataProvider.Apply();
             importer.SaveAndReimport();
         }
@@ -217,12 +224,23 @@ namespace EpochOfWar.Editor
             out float pixelsPerUnit)
         {
             string fileName = Path.GetFileName(path);
-            bool nativeHero = path.Replace('\\', '/').Contains("/Hero/Native16/") &&
-                fileName.StartsWith("CHAR_Hero_E1_");
+            string normalizedPath = path.Replace('\\', '/');
+            bool heroSheet = fileName.StartsWith("CHAR_Hero_E1_") && fileName.EndsWith("_12f_Sheet.png");
             bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
             bool heroCombo = polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
                 fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png";
-            if (nativeHero && (heroCombo || fileName.EndsWith("_12f_Sheet.png")))
+            if (normalizedPath.StartsWith("Assets/Art/Era1/Hero/HiRes32/", System.StringComparison.Ordinal) && (heroCombo || heroSheet))
+            {
+                cols = heroCombo ? 6 : 4;
+                rows = heroCombo ? (polearmCombo ? 5 : 4) : 3;
+                cellW = heroCombo ? 248 : 200;
+                cellH = heroCombo ? 136 : 120;
+                pivotNorm = new Vector2(72f / cellW, 8f / cellH);
+                pixelsPerUnit = 32f;
+                return true;
+            }
+
+            if (normalizedPath.Contains("/Hero/Native16/") && (heroCombo || heroSheet))
             {
                 cols = heroCombo ? 6 : 4;
                 rows = heroCombo ? (polearmCombo ? 5 : 4) : 3;

@@ -69,8 +69,6 @@ namespace EpochOfWar.Rendering
             {
                 WaterShockwaveBus.Reset();
                 m_SalvoTimer = Mathf.Max(0.8f, salvoIntervalSec * 0.35f);
-                // Seed a subtle opening ocean swell ripple so the live water immediately feels alive
-                WaterShockwaveBus.EmitShockwave(4f, 6.5f, 0.55f);
             }
         }
 
@@ -213,7 +211,6 @@ namespace EpochOfWar.Rendering
                 fxPixelSprite != null ? fxPixelSprite : CreateFallbackPixelSprite(),
                 "PlayFront",
                 flightDuration: 0.72f,
-                shockwaveStrength: 1.25f,
                 traumaAmount: 0.55f);
         }
 

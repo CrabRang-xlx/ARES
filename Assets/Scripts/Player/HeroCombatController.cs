@@ -248,7 +248,6 @@ namespace EpochOfWar.Player
             dashLungeUntil = Time.timeAsDouble + rules.dashLungeSeconds;
             dashLunging = true;
 
-            WaterShockwaveBus.EmitShockwave(transform.position.x, 4.5f, 0.55f);
             WaterShockwaveBus.RaiseHeavyImpact(0.28f, direction);
         }
 
@@ -440,13 +439,15 @@ namespace EpochOfWar.Player
             SetAttackState((HeroCombatState)((int)HeroCombatState.Combo1 + step), HeroAnimClip.Combo30,
                 firstFrame, lastFrame);
 
-            float lungeSpeed = equippedMelee?.motionFamily switch
+            float forwardImpulse = equippedMelee?.motionFamily switch
             {
+                "Polearm" when equippedMelee.rangePx / PixelsPerUnit >= 3.5f && equippedMelee.forwardImpulse > 0f =>
+                    equippedMelee.forwardImpulse,
                 "Heavy" => 5.2f,
                 "OneHand" => 4.5f,
                 _ => 3.6f
             };
-            movement.StartComboLunge(lungeSpeed);
+            movement.StartComboLunge(forwardImpulse);
         }
 
         private bool IsHeavySwing => equippedMelee?.motionFamily == "Heavy" ||
@@ -649,7 +650,8 @@ namespace EpochOfWar.Player
             float range = weapon.rangePx / PixelsPerUnit;
             Bounds bounds = heroCollider ? heroCollider.bounds : new Bounds(transform.position, Vector3.one);
             Vector2 origin = bounds.center;
-            Vector2 center = origin + swingDirection * range * 0.5f;
+            // Start the overlap at the chest so the thrust covers both point-blank and maximum reach.
+            Vector2 center = origin + swingDirection * (range * 0.5f);
             Vector2 size = new Vector2(range, Mathf.Min(range, bounds.size.y));
             int count = Physics2D.OverlapBox(center, size, 0f, enemyFilter, meleeHits);
             if (count == 0)

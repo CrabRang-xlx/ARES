@@ -37,7 +37,8 @@
       "poiseBreak": 24,
       "fervorGainPerHit": 15,
       "hitstopFrames": [3, 3, 6],
-      "rangePx": 40,
+      "rangePx": 64,
+      "forwardImpulse": 6.2,
       "attackSpeed": 0.96,
       "priceGold": 90,
       "starter": false
@@ -110,7 +111,8 @@
       "poiseBreak": 36,
       "fervorGainPerHit": 17,
       "hitstopFrames": [3, 4, 7],
-      "rangePx": 44,
+      "rangePx": 68,
+      "forwardImpulse": 6.2,
       "attackSpeed": 0.9,
       "priceGold": 160
     },

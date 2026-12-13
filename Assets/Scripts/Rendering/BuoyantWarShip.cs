@@ -24,7 +24,7 @@ namespace EpochOfWar.Rendering
         [Header("Wake & Prow Fire")]
         public Transform wakeVisual;
         public Light2D prowBrazierLight;
-        public float wakeShockwaveInterval = 4.2f;
+        private const float WakeShockwaveInterval = 0.90f;
 
         private float m_LogicalX;
         private float m_BaseLightIntensity = 1.6f;
@@ -41,7 +41,7 @@ namespace EpochOfWar.Rendering
                 m_BaseLightIntensity = prowBrazierLight.intensity;
             }
 
-            m_WakeTimer = phaseOffset % Mathf.Max(0.5f, wakeShockwaveInterval);
+            m_WakeTimer = Mathf.Repeat(phaseOffset + WakeShockwaveInterval * 0.65f, WakeShockwaveInterval);
         }
 
         private void Update()
@@ -69,11 +69,15 @@ namespace EpochOfWar.Rendering
                 prowBrazierLight.intensity = m_BaseLightIntensity * flicker;
             }
 
-            m_WakeTimer += Time.deltaTime;
-            if (m_WakeTimer >= wakeShockwaveInterval)
+            if (Mathf.Abs(sailSpeed) > 0.001f && Time.deltaTime > 0f)
             {
-                m_WakeTimer = 0f;
-                WaterShockwaveBus.EmitShockwave(transform.position.x, 4.2f, 0.32f);
+                m_WakeTimer += Time.deltaTime;
+                if (m_WakeTimer >= WakeShockwaveInterval)
+                {
+                    m_WakeTimer %= WakeShockwaveInterval;
+                    float wakeX = wakeVisual ? wakeVisual.position.x : m_LogicalX;
+                    WaterShockwaveBus.EmitShockwave(wakeX, maxRadius: 4.5f, strength: 0.65f);
+                }
             }
         }
     }

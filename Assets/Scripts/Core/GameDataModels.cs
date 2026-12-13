@@ -127,6 +127,7 @@ namespace EpochOfWar.Core
         public int fervorGainPerHit;
         public int[] hitstopFrames;
         public int rangePx;
+        public float forwardImpulse;
         public float attackSpeed;
         public int priceGold;
         public bool starter;

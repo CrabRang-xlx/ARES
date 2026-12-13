@@ -1,0 +1,460 @@
+fileFormatVersion: 2
+guid: 1033524dced5e6f4faffbfa6bf181e95
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -582590906796099416
+    second: VFX_Skill_TemperFlame_12f_Sheet_0
+  - first:
+      213: 1889883838566693358
+    second: VFX_Skill_TemperFlame_12f_Sheet_1
+  - first:
+      213: 5267550333187597270
+    second: VFX_Skill_TemperFlame_12f_Sheet_2
+  - first:
+      213: -106813088423841465
+    second: VFX_Skill_TemperFlame_12f_Sheet_3
+  - first:
+      213: -2998819153927567598
+    second: VFX_Skill_TemperFlame_12f_Sheet_4
+  - first:
+      213: 1076265762274449868
+    second: VFX_Skill_TemperFlame_12f_Sheet_5
+  - first:
+      213: -6319851710839879160
+    second: VFX_Skill_TemperFlame_12f_Sheet_6
+  - first:
+      213: -3186119551735127336
+    second: VFX_Skill_TemperFlame_12f_Sheet_7
+  - first:
+      213: -8359275887529811347
+    second: VFX_Skill_TemperFlame_12f_Sheet_8
+  - first:
+      213: 8360373238826466118
+    second: VFX_Skill_TemperFlame_12f_Sheet_9
+  - first:
+      213: 2473391744175085582
+    second: VFX_Skill_TemperFlame_12f_Sheet_10
+  - first:
+      213: 4524016834449181709
+    second: VFX_Skill_TemperFlame_12f_Sheet_11
+  - first:
+      213: 2309680886943611348
+    second: VFX_Skill_TemperFlame_12f_Sheet_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8bb0f28a83ae7f0800000000000000
+      internalID: -582590906796099416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee9f48096573a3a10800000000000000
+      internalID: 1889883838566693358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3232e8e191a1940800000000000000
+      internalID: 5267550333187597270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741722fdf06848ef0800000000000000
+      internalID: -106813088423841465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21782803edd0266d0800000000000000
+      internalID: -2998819153927567598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9984c220aafee00800000000000000
+      internalID: 1076265762274449868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a8e3e5a506b48a0800000000000000
+      internalID: -6319851710839879160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2a6e20621a8c3d0800000000000000
+      internalID: -3186119551735127336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d622c40aed2edfb80800000000000000
+      internalID: -8359275887529811347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64bfee16a23060470800000000000000
+      internalID: 8360373238826466118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0890fdcfa0435220800000000000000
+      internalID: 2473391744175085582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_TemperFlame_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c0b37775988ce30800000000000000
+      internalID: 4524016834449181709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_Skill_TemperFlame_12f_Sheet_0: -582590906796099416
+      VFX_Skill_TemperFlame_12f_Sheet_1: 1889883838566693358
+      VFX_Skill_TemperFlame_12f_Sheet_10: 2473391744175085582
+      VFX_Skill_TemperFlame_12f_Sheet_11: 4524016834449181709
+      VFX_Skill_TemperFlame_12f_Sheet_12: 2309680886943611348
+      VFX_Skill_TemperFlame_12f_Sheet_2: 5267550333187597270
+      VFX_Skill_TemperFlame_12f_Sheet_3: -106813088423841465
+      VFX_Skill_TemperFlame_12f_Sheet_4: -2998819153927567598
+      VFX_Skill_TemperFlame_12f_Sheet_5: 1076265762274449868
+      VFX_Skill_TemperFlame_12f_Sheet_6: -6319851710839879160
+      VFX_Skill_TemperFlame_12f_Sheet_7: -3186119551735127336
+      VFX_Skill_TemperFlame_12f_Sheet_8: -8359275887529811347
+      VFX_Skill_TemperFlame_12f_Sheet_9: 8360373238826466118
+      VFX_Skill_TemperFlame_12f_Sheet_F01: -582590906796099416
+      VFX_Skill_TemperFlame_12f_Sheet_F02: 1889883838566693358
+      VFX_Skill_TemperFlame_12f_Sheet_F03: 5267550333187597270
+      VFX_Skill_TemperFlame_12f_Sheet_F04: -106813088423841465
+      VFX_Skill_TemperFlame_12f_Sheet_F05: -2998819153927567598
+      VFX_Skill_TemperFlame_12f_Sheet_F06: 1076265762274449868
+      VFX_Skill_TemperFlame_12f_Sheet_F07: -6319851710839879160
+      VFX_Skill_TemperFlame_12f_Sheet_F08: -3186119551735127336
+      VFX_Skill_TemperFlame_12f_Sheet_F09: -8359275887529811347
+      VFX_Skill_TemperFlame_12f_Sheet_F10: 8360373238826466118
+      VFX_Skill_TemperFlame_12f_Sheet_F11: 2473391744175085582
+      VFX_Skill_TemperFlame_12f_Sheet_F12: 4524016834449181709
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

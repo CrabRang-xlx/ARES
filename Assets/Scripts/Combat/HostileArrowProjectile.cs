@@ -85,6 +85,14 @@ namespace EpochOfWar.Combat
             gameObject.SetActive(true);
         }
 
+        public void ConfigureFrames(Sprite[] frames)
+        {
+            flightFrames = frames;
+            Prepare();
+            arrowRenderer.sprite = flightFrames is { Length: > 0 } && flightFrames[0]
+                ? flightFrames[0] : GetFallbackSprite();
+        }
+
         private void Prepare()
         {
             EnsureFiltersInitialized();
@@ -197,9 +205,8 @@ namespace EpochOfWar.Combat
             if (fallbackSprite)
                 return fallbackSprite;
 
-            const int width = 12;
-            const int height = 3;
-            const string pixels = "        ooo " + "sssssssookko" + "        oo  ";
+            const int width = 24;
+            const int height = 9;
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
             {
                 filterMode = FilterMode.Point,
@@ -209,7 +216,11 @@ namespace EpochOfWar.Combat
             var colors = new Color32[width * height];
             for (int i = 0; i < colors.Length; i++)
             {
-                colors[i] = pixels[i] switch
+                int x = i % width;
+                int y = Mathf.Abs(i / width - height / 2);
+                char pixel = x >= 14 && y <= (23 - x) / 2 ? (y < 2 ? 'k' : 'o') :
+                    y == 0 && x > 0 ? 's' : x < 5 && y <= 2 ? 'o' : ' ';
+                colors[i] = pixel switch
                 {
                     's' => new Color32(182, 119, 71, 255),
                     'o' => new Color32(241, 106, 44, 255),

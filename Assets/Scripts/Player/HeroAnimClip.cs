@@ -11,6 +11,9 @@ namespace EpochOfWar.Player
         JumpAttack,
         Combo30,
         CallVolley,
-        RangedShot
+        RangedShot,
+        Hurt,
+        Death,
+        Ignite
     }
 }

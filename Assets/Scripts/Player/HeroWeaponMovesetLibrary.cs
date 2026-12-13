@@ -17,6 +17,9 @@ namespace EpochOfWar.Player
         public Sprite[] jumpAttackFrames;
         public Sprite[] comboFrames;
         public Sprite[] rangedShotFrames;
+        public Sprite[] hurtFrames;
+        public Sprite[] deathFrames;
+        public Sprite[] igniteFrames;
         [Min(0f)] public float movesetFps;
         [Min(0f)] public float comboFps;
     }

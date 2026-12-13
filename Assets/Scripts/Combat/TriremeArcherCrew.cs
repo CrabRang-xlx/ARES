@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using EpochOfWar.Core;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,7 @@ namespace EpochOfWar.Combat
 
         private const int ArrowPoolSize = 24;
         private const float SpreadRadius = 3.5f;
+        private const float TargetedSpreadRadius = 1.65f;
         private const float MaxReleaseWindow = 0.24f;
         private const float FallbackWaterShockwaveStrength = 0.25f;
 
@@ -51,6 +53,8 @@ namespace EpochOfWar.Combat
         private int nextArrowSlot;
         private float waterShockwaveStrength;
         private NavalVolleyRequest volley;
+        private readonly Queue<NavalVolleyRequest> queuedWaves = new Queue<NavalVolleyRequest>();
+        private float waveInterval;
         private int volleyArrowIndex;
         private int volleyFrameCount;
         private float volleyFps;
@@ -72,6 +76,7 @@ namespace EpochOfWar.Combat
             data = GameDataLoader.LoadAll();
             var rangedSkill = data.GetFervorSkill("skill_ranged_shot");
             waterShockwaveStrength = rangedSkill?.waterShockwaveStrength ?? FallbackWaterShockwaveStrength;
+            waveInterval = Mathf.Max(0.05f, rangedSkill?.navalVolleyWaveIntervalSec ?? 0.42f);
 
             // Detached from the ship so arrows already in flight do not follow its motion or wrap.
             arrowPoolRoot = new GameObject("Trireme Fire Arrows");
@@ -104,12 +109,17 @@ namespace EpochOfWar.Combat
         {
             NavalArcherVolleyBus.OnVolleyRequested -= OnVolleyRequested;
             IsFiringVolley = false;
+            queuedWaves.Clear();
         }
 
         private void OnDestroy()
         {
-            if (arrowPoolRoot)
+            if (!arrowPoolRoot)
+                return;
+            if (Application.isPlaying)
                 Destroy(arrowPoolRoot);
+            else
+                DestroyImmediate(arrowPoolRoot);
         }
 
         private void Update()
@@ -123,20 +133,41 @@ namespace EpochOfWar.Combat
 
         private void OnVolleyRequested(NavalVolleyRequest request)
         {
-            if (request.ArrowsPerShip <= 0 || Mathf.Abs(request.Origin.x - transform.position.x) > maxSupportRangeX)
+            if (request.ArrowsPerShip <= 0)
+                return;
+
+            float distance = Mathf.Abs(request.Origin.x - transform.position.x);
+            if (distance > maxSupportRangeX && (!request.IsScheduledWave || !IsNearestCrew(request.Origin.x, distance)))
                 return;
 
             double now = Time.timeAsDouble;
             if (IsFiringVolley)
             {
-                if ((now - volleyStartedAt) * volleyFps < volleyFrameCount)
-                    return;
-
                 AdvanceVolley(now);
                 if (IsFiringVolley)
+                {
+                    if (request.IsScheduledWave)
+                        queuedWaves.Enqueue(request);
                     return;
+                }
             }
 
+            StartVolley(request, now);
+        }
+
+        private bool IsNearestCrew(float originX, float distance)
+        {
+            foreach (var crew in FindObjectsByType<TriremeArcherCrew>())
+            {
+                if (crew.isActiveAndEnabled && crew.gameObject.scene == gameObject.scene &&
+                    Mathf.Abs(originX - crew.transform.position.x) < distance)
+                    return false;
+            }
+            return true;
+        }
+
+        private void StartVolley(NavalVolleyRequest request, double now)
+        {
             volley = request;
             volleyWeapon = data.GetWeapon(request.RangedWeaponId) ?? data.GetWeapon("wep_e1_recurve_bow");
             volleyArrowIndex = 0;
@@ -144,6 +175,8 @@ namespace EpochOfWar.Combat
             volleyFps = Mathf.Max(1f, fps);
             // Keep the authored release timing even when sprites have yet to be assigned.
             volleyFrameCount = volleyFrames != null && volleyFrames.Length > 0 ? volleyFrames.Length : 16;
+            if (request.IsScheduledWave)
+                volleyFps = Mathf.Max(volleyFps, volleyFrameCount / waveInterval);
             int releaseFrame = Mathf.Clamp(releaseFrameIndex, 0, volleyFrameCount - 1);
             releaseTime = releaseFrame / volleyFps;
             float releaseWindow = Mathf.Min(MaxReleaseWindow, (volleyFrameCount - 1 - releaseFrame) / volleyFps);
@@ -171,7 +204,10 @@ namespace EpochOfWar.Combat
             {
                 IsFiringVolley = false;
                 idleStartedAt = now;
-                SetFrame(idleFrames, 0);
+                if (queuedWaves.Count > 0)
+                    StartVolley(queuedWaves.Dequeue(), now);
+                else
+                    SetFrame(idleFrames, 0);
             }
         }
 
@@ -192,10 +228,11 @@ namespace EpochOfWar.Combat
                 Vector2 target = volley.TargetGroundPos;
                 if (volley.ArrowsPerShip > 1)
                 {
-                    float spread = Mathf.Lerp(-SpreadRadius, SpreadRadius, (float)volleyArrowIndex / (volley.ArrowsPerShip - 1));
+                    float radius = volley.HasExplicitTargetElevation ? TargetedSpreadRadius : SpreadRadius;
+                    float spread = Mathf.Lerp(-radius, radius, (float)volleyArrowIndex / (volley.ArrowsPerShip - 1));
                     target.x += volley.FacingRight ? spread : -spread;
                 }
-                target.y = ResolveTargetY(target.x);
+                target.y = ResolveTargetY(target.x, target.y);
 
                 float arcHeight = Mathf.Clamp(Mathf.Abs(target.x - origin.x) * 0.32f, 4f, 12f);
                 float apexY = Mathf.Max(origin.y, target.y) + arcHeight;
@@ -205,19 +242,25 @@ namespace EpochOfWar.Combat
                 float flightTime = Mathf.Max(0.15f, launchY / gravityMagnitude + descentTime);
                 var initialVelocity = new Vector2((target.x - origin.x) / flightTime, launchY);
                 arrow.Launch(origin, initialVelocity, target.y, fireArrowFrames, waterShockwaveStrength,
-                    volleyWeapon, volley.Source);
+                    volleyWeapon, volley.Source, volley.HasExplicitTargetElevation);
                 return true;
             }
 
             return false;
         }
 
-        private float ResolveTargetY(float targetX)
+        private float ResolveTargetY(float targetX, float preferredY)
         {
             EnsureTerrainFilterInitialized();
-            float probeY = Mathf.Max(2f, Mathf.Max(volley.Origin.y, volley.TargetGroundPos.y)) + 12f;
-            if (Physics2D.Raycast(new Vector2(targetX, probeY), Vector2.down, terrainFilter, TerrainHits, 32f) > 0)
+            bool explicitElevation = volley.HasExplicitTargetElevation;
+            float probeY = explicitElevation ? preferredY + 1.2f :
+                Mathf.Max(2f, Mathf.Max(volley.Origin.y, preferredY)) + 12f;
+            float depth = explicitElevation ? 1.8f : 32f;
+            if (Physics2D.Raycast(new Vector2(targetX, probeY), Vector2.down, terrainFilter, TerrainHits, depth) > 0 &&
+                (!explicitElevation || Mathf.Abs(TerrainHits[0].point.y - preferredY) <= 0.6f))
                 return TerrainHits[0].point.y;
+            if (explicitElevation)
+                return preferredY;
 
             return Shader.GetGlobalFloat(WaterConfiguredId) > 0.5f
                 ? Shader.GetGlobalFloat(WaterLineId)

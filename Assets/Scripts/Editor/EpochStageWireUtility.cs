@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using EpochOfWar.Combat;
 using EpochOfWar.Player;
+using EpochOfWar.Rendering;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -20,6 +21,8 @@ namespace EpochOfWar.Editor
     public static class EpochStageWireUtility
     {
         private const string ScenePath = "Assets/Scenes/Gate2_Thermopylae_Sandbox.unity";
+        private const string HeroNativeDir = "Assets/Art/Era1/Hero/Native16";
+        private const string VfxDir = "Assets/Art/Era1/VFX";
         private const string HeroAnimDir = "Assets/Art/Era1/Hero/Anim";
         private const string EnemyAnimDir = "Assets/Art/Era1/Enemies/Thermopylae";
         private const string LitMatPath = "Assets/Materials/MAT_QuantizedLitSprite.mat";
@@ -52,7 +55,7 @@ namespace EpochOfWar.Editor
                 enchantLightGo.transform.SetParent(heroGo.transform, false);
             enchantLightGo.transform.localPosition = new Vector3(0.6f, 1.35f, 0f);
 
-            var enchantLight = enchantLightGo.GetComponent<Light2D>() ?? enchantLightGo.AddComponent<Light2D>();
+            var enchantLight = GetOrAdd<Light2D>(enchantLightGo);
             enchantLight.lightType = Light2D.LightType.Point;
             enchantLight.color = new Color(1f, 0.416f, 0.169f, 1f);
             enchantLight.intensity = 2.4f;
@@ -60,21 +63,27 @@ namespace EpochOfWar.Editor
             enchantLight.pointLightOuterRadius = 4.2f;
             enchantLight.enabled = false;
 
-            var vitals = heroGo.GetComponent<HeroVitalsAndFervor>() ?? heroGo.AddComponent<HeroVitalsAndFervor>();
+            var vitals = GetOrAdd<HeroVitalsAndFervor>(heroGo);
             var vitalsSo = new SerializedObject(vitals);
             vitalsSo.FindProperty("equippedMeleeWeaponId").stringValue = "wep_e1_pilum";
             vitalsSo.FindProperty("equippedRangedWeaponId").stringValue = "wep_e1_recurve_bow";
             vitalsSo.FindProperty("weaponEnchantLight").objectReferenceValue = enchantLight;
             vitalsSo.ApplyModifiedPropertiesWithoutUndo();
 
-            if (heroGo.GetComponent<FervorSkillVfxBridge>() == null)
-                heroGo.AddComponent<FervorSkillVfxBridge>();
+            WireCombatPresentation(heroGo);
+            Camera stageCamera = Camera.main;
+            if (stageCamera && !UnityEngine.Object.FindAnyObjectByType<AudioListener>())
+                stageCamera.gameObject.AddComponent<AudioListener>();
+            WireQuivers(litMat);
+            FixStageVerticalLayout();
 
             var combatCtrl = heroGo.GetComponent<HeroCombatController>();
             if (combatCtrl != null)
             {
                 var combatSo = new SerializedObject(combatCtrl);
                 combatSo.FindProperty("dashSpeed").floatValue = 18.5f;
+                combatSo.FindProperty("requireFervorForVolley").boolValue = true;
+                AssignSprites(combatSo.FindProperty("heroArrowFrames"), LoadSheet(HeroNativeDir + "/VFX_HeroWarArrow_8f_Sheet.png"));
                 combatSo.ApplyModifiedPropertiesWithoutUndo();
             }
 
@@ -95,12 +104,13 @@ namespace EpochOfWar.Editor
                 GameObject fireObj = fireTf != null ? fireTf.gameObject : null;
                 Light2D pointLight = lightTf != null ? lightTf.GetComponent<Light2D>() : null;
 
-                var savepoint = shrineGo.GetComponent<AresStatueSavepoint>() ?? shrineGo.AddComponent<AresStatueSavepoint>();
+                var savepoint = GetOrAdd<AresStatueSavepoint>(shrineGo);
                 var spSo = new SerializedObject(savepoint);
                 spSo.FindProperty("checkpointId").stringValue = shrineName;
                 spSo.FindProperty("stageId").stringValue = "Era1_Thermopylae";
                 spSo.FindProperty("brazierFireObject").objectReferenceValue = fireObj;
                 spSo.FindProperty("brazierPointLight").objectReferenceValue = pointLight;
+                spSo.FindProperty("brazierAnchor").objectReferenceValue = fireTf != null ? fireTf : brazierGo.transform;
                 spSo.FindProperty("interactRadius").floatValue = 3.2f;
                 spSo.FindProperty("startLit").boolValue = false;
                 spSo.ApplyModifiedPropertiesWithoutUndo();
@@ -117,19 +127,27 @@ namespace EpochOfWar.Editor
             // 4. Deploy Era 1 Thermopylae Seleucid Garrison + Stage-End Immortal Centurion Elite V2
             int enemiesSpawned = DeployThermopylaeEnemies(heroGo.transform, litMat);
 
-            // 5. Update HD Telemetry badge control legend cleanly
+            // 5. Anchor HD Telemetry control legend cleanly to Top-Right so Top-Left Hero Vitals HUD has zero overlap
             var badgeGo = GameObject.Find("Gate2Badge");
             if (badgeGo != null)
             {
                 var rt = badgeGo.GetComponent<RectTransform>();
-                if (rt != null) rt.sizeDelta = new Vector2(1320f, 62f);
+                if (rt != null)
+                {
+                    rt.anchorMin = new Vector2(1f, 1f);
+                    rt.anchorMax = new Vector2(1f, 1f);
+                    rt.pivot = new Vector2(1f, 1f);
+                    rt.anchoredPosition = new Vector2(-14f, -12f);
+                    rt.sizeDelta = new Vector2(1180f, 52f);
+                }
             }
             var txtGo = GameObject.Find("TelemetryText");
             if (txtGo != null && txtGo.TryGetComponent<Text>(out var txt))
             {
-                txt.fontSize = 15;
-                txt.text = "EPOCH OF WAR  |  ERA 1 THERMOPYLAE GATE 3 PLAYABLE COMBAT  (640x360 PPU=16 Zero-Mixel | 280u 7-Screen)\n" +
-                           "A/D Move | Space Jump | J/LMB Combo | Shift Dash | Tab Swap Weapon | E/RMB Volley | Q Heal | R Enchant | C Cleave | V Edict | F Save";
+                txt.fontSize = 14;
+                txt.alignment = TextAnchor.MiddleRight;
+                txt.text = "ERA 1 THERMOPYLAE  |  A/D Move  Space Jump  J/LMB Combo  Shift Dash  Tab Weapon\n" +
+                           "RMB/U Bow  |  E Naval Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine";
             }
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -142,7 +160,7 @@ namespace EpochOfWar.Editor
 
         private static void ReimportEnemyAndWeaponSheets()
         {
-            string[] dirs = { EnemyAnimDir, HeroAnimDir };
+            string[] dirs = { EnemyAnimDir, HeroAnimDir, HeroNativeDir, VfxDir };
             foreach (string dir in dirs)
             {
                 if (!Directory.Exists(dir)) continue;
@@ -154,7 +172,10 @@ namespace EpochOfWar.Editor
                     AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
                 }
 
-                foreach (string file in Directory.GetFiles(dir, "*_Sheet.png"))
+                foreach (string file in Directory.GetFiles(dir, "*.png").Where(file =>
+                    file.EndsWith("_Sheet.png", StringComparison.Ordinal) ||
+                    Path.GetFileName(file).StartsWith("PROP_ArrowQuiver_", StringComparison.Ordinal) &&
+                    !file.EndsWith("_NormalMap.png", StringComparison.Ordinal)))
                 {
                     string assetPath = file.Replace('\\', '/');
                     AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
@@ -167,36 +188,56 @@ namespace EpochOfWar.Editor
 
         private static int WireHeroWeaponMovesets(GameObject heroGo)
         {
-            var library = heroGo.GetComponent<HeroWeaponMovesetLibrary>() ?? heroGo.AddComponent<HeroWeaponMovesetLibrary>();
+            var library = GetOrAdd<HeroWeaponMovesetLibrary>(heroGo);
             var driver = heroGo.GetComponent<HeroAnimatorDriver>();
 
-            var polearmIdle = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Polearm_Idle_12f_Sheet.png");
-            var polearmRun = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Polearm_Run_12f_Sheet.png");
-            var polearmJump = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Polearm_Jump_12f_Sheet.png");
-            var polearmDash = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet.png");
-            var polearmJumpAtk = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Polearm_JumpAttack_12f_Sheet.png");
-            var polearmCombo = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Polearm_Combo30_Sheet.png");
+            var polearmIdle = LoadHeroSheet("CHAR_Hero_E1_Polearm_Idle_12f_Sheet.png");
+            var polearmRun = LoadHeroSheet("CHAR_Hero_E1_Polearm_Run_12f_Sheet.png");
+            var polearmJump = LoadHeroSheet("CHAR_Hero_E1_Polearm_Jump_12f_Sheet.png");
+            var polearmDash = LoadHeroSheet("CHAR_Hero_E1_Polearm_DashAttack_12f_Sheet.png");
+            var polearmJumpAtk = LoadHeroSheet("CHAR_Hero_E1_Polearm_JumpAttack_12f_Sheet.png");
+            var polearmCombo = LoadHeroSheet("CHAR_Hero_E1_Polearm_Combo30_Sheet.png");
 
-            var oneHandIdle = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_OneHand_Idle_12f_Sheet.png");
-            var oneHandRun = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_OneHand_Run_12f_Sheet.png");
-            var oneHandJump = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_OneHand_Jump_12f_Sheet.png");
-            var oneHandDash = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_OneHand_DashAttack_12f_Sheet.png");
-            var oneHandJumpAtk = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_OneHand_JumpAttack_12f_Sheet.png");
-            var oneHandCombo = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_OneHand_Combo24_Sheet.png");
+            var oneHandIdle = LoadHeroSheet("CHAR_Hero_E1_OneHand_Idle_12f_Sheet.png");
+            var oneHandRun = LoadHeroSheet("CHAR_Hero_E1_OneHand_Run_12f_Sheet.png");
+            var oneHandJump = LoadHeroSheet("CHAR_Hero_E1_OneHand_Jump_12f_Sheet.png");
+            var oneHandDash = LoadHeroSheet("CHAR_Hero_E1_OneHand_DashAttack_12f_Sheet.png");
+            var oneHandJumpAtk = LoadHeroSheet("CHAR_Hero_E1_OneHand_JumpAttack_12f_Sheet.png");
+            var oneHandCombo = LoadHeroSheet("CHAR_Hero_E1_OneHand_Combo24_Sheet.png");
 
-            var heavyIdle = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Heavy_Idle_12f_Sheet.png");
-            var heavyRun = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Heavy_Run_12f_Sheet.png");
-            var heavyJump = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Heavy_Jump_12f_Sheet.png");
-            var heavyDash = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Heavy_DashAttack_12f_Sheet.png");
-            var heavyJumpAtk = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Heavy_JumpAttack_12f_Sheet.png");
-            var heavyCombo = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Heavy_Combo24_Sheet.png");
+            var heavyIdle = LoadHeroSheet("CHAR_Hero_E1_Heavy_Idle_12f_Sheet.png");
+            var heavyRun = LoadHeroSheet("CHAR_Hero_E1_Heavy_Run_12f_Sheet.png");
+            var heavyJump = LoadHeroSheet("CHAR_Hero_E1_Heavy_Jump_12f_Sheet.png");
+            var heavyDash = LoadHeroSheet("CHAR_Hero_E1_Heavy_DashAttack_12f_Sheet.png");
+            var heavyJumpAtk = LoadHeroSheet("CHAR_Hero_E1_Heavy_JumpAttack_12f_Sheet.png");
+            var heavyCombo = LoadHeroSheet("CHAR_Hero_E1_Heavy_Combo24_Sheet.png");
 
-            var bowRanged = LoadSheet(HeroAnimDir + "/CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png");
+            var bowRanged = LoadHeroSheet("CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png");
 
-            if (driver != null && bowRanged.Length > 0)
+            var hurt = LoadHeroSheet("CHAR_Hero_E1_Common_Hurt_12f_Sheet.png");
+            var death = LoadHeroSheet("CHAR_Hero_E1_Common_Death_12f_Sheet.png");
+            var ignite = LoadHeroSheet("CHAR_Hero_E1_Common_Ignite_12f_Sheet.png");
+            var callVolley = LoadHeroSheet("CHAR_Hero_E1_Common_CallVolley_12f_Sheet.png");
+            if (driver != null)
             {
-                driver.rangedShotFrames = bowRanged;
-                driver.callVolleyFrames = bowRanged;
+                WireHeroVisual(heroGo, driver);
+                driver.pixelSnapVisual = true;
+                if (polearmIdle.Length > 0) driver.idleFrames = polearmIdle;
+                if (polearmRun.Length > 0) driver.runFrames = polearmRun;
+                if (polearmJump.Length > 0) driver.jumpFrames = polearmJump;
+                if (polearmDash.Length > 0) driver.dashAttackFrames = polearmDash;
+                if (polearmJumpAtk.Length > 0) driver.jumpAttackFrames = polearmJumpAtk;
+                if (polearmCombo.Length > 0) driver.combo30Frames = polearmCombo;
+                if (bowRanged.Length > 0)
+                    driver.rangedShotFrames = bowRanged;
+                if (callVolley.Length > 0)
+                    driver.callVolleyFrames = callVolley;
+                driver.hurtFrames = hurt;
+                driver.deathFrames = death;
+                driver.igniteFrames = ignite;
+                if (polearmIdle.Length > 0 && driver.targetRenderer)
+                    driver.targetRenderer.sprite = polearmIdle[0];
+                EditorUtility.SetDirty(driver);
             }
 
             var sets = new System.Collections.Generic.List<WeaponAnimationSet>();
@@ -274,6 +315,12 @@ namespace EpochOfWar.Editor
                 AssignSprites(elem.FindPropertyRelative("jumpAttackFrames"), s.jumpAttackFrames);
                 AssignSprites(elem.FindPropertyRelative("comboFrames"), s.comboFrames);
                 AssignSprites(elem.FindPropertyRelative("rangedShotFrames"), s.rangedShotFrames);
+                if (s.motionFamily != "BowCrossbow")
+                {
+                    AssignSprites(elem.FindPropertyRelative("hurtFrames"), hurt);
+                    AssignSprites(elem.FindPropertyRelative("deathFrames"), death);
+                    AssignSprites(elem.FindPropertyRelative("igniteFrames"), ignite);
+                }
                 elem.FindPropertyRelative("movesetFps").floatValue = s.movesetFps;
                 elem.FindPropertyRelative("comboFps").floatValue = s.comboFps;
             }
@@ -317,6 +364,7 @@ namespace EpochOfWar.Editor
             };
 
             int count = 0;
+            Sprite[] archerArrows = LoadSheet(EnemyAnimDir + "/VFX_HostileFireArrow_8f_Sheet.png");
             foreach (var sp in spawns)
             {
                 var idle = LoadSheet($"{EnemyAnimDir}/{sp.prefix}_Idle_12f_Sheet.png");
@@ -360,6 +408,8 @@ namespace EpochOfWar.Editor
                 ctrlSo.FindProperty("facingRight").boolValue = false;
                 ctrlSo.FindProperty("playerTarget").objectReferenceValue = heroTarget;
                 ctrlSo.FindProperty("spriteRenderer").objectReferenceValue = sr;
+                if (sp.enemyId == "enm_e1_sel_fire_archer")
+                    AssignSprites(ctrlSo.FindProperty("hostileArrowFrames"), archerArrows);
                 ctrlSo.ApplyModifiedPropertiesWithoutUndo();
 
                 var anim = go.AddComponent<EnemySpriteAnimator>();
@@ -395,6 +445,135 @@ namespace EpochOfWar.Editor
             }
 
             return count;
+        }
+
+        private static Sprite[] LoadHeroSheet(string name)
+        {
+            Sprite[] frames = LoadSheet(HeroNativeDir + "/" + name);
+            return frames.Length > 0 ? frames : LoadSheet(HeroAnimDir + "/" + name);
+        }
+
+        private static void WireHeroVisual(GameObject hero, HeroAnimatorDriver driver)
+        {
+            Transform visual = hero.transform.Find("Visual");
+            if (!visual)
+            {
+                visual = new GameObject("Visual").transform;
+                visual.SetParent(hero.transform, false);
+            }
+
+            SpriteRenderer root = hero.GetComponent<SpriteRenderer>();
+            var renderer = visual.GetComponent<SpriteRenderer>();
+            if (!renderer)
+            {
+                renderer = visual.gameObject.AddComponent<SpriteRenderer>();
+                if (root)
+                    EditorUtility.CopySerialized(root, renderer);
+            }
+            renderer.enabled = true;
+            if (root)
+                root.enabled = false;
+            driver.targetRenderer = renderer;
+        }
+
+        private static void WireCombatPresentation(GameObject hero)
+        {
+            GetOrAdd<CombatFeedbackDirector>(hero);
+            GetOrAdd<CombatHudController>(hero);
+
+            var bridge = GetOrAdd<FervorSkillVfxBridge>(hero);
+            var settings = new SerializedObject(bridge);
+            AssignSprites(settings.FindProperty("healStaunchFrames"), LoadSheet(VfxDir + "/VFX_Skill_HealStaunch_12f_Sheet.png"));
+            AssignSprites(settings.FindProperty("temperFlameFrames"), LoadSheet(VfxDir + "/VFX_Skill_TemperFlame_12f_Sheet.png"));
+            AssignSprites(settings.FindProperty("linebreakerFrames"), LoadSheet(VfxDir + "/VFX_Skill_Linebreaker_12f_Sheet.png"));
+            AssignSprites(settings.FindProperty("aresEdictFrames"), LoadSheet(VfxDir + "/VFX_Skill_AresEdict_16f_Sheet.png"));
+            AssignSprites(settings.FindProperty("brazierIgniteFrames"), LoadSheet(VfxDir + "/VFX_BrazierIgniteBurst_12f_Sheet.png"));
+            AssignSprites(settings.FindProperty("hitSparkFrames"), LoadSheet(VfxDir + "/VFX_HitSlashSpark_8f_Sheet.png"));
+            AssignSprites(settings.FindProperty("shieldClangFrames"), LoadSheet(VfxDir + "/VFX_ShieldClangSpark_8f_Sheet.png"));
+            settings.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void WireQuivers(Material material)
+        {
+            var root = GameObject.Find("ArrowQuivers");
+            if (!root) root = new GameObject("ArrowQuivers");
+            Sprite full = LoadSheet(VfxDir + "/PROP_ArrowQuiver_Full.png").FirstOrDefault();
+            Sprite empty = LoadSheet(VfxDir + "/PROP_ArrowQuiver_Empty.png").FirstOrDefault();
+            Vector2[] positions = { new Vector2(22.8f, 0.04f), new Vector2(53.5f, 2.04f),
+                new Vector2(154f, 2.04f), new Vector2(240f, 2.04f) };
+
+            float quiverFootLift = full ? Mathf.Max(0f, -full.bounds.min.y - 2f / 16f) : 0.875f;
+            for (int i = 0; i < positions.Length; i++)
+            {
+                string name = $"ArrowQuiver_{i + 1}";
+                Transform existing = root.transform.Find(name);
+                var go = existing ? existing.gameObject : new GameObject(name);
+                go.transform.SetParent(root.transform, false);
+                go.transform.position = new Vector3(positions[i].x, positions[i].y + quiverFootLift, 0f);
+                var renderer = GetOrAdd<SpriteRenderer>(go);
+                renderer.sharedMaterial = material;
+                renderer.sortingLayerName = "Play";
+                renderer.sortingOrder = 6;
+                renderer.sprite = full;
+                var quiver = GetOrAdd<ArrowQuiverPickup>(go);
+                var settings = new SerializedObject(quiver);
+                settings.FindProperty("fullSprite").objectReferenceValue = full;
+                settings.FindProperty("emptySprite").objectReferenceValue = empty;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        private static void FixStageVerticalLayout()
+        {
+            var director = UnityEngine.Object.FindAnyObjectByType<BattlefieldStageDirector>();
+            if (director)
+            {
+                foreach (var layer in director.parallaxLayers)
+                {
+                    layer.parallaxFactorY = layer.label switch
+                    {
+                        "Sky" => 0f,
+                        "Clouds" => 0.45f,
+                        "BG3" => 0.86f,
+                        "BG2" => 0.96f,
+                        _ => layer.parallaxFactorY
+                    };
+                    // Never extend opaque sprites below y = -1.95 (KingdomMirrorWater2D uses alpha=0 below waterline for reflections!)
+                    if (layer.layerRoot)
+                    {
+                        Transform oldSkirt = layer.layerRoot.Find(layer.label == "BG3" ? "BG3_MountainSkirt" : "BG2_HillsideEarthSkirt");
+                        if (oldSkirt)
+                            UnityEngine.Object.DestroyImmediate(oldSkirt.gameObject);
+                    }
+                }
+                EditorUtility.SetDirty(director);
+            }
+
+            foreach (var renderer in UnityEngine.Object.FindObjectsByType<SpriteRenderer>())
+            {
+                if (!renderer.name.StartsWith("TimberScaffold_", StringComparison.Ordinal) || !renderer.sprite)
+                    continue;
+
+                // Align solid deck tops with the art's rows measured from the top of the centered sprite.
+                float ppu = renderer.sprite.pixelsPerUnit;
+                SetDeck(renderer.transform.Find("Deck_Tier1"), renderer.sprite.bounds.max.y - 69f / ppu);
+                SetDeck(renderer.transform.Find("Deck_Tier2"), renderer.sprite.bounds.max.y - 19f / ppu);
+            }
+        }
+
+        private static void SetDeck(Transform deck, float plankTop)
+        {
+            if (!deck || !deck.TryGetComponent(out BoxCollider2D collider))
+                return;
+
+            collider.size = new Vector2(6.2f, 0.36f);
+            collider.offset = Vector2.zero;
+            deck.localPosition = new Vector3(0f, plankTop - collider.size.y * 0.5f, 0f);
+        }
+
+        private static T GetOrAdd<T>(GameObject go) where T : Component
+        {
+            return go.TryGetComponent(out T existing) ? existing : go.AddComponent<T>();
         }
 
         private static Sprite[] LoadSheet(string path)

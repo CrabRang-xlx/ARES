@@ -20,6 +20,7 @@ namespace EpochOfWar.Core
         public string[] litCheckpointIds = Array.Empty<string>();
         public int heroHp;
         public int heroMaxHp;
+        public int heroArrows = -1; // Missing in older saves. Zero is an empty quiver.
         public int fervorPoints;
         public int gold;
         public string meleeWeaponId;

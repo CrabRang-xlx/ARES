@@ -54,7 +54,7 @@ namespace EpochOfWar.Editor
             }
 
             importer.textureType = TextureImporterType.Sprite;
-            bool isSlicedSheet = TryGetSheetSpec(fileName, out _, out _, out _, out _, out _, out float sheetPpu);
+            bool isSlicedSheet = TryGetSheetSpec(assetPath, out _, out _, out _, out _, out _, out float sheetPpu);
             importer.spritePixelsPerUnit = isSlicedSheet ? sheetPpu : BasePpu;
 
             var settings = new TextureImporterSettings();
@@ -70,6 +70,8 @@ namespace EpochOfWar.Editor
             else
             {
                 settings.spriteMode = (int)SpriteImportMode.Single;
+                if (fileName == "PROP_ArrowQuiver_Full.png" || fileName == "PROP_ArrowQuiver_Empty.png")
+                    settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
                 importer.spriteImportMode = SpriteImportMode.Single;
             }
 
@@ -105,7 +107,7 @@ namespace EpochOfWar.Editor
         public static void EnsureSheetSliced(string assetPath)
         {
             string fileName = Path.GetFileName(assetPath);
-            if (!TryGetSheetSpec(fileName, out int cols, out int rows, out int cellW, out int cellH, out Vector2 pivotNorm, out _))
+            if (!TryGetSheetSpec(assetPath, out int cols, out int rows, out int cellW, out int cellH, out Vector2 pivotNorm, out _))
                 return;
 
             var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
@@ -206,7 +208,7 @@ namespace EpochOfWar.Editor
         }
 
         public static bool TryGetSheetSpec(
-            string fileName,
+            string path,
             out int cols,
             out int rows,
             out int cellW,
@@ -214,6 +216,41 @@ namespace EpochOfWar.Editor
             out Vector2 pivotNorm,
             out float pixelsPerUnit)
         {
+            string fileName = Path.GetFileName(path);
+            bool nativeHero = path.Replace('\\', '/').Contains("/Hero/Native16/") &&
+                fileName.StartsWith("CHAR_Hero_E1_");
+            bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
+            bool heroCombo = polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png";
+            if (nativeHero && (heroCombo || fileName.EndsWith("_12f_Sheet.png")))
+            {
+                cols = heroCombo ? 6 : 4;
+                rows = heroCombo ? (polearmCombo ? 5 : 4) : 3;
+                cellW = heroCombo ? 112 : 96;
+                cellH = heroCombo ? 72 : 64;
+                pivotNorm = heroCombo ? new Vector2(40f / 112f, 4f / 72f) : new Vector2(36f / 96f, 4f / 64f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
+            (int columns, int gridRows, int width, int height, int pivotY) vfx = fileName switch
+            {
+                "VFX_HostileFireArrow_8f_Sheet.png" or "VFX_HeroWarArrow_8f_Sheet.png" => (4, 2, 28, 12, 6),
+                "VFX_HitSlashSpark_8f_Sheet.png" or "VFX_ShieldClangSpark_8f_Sheet.png" => (4, 2, 48, 48, 24),
+                "VFX_BrazierIgniteBurst_12f_Sheet.png" or "VFX_Skill_HealStaunch_12f_Sheet.png" => (4, 3, 64, 80, 6),
+                "VFX_Skill_TemperFlame_12f_Sheet.png" => (4, 3, 64, 64, 6),
+                "VFX_Skill_Linebreaker_12f_Sheet.png" => (4, 3, 64, 48, 4),
+                "VFX_Skill_AresEdict_16f_Sheet.png" => (4, 4, 160, 128, 12),
+                _ => default
+            };
+            if (vfx.columns > 0)
+            {
+                (cols, rows, cellW, cellH) = (vfx.columns, vfx.gridRows, vfx.width, vfx.height);
+                pivotNorm = new Vector2(0.5f, (float)vfx.pivotY / cellH);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
             if (fileName.StartsWith("ENM_E1_Sel_Elite_Immortal_") &&
                 (fileName.EndsWith("_12f_Sheet.png") || fileName.EndsWith("_16f_Sheet.png")))
             {
@@ -322,9 +359,7 @@ namespace EpochOfWar.Editor
                 return true;
             }
 
-            bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
-            if (polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
-                fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png")
+            if (heroCombo)
             {
                 cols = 6;
                 rows = polearmCombo ? 5 : 4;

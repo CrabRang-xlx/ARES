@@ -23,7 +23,7 @@ namespace EpochOfWar.Combat
 
             var hero = other.GetComponentInParent<HeroVitalsAndFervor>();
             double now = Time.fixedTimeAsDouble;
-            if (!hero || (hero == lastHero && now == lastRespawnStep))
+            if (!hero || !hero.IsAlive || (hero == lastHero && now == lastRespawnStep))
                 return;
 
             lastHero = hero;

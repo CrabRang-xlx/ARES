@@ -40,7 +40,7 @@ namespace EpochOfWar.Combat
     }
 
     [DisallowMultipleComponent]
-    public sealed class EnemyUnitController : MonoBehaviour, IDamageable
+    public sealed class EnemyUnitController : MonoBehaviour, INavalVolleyTarget
     {
         // None is a timed guard stance in the elite rotation.
         private static readonly EnemyMoveId[] PhaseOne =
@@ -64,6 +64,7 @@ namespace EpochOfWar.Combat
         [SerializeField] private AudioSource guardAudioSource;
         [SerializeField] private AudioClip guardRecoilClip;
         [SerializeField] private HostileArrowProjectile hostileArrowPrefab = null;
+        [SerializeField] private Sprite[] hostileArrowFrames;
         [SerializeField] private Color windupTint = new Color(1f, 0.66f, 0.42f);
 
         private readonly Collider2D[] playerHits = new Collider2D[16];
@@ -97,6 +98,9 @@ namespace EpochOfWar.Combat
         private int patternPhase;
         private int patternIndex;
         private HostileArrowProjectile[] arrowPool;
+        private double nextRangedShotAt;
+        private bool isSettlingCorpse;
+        private double corpseSettleDeadline;
 
         private bool IsRanged => data.role == "HighGroundRanged";
         private bool UsesEliteRotation => data.isElite && data.eraOrder == 1 && data.role == "StageEndElite";
@@ -109,6 +113,9 @@ namespace EpochOfWar.Combat
         public int MaxHp { get { EnsureInitialized(); return data.maxHp; } }
         public int AttackDamage { get { EnsureInitialized(); return data.attackDamage; } }
         public bool IsAlive => CurrentHp > 0;
+        public bool IsElite { get { EnsureInitialized(); return data.isElite; } }
+        public string DisplayName { get { EnsureInitialized(); return data.nameZh; } }
+        public int MaxPoise { get { EnsureInitialized(); return data.poise; } }
         public EnemyMoveId ActiveMove { get; private set; }
         public bool IsGuarding => CurrentState == EnemyAiState.Guard;
         public bool IsGuardOpen { get { EnsureInitialized(); return !CanBlockFront(); } }
@@ -150,8 +157,12 @@ namespace EpochOfWar.Combat
 
             foreach (HostileArrowProjectile arrow in arrowPool)
             {
-                if (arrow)
+                if (!arrow)
+                    continue;
+                if (Application.isPlaying)
                     Destroy(arrow.gameObject);
+                else
+                    DestroyImmediate(arrow.gameObject);
             }
         }
 
@@ -204,6 +215,8 @@ namespace EpochOfWar.Combat
             spawnX = transform.position.x;
             patrolRight = facingRight;
             recoilEndsAt = double.NegativeInfinity;
+            nextRangedShotAt = double.NegativeInfinity;
+            isSettlingCorpse = false;
             CancelMove();
             lastOffensiveMove = EnemyMoveId.None;
             patternPhase = 0;
@@ -235,7 +248,11 @@ namespace EpochOfWar.Combat
         private void TickAi(double now)
         {
             if (!IsAlive)
+            {
+                if (isSettlingCorpse)
+                    TickCorpse(now);
                 return;
+            }
 
             if (IsGuarding || ActiveMove != EnemyMoveId.None)
             {
@@ -311,7 +328,10 @@ namespace EpochOfWar.Combat
             if (IsRanged)
             {
                 // Back away on safe ground while continuing to face the target.
-                if (distance >= rules.preferredMinRange || !TryMove(!facingRight, faceTravel: false))
+                if (distance < rules.preferredMinRange && TryMove(!facingRight, faceTravel: false))
+                    return;
+                SetHorizontalSpeed(0f);
+                if (now >= nextRangedShotAt)
                     BeginMove(EnemyMoveId.RangedShot, now);
                 return;
             }
@@ -431,6 +451,8 @@ namespace EpochOfWar.Combat
 
             if (MoveElapsedSeconds >= MoveDurationSeconds)
             {
+                if (ActiveMove == EnemyMoveId.RangedShot)
+                    nextRangedShotAt = now + rules.rangedCooldownSeconds;
                 CancelMove();
                 EnterState(EnemyAiState.Chase, now);
             }
@@ -499,16 +521,20 @@ namespace EpochOfWar.Combat
                 / rules.rangedShot.durationSeconds);
             arrowPool = new HostileArrowProjectile[capacity];
             for (int i = 0; i < capacity; i++)
+            {
                 arrowPool[i] = HostileArrowProjectile.Create(hostileArrowPrefab, spriteRenderer, gameObject.scene);
+                if (hostileArrowFrames is { Length: > 0 })
+                    arrowPool[i].ConfigureFrames(hostileArrowFrames);
+            }
         }
 
         private void ReleaseProjectile()
         {
             HostileProjectileRules projectile = rules.hostileProjectile;
-            Vector3 origin = BodyBounds.center;
+            Bounds bounds = BodyBounds;
             float sign = facingRight ? 1f : -1f;
-            origin.x += sign * projectile.launchOffset;
-            origin.z = transform.position.z;
+            var origin = new Vector3(bounds.center.x + sign * projectile.launchOffset,
+                bounds.min.y + projectile.launchHeightOffset, transform.position.z);
             Vector2 velocity = new Vector2(sign * projectile.speed, 0f);
             if (playerTarget)
             {
@@ -529,7 +555,7 @@ namespace EpochOfWar.Combat
             }
         }
 
-        private Bounds BodyBounds => mainCollider ? mainCollider.bounds : new Bounds(transform.position, Vector3.one);
+        public Bounds BodyBounds => mainCollider ? mainCollider.bounds : new Bounds(transform.position, Vector3.one);
 
         private bool TryMove(bool right, bool faceTravel = true)
         {
@@ -671,22 +697,48 @@ namespace EpochOfWar.Combat
         {
             CancelMove();
             EnterState(EnemyAiState.Dead, Time.timeAsDouble);
+            isSettlingCorpse = body && body.simulated && mainCollider && !mainCollider.isTrigger;
+            corpseSettleDeadline = Time.timeAsDouble + 1.8d;
+            foreach (Collider2D damageCollider in colliders)
+            {
+                if (damageCollider && damageCollider != mainCollider && damageCollider.isTrigger)
+                    damageCollider.enabled = false;
+            }
+
+            if (isSettlingCorpse)
+                body.linearVelocity = new Vector2(payload.Direction.x * 2.2f, body.linearVelocity.y);
+            else
+                FinishCorpseSettling();
+
+            if (payload.IsPlayerAttack && payload.Source &&
+                payload.Source.GetComponentInParent<HeroVitalsAndFervor>() is HeroVitalsAndFervor hero)
+                hero.Gold += data.goldFirstClear;
+            CombatEventBus.RaiseEnemyKilled(enemyId, data.isElite, data.goldFirstClear);
+        }
+
+        private void TickCorpse(double now)
+        {
+            Bounds bounds = BodyBounds;
+            bool grounded = Mathf.Abs(body.linearVelocity.y) < 0.08f &&
+                Physics2D.Raycast(bounds.center, Vector2.down, bounds.extents.y + 0.12f, groundMask).collider;
+            if (grounded || now >= corpseSettleDeadline)
+                FinishCorpseSettling();
+        }
+
+        private void FinishCorpseSettling()
+        {
+            isSettlingCorpse = false;
             if (body)
             {
                 body.linearVelocity = Vector2.zero;
                 body.angularVelocity = 0f;
                 body.simulated = false;
             }
-            foreach (Collider2D damageCollider in colliders)
+            foreach (Collider2D collider in colliders)
             {
-                if (damageCollider)
-                    damageCollider.enabled = false;
+                if (collider)
+                    collider.enabled = false;
             }
-
-            if (payload.IsPlayerAttack && payload.Source &&
-                payload.Source.GetComponentInParent<HeroVitalsAndFervor>() is HeroVitalsAndFervor hero)
-                hero.Gold += data.goldFirstClear;
-            CombatEventBus.RaiseEnemyKilled(enemyId, data.isElite, data.goldFirstClear);
         }
 
         private void SetHitFlash(bool active)

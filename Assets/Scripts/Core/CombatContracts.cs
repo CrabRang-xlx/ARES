@@ -53,6 +53,11 @@ namespace EpochOfWar.Core
         }
     }
 
+    public interface INavalVolleyTarget : IDamageable
+    {
+        Bounds BodyBounds { get; }
+    }
+
     public interface IDamageable
     {
         int CurrentHp { get; }
@@ -154,6 +159,16 @@ namespace EpochOfWar.Core
 
     public static class CombatEventBus
     {
+        public static event Action<GameObject> OnHeroReady;
+        public static event Action<GameObject, Vector3, float, WeaponData, Sprite[]> OnHeroArrowReleased;
+        public static event Action<Vector3, Vector2, DamageResult, bool> OnPlayerImpact;
+        public static event Action<Vector2, int> OnHeroHurt;
+        public static event Action<CombatSound> OnCombatSound;
+        public static event Action<string> OnToast;
+        public static event Action<Vector3, int> OnQuiverPickedUp;
+        public static event Action OnCheckpointRested;
+        public static event Action<int, Vector3> OnHealAmount;
+        public static event Action<Vector3> OnBrazierIgnited;
         public static event Action<int, int> OnHeroDamaged;
         public static event Action<int, int> OnHeroHealed;
         public static event Action OnHeroDied;
@@ -161,6 +176,23 @@ namespace EpochOfWar.Core
         public static event Action<string, int> OnFervorSkillCast;
         public static event Action<string, bool, int> OnEnemyKilled;
         public static event Action<string, Vector3> OnCheckpointLit;
+
+        public static void RaiseHeroReady(GameObject hero) => OnHeroReady?.Invoke(hero);
+        public static void RaiseHeroArrowReleased(GameObject hero, Vector3 origin, float sign, WeaponData weapon,
+            Sprite[] frames) => OnHeroArrowReleased?.Invoke(hero, origin, sign, weapon, frames);
+
+        public static void RaisePlayerImpact(Vector3 position, Vector2 direction, DamageResult result, bool heavy)
+        {
+            if (result.Applied || result.BlockedByShield)
+                OnPlayerImpact?.Invoke(position, direction, result, heavy);
+        }
+        public static void RaiseHeroHurt(Vector2 direction, int amount) => OnHeroHurt?.Invoke(direction, amount);
+        public static void RaiseCombatSound(CombatSound sound) => OnCombatSound?.Invoke(sound);
+        public static void RaiseToast(string message) => OnToast?.Invoke(message);
+        public static void RaiseQuiverPickedUp(Vector3 position, int arrows) => OnQuiverPickedUp?.Invoke(position, arrows);
+        public static void RaiseCheckpointRested() => OnCheckpointRested?.Invoke();
+        public static void RaiseHealAmount(int amount, Vector3 position) => OnHealAmount?.Invoke(amount, position);
+        public static void RaiseBrazierIgnited(Vector3 position) => OnBrazierIgnited?.Invoke(position);
 
         public static void RaiseHeroDamaged(int remainingHp, int maxHp) => OnHeroDamaged?.Invoke(remainingHp, maxHp);
         public static void RaiseHeroHealed(int currentHp, int maxHp) => OnHeroHealed?.Invoke(currentHp, maxHp);
@@ -177,6 +209,16 @@ namespace EpochOfWar.Core
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset()
         {
+            OnHeroReady = null;
+            OnHeroArrowReleased = null;
+            OnPlayerImpact = null;
+            OnHeroHurt = null;
+            OnCombatSound = null;
+            OnToast = null;
+            OnQuiverPickedUp = null;
+            OnCheckpointRested = null;
+            OnHealAmount = null;
+            OnBrazierIgnited = null;
             OnHeroDamaged = null;
             OnHeroHealed = null;
             OnHeroDied = null;

@@ -1,0 +1,400 @@
+fileFormatVersion: 2
+guid: 9f5f7543447989442b031422aacb4281
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6941631992356511600
+    second: VFX_ShieldClangSpark_8f_Sheet_0
+  - first:
+      213: -6727444248572621561
+    second: VFX_ShieldClangSpark_8f_Sheet_1
+  - first:
+      213: -5686424050867416665
+    second: VFX_ShieldClangSpark_8f_Sheet_2
+  - first:
+      213: 7382007617414145626
+    second: VFX_ShieldClangSpark_8f_Sheet_3
+  - first:
+      213: 1644966226819828509
+    second: VFX_ShieldClangSpark_8f_Sheet_4
+  - first:
+      213: -7810337178542935192
+    second: VFX_ShieldClangSpark_8f_Sheet_5
+  - first:
+      213: 6556134971364721682
+    second: VFX_ShieldClangSpark_8f_Sheet_6
+  - first:
+      213: -8765566282912664466
+    second: VFX_ShieldClangSpark_8f_Sheet_7
+  - first:
+      213: -7725214260057597066
+    second: VFX_ShieldClangSpark_8f_Sheet_8
+  - first:
+      213: -8891097809218705421
+    second: VFX_ShieldClangSpark_8f_Sheet_9
+  - first:
+      213: 213758804315801633
+    second: VFX_ShieldClangSpark_8f_Sheet_10
+  - first:
+      213: -3650077108906243930
+    second: VFX_ShieldClangSpark_8f_Sheet_11
+  - first:
+      213: -7476230014127982366
+    second: VFX_ShieldClangSpark_8f_Sheet_12
+  - first:
+      213: -6306428541335084212
+    second: VFX_ShieldClangSpark_8f_Sheet_13
+  - first:
+      213: 8973170962955216038
+    second: VFX_ShieldClangSpark_8f_Sheet_14
+  - first:
+      213: 7061141755230896298
+    second: VFX_ShieldClangSpark_8f_Sheet_15
+  - first:
+      213: 3165582765555721873
+    second: VFX_ShieldClangSpark_8f_Sheet_16
+  - first:
+      213: 8509387784321753814
+    second: VFX_ShieldClangSpark_8f_Sheet_17
+  - first:
+      213: -8089719493413994229
+    second: VFX_ShieldClangSpark_8f_Sheet_18
+  - first:
+      213: 1189409863267777221
+    second: VFX_ShieldClangSpark_8f_Sheet_19
+  - first:
+      213: 5253702631685087026
+    second: VFX_ShieldClangSpark_8f_Sheet_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0906a163b7e5aaf90800000000000000
+      internalID: -6941631992356511600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d8595791153a2a0800000000000000
+      internalID: -6727444248572621561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a15fc52473c511b0800000000000000
+      internalID: -5686424050867416665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a56a23501d8227660800000000000000
+      internalID: 7382007617414145626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b4c11611814d610800000000000000
+      internalID: 1644966226819828509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863fbe097bb1c9390800000000000000
+      internalID: -7810337178542935192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214c5b345021cfa50800000000000000
+      internalID: 6556134971364721682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_ShieldClangSpark_8f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6479db58e37a5680800000000000000
+      internalID: -8765566282912664466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_ShieldClangSpark_8f_Sheet_0: -6941631992356511600
+      VFX_ShieldClangSpark_8f_Sheet_1: -6727444248572621561
+      VFX_ShieldClangSpark_8f_Sheet_10: 213758804315801633
+      VFX_ShieldClangSpark_8f_Sheet_11: -3650077108906243930
+      VFX_ShieldClangSpark_8f_Sheet_12: -7476230014127982366
+      VFX_ShieldClangSpark_8f_Sheet_13: -6306428541335084212
+      VFX_ShieldClangSpark_8f_Sheet_14: 8973170962955216038
+      VFX_ShieldClangSpark_8f_Sheet_15: 7061141755230896298
+      VFX_ShieldClangSpark_8f_Sheet_16: 3165582765555721873
+      VFX_ShieldClangSpark_8f_Sheet_17: 8509387784321753814
+      VFX_ShieldClangSpark_8f_Sheet_18: -8089719493413994229
+      VFX_ShieldClangSpark_8f_Sheet_19: 1189409863267777221
+      VFX_ShieldClangSpark_8f_Sheet_2: -5686424050867416665
+      VFX_ShieldClangSpark_8f_Sheet_20: 5253702631685087026
+      VFX_ShieldClangSpark_8f_Sheet_3: 7382007617414145626
+      VFX_ShieldClangSpark_8f_Sheet_4: 1644966226819828509
+      VFX_ShieldClangSpark_8f_Sheet_5: -7810337178542935192
+      VFX_ShieldClangSpark_8f_Sheet_6: 6556134971364721682
+      VFX_ShieldClangSpark_8f_Sheet_7: -8765566282912664466
+      VFX_ShieldClangSpark_8f_Sheet_8: -7725214260057597066
+      VFX_ShieldClangSpark_8f_Sheet_9: -8891097809218705421
+      VFX_ShieldClangSpark_8f_Sheet_F01: -6941631992356511600
+      VFX_ShieldClangSpark_8f_Sheet_F02: -6727444248572621561
+      VFX_ShieldClangSpark_8f_Sheet_F03: -5686424050867416665
+      VFX_ShieldClangSpark_8f_Sheet_F04: 7382007617414145626
+      VFX_ShieldClangSpark_8f_Sheet_F05: 1644966226819828509
+      VFX_ShieldClangSpark_8f_Sheet_F06: -7810337178542935192
+      VFX_ShieldClangSpark_8f_Sheet_F07: 6556134971364721682
+      VFX_ShieldClangSpark_8f_Sheet_F08: -8765566282912664466
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

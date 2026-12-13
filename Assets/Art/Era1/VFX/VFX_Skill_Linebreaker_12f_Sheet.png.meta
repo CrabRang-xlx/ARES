@@ -1,0 +1,532 @@
+fileFormatVersion: 2
+guid: 223200de8894bef4380346152b635c52
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6520925067826396259
+    second: VFX_Skill_Linebreaker_12f_Sheet_0
+  - first:
+      213: 4811757303056278120
+    second: VFX_Skill_Linebreaker_12f_Sheet_1
+  - first:
+      213: -6607637256404398828
+    second: VFX_Skill_Linebreaker_12f_Sheet_2
+  - first:
+      213: 6713025211925219020
+    second: VFX_Skill_Linebreaker_12f_Sheet_3
+  - first:
+      213: -2343381609508201193
+    second: VFX_Skill_Linebreaker_12f_Sheet_4
+  - first:
+      213: -3110880604146405515
+    second: VFX_Skill_Linebreaker_12f_Sheet_5
+  - first:
+      213: -6159442150912060874
+    second: VFX_Skill_Linebreaker_12f_Sheet_6
+  - first:
+      213: 5916800668242533196
+    second: VFX_Skill_Linebreaker_12f_Sheet_7
+  - first:
+      213: -653505216584384566
+    second: VFX_Skill_Linebreaker_12f_Sheet_8
+  - first:
+      213: -8284243597911946329
+    second: VFX_Skill_Linebreaker_12f_Sheet_9
+  - first:
+      213: 5566917698736912738
+    second: VFX_Skill_Linebreaker_12f_Sheet_10
+  - first:
+      213: -5945806485726935565
+    second: VFX_Skill_Linebreaker_12f_Sheet_11
+  - first:
+      213: 7949145775955921206
+    second: VFX_Skill_Linebreaker_12f_Sheet_12
+  - first:
+      213: 8863582121634289763
+    second: VFX_Skill_Linebreaker_12f_Sheet_13
+  - first:
+      213: 6502770082801522187
+    second: VFX_Skill_Linebreaker_12f_Sheet_14
+  - first:
+      213: 3597688138076327637
+    second: VFX_Skill_Linebreaker_12f_Sheet_15
+  - first:
+      213: -1547926965014027818
+    second: VFX_Skill_Linebreaker_12f_Sheet_16
+  - first:
+      213: 836879556090364137
+    second: VFX_Skill_Linebreaker_12f_Sheet_17
+  - first:
+      213: 4019205926527416436
+    second: VFX_Skill_Linebreaker_12f_Sheet_18
+  - first:
+      213: 5480980155702780369
+    second: VFX_Skill_Linebreaker_12f_Sheet_19
+  - first:
+      213: 4389186726776442713
+    second: VFX_Skill_Linebreaker_12f_Sheet_20
+  - first:
+      213: -2939975090685863278
+    second: VFX_Skill_Linebreaker_12f_Sheet_21
+  - first:
+      213: 8995274105086476283
+    second: VFX_Skill_Linebreaker_12f_Sheet_22
+  - first:
+      213: 4559568722902617811
+    second: VFX_Skill_Linebreaker_12f_Sheet_23
+  - first:
+      213: -182816478951054819
+    second: VFX_Skill_Linebreaker_12f_Sheet_24
+  - first:
+      213: 4042201192260480101
+    second: VFX_Skill_Linebreaker_12f_Sheet_25
+  - first:
+      213: -8659034607193881680
+    second: VFX_Skill_Linebreaker_12f_Sheet_26
+  - first:
+      213: -6794818727841063685
+    second: VFX_Skill_Linebreaker_12f_Sheet_27
+  - first:
+      213: 3245658113180005975
+    second: VFX_Skill_Linebreaker_12f_Sheet_28
+  - first:
+      213: 5696060704001578993
+    second: VFX_Skill_Linebreaker_12f_Sheet_29
+  - first:
+      213: -3437467671225866842
+    second: VFX_Skill_Linebreaker_12f_Sheet_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c7bb2cccafe7a50800000000000000
+      internalID: 6520925067826396259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862af0af5cbc6c240800000000000000
+      internalID: 4811757303056278120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d016f8ce4fc44a0800000000000000
+      internalID: -6607637256404398828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc64b05fcd4792d50800000000000000
+      internalID: 6713025211925219020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d941887d2aa7fd0800000000000000
+      internalID: -2343381609508201193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f633b929ee3d4d0800000000000000
+      internalID: -3110880604146405515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 48
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63291547ff3458aa0800000000000000
+      internalID: -6159442150912060874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 48
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4bd365fbd2bc1250800000000000000
+      internalID: 5916800668242533196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf7f9ac7784ee6f0800000000000000
+      internalID: -653505216584384566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab87a9e654780d80800000000000000
+      internalID: -8284243597911946329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2697c07f62aa14d40800000000000000
+      internalID: 5566917698736912738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_Linebreaker_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f54803e0804c7da0800000000000000
+      internalID: -5945806485726935565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_Skill_Linebreaker_12f_Sheet_0: 6520925067826396259
+      VFX_Skill_Linebreaker_12f_Sheet_1: 4811757303056278120
+      VFX_Skill_Linebreaker_12f_Sheet_10: 5566917698736912738
+      VFX_Skill_Linebreaker_12f_Sheet_11: -5945806485726935565
+      VFX_Skill_Linebreaker_12f_Sheet_12: 7949145775955921206
+      VFX_Skill_Linebreaker_12f_Sheet_13: 8863582121634289763
+      VFX_Skill_Linebreaker_12f_Sheet_14: 6502770082801522187
+      VFX_Skill_Linebreaker_12f_Sheet_15: 3597688138076327637
+      VFX_Skill_Linebreaker_12f_Sheet_16: -1547926965014027818
+      VFX_Skill_Linebreaker_12f_Sheet_17: 836879556090364137
+      VFX_Skill_Linebreaker_12f_Sheet_18: 4019205926527416436
+      VFX_Skill_Linebreaker_12f_Sheet_19: 5480980155702780369
+      VFX_Skill_Linebreaker_12f_Sheet_2: -6607637256404398828
+      VFX_Skill_Linebreaker_12f_Sheet_20: 4389186726776442713
+      VFX_Skill_Linebreaker_12f_Sheet_21: -2939975090685863278
+      VFX_Skill_Linebreaker_12f_Sheet_22: 8995274105086476283
+      VFX_Skill_Linebreaker_12f_Sheet_23: 4559568722902617811
+      VFX_Skill_Linebreaker_12f_Sheet_24: -182816478951054819
+      VFX_Skill_Linebreaker_12f_Sheet_25: 4042201192260480101
+      VFX_Skill_Linebreaker_12f_Sheet_26: -8659034607193881680
+      VFX_Skill_Linebreaker_12f_Sheet_27: -6794818727841063685
+      VFX_Skill_Linebreaker_12f_Sheet_28: 3245658113180005975
+      VFX_Skill_Linebreaker_12f_Sheet_29: 5696060704001578993
+      VFX_Skill_Linebreaker_12f_Sheet_3: 6713025211925219020
+      VFX_Skill_Linebreaker_12f_Sheet_30: -3437467671225866842
+      VFX_Skill_Linebreaker_12f_Sheet_4: -2343381609508201193
+      VFX_Skill_Linebreaker_12f_Sheet_5: -3110880604146405515
+      VFX_Skill_Linebreaker_12f_Sheet_6: -6159442150912060874
+      VFX_Skill_Linebreaker_12f_Sheet_7: 5916800668242533196
+      VFX_Skill_Linebreaker_12f_Sheet_8: -653505216584384566
+      VFX_Skill_Linebreaker_12f_Sheet_9: -8284243597911946329
+      VFX_Skill_Linebreaker_12f_Sheet_F01: 6520925067826396259
+      VFX_Skill_Linebreaker_12f_Sheet_F02: 4811757303056278120
+      VFX_Skill_Linebreaker_12f_Sheet_F03: -6607637256404398828
+      VFX_Skill_Linebreaker_12f_Sheet_F04: 6713025211925219020
+      VFX_Skill_Linebreaker_12f_Sheet_F05: -2343381609508201193
+      VFX_Skill_Linebreaker_12f_Sheet_F06: -3110880604146405515
+      VFX_Skill_Linebreaker_12f_Sheet_F07: -6159442150912060874
+      VFX_Skill_Linebreaker_12f_Sheet_F08: 5916800668242533196
+      VFX_Skill_Linebreaker_12f_Sheet_F09: -653505216584384566
+      VFX_Skill_Linebreaker_12f_Sheet_F10: -8284243597911946329
+      VFX_Skill_Linebreaker_12f_Sheet_F11: 5566917698736912738
+      VFX_Skill_Linebreaker_12f_Sheet_F12: -5945806485726935565
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

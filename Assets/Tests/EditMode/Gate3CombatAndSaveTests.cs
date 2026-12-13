@@ -1067,6 +1067,7 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That(driver.jumpFrames, Is.SameAs(legacyJump));
             Assert.That(driver.rangedShotFrames, Is.SameAs(bow.rangedShotFrames));
 
+            SetPrivateField(combat, "requireFervorForVolley", false);
             combat.TriggerNavalVolley();
             Assert.That(driver.CurrentClip, Is.EqualTo(HeroAnimClip.RangedShot));
         }
@@ -1095,6 +1096,353 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That(pivot.y, Is.EqualTo((float)pivotY / height).Within(0.00001f));
             Assert.That(actualPpu, Is.EqualTo(ppu));
         }
+
+        [Test]
+        public void CombatDeath_UsesUnscaledDeadlineAndRestoresMovementAndHealth()
+        {
+            HeroVitalsAndFervor hero = CreateCombatHero(new Vector3(620f, 3f), out var combat, out var driver);
+            var movement = hero.GetComponent<HeroMovementController>();
+            Vector3 anchor = new Vector3(624f, 2f);
+            hero.SetRespawnAnchor(AresCheckpointId, anchor);
+            Time.timeScale = 0f;
+            Assert.That(hero.ApplyDamage(CreatePayload(hero.MaxHp, Vector2.right)).Killed, Is.True);
+            Assert.That(driver.CurrentClip, Is.EqualTo(HeroAnimClip.Death));
+            Assert.That(movement.MovementLocked, Is.True);
+
+            double deadline = GetPrivateField<double>(hero, "deathRespawnAt");
+            Assert.That(deadline - Time.unscaledTimeAsDouble, Is.EqualTo(1.15d).Within(0.01d));
+            InvokePrivate(hero, "TickUnscaled", deadline - 0.01d);
+            Assert.That(hero.IsAlive, Is.False);
+            InvokePrivate(hero, "TickUnscaled", deadline);
+
+            Assert.That(hero.CurrentHp, Is.EqualTo(hero.MaxHp));
+            Assert.That(movement.MovementLocked, Is.False);
+            Assert.That(combat.CurrentState, Is.EqualTo(HeroCombatState.Idle));
+            Assert.That(hero.transform.position, Is.EqualTo(anchor));
+            Assert.That(hero.ApplyDamage(CreatePayload(1, Vector2.left)).Applied, Is.False);
+        }
+
+        [Test]
+        public void SaveData_PreservesDeadHeroAndDistinguishesMissingArrowsFromZero()
+        {
+            var hero = CreateCombatHero(new Vector3(622f, 3f), out _, out var driver);
+            var service = new CheckpointSaveService(savePath);
+            File.WriteAllText(savePath, "{\"schemaVersion\":1,\"heroMaxHp\":10,\"heroHp\":0}");
+            Assert.That(service.TryLoad(out CheckpointSaveData legacy), Is.True);
+            hero.ApplySaveData(legacy);
+
+            Assert.That(hero.CurrentArrows, Is.EqualTo(hero.MaxArrows));
+            Assert.That(hero.IsAlive, Is.False);
+            Assert.That(driver.CurrentClip, Is.EqualTo(HeroAnimClip.Death));
+            InvokePrivate(hero, "TickUnscaled", Time.unscaledTimeAsDouble + 60d);
+            Assert.That(hero.CurrentHp, Is.Zero);
+
+            legacy.heroArrows = 0;
+            legacy.heroHp = 8;
+            hero.ApplySaveData(legacy);
+            Assert.That(hero.CurrentArrows, Is.Zero);
+            Assert.That(hero.CurrentHp, Is.EqualTo(8));
+            Assert.That(hero.GetComponent<HeroMovementController>().MovementLocked, Is.False);
+            Assert.That(hero.ExportSaveData(TestStageId, null).heroArrows, Is.Zero);
+        }
+
+        [Test]
+        public void Bow_ReleasesAtAnimationFrameConsumesOnlyAmmoAndQuiverRefills()
+        {
+            var hero = CreateCombatHero(new Vector3(630f, 0f), out var combat, out var driver);
+            driver.rangedShotFrames = new Sprite[12];
+            hero.Fervor.SetPoints(25);
+            int dryFire = 0;
+            int releases = 0;
+            hero.OnOutOfArrows += () => dryFire++;
+            Action<GameObject, Vector3, float, WeaponData, Sprite[]> release = (source, position, sign, weapon, frames) =>
+            {
+                Assert.That(source, Is.SameAs(hero.gameObject));
+                Assert.That(position.y, Is.EqualTo(1.55f).Within(0.001f));
+                Assert.That(weapon.id, Is.EqualTo("wep_e1_recurve_bow"));
+                releases++;
+            };
+            CombatEventBus.OnHeroArrowReleased += release;
+            try
+            {
+                Assert.That(combat.TriggerBowShot(), Is.True);
+                Assert.That(hero.CurrentArrows, Is.EqualTo(11));
+                Assert.That(hero.Fervor.Points, Is.EqualTo(25));
+                Assert.That(driver.CurrentClip, Is.EqualTo(HeroAnimClip.RangedShot));
+                Assert.That(releases, Is.Zero);
+                driver.PlayClip(HeroAnimClip.RangedShot, false, 7);
+                InvokePrivate(combat, "Update");
+                Assert.That(releases, Is.EqualTo(1));
+                InvokePrivate(combat, "ResetCombatState");
+                while (hero.CurrentArrows > 0)
+                    Assert.That(hero.TryConsumeArrow(), Is.True);
+                Assert.That(combat.TriggerBowShot(), Is.False);
+                Assert.That(dryFire, Is.EqualTo(1));
+                Assert.That(releases, Is.EqualTo(1));
+
+                var quiverObject = CreateObject("Quiver");
+                quiverObject.transform.position = hero.transform.position + Vector3.right;
+                var quiver = quiverObject.AddComponent<ArrowQuiverPickup>();
+                Assert.That(quiver.TryRefill(hero), Is.True);
+                Assert.That(hero.CurrentArrows, Is.EqualTo(hero.MaxArrows));
+                Assert.That(quiver.IsAvailable, Is.False);
+                quiver.Refresh();
+                Assert.That(quiver.IsAvailable, Is.True);
+            }
+            finally
+            {
+                CombatEventBus.OnHeroArrowReleased -= release;
+            }
+        }
+
+        [Test]
+        public void NavalVolley_SpendsOneSegmentAndRetargetsEachDispatchedWave()
+        {
+            var hero = CreateCombatHero(new Vector3(660f, 0f), out var combat, out var driver);
+            driver.callVolleyFrames = new Sprite[12];
+            var stacked = CreateEnemy(TowerShieldId, new Vector2(663f, 6f));
+            var farther = CreateEnemy(TowerShieldId, new Vector2(668f, 1f));
+            CreateEnemy(TowerShieldId, new Vector2(658f, 0f));
+            var requests = new List<NavalVolleyRequest>();
+            NavalArcherVolleyBus.OnVolleyRequested += requests.Add;
+            try
+            {
+                combat.TriggerNavalVolley();
+                Assert.That(requests, Is.Empty);
+                hero.Fervor.SetPoints(50);
+                combat.TriggerNavalVolley();
+                Assert.That(driver.CurrentClip, Is.EqualTo(HeroAnimClip.CallVolley));
+                Assert.That(hero.Fervor.Points, Is.EqualTo(25));
+                Assert.That(hero.CurrentArrows, Is.EqualTo(hero.MaxArrows));
+                Assert.That(requests.Count, Is.EqualTo(1));
+                Assert.That(combat.PendingVolleyWaves, Is.EqualTo(2));
+                Assert.That(requests[0].HasExplicitTargetElevation, Is.True);
+                Assert.That(requests[0].TargetGroundPos.y, Is.EqualTo(stacked.BodyBounds.min.y));
+
+                stacked.ApplyDamage(CreatePayload(stacked.MaxHp, Vector2.right, guardBreak: true));
+                double secondWave = GetPrivateField<double>(combat, "nextWaveAt");
+                InvokePrivate(combat, "TickVolley", secondWave - 0.001d);
+                Assert.That(requests.Count, Is.EqualTo(1));
+                InvokePrivate(combat, "TickVolley", secondWave);
+                Assert.That(requests.Count, Is.EqualTo(2));
+                Assert.That(requests[1].TargetGroundPos.x, Is.EqualTo(farther.BodyBounds.center.x));
+                Assert.That(requests[1].TargetGroundPos.y, Is.EqualTo(farther.BodyBounds.min.y));
+
+                farther.ApplyDamage(CreatePayload(farther.MaxHp, Vector2.right, guardBreak: true));
+                double thirdWave = GetPrivateField<double>(combat, "nextWaveAt");
+                Assert.That(thirdWave - secondWave, Is.EqualTo(0.42d).Within(0.001d));
+                InvokePrivate(combat, "TickVolley", thirdWave);
+                Assert.That(requests.Count, Is.EqualTo(3));
+                Assert.That(requests[2].HasExplicitTargetElevation, Is.False);
+                Assert.That(combat.PendingVolleyWaves, Is.Zero);
+            }
+            finally
+            {
+                NavalArcherVolleyBus.OnVolleyRequested -= requests.Add;
+            }
+        }
+
+        [Test]
+        public void Trireme_QueuesOverlappingWavesAndFiresEveryArrow()
+        {
+            GameObject ship = CreateObject("Trireme wave test");
+            ship.transform.position = new Vector3(675f, -3f);
+            var crew = ship.AddComponent<TriremeArcherCrew>();
+            InvokePrivate(crew, "Awake");
+            var wave = new NavalVolleyRequest(new Vector2(675f, 0f), true, new Vector2(680f, 3f),
+                5, null, "wep_e1_recurve_bow", true, true);
+            try
+            {
+                for (int i = 0; i < 3; i++)
+                    InvokePrivate(crew, "OnVolleyRequested", wave);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    double start = GetPrivateField<double>(crew, "volleyStartedAt");
+                    InvokePrivate(crew, "AdvanceVolley", start + 0.43d);
+                    Assert.That(crew.ArrowsFiredCount, Is.EqualTo((i + 1) * 5));
+                }
+                Assert.That(crew.IsFiringVolley, Is.False);
+            }
+            finally
+            {
+                InvokePrivate(crew, "OnDestroy");
+            }
+        }
+
+        [Test]
+        public void Trireme_ExplicitTierOneTargetDoesNotProbeTierTwo()
+        {
+            const float x = 684f;
+            for (int i = 0; i < 2; i++)
+            {
+                var deck = CreateObject("Volley deck " + i);
+                deck.layer = LayerMask.NameToLayer("OneWayPlatform");
+                deck.transform.position = new Vector3(x, 2.9f + i * 3f);
+                deck.AddComponent<BoxCollider2D>().size = new Vector2(5f, 0.2f);
+            }
+            Physics2D.SyncTransforms();
+
+            var crew = CreateObject("Volley elevation test").AddComponent<TriremeArcherCrew>();
+            SetPrivateField(crew, "volley", new NavalVolleyRequest(new Vector2(x - 4f, 0f),
+                true, new Vector2(x, 3.04f), 5, null, null, true, true));
+            MethodInfo resolver = typeof(TriremeArcherCrew).GetMethod("ResolveTargetY", BindingFlags.Instance | BindingFlags.NonPublic);
+            float targetY = (float)resolver.Invoke(crew, new object[] { x, 3.04f });
+            Assert.That(targetY, Is.EqualTo(3f).Within(0.01f));
+        }
+
+        [Test]
+        public void EnemyCorpse_KeepsSolidBodyUntilItSettlesOnGround()
+        {
+            GameObject ground = CreateObject("Corpse ground");
+            ground.layer = LayerMask.NameToLayer("Ground");
+            ground.transform.position = new Vector3(690f, -0.5f);
+            ground.AddComponent<BoxCollider2D>().size = new Vector2(16f, 1f);
+
+            GameObject go = CreateObject("Airborne enemy");
+            go.layer = LayerMask.NameToLayer("Enemy");
+            go.transform.position = new Vector3(690f, 4f);
+            var body = go.AddComponent<Rigidbody2D>();
+            var main = go.AddComponent<BoxCollider2D>();
+            var hurtbox = go.AddComponent<CircleCollider2D>();
+            hurtbox.isTrigger = true;
+            var enemy = go.AddComponent<EnemyUnitController>();
+            enemy.Initialize(TowerShieldId);
+            Physics2D.SyncTransforms();
+
+            Assert.That(enemy.ApplyDamage(CreatePayload(enemy.MaxHp, Vector2.right, guardBreak: true)).Killed, Is.True);
+            Assert.That(body.simulated && main.enabled, Is.True);
+            Assert.That(hurtbox.enabled, Is.False);
+            Assert.That(body.linearVelocity.x, Is.EqualTo(2.2f).Within(0.001f));
+            double now = Time.timeAsDouble;
+            InvokePrivate(enemy, "TickAi", now + 0.1d);
+            Assert.That(body.simulated, Is.True);
+
+            body.position = new Vector2(691f, 0.53f);
+            go.transform.position = new Vector3(691f, 0.53f);
+            body.linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+            InvokePrivate(enemy, "TickAi", now + 0.2d);
+            Assert.That(body.simulated, Is.False);
+            Assert.That(main.enabled, Is.False);
+        }
+
+        [Test]
+        public void Archer_RangedRecoveryStartsTwoSecondCooldownAndLaunchesAtBowHeight()
+        {
+            var enemy = CreateEnemy("enm_e1_sel_fire_archer", new Vector2(710f, 5f));
+            GameObject target = CreateObject("Archer target");
+            target.transform.position = new Vector3(719f, 5f);
+            enemy.SetTarget(target.transform);
+            var arrow = CreateObject("Archer projectile").AddComponent<HostileArrowProjectile>();
+            SetPrivateField(enemy, "arrowPool", new[] { arrow });
+            Vector3 launch = Vector3.zero;
+            enemy.OnHostileProjectileReleased += (position, _, _) => launch = position;
+            var rules = GameDataLoader.LoadAll().Enemies.combatRules;
+            try
+            {
+                double start = Time.timeAsDouble + 0.05d;
+                InvokePrivate(enemy, "TickAi", start);
+                InvokePrivate(enemy, "TickAi", start + rules.rangedShot.contactSeconds[0] + 0.001d);
+                Assert.That(launch.y, Is.EqualTo(enemy.BodyBounds.min.y + 1.65f).Within(0.001f));
+                Assert.That(launch.y, Is.GreaterThan(enemy.BodyBounds.center.y));
+                Assert.That(launch.x, Is.EqualTo(enemy.BodyBounds.center.x + 0.65f).Within(0.001f));
+
+                double finish = start + rules.rangedShot.durationSeconds + 0.001d;
+                InvokePrivate(enemy, "TickAi", finish);
+                InvokePrivate(enemy, "TickAi", finish + 1.99d);
+                Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.None));
+                InvokePrivate(enemy, "TickAi", finish + 2.01d);
+                Assert.That(enemy.ActiveMove, Is.EqualTo(EnemyMoveId.RangedShot));
+            }
+            finally
+            {
+                SetPrivateField(enemy, "arrowPool", null);
+            }
+        }
+
+        [TestCase("skill_zhishang")]
+        [TestCase("skill_cuihuo")]
+        [TestCase("skill_duanzhen")]
+        [TestCase("skill_zhanyu")]
+        public void FervorSkillVfxBridge_ReceivesEverySkillCast(string skillId)
+        {
+            var hero = CreateHero(new Vector3(740f, 0f));
+            var feedback = hero.gameObject.AddComponent<CombatFeedbackDirector>();
+            InvokePrivate(feedback, "Awake");
+            var bridge = hero.gameObject.AddComponent<FervorSkillVfxBridge>();
+            InvokePrivate(bridge, "Awake");
+            InvokePrivate(bridge, "OnEnable");
+            hero.Fervor.SetPoints(100);
+            try
+            {
+                bool cast = skillId switch
+                {
+                    "skill_zhishang" => hero.TryCastHeal(),
+                    "skill_cuihuo" => hero.TryCastWeaponEnchant(),
+                    "skill_duanzhen" => hero.TryCastLinebreaker(),
+                    _ => hero.TryCastAresEdict()
+                };
+                Assert.That(cast, Is.True);
+                Assert.That(bridge.LastSkillId, Is.EqualTo(skillId));
+                if (skillId == "skill_duanzhen")
+                {
+                    var wave = Object.FindAnyObjectByType<LinebreakerShockwave>();
+                    Assert.That(wave, Is.Not.Null);
+                    createdObjects.Add(wave.gameObject);
+                }
+                else
+                {
+                    Assert.That(hero.GetComponentsInChildren<SpriteRenderer>().Length, Is.GreaterThan(0));
+                }
+            }
+            finally
+            {
+                InvokePrivate(bridge, "OnDisable");
+            }
+        }
+
+        [Test]
+        public void CombatHud_TracksEliteHealthAndShowsPhaseTwoAtHalfHealth()
+        {
+            var hero = CreateHero(new Vector3(760f, 0f));
+            var hud = hero.gameObject.AddComponent<CombatHudController>();
+            var elite = CreateEnemy(EliteImmortalId, new Vector2(779f, 2f));
+            CreateEnemy(TowerShieldId, new Vector2(764f, 0f));
+            hud.TrackEnemies();
+
+            Assert.That(hud.TrackedElite, Is.SameAs(elite));
+            Assert.That(hud.BossHealthRatio, Is.EqualTo(1f));
+            Assert.That(hud.BossPhaseTwo, Is.False);
+            elite.ApplyDamage(CreatePayload((elite.MaxHp + 1) / 2, Vector2.right, guardBreak: true));
+            Assert.That(hud.BossHealthRatio, Is.AtMost(0.5f));
+            Assert.That(hud.BossPhaseTwo, Is.True);
+            elite.ApplyDamage(CreatePayload(elite.MaxHp, Vector2.right, guardBreak: true));
+            Assert.That(hud.BossHealthRatio, Is.Zero);
+            Assert.That(hud.BossPhaseTwo, Is.False);
+        }
+
+        [TestCase("Assets/Art/Era1/Hero/Native16/CHAR_Hero_E1_Common_Death_12f_Sheet.png", 4, 3, 96, 64, 36, 4)]
+        [TestCase("Assets/Art/Era1/Hero/Native16/CHAR_Hero_E1_Polearm_Combo30_Sheet.png", 6, 5, 112, 72, 40, 4)]
+        [TestCase("Assets/Art/Era1/Hero/Native16/CHAR_Hero_E1_Heavy_Combo24_Sheet.png", 6, 4, 112, 72, 40, 4)]
+        [TestCase("VFX_HostileFireArrow_8f_Sheet.png", 4, 2, 28, 12, 14, 6)]
+        [TestCase("VFX_Skill_AresEdict_16f_Sheet.png", 4, 4, 160, 128, 80, 12)]
+        public void Importer_ResolvesNative16AndCombatVfx(string path, int cols, int rows, int width, int height,
+            int pivotX, int pivotY) => Importer_ResolvesTheLockedSheetSpec(path, cols, rows, width, height, pivotX, pivotY, 16);
+
+        private HeroVitalsAndFervor CreateCombatHero(Vector3 position, out HeroCombatController combat,
+            out HeroAnimatorDriver driver)
+        {
+            var hero = CreateHero(position);
+            combat = hero.gameObject.AddComponent<HeroCombatController>();
+            driver = hero.GetComponent<HeroAnimatorDriver>();
+            InvokePrivate(hero.GetComponent<HeroMovementController>(), "Awake");
+            InvokePrivate(combat, "Awake");
+            return hero;
+        }
+
+        private static T GetPrivateField<T>(object target, string name) =>
+            (T)target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(target);
 
         // ------------------------------------------------------------------ helpers
 

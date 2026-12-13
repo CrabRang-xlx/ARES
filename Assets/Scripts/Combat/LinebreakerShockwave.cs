@@ -26,6 +26,10 @@ namespace EpochOfWar.Combat
         private float strength;
         private float nextTrailAt;
         private bool moving;
+        private SpriteRenderer waveRenderer;
+        private Sprite[] flightFrames;
+        private CombatFeedbackDirector feedback;
+        private float animationElapsed;
 
         public float DistanceTravelled { get; private set; }
 
@@ -36,9 +40,12 @@ namespace EpochOfWar.Combat
         }
 
         internal void Launch(Vector3 origin, bool facingRight, DamagePayload damage, float travelUnits,
-            float shockwaveStrength, FervorSkillData skill)
+            float shockwaveStrength, FervorSkillData skill, Sprite[] frames = null)
         {
             settings = skill;
+            flightFrames = frames;
+            feedback = damage.Source ? damage.Source.GetComponent<CombatFeedbackDirector>() : null;
+            animationElapsed = 0f;
             direction = facingRight ? 1f : -1f;
             this.travelUnits = Mathf.Max(0f, travelUnits);
             strength = shockwaveStrength * settings.shockwaveTrailStrengthMultiplier;
@@ -54,14 +61,12 @@ namespace EpochOfWar.Combat
             hitTargets.Clear();
             transform.position = FollowGround(origin);
 
-            if (!TryGetComponent(out SpriteRenderer renderer))
-                renderer = gameObject.AddComponent<SpriteRenderer>();
-            if (!renderer.sprite)
-            {
-                renderer.sprite = GetFallbackSprite();
-                renderer.sortingLayerName = "PlayFront";
-            }
-            renderer.flipX = !facingRight;
+            if (!TryGetComponent(out waveRenderer))
+                waveRenderer = gameObject.AddComponent<SpriteRenderer>();
+            waveRenderer.sprite = flightFrames is { Length: > 0 } ? flightFrames[0] : GetFallbackSprite();
+            waveRenderer.sortingLayerName = "PlayFront";
+            waveRenderer.sortingOrder = 20;
+            waveRenderer.flipX = !facingRight;
             moving = true;
         }
 
@@ -76,10 +81,16 @@ namespace EpochOfWar.Combat
             Vector3 end = FollowGround(start + Vector3.right * (step * direction));
             Sweep(start, end);
             transform.position = end;
+            animationElapsed += Time.fixedDeltaTime;
+            if (flightFrames is { Length: > 0 })
+                waveRenderer.sprite = flightFrames[(int)(animationElapsed * 22f) % flightFrames.Length];
             DistanceTravelled += step;
             if (DistanceTravelled >= nextTrailAt && strength > 0f)
             {
                 WaterShockwaveBus.EmitShockwave(end.x, strength: strength);
+                if (feedback)
+                    feedback.SpawnBurst(null, end + Vector3.up * 0.32f, 0.36f, 0.6f,
+                        new Color(1f, 0.45f, 0.12f), direction < 0f);
                 nextTrailAt = DistanceTravelled + settings.shockwaveTrailSpacingPx / PixelsPerUnit;
             }
 
@@ -113,7 +124,11 @@ namespace EpochOfWar.Combat
                 IDamageable target = hits[i].GetComponentInParent<IDamageable>();
                 if (target is Component component && component && target.IsAlive &&
                     hitTargets.Add(component.GetEntityId()))
-                    target.ApplyDamage(payload);
+                {
+                    Vector3 contact = hits[i].ClosestPoint(center);
+                    DamageResult impact = target.ApplyDamage(payload);
+                    CombatEventBus.RaisePlayerImpact(contact, payload.Direction, impact, true);
+                }
             }
         }
 

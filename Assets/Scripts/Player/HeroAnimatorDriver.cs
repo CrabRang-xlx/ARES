@@ -16,15 +16,21 @@ namespace EpochOfWar.Player
         public Sprite[] combo30Frames;
         public Sprite[] callVolleyFrames;
         public Sprite[] rangedShotFrames;
+        public Sprite[] hurtFrames;
+        public Sprite[] deathFrames;
+        public Sprite[] igniteFrames;
+        public bool pixelSnapVisual = true;
         public SpriteRenderer targetRenderer;
         public float movesetFps = 16f;
         public float comboFps = 20f;
 
         private static readonly int HitFlashId = Shader.PropertyToID("_HitFlash");
+        private static readonly int HitFlashColorId = Shader.PropertyToID("_HitFlashColor");
 
         private MaterialPropertyBlock properties;
         private SpriteRenderer flashedRenderer;
         private double flashUntil;
+        private double flashStartedAt;
         private double elapsedFrames;
         private int firstFrame;
         private int frameCount;
@@ -32,6 +38,7 @@ namespace EpochOfWar.Player
         private bool hasClip;
         private WeaponAnimationSet defaultSet;
         private float rangedShotFps;
+        private Vector3 visualLocalOffset;
 
         public HeroAnimClip CurrentClip { get; private set; }
         public int CurrentFrameIndex { get; private set; }
@@ -40,7 +47,8 @@ namespace EpochOfWar.Player
         public int TotalLoadedFrameCount =>
             (idleFrames?.Length ?? 0) + (runFrames?.Length ?? 0) + (dashAttackFrames?.Length ?? 0) +
             (jumpFrames?.Length ?? 0) + (jumpAttackFrames?.Length ?? 0) + (combo30Frames?.Length ?? 0) +
-            (callVolleyFrames?.Length ?? 0) + (rangedShotFrames?.Length ?? 0);
+            (callVolleyFrames?.Length ?? 0) + (rangedShotFrames?.Length ?? 0) +
+            (hurtFrames?.Length ?? 0) + (deathFrames?.Length ?? 0) + (igniteFrames?.Length ?? 0);
 
         internal float ComboSpeedMultiplier { get; set; } = 1f;
 
@@ -49,6 +57,8 @@ namespace EpochOfWar.Player
             properties = new MaterialPropertyBlock();
             if (!targetRenderer && !TryGetComponent(out targetRenderer))
                 targetRenderer = GetComponentInChildren<SpriteRenderer>();
+            if (targetRenderer)
+                visualLocalOffset = targetRenderer.transform.localPosition;
         }
 
         private void Start()
@@ -59,14 +69,22 @@ namespace EpochOfWar.Player
 
         private void Update()
         {
-            if (flashedRenderer && Time.unscaledTimeAsDouble >= flashUntil)
-                ClearHitFlash();
+            if (flashedRenderer)
+            {
+                double now = Time.unscaledTimeAsDouble;
+                if (now >= flashUntil)
+                    ClearHitFlash();
+                else
+                    SetHitFlash(flashedRenderer, Mathf.Lerp(1f, 0.45f, (float)((now - flashStartedAt) / (flashUntil - flashStartedAt))));
+            }
 
             if (!hasClip || IsFinished)
                 return;
 
             float fps = CurrentClip switch
             {
+                HeroAnimClip.Hurt => frameCount / 0.24f,
+                HeroAnimClip.Ignite => frameCount / 0.75f,
                 HeroAnimClip.Combo30 => comboFps * ComboSpeedMultiplier,
                 HeroAnimClip.RangedShot when rangedShotFps > 0f => rangedShotFps,
                 _ => movesetFps
@@ -74,7 +92,8 @@ namespace EpochOfWar.Player
             if (fps <= 0f)
                 return;
 
-            elapsedFrames += Time.deltaTime * fps;
+            bool unscaled = CurrentClip == HeroAnimClip.Death || CurrentClip == HeroAnimClip.Ignite;
+            elapsedFrames += (unscaled ? Time.unscaledDeltaTime : Time.deltaTime) * fps;
             if (loopClip)
             {
                 elapsedFrames %= frameCount;
@@ -89,6 +108,21 @@ namespace EpochOfWar.Player
             int nextFrame = firstFrame + (int)elapsedFrames;
             if (nextFrame != CurrentFrameIndex)
                 SetFrame(nextFrame);
+        }
+
+        private void LateUpdate()
+        {
+            if (!targetRenderer || targetRenderer.transform == transform)
+                return;
+
+            Transform visual = targetRenderer.transform;
+            Vector3 anchor = visual.parent.TransformPoint(visualLocalOffset);
+            if (pixelSnapVisual)
+            {
+                anchor.x = Mathf.Round(anchor.x * 16f) / 16f;
+                anchor.y = Mathf.Round(anchor.y * 16f) / 16f;
+            }
+            visual.position = anchor;
         }
 
         private void OnDisable()
@@ -109,6 +143,9 @@ namespace EpochOfWar.Player
                 jumpAttackFrames = jumpAttackFrames,
                 comboFrames = combo30Frames,
                 rangedShotFrames = rangedShotFrames,
+                hurtFrames = hurtFrames,
+                deathFrames = deathFrames,
+                igniteFrames = igniteFrames,
                 movesetFps = movesetFps,
                 comboFps = comboFps
             };
@@ -121,6 +158,9 @@ namespace EpochOfWar.Player
             jumpAttackFrames = UseFrames(melee?.jumpAttackFrames, defaultSet.jumpAttackFrames);
             combo30Frames = UseFrames(melee?.comboFrames, defaultSet.comboFrames);
             rangedShotFrames = UseFrames(ranged?.rangedShotFrames, defaultSet.rangedShotFrames);
+            hurtFrames = UseFrames(melee?.hurtFrames, defaultSet.hurtFrames);
+            deathFrames = UseFrames(melee?.deathFrames, defaultSet.deathFrames);
+            igniteFrames = UseFrames(melee?.igniteFrames, defaultSet.igniteFrames);
             movesetFps = melee != null && melee.movesetFps > 0f ? melee.movesetFps : defaultSet.movesetFps;
             comboFps = melee != null && melee.comboFps > 0f ? melee.comboFps : defaultSet.comboFps;
             rangedShotFps = ranged != null && ranged.rangedShotFrames is { Length: > 0 } && ranged.movesetFps > 0f
@@ -174,7 +214,8 @@ namespace EpochOfWar.Player
 
             properties ??= new MaterialPropertyBlock();
             flashedRenderer = targetRenderer;
-            flashUntil = Time.unscaledTimeAsDouble + durationSeconds;
+            flashStartedAt = Time.unscaledTimeAsDouble;
+            flashUntil = flashStartedAt + durationSeconds;
             SetHitFlash(flashedRenderer, 1f);
         }
 
@@ -197,6 +238,9 @@ namespace EpochOfWar.Player
                 HeroAnimClip.Combo30 => combo30Frames,
                 HeroAnimClip.CallVolley => callVolleyFrames,
                 HeroAnimClip.RangedShot => rangedShotFrames,
+                HeroAnimClip.Hurt => hurtFrames,
+                HeroAnimClip.Death => deathFrames,
+                HeroAnimClip.Ignite => igniteFrames,
                 _ => idleFrames
             };
         }
@@ -213,6 +257,8 @@ namespace EpochOfWar.Player
         {
             spriteRenderer.GetPropertyBlock(properties);
             properties.SetFloat(HitFlashId, value);
+            properties.SetColor(HitFlashColorId, Color.Lerp(new Color(1f, 0.18f, 0.23f), Color.white,
+                Mathf.InverseLerp(0.45f, 1f, value)));
             spriteRenderer.SetPropertyBlock(properties);
         }
     }

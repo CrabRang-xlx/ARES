@@ -1,0 +1,660 @@
+fileFormatVersion: 2
+guid: 17767bf245751e84d81f2d2f058a43ff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -608581259302529237
+    second: VFX_Skill_AresEdict_16f_Sheet_0
+  - first:
+      213: 6984773397355781603
+    second: VFX_Skill_AresEdict_16f_Sheet_1
+  - first:
+      213: -5007814978115217760
+    second: VFX_Skill_AresEdict_16f_Sheet_2
+  - first:
+      213: -1291083241301393614
+    second: VFX_Skill_AresEdict_16f_Sheet_3
+  - first:
+      213: 8596185277868532019
+    second: VFX_Skill_AresEdict_16f_Sheet_4
+  - first:
+      213: 1413294888964331217
+    second: VFX_Skill_AresEdict_16f_Sheet_5
+  - first:
+      213: -824919918954123028
+    second: VFX_Skill_AresEdict_16f_Sheet_6
+  - first:
+      213: -1699143652091734117
+    second: VFX_Skill_AresEdict_16f_Sheet_7
+  - first:
+      213: -748124747415111095
+    second: VFX_Skill_AresEdict_16f_Sheet_8
+  - first:
+      213: -6685981884506373324
+    second: VFX_Skill_AresEdict_16f_Sheet_9
+  - first:
+      213: 5083999753271739413
+    second: VFX_Skill_AresEdict_16f_Sheet_10
+  - first:
+      213: -4716751102144053847
+    second: VFX_Skill_AresEdict_16f_Sheet_11
+  - first:
+      213: -2176756284102667737
+    second: VFX_Skill_AresEdict_16f_Sheet_12
+  - first:
+      213: -502176722907989159
+    second: VFX_Skill_AresEdict_16f_Sheet_13
+  - first:
+      213: 5367103596769105504
+    second: VFX_Skill_AresEdict_16f_Sheet_14
+  - first:
+      213: 3593115536075446867
+    second: VFX_Skill_AresEdict_16f_Sheet_15
+  - first:
+      213: -723665932088720590
+    second: VFX_Skill_AresEdict_16f_Sheet_16
+  - first:
+      213: -5467371189518909402
+    second: VFX_Skill_AresEdict_16f_Sheet_17
+  - first:
+      213: -7587883114398357591
+    second: VFX_Skill_AresEdict_16f_Sheet_18
+  - first:
+      213: 7571293756978150417
+    second: VFX_Skill_AresEdict_16f_Sheet_19
+  - first:
+      213: -6725527994680982346
+    second: VFX_Skill_AresEdict_16f_Sheet_20
+  - first:
+      213: -634567544029774276
+    second: VFX_Skill_AresEdict_16f_Sheet_21
+  - first:
+      213: 3907911112731955319
+    second: VFX_Skill_AresEdict_16f_Sheet_22
+  - first:
+      213: -3602525663952967720
+    second: VFX_Skill_AresEdict_16f_Sheet_23
+  - first:
+      213: -8565698238127934469
+    second: VFX_Skill_AresEdict_16f_Sheet_24
+  - first:
+      213: -3096235603370897898
+    second: VFX_Skill_AresEdict_16f_Sheet_25
+  - first:
+      213: 7234300774093615539
+    second: VFX_Skill_AresEdict_16f_Sheet_26
+  - first:
+      213: 1813246664159052409
+    second: VFX_Skill_AresEdict_16f_Sheet_27
+  - first:
+      213: -8397231785898890960
+    second: VFX_Skill_AresEdict_16f_Sheet_28
+  - first:
+      213: -8302054119773275945
+    second: VFX_Skill_AresEdict_16f_Sheet_29
+  - first:
+      213: 2681630042350194032
+    second: VFX_Skill_AresEdict_16f_Sheet_30
+  - first:
+      213: -8724072627266644541
+    second: VFX_Skill_AresEdict_16f_Sheet_31
+  - first:
+      213: 7339475803974345252
+    second: VFX_Skill_AresEdict_16f_Sheet_32
+  - first:
+      213: 1431618828094287468
+    second: VFX_Skill_AresEdict_16f_Sheet_33
+  - first:
+      213: 4178114254508078925
+    second: VFX_Skill_AresEdict_16f_Sheet_34
+  - first:
+      213: -7114498680445581089
+    second: VFX_Skill_AresEdict_16f_Sheet_35
+  - first:
+      213: 540356567087192178
+    second: VFX_Skill_AresEdict_16f_Sheet_36
+  - first:
+      213: 8188700904466319704
+    second: VFX_Skill_AresEdict_16f_Sheet_37
+  - first:
+      213: -3006510797187665506
+    second: VFX_Skill_AresEdict_16f_Sheet_38
+  - first:
+      213: 4494099114995314681
+    second: VFX_Skill_AresEdict_16f_Sheet_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27105ea192ed87f0800000000000000
+      internalID: -608581259302529237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed5df1e566eee060800000000000000
+      internalID: 6984773397355781603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6df885fcaa08ab0800000000000000
+      internalID: -5007814978115217760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f35cae1a6251ee0800000000000000
+      internalID: -1291083241301393614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 331ebc637f8cb4770800000000000000
+      internalID: 8596185277868532019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6189ba6380d9310800000000000000
+      internalID: 1413294888964331217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0789e44bb4d84f0800000000000000
+      internalID: -824919918954123028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9756b2d9dd6b68e0800000000000000
+      internalID: -1699143652091734117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ab4a681802e95f0800000000000000
+      internalID: -748124747415111095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4330d4f56ee9633a0800000000000000
+      internalID: -6685981884506373324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5148fe3e6defd8640800000000000000
+      internalID: 5083999753271739413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad75ceecdbba8eb0800000000000000
+      internalID: -4716751102144053847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722167b41bb9ac1e0800000000000000
+      internalID: -2176756284102667737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b79906ee8e709f0800000000000000
+      internalID: -502176722907989159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066d42ef848cb7a40800000000000000
+      internalID: 5367103596769105504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_AresEdict_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ad6bcfa8f4dd130800000000000000
+      internalID: 3593115536075446867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_Skill_AresEdict_16f_Sheet_0: -608581259302529237
+      VFX_Skill_AresEdict_16f_Sheet_1: 6984773397355781603
+      VFX_Skill_AresEdict_16f_Sheet_10: 5083999753271739413
+      VFX_Skill_AresEdict_16f_Sheet_11: -4716751102144053847
+      VFX_Skill_AresEdict_16f_Sheet_12: -2176756284102667737
+      VFX_Skill_AresEdict_16f_Sheet_13: -502176722907989159
+      VFX_Skill_AresEdict_16f_Sheet_14: 5367103596769105504
+      VFX_Skill_AresEdict_16f_Sheet_15: 3593115536075446867
+      VFX_Skill_AresEdict_16f_Sheet_16: -723665932088720590
+      VFX_Skill_AresEdict_16f_Sheet_17: -5467371189518909402
+      VFX_Skill_AresEdict_16f_Sheet_18: -7587883114398357591
+      VFX_Skill_AresEdict_16f_Sheet_19: 7571293756978150417
+      VFX_Skill_AresEdict_16f_Sheet_2: -5007814978115217760
+      VFX_Skill_AresEdict_16f_Sheet_20: -6725527994680982346
+      VFX_Skill_AresEdict_16f_Sheet_21: -634567544029774276
+      VFX_Skill_AresEdict_16f_Sheet_22: 3907911112731955319
+      VFX_Skill_AresEdict_16f_Sheet_23: -3602525663952967720
+      VFX_Skill_AresEdict_16f_Sheet_24: -8565698238127934469
+      VFX_Skill_AresEdict_16f_Sheet_25: -3096235603370897898
+      VFX_Skill_AresEdict_16f_Sheet_26: 7234300774093615539
+      VFX_Skill_AresEdict_16f_Sheet_27: 1813246664159052409
+      VFX_Skill_AresEdict_16f_Sheet_28: -8397231785898890960
+      VFX_Skill_AresEdict_16f_Sheet_29: -8302054119773275945
+      VFX_Skill_AresEdict_16f_Sheet_3: -1291083241301393614
+      VFX_Skill_AresEdict_16f_Sheet_30: 2681630042350194032
+      VFX_Skill_AresEdict_16f_Sheet_31: -8724072627266644541
+      VFX_Skill_AresEdict_16f_Sheet_32: 7339475803974345252
+      VFX_Skill_AresEdict_16f_Sheet_33: 1431618828094287468
+      VFX_Skill_AresEdict_16f_Sheet_34: 4178114254508078925
+      VFX_Skill_AresEdict_16f_Sheet_35: -7114498680445581089
+      VFX_Skill_AresEdict_16f_Sheet_36: 540356567087192178
+      VFX_Skill_AresEdict_16f_Sheet_37: 8188700904466319704
+      VFX_Skill_AresEdict_16f_Sheet_38: -3006510797187665506
+      VFX_Skill_AresEdict_16f_Sheet_39: 4494099114995314681
+      VFX_Skill_AresEdict_16f_Sheet_4: 8596185277868532019
+      VFX_Skill_AresEdict_16f_Sheet_5: 1413294888964331217
+      VFX_Skill_AresEdict_16f_Sheet_6: -824919918954123028
+      VFX_Skill_AresEdict_16f_Sheet_7: -1699143652091734117
+      VFX_Skill_AresEdict_16f_Sheet_8: -748124747415111095
+      VFX_Skill_AresEdict_16f_Sheet_9: -6685981884506373324
+      VFX_Skill_AresEdict_16f_Sheet_F01: -608581259302529237
+      VFX_Skill_AresEdict_16f_Sheet_F02: 6984773397355781603
+      VFX_Skill_AresEdict_16f_Sheet_F03: -5007814978115217760
+      VFX_Skill_AresEdict_16f_Sheet_F04: -1291083241301393614
+      VFX_Skill_AresEdict_16f_Sheet_F05: 8596185277868532019
+      VFX_Skill_AresEdict_16f_Sheet_F06: 1413294888964331217
+      VFX_Skill_AresEdict_16f_Sheet_F07: -824919918954123028
+      VFX_Skill_AresEdict_16f_Sheet_F08: -1699143652091734117
+      VFX_Skill_AresEdict_16f_Sheet_F09: -748124747415111095
+      VFX_Skill_AresEdict_16f_Sheet_F10: -6685981884506373324
+      VFX_Skill_AresEdict_16f_Sheet_F11: 5083999753271739413
+      VFX_Skill_AresEdict_16f_Sheet_F12: -4716751102144053847
+      VFX_Skill_AresEdict_16f_Sheet_F13: -2176756284102667737
+      VFX_Skill_AresEdict_16f_Sheet_F14: -502176722907989159
+      VFX_Skill_AresEdict_16f_Sheet_F15: 5367103596769105504
+      VFX_Skill_AresEdict_16f_Sheet_F16: 3593115536075446867
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

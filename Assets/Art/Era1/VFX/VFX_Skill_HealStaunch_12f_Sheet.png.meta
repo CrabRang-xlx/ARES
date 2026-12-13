@@ -1,0 +1,576 @@
+fileFormatVersion: 2
+guid: 4da03134fbc60f0488a8434d01e73001
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4279312893937151635
+    second: VFX_Skill_HealStaunch_12f_Sheet_0
+  - first:
+      213: 7811511898017681777
+    second: VFX_Skill_HealStaunch_12f_Sheet_1
+  - first:
+      213: 4632414353305536723
+    second: VFX_Skill_HealStaunch_12f_Sheet_2
+  - first:
+      213: 5372355267112057947
+    second: VFX_Skill_HealStaunch_12f_Sheet_3
+  - first:
+      213: -7806348933015135312
+    second: VFX_Skill_HealStaunch_12f_Sheet_4
+  - first:
+      213: -595812754358243935
+    second: VFX_Skill_HealStaunch_12f_Sheet_5
+  - first:
+      213: 8653773690322488032
+    second: VFX_Skill_HealStaunch_12f_Sheet_6
+  - first:
+      213: 3639355282588296526
+    second: VFX_Skill_HealStaunch_12f_Sheet_7
+  - first:
+      213: -742666404064784477
+    second: VFX_Skill_HealStaunch_12f_Sheet_8
+  - first:
+      213: -2858127764472052360
+    second: VFX_Skill_HealStaunch_12f_Sheet_9
+  - first:
+      213: 1442640135083084976
+    second: VFX_Skill_HealStaunch_12f_Sheet_10
+  - first:
+      213: 8598650671791872894
+    second: VFX_Skill_HealStaunch_12f_Sheet_11
+  - first:
+      213: -6911796315844472197
+    second: VFX_Skill_HealStaunch_12f_Sheet_12
+  - first:
+      213: 219887572889929578
+    second: VFX_Skill_HealStaunch_12f_Sheet_13
+  - first:
+      213: -2702089071753325619
+    second: VFX_Skill_HealStaunch_12f_Sheet_14
+  - first:
+      213: -3565997115944873198
+    second: VFX_Skill_HealStaunch_12f_Sheet_15
+  - first:
+      213: -3718563562919857021
+    second: VFX_Skill_HealStaunch_12f_Sheet_16
+  - first:
+      213: 5289914432391304068
+    second: VFX_Skill_HealStaunch_12f_Sheet_17
+  - first:
+      213: 892511045403630523
+    second: VFX_Skill_HealStaunch_12f_Sheet_18
+  - first:
+      213: 7056686505344237228
+    second: VFX_Skill_HealStaunch_12f_Sheet_19
+  - first:
+      213: -9080736211009641072
+    second: VFX_Skill_HealStaunch_12f_Sheet_20
+  - first:
+      213: 4264781377234184922
+    second: VFX_Skill_HealStaunch_12f_Sheet_21
+  - first:
+      213: 7824927465010181036
+    second: VFX_Skill_HealStaunch_12f_Sheet_22
+  - first:
+      213: 692903422671764105
+    second: VFX_Skill_HealStaunch_12f_Sheet_23
+  - first:
+      213: 9203714402285078445
+    second: VFX_Skill_HealStaunch_12f_Sheet_24
+  - first:
+      213: -3589155400489749659
+    second: VFX_Skill_HealStaunch_12f_Sheet_25
+  - first:
+      213: 2156747700310211650
+    second: VFX_Skill_HealStaunch_12f_Sheet_26
+  - first:
+      213: 6313882089571365426
+    second: VFX_Skill_HealStaunch_12f_Sheet_27
+  - first:
+      213: 426789499373661735
+    second: VFX_Skill_HealStaunch_12f_Sheet_28
+  - first:
+      213: 4205549987649001325
+    second: VFX_Skill_HealStaunch_12f_Sheet_29
+  - first:
+      213: -3439414953850243374
+    second: VFX_Skill_HealStaunch_12f_Sheet_30
+  - first:
+      213: -9135889457643274241
+    second: VFX_Skill_HealStaunch_12f_Sheet_31
+  - first:
+      213: -9180499867224129272
+    second: VFX_Skill_HealStaunch_12f_Sheet_32
+  - first:
+      213: 2477064350704191881
+    second: VFX_Skill_HealStaunch_12f_Sheet_33
+  - first:
+      213: 7471581536096964156
+    second: VFX_Skill_HealStaunch_12f_Sheet_34
+  - first:
+      213: 1152191471643288851
+    second: VFX_Skill_HealStaunch_12f_Sheet_35
+  - first:
+      213: -6326619252610482051
+    second: VFX_Skill_HealStaunch_12f_Sheet_36
+  - first:
+      213: -1446664408647336993
+    second: VFX_Skill_HealStaunch_12f_Sheet_37
+  - first:
+      213: 5424490762681908583
+    second: VFX_Skill_HealStaunch_12f_Sheet_38
+  - first:
+      213: -1001410600177428883
+    second: VFX_Skill_HealStaunch_12f_Sheet_39
+  - first:
+      213: -9155583545114548639
+    second: VFX_Skill_HealStaunch_12f_Sheet_40
+  - first:
+      213: -4355257906239015411
+    second: VFX_Skill_HealStaunch_12f_Sheet_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e6fdd776c236b30800000000000000
+      internalID: 4279312893937151635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 171d4102fa0186c60800000000000000
+      internalID: 7811511898017681777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8823d8f44a94040800000000000000
+      internalID: 4632414353305536723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cb967c6a07e8a40800000000000000
+      internalID: 5372355267112057947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb12e651074aa390800000000000000
+      internalID: -7806348933015135312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ad64d7e47f3bb7f0800000000000000
+      internalID: -595812754358243935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea0b4a5251681870800000000000000
+      internalID: 8653773690322488032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45ed1ee856918230800000000000000
+      internalID: 3639355282588296526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af0a1f17d481b5f0800000000000000
+      internalID: -742666404064784477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87546f3f0f3e558d0800000000000000
+      internalID: -2858127764472052360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc49563f89450410800000000000000
+      internalID: 1442640135083084976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Skill_HealStaunch_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b14d77a3b845770800000000000000
+      internalID: 8598650671791872894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_Skill_HealStaunch_12f_Sheet_0: 4279312893937151635
+      VFX_Skill_HealStaunch_12f_Sheet_1: 7811511898017681777
+      VFX_Skill_HealStaunch_12f_Sheet_10: 1442640135083084976
+      VFX_Skill_HealStaunch_12f_Sheet_11: 8598650671791872894
+      VFX_Skill_HealStaunch_12f_Sheet_12: -6911796315844472197
+      VFX_Skill_HealStaunch_12f_Sheet_13: 219887572889929578
+      VFX_Skill_HealStaunch_12f_Sheet_14: -2702089071753325619
+      VFX_Skill_HealStaunch_12f_Sheet_15: -3565997115944873198
+      VFX_Skill_HealStaunch_12f_Sheet_16: -3718563562919857021
+      VFX_Skill_HealStaunch_12f_Sheet_17: 5289914432391304068
+      VFX_Skill_HealStaunch_12f_Sheet_18: 892511045403630523
+      VFX_Skill_HealStaunch_12f_Sheet_19: 7056686505344237228
+      VFX_Skill_HealStaunch_12f_Sheet_2: 4632414353305536723
+      VFX_Skill_HealStaunch_12f_Sheet_20: -9080736211009641072
+      VFX_Skill_HealStaunch_12f_Sheet_21: 4264781377234184922
+      VFX_Skill_HealStaunch_12f_Sheet_22: 7824927465010181036
+      VFX_Skill_HealStaunch_12f_Sheet_23: 692903422671764105
+      VFX_Skill_HealStaunch_12f_Sheet_24: 9203714402285078445
+      VFX_Skill_HealStaunch_12f_Sheet_25: -3589155400489749659
+      VFX_Skill_HealStaunch_12f_Sheet_26: 2156747700310211650
+      VFX_Skill_HealStaunch_12f_Sheet_27: 6313882089571365426
+      VFX_Skill_HealStaunch_12f_Sheet_28: 426789499373661735
+      VFX_Skill_HealStaunch_12f_Sheet_29: 4205549987649001325
+      VFX_Skill_HealStaunch_12f_Sheet_3: 5372355267112057947
+      VFX_Skill_HealStaunch_12f_Sheet_30: -3439414953850243374
+      VFX_Skill_HealStaunch_12f_Sheet_31: -9135889457643274241
+      VFX_Skill_HealStaunch_12f_Sheet_32: -9180499867224129272
+      VFX_Skill_HealStaunch_12f_Sheet_33: 2477064350704191881
+      VFX_Skill_HealStaunch_12f_Sheet_34: 7471581536096964156
+      VFX_Skill_HealStaunch_12f_Sheet_35: 1152191471643288851
+      VFX_Skill_HealStaunch_12f_Sheet_36: -6326619252610482051
+      VFX_Skill_HealStaunch_12f_Sheet_37: -1446664408647336993
+      VFX_Skill_HealStaunch_12f_Sheet_38: 5424490762681908583
+      VFX_Skill_HealStaunch_12f_Sheet_39: -1001410600177428883
+      VFX_Skill_HealStaunch_12f_Sheet_4: -7806348933015135312
+      VFX_Skill_HealStaunch_12f_Sheet_40: -9155583545114548639
+      VFX_Skill_HealStaunch_12f_Sheet_41: -4355257906239015411
+      VFX_Skill_HealStaunch_12f_Sheet_5: -595812754358243935
+      VFX_Skill_HealStaunch_12f_Sheet_6: 8653773690322488032
+      VFX_Skill_HealStaunch_12f_Sheet_7: 3639355282588296526
+      VFX_Skill_HealStaunch_12f_Sheet_8: -742666404064784477
+      VFX_Skill_HealStaunch_12f_Sheet_9: -2858127764472052360
+      VFX_Skill_HealStaunch_12f_Sheet_F01: 4279312893937151635
+      VFX_Skill_HealStaunch_12f_Sheet_F02: 7811511898017681777
+      VFX_Skill_HealStaunch_12f_Sheet_F03: 4632414353305536723
+      VFX_Skill_HealStaunch_12f_Sheet_F04: 5372355267112057947
+      VFX_Skill_HealStaunch_12f_Sheet_F05: -7806348933015135312
+      VFX_Skill_HealStaunch_12f_Sheet_F06: -595812754358243935
+      VFX_Skill_HealStaunch_12f_Sheet_F07: 8653773690322488032
+      VFX_Skill_HealStaunch_12f_Sheet_F08: 3639355282588296526
+      VFX_Skill_HealStaunch_12f_Sheet_F09: -742666404064784477
+      VFX_Skill_HealStaunch_12f_Sheet_F10: -2858127764472052360
+      VFX_Skill_HealStaunch_12f_Sheet_F11: 1442640135083084976
+      VFX_Skill_HealStaunch_12f_Sheet_F12: 8598650671791872894
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -24,8 +24,10 @@
     },
     {
       "id": "skill_ranged_shot",
-      "nameZh": "远程击发",
-      "nameEn": "Ranged Volley",
+      "navalVolleyWaveCount": 3,
+      "navalVolleyWaveIntervalSec": 0.42,
+      "nameZh": "战船齐射",
+      "nameEn": "Naval Volley",
       "segmentCost": 1,
       "castTimeSec": 0.14,
       "interruptibleByHit": false,

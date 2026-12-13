@@ -1,4 +1,5 @@
 using EpochOfWar.Core;
+using EpochOfWar.Player;
 using UnityEngine;
 
 namespace EpochOfWar.Combat
@@ -63,6 +64,8 @@ namespace EpochOfWar.Combat
         private double launchedAt;
         private double impactedAt;
         private bool inFlight;
+        private bool explicitElevation;
+        private float targetElevation;
         private bool flashing;
 
         // targetY is retained for callers. The initial velocity defines the arc.
@@ -74,7 +77,7 @@ namespace EpochOfWar.Combat
         }
 
         public void Launch(Vector3 origin, Vector2 initialVelocity, float targetY, Sprite[] arrowFrames,
-            float waterShockwaveStrength, WeaponData weapon, GameObject source)
+            float waterShockwaveStrength, WeaponData weapon, GameObject source, bool explicitElevation = false)
         {
             EnsureFiltersInitialized();
             if (!arrowRenderer)
@@ -93,6 +96,8 @@ namespace EpochOfWar.Combat
             this.waterShockwaveStrength = waterShockwaveStrength;
             damageWeapon = weapon;
             attackSource = source;
+            this.explicitElevation = explicitElevation;
+            targetElevation = targetY;
             apexAge = -initialVelocity.y / Gravity;
             lastFlightAge = 0f;
             launchedAt = Time.timeAsDouble;
@@ -184,7 +189,13 @@ namespace EpochOfWar.Combat
             {
                 RaycastHit2D hit = SweepHits[i];
                 Collider2D collider = hit.collider;
+                if (!collider)
+                    continue;
                 int layer = collider.gameObject.layer;
+                if (layer == enemyLayer && collider.GetComponentInParent<IDamageable>() is { IsAlive: false })
+                    continue;
+                if (explicitElevation && layer == oneWayPlatformLayer && collider.bounds.max.y > targetElevation + 0.6f)
+                    continue;
                 if (layer != enemyLayer && collider.isTrigger)
                     continue;
                 if (layer == oneWayPlatformLayer &&
@@ -212,7 +223,9 @@ namespace EpochOfWar.Combat
             int hitstop = frames != null && frames.Length > 0 ? frames[0] : 0;
             var payload = new DamagePayload(damageWeapon.baseDamage, damageWeapon.poiseBreak, velocity.normalized,
                 0f, false, damageWeapon.fervorGainPerHit, hitstop, attackSource ? attackSource : gameObject, true);
-            target.ApplyDamage(payload);
+            DamageResult result = target.ApplyDamage(payload);
+            if (attackSource && attackSource.GetComponent<HeroVitalsAndFervor>())
+                CombatEventBus.RaisePlayerImpact(transform.position, payload.Direction, result, false);
         }
 
         private static bool TryGetWaterImpactPoint(Vector2 previous, ref Vector3 point)

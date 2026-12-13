@@ -39,12 +39,15 @@ namespace EpochOfWar.Player
         private ContactFilter2D enemyFilter;
         private bool enemyFilterInitialized;
         private int currentHp;
+        private int currentArrows;
+        private double deathRespawnAt = double.PositiveInfinity;
+        private double igniteEndsAt = double.NegativeInfinity;
+        private bool igniteMovementLock;
         private double invulnerableUntil;
         private bool healChannelActive;
         private double healCompletesAt;
         private double enchantEndsAt;
         private bool deathMovementLock;
-        private bool previousMovementLock;
         private string lastCheckpointId;
         private Vector3 respawnPosition;
 
@@ -61,6 +64,9 @@ namespace EpochOfWar.Player
         }
 
         public int CurrentHp { get { EnsureInitialized(); return currentHp; } }
+        public int CurrentArrows { get { EnsureInitialized(); return currentArrows; } }
+        public int MaxArrows { get { EnsureInitialized(); return rules.maxArrows > 0 ? rules.maxArrows : 12; } }
+        public bool IsIgniting => igniteMovementLock;
         public bool IsAlive => CurrentHp > 0;
         public int Gold { get; set; }
         public string EquippedMeleeWeaponId { get => equippedMeleeWeaponId; set => equippedMeleeWeaponId = value; }
@@ -73,9 +79,16 @@ namespace EpochOfWar.Player
         public string LastCheckpointId => lastCheckpointId;
         public Vector3 RespawnPosition { get { EnsureInitialized(); return respawnPosition; } }
 
+        public event Action<int, int> OnArrowsChanged;
+        public event Action OnOutOfArrows;
         public event Action<Vector3, bool, DamagePayload, float, float> OnLinebreakerTriggered;
 
-        private void Awake() => EnsureInitialized();
+        private void Awake()
+        {
+            EnsureInitialized();
+            if (Application.isPlaying)
+                CombatEventBus.RaiseHeroReady(gameObject);
+        }
 
         private void EnsureInitialized()
         {
@@ -97,6 +110,7 @@ namespace EpochOfWar.Player
             if (maxHp <= 0)
                 maxHp = rules.maxHp;
             currentHp = maxHp;
+            currentArrows = rules.maxArrows > 0 ? rules.maxArrows : 12;
             fervor = new FervorGauge(data.FervorSkills.fervorSystem);
             SetEnchantActive(false);
         }
@@ -104,6 +118,7 @@ namespace EpochOfWar.Player
         private void Update()
         {
             HeroCombatTime.Tick();
+            TickUnscaled(Time.unscaledTimeAsDouble);
 
             double now = Time.timeAsDouble;
             if (Fervor.IsEnchantActive && now >= enchantEndsAt)
@@ -113,8 +128,73 @@ namespace EpochOfWar.Player
                 CompleteHeal();
         }
 
+        private void TickUnscaled(double now)
+        {
+            if (igniteMovementLock && now >= igniteEndsAt)
+                EndIgnite();
+            if (!IsAlive && now >= deathRespawnAt)
+                RespawnAtLastCheckpoint();
+        }
+
+        public bool TryConsumeArrow()
+        {
+            if (!IsAlive)
+                return false;
+            if (currentArrows == 0)
+            {
+                OnOutOfArrows?.Invoke();
+                return false;
+            }
+            SetArrows(currentArrows - 1);
+            return true;
+        }
+
+        public void RefillArrows(int amount = int.MaxValue) =>
+            SetArrows(CurrentArrows + Mathf.Clamp(amount, 0, MaxArrows - CurrentArrows));
+
+        private void SetArrows(int amount)
+        {
+            if (amount == currentArrows)
+                return;
+            currentArrows = amount;
+            OnArrowsChanged?.Invoke(currentArrows, MaxArrows);
+        }
+
+        public void BeginIgnite(Vector3 position)
+        {
+            EnsureInitialized();
+            if (combat || TryGetComponent(out combat))
+                combat.InterruptAttack();
+            if (movement || TryGetComponent(out movement))
+            {
+                movement.Face(position.x >= transform.position.x);
+                movement.MovementLocked = true;
+                var velocity = movement.Body.linearVelocity;
+                movement.Body.linearVelocity = new Vector2(0f, velocity.y);
+            }
+            igniteMovementLock = true;
+            igniteEndsAt = Time.unscaledTimeAsDouble + 0.75d;
+            if (animator || TryGetComponent(out animator))
+            {
+                animator.SetFacingRight(position.x >= transform.position.x);
+                animator.PlayClip(HeroAnimClip.Ignite, false);
+            }
+        }
+
+        private void EndIgnite()
+        {
+            if (!igniteMovementLock)
+                return;
+            igniteMovementLock = false;
+            if (movement)
+                movement.MovementLocked = false;
+            if (animator && animator.CurrentClip == HeroAnimClip.Ignite)
+                animator.PlayClip(HeroAnimClip.Idle, true);
+        }
+
         private void OnDisable()
         {
+            EndIgnite();
             healChannelActive = false;
             if (fervor != null)
                 SetEnchantActive(false);
@@ -132,20 +212,50 @@ namespace EpochOfWar.Player
             if (healChannelActive && heal.interruptibleByHit)
                 healChannelActive = false;
 
-            if (body && payload.KnockbackImpulse > 0f)
-                body.AddForce(payload.Direction.normalized * payload.KnockbackImpulse, ForceMode2D.Impulse);
-            if (animator)
+            bool grounded = (movement || TryGetComponent(out movement)) && movement.IsGrounded;
+            if ((body || TryGetComponent(out body)) && currentHp > 0)
+            {
+                float impulse = grounded ? payload.KnockbackImpulse : Mathf.Max(payload.KnockbackImpulse, 1.8f);
+                if (impulse > 0f)
+                    body.AddForce(payload.Direction.normalized * impulse, ForceMode2D.Impulse);
+            }
+            if (animator || TryGetComponent(out animator))
                 animator.TriggerHitFlash(rules.hitFlashSeconds);
 
             bool killed = currentHp == 0;
             if (killed)
-                EnterDeathState();
+                EnterDeathState(scheduleRespawn: true);
+            else if (grounded && animator &&
+                (animator.CurrentClip == HeroAnimClip.Idle || animator.CurrentClip == HeroAnimClip.Run))
+            {
+                animator.PlayClip(HeroAnimClip.Hurt, false);
+            }
+            if (Application.isPlaying)
+            {
+                HeroCombatTime.HitstopFrames(this, 3);
+                WaterShockwaveBus.RaiseHeavyImpact(0.36f, payload.Direction);
+            }
+            CombatEventBus.RaiseHeroHurt(payload.Direction, damage);
 
             Fervor.AddHurtFervor();
             CombatEventBus.RaiseHeroDamaged(currentHp, maxHp);
             if (killed)
                 CombatEventBus.RaiseHeroDied();
             return new DamageResult(true, false, false, false, killed, damage);
+        }
+
+        public void ResolveBowImpact(Vector3 point, Vector2 direction, DamageResult result, WeaponData weapon)
+        {
+            CombatEventBus.RaisePlayerImpact(point, direction, result, false);
+            if (result.BlockedByShield)
+                HeroCombatTime.HitstopFrames(this, 2);
+            if (!result.Applied)
+                return;
+
+            Fervor.AddPoints(weapon.fervorGainPerHit);
+            int weaponHitstop = weapon.hitstopFrames is { Length: > 0 } ? weapon.hitstopFrames[0] : 0;
+            HeroCombatTime.HitstopFrames(this, Mathf.Max(4, weaponHitstop));
+            WaterShockwaveBus.RaiseHeavyImpact(rules.meleeHitCameraShake, direction);
         }
 
         public bool TryCastHeal()
@@ -305,7 +415,10 @@ namespace EpochOfWar.Player
             int previousHp = currentHp;
             currentHp += Mathf.Min(maxHp - currentHp, amount);
             if (currentHp != previousHp)
+            {
                 CombatEventBus.RaiseHeroHealed(currentHp, maxHp);
+                CombatEventBus.RaiseHealAmount(currentHp - previousHp, transform.position + Vector3.up * 2.7f);
+            }
         }
 
         public void SetRespawnAnchor(string checkpointId, Vector3 position)
@@ -320,6 +433,12 @@ namespace EpochOfWar.Player
             EnsureInitialized();
             currentHp = maxHp;
             ResetAtAnchor();
+            if (movement || TryGetComponent(out movement))
+                movement.MovementLocked = false;
+            invulnerableUntil = Time.timeAsDouble +
+                (rules.respawnInvulnerabilitySeconds > 0f ? rules.respawnInvulnerabilitySeconds : 1f);
+            if (currentArrows < Mathf.Min(3, MaxArrows))
+                RefillArrows(3 - currentArrows);
             CombatEventBus.RaiseHeroRespawned(lastCheckpointId, respawnPosition);
         }
 
@@ -335,32 +454,42 @@ namespace EpochOfWar.Player
             RespawnAtLastCheckpoint();
         }
 
-        private void EnterDeathState()
+        private void EnterDeathState(bool scheduleRespawn = false)
         {
+            EndIgnite();
             healChannelActive = false;
-            if (movement && !deathMovementLock)
+            SetEnchantActive(false);
+            deathRespawnAt = scheduleRespawn
+                ? Time.unscaledTimeAsDouble + (rules.deathRespawnDelaySeconds > 0f ? rules.deathRespawnDelaySeconds : 1.15f)
+                : double.PositiveInfinity;
+            if ((movement || TryGetComponent(out movement)) && !deathMovementLock)
             {
-                previousMovementLock = movement.MovementLocked;
                 movement.MovementLocked = true;
                 deathMovementLock = true;
             }
 
             if (combat || TryGetComponent(out combat))
                 combat.ResetCombatState();
-            if (body)
+            if (animator || TryGetComponent(out animator))
+                animator.PlayClip(HeroAnimClip.Death, false);
+            if (body || TryGetComponent(out body))
                 body.linearVelocity = Vector2.zero;
         }
 
         private void ResetAtAnchor()
         {
+            EndIgnite();
+            deathRespawnAt = double.PositiveInfinity;
             healChannelActive = false;
             SetEnchantActive(false);
             HeroCombatTime.Release(this);
             invulnerableUntil = 0d;
             if (combat || TryGetComponent(out combat))
                 combat.ResetCombatState();
+            else if (animator)
+                animator.PlayClip(HeroAnimClip.Idle, true);
 
-            if (body)
+            if (body || TryGetComponent(out body))
             {
                 body.position = respawnPosition;
                 body.linearVelocity = Vector2.zero;
@@ -372,7 +501,7 @@ namespace EpochOfWar.Player
             {
                 movement.ResetAfterTeleport();
                 if (deathMovementLock)
-                    movement.MovementLocked = previousMovementLock;
+                    movement.MovementLocked = false;
             }
             deathMovementLock = false;
         }
@@ -389,6 +518,7 @@ namespace EpochOfWar.Player
                 litCheckpointIds = litIds == null ? Array.Empty<string>() : (string[])litIds.Clone(),
                 heroHp = currentHp,
                 heroMaxHp = maxHp,
+                heroArrows = currentArrows,
                 fervorPoints = fervor.Points,
                 gold = Gold,
                 meleeWeaponId = EquippedMeleeWeaponId,
@@ -410,6 +540,7 @@ namespace EpochOfWar.Player
                 currentHp = Mathf.Clamp(save.heroHp, 0, maxHp);
             }
 
+            SetArrows(save.heroArrows < 0 ? MaxArrows : Mathf.Clamp(save.heroArrows, 0, MaxArrows));
             Gold = Mathf.Max(0, save.gold);
             if (!string.IsNullOrEmpty(save.meleeWeaponId))
                 EquippedMeleeWeaponId = save.meleeWeaponId;

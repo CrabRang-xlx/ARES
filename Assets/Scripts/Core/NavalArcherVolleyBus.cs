@@ -11,6 +11,8 @@ namespace EpochOfWar.Core
         public readonly int ArrowsPerShip;
         public readonly GameObject Source;
         public readonly string RangedWeaponId;
+        public readonly bool HasExplicitTargetElevation;
+        public readonly bool IsScheduledWave;
 
         public NavalVolleyRequest(Vector2 origin, bool facingRight, Vector2 targetGroundPos, int arrowsPerShip)
             : this(origin, facingRight, targetGroundPos, arrowsPerShip, null, null)
@@ -18,7 +20,7 @@ namespace EpochOfWar.Core
         }
 
         public NavalVolleyRequest(Vector2 origin, bool facingRight, Vector2 targetGroundPos, int arrowsPerShip,
-            GameObject source, string rangedWeaponId)
+            GameObject source, string rangedWeaponId, bool explicitElevation = false, bool scheduledWave = false)
         {
             Origin = origin;
             FacingRight = facingRight;
@@ -26,6 +28,8 @@ namespace EpochOfWar.Core
             ArrowsPerShip = arrowsPerShip;
             Source = source;
             RangedWeaponId = rangedWeaponId;
+            HasExplicitTargetElevation = explicitElevation;
+            IsScheduledWave = scheduledWave;
         }
     }
 
@@ -40,11 +44,11 @@ namespace EpochOfWar.Core
         }
 
         public static void RequestVolley(Vector2 origin, bool facingRight, Vector2 targetGroundPos, GameObject source,
-            string rangedWeaponId, int arrowsPerShip = 5)
+            string rangedWeaponId, int arrowsPerShip = 5, bool explicitElevation = false, bool scheduledWave = false)
         {
             TotalVolleysRequested++;
             OnVolleyRequested?.Invoke(new NavalVolleyRequest(origin, facingRight, targetGroundPos, arrowsPerShip,
-                source, rangedWeaponId));
+                source, rangedWeaponId, explicitElevation, scheduledWave));
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

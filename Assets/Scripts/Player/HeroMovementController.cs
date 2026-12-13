@@ -37,6 +37,9 @@ namespace EpochOfWar.Player
         private bool usesSimulatedInput;
         private bool simulatedDashPressed;
         private bool simulatedAttackPressed;
+        private float comboLungeRemaining;
+        private float comboLungeVelocity;
+        private const float ComboLungeDuration = 0.07f;
 
         public bool IsGrounded { get; private set; }
         public bool FacingRight { get; private set; } = true;
@@ -104,7 +107,12 @@ namespace EpochOfWar.Player
                 return;
 
             Vector2 velocity = Body.linearVelocity;
-            if (!AttackMovementLocked)
+            if (comboLungeRemaining > 0f)
+            {
+                comboLungeRemaining = Mathf.Max(0f, comboLungeRemaining - Time.fixedDeltaTime);
+                velocity.x = comboLungeVelocity * (comboLungeRemaining / ComboLungeDuration);
+            }
+            else if (!AttackMovementLocked)
             {
                 float targetSpeed = HorizontalInput * moveSpeed;
                 float rate = HorizontalInput == 0f ? deceleration : acceleration;
@@ -151,6 +159,7 @@ namespace EpochOfWar.Player
             RestorePlatformCollision();
             ClearGrounding();
             ClearSimulatedInput();
+            StopComboLunge();
             jumpBufferedUntil = double.NegativeInfinity;
             canCutJump = false;
         }
@@ -186,8 +195,26 @@ namespace EpochOfWar.Player
             Body.linearVelocity = velocity;
         }
 
+        internal void Face(bool right) => FacingRight = right;
+
+        internal void StartComboLunge(float speed)
+        {
+            comboLungeRemaining = ComboLungeDuration;
+            comboLungeVelocity = FacingRight ? speed : -speed;
+            ApplyImpulseVelocity(new Vector2(comboLungeVelocity, Body.linearVelocity.y));
+        }
+
+        internal void StartRecoilDecay()
+        {
+            comboLungeRemaining = ComboLungeDuration;
+            comboLungeVelocity = Body.linearVelocity.x;
+        }
+
+        internal void StopComboLunge() => comboLungeRemaining = 0f;
+
         internal void ResetAfterTeleport()
         {
+            StopComboLunge();
             RestorePlatformCollision();
             ClearGrounding();
             jumpBufferedUntil = double.NegativeInfinity;

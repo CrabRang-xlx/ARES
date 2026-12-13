@@ -5,8 +5,11 @@
     "invulnerabilitySeconds": 0.65,
     "hitFlashSeconds": 0.08,
     "meleeKnockbackImpulse": 3,
-    "meleeHitCameraShake": 0.12,
-    "inputBufferSeconds": 0.12,
+    "meleeHitCameraShake": 0.24,
+    "inputBufferSeconds": 0.18,
+    "deathRespawnDelaySeconds": 1.15,
+    "respawnInvulnerabilitySeconds": 1.0,
+    "maxArrows": 12,
     "dashLungeSeconds": 0.17,
     "plungeWhiffHitstopSeconds": 0.06
   },

@@ -14,6 +14,7 @@
     "knockbackImpulse": 4,
     "preferredMinRange": 4.2,
     "rangedAttackRange": 10.5,
+    "rangedCooldownSeconds": 2.0,
     "eliteGuardSeconds": 0.72,
     "basicAttack": {
       "frameSeconds": [0.06, 0.06, 0.08, 0.08, 0.08, 0.10, 0.08, 0.08, 0.08, 0.06, 0.06, 0.06],
@@ -66,7 +67,8 @@
       "maxLifetimeSeconds": 2,
       "impactRadius": 0.1,
       "impactFlashSeconds": 0.10,
-      "launchOffset": 0.4,
+      "launchOffset": 0.65,
+      "launchHeightOffset": 1.65,
       "minAimDistance": 1,
       "animationFps": 16
     },

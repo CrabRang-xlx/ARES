@@ -166,6 +166,8 @@ namespace EpochOfWar.Core
         public string nameZh;
         public string nameEn;
         public int segmentCost;
+        public int navalVolleyWaveCount = 3;
+        public float navalVolleyWaveIntervalSec = 0.42f;
         public float castTimeSec;
         public bool interruptibleByHit;
         public float healPercentMaxHp;
@@ -217,6 +219,7 @@ namespace EpochOfWar.Core
         public float knockbackImpulse;
         public float preferredMinRange;
         public float rangedAttackRange;
+        public float rangedCooldownSeconds = 2f;
         public float eliteGuardSeconds;
         public EnemyMoveRules basicAttack;
         public EnemyMoveRules rangedShot;
@@ -249,7 +252,8 @@ namespace EpochOfWar.Core
         public float maxLifetimeSeconds;
         public float impactRadius;
         public float impactFlashSeconds;
-        public float launchOffset;
+        public float launchOffset = 0.65f;
+        public float launchHeightOffset = 1.65f;
         public float minAimDistance;
         public float animationFps;
     }
@@ -412,6 +416,9 @@ namespace EpochOfWar.Core
         public float meleeHitCameraShake;
         public float inputBufferSeconds;
         public float dashLungeSeconds;
+        public float deathRespawnDelaySeconds = 1.15f;
+        public float respawnInvulnerabilitySeconds = 1f;
+        public int maxArrows = 12;
         public float plungeWhiffHitstopSeconds;
     }
 

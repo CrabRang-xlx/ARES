@@ -17,6 +17,7 @@ namespace EpochOfWar.Combat
         [SerializeField] private string stageId = "Era1_Thermopylae";
         [SerializeField] private GameObject brazierFireObject;
         [SerializeField] private Light2D brazierPointLight;
+        [SerializeField] private Transform brazierAnchor;
         [SerializeField, Min(0f)] private float interactRadius = 2.6f;
         [SerializeField] private bool startLit = false;
 
@@ -49,14 +50,34 @@ namespace EpochOfWar.Combat
 
             if (!hero)
                 hero = FindAnyObjectByType<HeroVitalsAndFervor>();
-            TryActivate(hero);
+            CombatHudController hud = hero ? hero.GetComponent<CombatHudController>() : null;
+            if (hud && hud.IsSanctuaryOpenFor(this))
+            {
+                hud.ToggleSanctuary(this);
+                return;
+            }
+            if (!CanInteract(hero))
+                return;
+            if (IsLit)
+            {
+                if (hud)
+                    hud.ToggleSanctuary(this);
+            }
+            else
+            {
+                TryActivate(hero);
+            }
         }
+
+        private bool CanInteract(HeroVitalsAndFervor target) => target && target.IsAlive && !target.IsIgniting &&
+            ((Vector2)(target.transform.position - transform.position)).sqrMagnitude <= interactRadius * interactRadius;
 
         public bool TryActivate(HeroVitalsAndFervor hero, CheckpointSaveService saveService = null)
         {
-            if (!hero || !hero.IsAlive ||
-                ((Vector2)(hero.transform.position - transform.position)).sqrMagnitude > interactRadius * interactRadius)
+            if (!CanInteract(hero))
                 return false;
+
+            bool firstIgnition = !IsLit;
 
             var service = saveService ?? GetDefaultService();
             service.TryLoad(out CheckpointSaveData previousSave);
@@ -64,6 +85,7 @@ namespace EpochOfWar.Combat
             Vector3 position = transform.position;
             service.MarkCheckpointLit(save, CheckpointId, stageId, position);
             save.heroHp = save.heroMaxHp;
+            save.heroArrows = hero.MaxArrows;
 
             try
             {
@@ -79,8 +101,22 @@ namespace EpochOfWar.Combat
             SetLit(true);
             hero.SetRespawnAnchor(CheckpointId, position);
             hero.HealToFull();
-            WaterShockwaveBus.EmitShockwave(position.x, 4.0f, 0.45f);
-            CombatEventBus.RaiseCheckpointLit(CheckpointId, position);
+            hero.RefillArrows();
+            CombatEventBus.RaiseCheckpointRested();
+            if (firstIgnition)
+            {
+                Vector3 brazierPosition = brazierAnchor ? brazierAnchor.position : position;
+                if (Application.isPlaying)
+                    hero.BeginIgnite(brazierPosition);
+                WaterShockwaveBus.EmitShockwave(brazierPosition.x, 4.0f, 0.45f);
+                CombatEventBus.RaiseBrazierIgnited(brazierPosition);
+                CombatEventBus.RaiseCheckpointLit(CheckpointId, position);
+                CombatEventBus.RaiseToast("阿瑞斯圣火已燃 · 血量与箭矢已补满 · 进度已存档");
+            }
+            else
+            {
+                CombatEventBus.RaiseToast("战神休整 · 血量与箭矢已补满 · 进度已存档");
+            }
             return true;
         }
 

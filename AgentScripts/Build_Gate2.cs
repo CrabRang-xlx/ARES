@@ -716,11 +716,11 @@ public static class Build_Gate2
         director.warShips = shipList.ToArray();
         director.parallaxLayers = new[]
         {
-            // Sky screen-locked (0,0) so luminous coral sunset frames valley & NEVER clips on jump!
+            // Sky screen-locked (0,0); BG2=0.96 / BG3=0.86 keep bottom edges hidden behind stone bank at max jump while keeping water alpha=0!
             new BattlefieldStageDirector.ParallaxLayerBinding { label = "Sky", layerRoot = skyRoot.transform, parallaxFactorX = 0.00f, parallaxFactorY = 0.00f },
-            new BattlefieldStageDirector.ParallaxLayerBinding { label = "Clouds", layerRoot = cloudsRoot.transform, parallaxFactorX = 0.06f, parallaxFactorY = 0.02f },
-            new BattlefieldStageDirector.ParallaxLayerBinding { label = "BG3", layerRoot = bg3Root.transform, parallaxFactorX = 0.16f, parallaxFactorY = 0.03f },
-            new BattlefieldStageDirector.ParallaxLayerBinding { label = "BG2", layerRoot = bg2Root.transform, parallaxFactorX = 0.36f, parallaxFactorY = 0.03f }
+            new BattlefieldStageDirector.ParallaxLayerBinding { label = "Clouds", layerRoot = cloudsRoot.transform, parallaxFactorX = 0.06f, parallaxFactorY = 0.45f },
+            new BattlefieldStageDirector.ParallaxLayerBinding { label = "BG3", layerRoot = bg3Root.transform, parallaxFactorX = 0.16f, parallaxFactorY = 0.86f },
+            new BattlefieldStageDirector.ParallaxLayerBinding { label = "BG2", layerRoot = bg2Root.transform, parallaxFactorX = 0.36f, parallaxFactorY = 0.96f }
         };
 
         BuildHdTelemetryOverlay();
@@ -849,9 +849,9 @@ public static class Build_Gate2
         sr.sortingLayerName = "PlayBack";
         sr.sortingOrder = 6;
 
-        // Enlarged 124px (7.75u) Double-Tier Timber Scaffold: Tier 1 deck at +3.40u (54px -> clear headroom over 42px Hero!), Tier 2 at +6.80u!
-        CreateOneWayDeckChild(go.transform, "Deck_Tier1", new Vector2(0f, -0.48f), new Vector2(6.4f, 0.36f));
-        CreateOneWayDeckChild(go.transform, "Deck_Tier2", new Vector2(0f, 2.92f), new Vector2(6.4f, 0.36f));
+        // Pixel-measured 113x124 Double-Tier Timber Scaffold: Tier 1 top plank = 3.315u (row 69), Tier 2 top plank = 6.495u (row 19)!
+        CreateOneWayDeckChild(go.transform, "Deck_Tier1", new Vector2(0f, -0.70f), new Vector2(6.2f, 0.36f));
+        CreateOneWayDeckChild(go.transform, "Deck_Tier2", new Vector2(0f, 2.48f), new Vector2(6.2f, 0.36f));
     }
 
     private static void CreateOneWayDeckChild(Transform parent, string deckName, Vector2 localOffset, Vector2 size)

@@ -1,0 +1,536 @@
+fileFormatVersion: 2
+guid: 383c00ea41a4ec3479b0a5e7f555ce57
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7317629264300131802
+    second: VFX_BrazierIgniteBurst_12f_Sheet_0
+  - first:
+      213: 2607563558068106884
+    second: VFX_BrazierIgniteBurst_12f_Sheet_1
+  - first:
+      213: 4287071231978864324
+    second: VFX_BrazierIgniteBurst_12f_Sheet_2
+  - first:
+      213: 7480369418312946529
+    second: VFX_BrazierIgniteBurst_12f_Sheet_3
+  - first:
+      213: -1590153456407617296
+    second: VFX_BrazierIgniteBurst_12f_Sheet_4
+  - first:
+      213: 2360494739842223100
+    second: VFX_BrazierIgniteBurst_12f_Sheet_5
+  - first:
+      213: -5740516373025351874
+    second: VFX_BrazierIgniteBurst_12f_Sheet_6
+  - first:
+      213: 4752528033967717414
+    second: VFX_BrazierIgniteBurst_12f_Sheet_7
+  - first:
+      213: -8605510816913688974
+    second: VFX_BrazierIgniteBurst_12f_Sheet_8
+  - first:
+      213: -8778393841022251108
+    second: VFX_BrazierIgniteBurst_12f_Sheet_9
+  - first:
+      213: -6275020080380650467
+    second: VFX_BrazierIgniteBurst_12f_Sheet_10
+  - first:
+      213: -5862845271849587241
+    second: VFX_BrazierIgniteBurst_12f_Sheet_11
+  - first:
+      213: -1289568826067041774
+    second: VFX_BrazierIgniteBurst_12f_Sheet_12
+  - first:
+      213: 7167680956617176229
+    second: VFX_BrazierIgniteBurst_12f_Sheet_13
+  - first:
+      213: 5158680844499616788
+    second: VFX_BrazierIgniteBurst_12f_Sheet_14
+  - first:
+      213: 4621547220288874876
+    second: VFX_BrazierIgniteBurst_12f_Sheet_15
+  - first:
+      213: 3717169504891503739
+    second: VFX_BrazierIgniteBurst_12f_Sheet_16
+  - first:
+      213: -2883764715046725344
+    second: VFX_BrazierIgniteBurst_12f_Sheet_17
+  - first:
+      213: 7897804348584638305
+    second: VFX_BrazierIgniteBurst_12f_Sheet_18
+  - first:
+      213: 2711589521153928300
+    second: VFX_BrazierIgniteBurst_12f_Sheet_19
+  - first:
+      213: 5521718102231723994
+    second: VFX_BrazierIgniteBurst_12f_Sheet_20
+  - first:
+      213: 2595858704588333883
+    second: VFX_BrazierIgniteBurst_12f_Sheet_21
+  - first:
+      213: -2895490138076754312
+    second: VFX_BrazierIgniteBurst_12f_Sheet_22
+  - first:
+      213: -2048379112177763392
+    second: VFX_BrazierIgniteBurst_12f_Sheet_23
+  - first:
+      213: -6888112353402197462
+    second: VFX_BrazierIgniteBurst_12f_Sheet_24
+  - first:
+      213: 6558797833879473442
+    second: VFX_BrazierIgniteBurst_12f_Sheet_25
+  - first:
+      213: 474585000674964367
+    second: VFX_BrazierIgniteBurst_12f_Sheet_26
+  - first:
+      213: -527675450397511747
+    second: VFX_BrazierIgniteBurst_12f_Sheet_27
+  - first:
+      213: 7497314827984678744
+    second: VFX_BrazierIgniteBurst_12f_Sheet_28
+  - first:
+      213: 6947791483255443274
+    second: VFX_BrazierIgniteBurst_12f_Sheet_29
+  - first:
+      213: 7138289053526826910
+    second: VFX_BrazierIgniteBurst_12f_Sheet_30
+  - first:
+      213: 727722641854668505
+    second: VFX_BrazierIgniteBurst_12f_Sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5cc90ab017d8560800000000000000
+      internalID: 7317629264300131802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48637e79d3def2420800000000000000
+      internalID: 2607563558068106884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce75e4529cbe7b30800000000000000
+      internalID: 4287071231978864324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1631d3f6a5c9fc760800000000000000
+      internalID: 7480369418312946529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0e67c3bd3aee9e0800000000000000
+      internalID: -1590153456407617296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb497e957922c020800000000000000
+      internalID: 2360494739842223100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e379286f5c69550b0800000000000000
+      internalID: -5740516373025351874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62c3bb1211f54f140800000000000000
+      internalID: 4752528033967717414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276f3178185139880800000000000000
+      internalID: -8605510816913688974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f446fbf41ec2680800000000000000
+      internalID: -8778393841022251108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1cd77ebb76aae8a0800000000000000
+      internalID: -6275020080380650467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_BrazierIgniteBurst_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dda356b94df2aea0800000000000000
+      internalID: -5862845271849587241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_BrazierIgniteBurst_12f_Sheet_0: 7317629264300131802
+      VFX_BrazierIgniteBurst_12f_Sheet_1: 2607563558068106884
+      VFX_BrazierIgniteBurst_12f_Sheet_10: -6275020080380650467
+      VFX_BrazierIgniteBurst_12f_Sheet_11: -5862845271849587241
+      VFX_BrazierIgniteBurst_12f_Sheet_12: -1289568826067041774
+      VFX_BrazierIgniteBurst_12f_Sheet_13: 7167680956617176229
+      VFX_BrazierIgniteBurst_12f_Sheet_14: 5158680844499616788
+      VFX_BrazierIgniteBurst_12f_Sheet_15: 4621547220288874876
+      VFX_BrazierIgniteBurst_12f_Sheet_16: 3717169504891503739
+      VFX_BrazierIgniteBurst_12f_Sheet_17: -2883764715046725344
+      VFX_BrazierIgniteBurst_12f_Sheet_18: 7897804348584638305
+      VFX_BrazierIgniteBurst_12f_Sheet_19: 2711589521153928300
+      VFX_BrazierIgniteBurst_12f_Sheet_2: 4287071231978864324
+      VFX_BrazierIgniteBurst_12f_Sheet_20: 5521718102231723994
+      VFX_BrazierIgniteBurst_12f_Sheet_21: 2595858704588333883
+      VFX_BrazierIgniteBurst_12f_Sheet_22: -2895490138076754312
+      VFX_BrazierIgniteBurst_12f_Sheet_23: -2048379112177763392
+      VFX_BrazierIgniteBurst_12f_Sheet_24: -6888112353402197462
+      VFX_BrazierIgniteBurst_12f_Sheet_25: 6558797833879473442
+      VFX_BrazierIgniteBurst_12f_Sheet_26: 474585000674964367
+      VFX_BrazierIgniteBurst_12f_Sheet_27: -527675450397511747
+      VFX_BrazierIgniteBurst_12f_Sheet_28: 7497314827984678744
+      VFX_BrazierIgniteBurst_12f_Sheet_29: 6947791483255443274
+      VFX_BrazierIgniteBurst_12f_Sheet_3: 7480369418312946529
+      VFX_BrazierIgniteBurst_12f_Sheet_30: 7138289053526826910
+      VFX_BrazierIgniteBurst_12f_Sheet_31: 727722641854668505
+      VFX_BrazierIgniteBurst_12f_Sheet_4: -1590153456407617296
+      VFX_BrazierIgniteBurst_12f_Sheet_5: 2360494739842223100
+      VFX_BrazierIgniteBurst_12f_Sheet_6: -5740516373025351874
+      VFX_BrazierIgniteBurst_12f_Sheet_7: 4752528033967717414
+      VFX_BrazierIgniteBurst_12f_Sheet_8: -8605510816913688974
+      VFX_BrazierIgniteBurst_12f_Sheet_9: -8778393841022251108
+      VFX_BrazierIgniteBurst_12f_Sheet_F01: 7317629264300131802
+      VFX_BrazierIgniteBurst_12f_Sheet_F02: 2607563558068106884
+      VFX_BrazierIgniteBurst_12f_Sheet_F03: 4287071231978864324
+      VFX_BrazierIgniteBurst_12f_Sheet_F04: 7480369418312946529
+      VFX_BrazierIgniteBurst_12f_Sheet_F05: -1590153456407617296
+      VFX_BrazierIgniteBurst_12f_Sheet_F06: 2360494739842223100
+      VFX_BrazierIgniteBurst_12f_Sheet_F07: -5740516373025351874
+      VFX_BrazierIgniteBurst_12f_Sheet_F08: 4752528033967717414
+      VFX_BrazierIgniteBurst_12f_Sheet_F09: -8605510816913688974
+      VFX_BrazierIgniteBurst_12f_Sheet_F10: -8778393841022251108
+      VFX_BrazierIgniteBurst_12f_Sheet_F11: -6275020080380650467
+      VFX_BrazierIgniteBurst_12f_Sheet_F12: -5862845271849587241
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

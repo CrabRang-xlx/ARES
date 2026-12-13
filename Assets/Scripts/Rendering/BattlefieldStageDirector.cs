@@ -51,6 +51,7 @@ namespace EpochOfWar.Rendering
         public bool enableCatapultSalvos = false;
         public Transform[] catapultAnchors;
         public Sprite[] catapultBoulderFrames;
+        public Sprite[] catapultFireFrames;
         public float catapultIntervalSec = 7.5f;
 
         private Vector3 m_InitialCamPos;
@@ -59,7 +60,14 @@ namespace EpochOfWar.Rendering
         private int m_SalvoCounter;
         private float m_CatapultTimer;
         private int m_CatapultCounter;
+        private SpriteRenderer m_FiringOnager;
+        private float m_OnagerFireAge;
+        private Vector3 m_OnagerImpactPoint;
+        private bool m_OnagerReleasePending;
         private float[] m_BaseBrazierIntensities;
+
+        private const float OnagerFramesPerSecond = 16f;
+        private const int OnagerReleaseFrame = 5;
 
         private void OnEnable()
         {
@@ -80,6 +88,8 @@ namespace EpochOfWar.Rendering
                 m_SalvoTimer = Mathf.Max(0.8f, salvoIntervalSec * 0.35f);
             }
         }
+
+        private void OnDisable() => ResetOnager();
 
         private void CaptureInitialOffsets()
         {
@@ -146,6 +156,7 @@ namespace EpochOfWar.Rendering
                 }
             }
 
+            AdvanceOnager(Time.deltaTime);
             if (enableCatapultSalvos)
             {
                 m_CatapultTimer += Time.deltaTime;
@@ -232,7 +243,7 @@ namespace EpochOfWar.Rendering
 
         private bool TryLaunchCatapultSalvo()
         {
-            if (!trackedCamera || catapultAnchors == null || catapultBoulderFrames is not { Length: > 0 })
+            if (m_FiringOnager || !trackedCamera || catapultAnchors == null || catapultBoulderFrames is not { Length: > 0 })
                 return false;
 
             float camX = trackedCamera.transform.position.x;
@@ -242,7 +253,7 @@ namespace EpochOfWar.Rendering
             float nearestDistance = halfWidth + 28f;
             foreach (Transform anchor in catapultAnchors)
             {
-                if (!anchor)
+                if (!anchor || !anchor.gameObject.activeInHierarchy)
                     continue;
 
                 float distance = Mathf.Abs(anchor.position.x - camX);
@@ -257,13 +268,57 @@ namespace EpochOfWar.Rendering
 
             float impactX = camX + Mathf.Min(halfWidth * 0.45f, 7f) * (++m_CatapultCounter % 2 == 0 ? 1f : -1f);
             Vector3 impact = new Vector3(impactX, waterLineWorldY, 0f);
+            if (catapultFireFrames is { Length: > OnagerReleaseFrame } && nearest.TryGetComponent(out SpriteRenderer onager))
+            {
+                m_FiringOnager = onager;
+                m_FiringOnager.sprite = catapultFireFrames[0];
+                m_OnagerFireAge = 0f;
+                m_OnagerImpactPoint = impact;
+                m_OnagerReleasePending = true;
+            }
+            else
+            {
+                LaunchCatapultBoulder(nearest, impact);
+            }
+            return true;
+        }
+
+        private void AdvanceOnager(float deltaTime)
+        {
+            if (!m_FiringOnager)
+                return;
+
+            m_OnagerFireAge += deltaTime;
+            int frame = Mathf.FloorToInt(m_OnagerFireAge * OnagerFramesPerSecond);
+            if (m_OnagerReleasePending && frame >= OnagerReleaseFrame)
+            {
+                m_OnagerReleasePending = false;
+                LaunchCatapultBoulder(m_FiringOnager.transform, m_OnagerImpactPoint);
+            }
+
+            if (frame < catapultFireFrames.Length)
+                m_FiringOnager.sprite = catapultFireFrames[frame];
+            else
+                ResetOnager();
+        }
+
+        private void ResetOnager()
+        {
+            if (m_FiringOnager && catapultFireFrames is { Length: > 0 })
+                m_FiringOnager.sprite = catapultFireFrames[0];
+            m_FiringOnager = null;
+            m_OnagerReleasePending = false;
+        }
+
+        private void LaunchCatapultBoulder(Transform anchor, Vector3 impact)
+        {
             var go = new GameObject("AlesiaCatapultSalvo_" + m_CatapultCounter);
             SceneManager.MoveGameObjectToScene(go, gameObject.scene);
             var salvo = go.AddComponent<DistantSalvoFx>();
             Sprite pixel = fxPixelSprite ? fxPixelSprite : CreateFallbackPixelSprite();
-            salvo.Initialize(nearest.position, impact, pixel, "PlayFront", flightDuration: 1.2f,
+            Vector3 origin = anchor.position + new Vector3(0.2f, 2.6f, 0f);
+            salvo.Initialize(origin, impact, pixel, "PlayFront", flightDuration: 1.2f,
                 animatedFrames: catapultBoulderFrames, arcHeight: 6.2f, emitImpactShockwave: true);
-            return true;
         }
 
         private static Sprite s_FallbackSprite;

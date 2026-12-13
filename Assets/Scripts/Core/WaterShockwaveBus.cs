@@ -11,6 +11,7 @@ namespace EpochOfWar.Core
 
         private static readonly int ShockwavesId = Shader.PropertyToID("_WaterShockwaves");
         private static readonly int ShockwaveCountId = Shader.PropertyToID("_WaterShockwaveCount");
+        private static readonly int WaterNowTimeId = Shader.PropertyToID("_WaterNowTime");
         private static readonly int WaterLineId = Shader.PropertyToID("_WaterLineWorldY");
         private static readonly int ReflectionEnabledId = Shader.PropertyToID("_WaterReflectionEnabled");
         private static readonly int ReflectionConfiguredId = Shader.PropertyToID("_WaterReflectionConfigured");
@@ -53,6 +54,7 @@ namespace EpochOfWar.Core
 
         public static void PushToShaders(float waterLineWorldY, bool enabled = true)
         {
+            Shader.SetGlobalFloat(WaterNowTimeId, Time.time);
             Shader.SetGlobalVectorArray(ShockwavesId, Slots);
             Shader.SetGlobalInt(ShockwaveCountId, ActiveSlotCount);
             Shader.SetGlobalFloat(WaterLineId, waterLineWorldY);

@@ -9,6 +9,7 @@ using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 using UnityEngine;
+using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
 namespace EpochOfWar.Tests.EditMode
@@ -20,6 +21,7 @@ namespace EpochOfWar.Tests.EditMode
         private const string ChieftainId = "enm_e1_gaul_elite_chieftain";
         private const string BerserkerId = "enm_e1_gaul_berserker";
         private const string ImmortalId = "enm_e1_sel_elite_immortal";
+        private const string RecurveBowId = "wep_e1_recurve_bow";
         private const double Start = 100d;
         private const float TestOriginX = -1000f;
 
@@ -120,7 +122,7 @@ namespace EpochOfWar.Tests.EditMode
                 collider.size = new Vector2(30f, 1f);
                 collider.offset = Vector2.down * 0.5f;
                 Physics2D.SyncTransforms();
-                Assert.That(Invoke(ally, "TryMove", true, true), Is.EqualTo(true));
+                Assert.That(Invoke(ally, "TryMove", true, true, 1f), Is.EqualTo(true));
                 float speed = GameDataLoader.LoadAll().GetEnemy(BerserkerId).moveSpeedPx / 16f;
                 Assert.That(ally.GetComponent<Rigidbody2D>().linearVelocity.x,
                     Is.EqualTo(speed * rules.warCryBuff.speedMultiplier).Within(0.001f));
@@ -277,14 +279,144 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That(shot.transform.position.y, Is.EqualTo((origin.y + impact.y) * 0.5f + 6.2f).Within(0.001f));
             Assert.That(WaterShockwaveBus.ActiveSlotCount, Is.Zero);
 
-            Invoke(salvo, "Advance", 0.51f);
-            Invoke(salvo, "Advance", 0.05f);
+            int impactSounds = 0;
+            void ObserveSound(CombatSound sound)
+            {
+                if (sound == CombatSound.BoulderImpact)
+                    impactSounds++;
+            }
+            CombatEventBus.OnCombatSound += ObserveSound;
+            try
+            {
+                Invoke(salvo, "Advance", 0.51f);
+                Invoke(salvo, "Advance", 0.05f);
+            }
+            finally
+            {
+                CombatEventBus.OnCombatSound -= ObserveSound;
+            }
+            Assert.That(impactSounds, Is.EqualTo(1));
             Assert.That(shot.enabled, Is.False);
             Assert.That(WaterShockwaveBus.ActiveSlotCount, Is.EqualTo(1));
             Vector4 shockwave = WaterShockwaveBus.GetShockwavesSnapshot()[0];
             Assert.That(shockwave.x, Is.EqualTo(impact.x));
             Assert.That(shockwave.z, Is.EqualTo(4.4f));
             Assert.That(shockwave.w, Is.EqualTo(0.58f));
+        }
+
+        [Test]
+        public void BattlefieldStageDirector_ReleasesBoulderFromOnagerArmOnFiringFrame()
+        {
+            Type type = Type.GetType("EpochOfWar.Rendering.BattlefieldStageDirector, EpochOfWar.Rendering", true);
+            Component director = Create("Test Battlefield Director", 0f).AddComponent(type);
+            var camera = Create("Salvo camera", 0f).AddComponent<Camera>();
+            camera.enabled = false;
+            camera.orthographic = true;
+            var onager = Create("Onager", 5f).AddComponent<SpriteRenderer>();
+            Sprite[] frames = TestFrames(12);
+            type.GetField("trackedCamera").SetValue(director, camera);
+            type.GetField("catapultAnchors").SetValue(director, new[] { onager.transform });
+            type.GetField("catapultFireFrames").SetValue(director, frames);
+            type.GetField("catapultBoulderFrames").SetValue(director, frames);
+            type.GetField("fxPixelSprite").SetValue(director, frames[0]);
+
+            Assert.That(Invoke(director, "TryLaunchCatapultSalvo"), Is.True);
+            Invoke(director, "AdvanceOnager", 0.25f);
+            Assert.That(onager.sprite, Is.SameAs(frames[4]));
+            Invoke(director, "AdvanceOnager", 0.0625f);
+            GameObject salvo = Array.Find(testScene.GetRootGameObjects(), go => go.name == "AlesiaCatapultSalvo_1");
+            Assert.That(salvo, Is.Not.Null);
+            objects.Add(salvo);
+            Assert.That(onager.sprite, Is.SameAs(frames[5]));
+            Assert.That(salvo.transform.position, Is.EqualTo(onager.transform.position + new Vector3(0.2f, 2.6f)));
+            Invoke(director, "AdvanceOnager", 0.5f);
+            Assert.That(onager.sprite, Is.SameAs(frames[0]));
+        }
+
+        [Test]
+        public void ShootableRopeDrawbridge_AimedArrowCutsRopeAndEnablesSolidDeckAfterDrop()
+        {
+            HeroVitalsAndFervor hero = Hero(0f);
+            GameObject leaf = Create("Raised leaf", 3f);
+            leaf.layer = LayerMask.NameToLayer("Ground");
+            var walkway = leaf.AddComponent<BoxCollider2D>();
+            walkway.size = new Vector2(4.2f, 0.35f);
+            walkway.offset = new Vector2(2.1f, -0.175f);
+            GameObject rope = Create("Drawbridge rope", 3.55f);
+            rope.transform.position += Vector3.up * 2.9f;
+            rope.AddComponent<SpriteRenderer>();
+            var ropeHit = rope.AddComponent<BoxCollider2D>();
+            ropeHit.size = new Vector2(1.35f, 1.85f);
+            ropeHit.isTrigger = true;
+            var drawbridge = rope.AddComponent<ShootableRopeDrawbridge>();
+            SetField(drawbridge, "bridgeLeafPivot", leaf.transform);
+            SetField(drawbridge, "ropeVisual", rope);
+            SetField(drawbridge, "ropeHitCollider", ropeHit);
+            SetField(drawbridge, "walkableBridgeCollider", walkway);
+            Invoke(drawbridge, "Awake");
+
+            Assert.That(walkway.enabled, Is.False);
+            Assert.That(leaf.transform.localEulerAngles.z, Is.EqualTo(78f).Within(0.001f));
+            Physics2D.SyncTransforms();
+
+            var arrow = Create("Test aimed arrow", 0f).AddComponent<HeroArrowProjectile>();
+            Vector3 bowRest = hero.transform.position + new Vector3(0.9375f, 1.953125f);
+            WeaponData bow = GameDataLoader.LoadAll().GetWeapon(RecurveBowId);
+            arrow.LaunchAimed(bowRest, rope.transform.position - bowRest, bow, hero, TestFrames(1));
+            for (int i = 0; i < 20 && arrow.gameObject.activeSelf; i++)
+                Invoke(arrow, "StepFlight", 0.02f);
+
+            Assert.That(arrow.gameObject.activeSelf, Is.False);
+            Assert.That(ropeHit.enabled, Is.False);
+            Assert.That(rope.GetComponent<SpriteRenderer>().enabled, Is.False);
+            Assert.That(drawbridge.IsShootableActive, Is.False);
+            Assert.That(walkway.enabled, Is.False);
+            Invoke(drawbridge, "AdvanceDrop", 0.25f);
+            Assert.That(leaf.transform.localEulerAngles.z, Is.InRange(0.1f, 77.9f));
+            Invoke(drawbridge, "AdvanceDrop", 0.31f);
+            Assert.That(drawbridge.IsLowered, Is.True);
+            Assert.That(walkway.enabled && !walkway.isTrigger, Is.True);
+            Assert.That(leaf.transform.localRotation, Is.EqualTo(Quaternion.identity));
+        }
+
+        [Test]
+        public void TriggerAimedBowShot_ReleasesImmediatelyFromBowRestTowardArbitraryAim()
+        {
+            HeroVitalsAndFervor hero = Hero(0f);
+            var combat = hero.gameObject.AddComponent<HeroCombatController>();
+            Invoke(hero.GetComponent<HeroMovementController>(), "Awake");
+            Invoke(combat, "Awake");
+            HeroAnimatorDriver animator = hero.GetComponent<HeroAnimatorDriver>();
+            animator.rangedShotFrames = new Sprite[12];
+            Physics2D.SyncTransforms();
+            int arrowsBefore = hero.CurrentArrows;
+            var aim = new Vector2(-2f, 5f);
+            int releases = 0;
+            void Listen(GameObject shooter, Vector3 origin, Vector2 direction, WeaponData bow, Sprite[] frames)
+            {
+                if (shooter != hero.gameObject)
+                    return;
+
+                releases++;
+                Assert.That(direction, Is.EqualTo(aim.normalized));
+                float feetY = hero.GetComponent<Collider2D>().bounds.min.y;
+                Assert.That(origin.y - feetY, Is.EqualTo(1.953125f).Within(0.00001f));
+                Assert.That(origin.x, Is.EqualTo(hero.transform.position.x - 0.9375f));
+                Assert.That(bow.id, Is.EqualTo(RecurveBowId));
+            }
+
+            CombatEventBus.OnHeroAimedArrowReleased += Listen;
+            try
+            {
+                Assert.That(combat.TriggerAimedBowShot(aim), Is.True);
+                Assert.That(releases, Is.EqualTo(1));
+                Assert.That(hero.CurrentArrows, Is.EqualTo(arrowsBefore - 1));
+                Assert.That(animator.CurrentFrameIndex, Is.EqualTo(6));
+            }
+            finally
+            {
+                CombatEventBus.OnHeroAimedArrowReleased -= Listen;
+            }
         }
 
         [Test]
@@ -300,7 +432,7 @@ namespace EpochOfWar.Tests.EditMode
             {
                 for (int wave = 0; wave < 3; wave++)
                 {
-                    NavalArcherVolleyBus.RequestVolley(origin, true, target, source, "wep_e1_recurve_bow",
+                    NavalArcherVolleyBus.RequestVolley(origin, true, target, source, RecurveBowId,
                         arrowsPerShip: 3, explicitElevation: true, scheduledWave: true);
                     Invoke(relay, "AdvanceVolley", Time.timeAsDouble + 1d);
                 }
@@ -313,7 +445,7 @@ namespace EpochOfWar.Tests.EditMode
 
                 var crew = Create("Active trireme crew", 0f).AddComponent<TriremeArcherCrew>();
                 Assert.That(crew.isActiveAndEnabled, Is.True);
-                NavalArcherVolleyBus.RequestVolley(origin, true, target, source, "wep_e1_recurve_bow", arrowsPerShip: 3);
+                NavalArcherVolleyBus.RequestVolley(origin, true, target, source, RecurveBowId, arrowsPerShip: 3);
                 Invoke(relay, "AdvanceVolley", Time.timeAsDouble + 2d);
                 Assert.That(pool.GetComponentsInChildren<FireArrowProjectile>().Length, Is.EqualTo(9));
             }
@@ -322,6 +454,99 @@ namespace EpochOfWar.Tests.EditMode
                 Invoke(relay, "OnDisable");
                 Invoke(relay, "OnDestroy");
             }
+        }
+
+        [Test]
+        public void AlesiaRampartVolleyRelay_LaunchesFromNearestTrenchSquadAndAnimatesRelease()
+        {
+            var relay = Create("Trench volley relay", 0f).AddComponent<AlesiaRampartVolleyRelay>();
+            GameObject source = Create("Volley source", 20f);
+            GameObject farther = Create("Farther squad", 5f);
+            GameObject nearest = Create("Firing squad", 13f);
+            GameObject tooFarAhead = Create("Squad ahead of the player", 25f);
+            nearest.transform.position += Vector3.down * 2.72f;
+            var renderer = nearest.AddComponent<SpriteRenderer>();
+            Sprite[] frames = TestFrames(12);
+            SetField(relay, "trenchArcherSquads", new[] { farther.transform, tooFarAhead.transform, nearest.transform });
+            SetField(relay, "trenchArcherFrames", frames);
+
+            Invoke(relay, "OnDisable");
+            Invoke(relay, "OnEnable");
+            try
+            {
+                var origin = (Vector2)source.transform.position + Vector2.up;
+                NavalArcherVolleyBus.RequestVolley(origin, true, origin + new Vector2(10f, 2f), source,
+                    RecurveBowId, arrowsPerShip: 1, explicitElevation: true, scheduledWave: true);
+                Assert.That(renderer.sprite, Is.SameAs(frames[0]));
+                double releaseTime = (double)Field(relay, "firstArrowAt");
+                Invoke(relay, "AdvanceVolley", releaseTime - 0.08d);
+                Assert.That(renderer.sprite, Is.SameAs(frames[3]));
+                Assert.That(Field(relay, "arrowRoot"), Is.Null);
+
+                Invoke(relay, "AdvanceVolley", releaseTime + 0.001d);
+                var pool = (GameObject)Field(relay, "arrowRoot");
+                FireArrowProjectile arrow = pool.GetComponentInChildren<FireArrowProjectile>();
+                Assert.That(arrow.transform.position, Is.EqualTo(nearest.transform.position + new Vector3(0.35f, 1.45f)));
+                Assert.That(((Vector2)Field(arrow, "initialVelocity")).y, Is.Positive);
+                Assert.That(renderer.sprite, Is.SameAs(frames[6]));
+                Invoke(relay, "AdvanceVolley", releaseTime + 0.30d);
+                Assert.That(renderer.sprite, Is.SameAs(frames[0]));
+            }
+            finally
+            {
+                Invoke(relay, "OnDisable");
+                Invoke(relay, "OnDestroy");
+            }
+        }
+
+        [Test]
+        public void AlesiaLivingBackdrop_AdvancesRoofSmokeAndPlaysDistantFlightFlashAndImpactSmoke()
+        {
+            Type type = Type.GetType("EpochOfWar.Rendering.AlesiaLivingBackdrop, EpochOfWar.Rendering", true);
+            var backdrop = Create("BG3 Test", 0f).AddComponent(type);
+            var roof = Create("Roof Smoke", 0f).AddComponent<SpriteRenderer>();
+            var glow = Create("Roof Glow", 0f).AddComponent<SpriteRenderer>();
+            roof.transform.SetParent(backdrop.transform, false);
+            glow.transform.SetParent(backdrop.transform, false);
+            Sprite[] frames = TestFrames(12);
+            var launch = new Vector2(2f, 1f);
+            var impact = new Vector2(10f, 4f);
+            SetField(backdrop, "oppidumSmokeFrames", frames);
+            SetField(backdrop, "fireBoulderFrames", frames);
+            SetField(backdrop, "pixelSprite", frames[0]);
+            SetField(backdrop, "smokeAnchors", new[] { roof.transform });
+            SetField(backdrop, "fireGlowAnchors", new[] { glow.transform });
+            SetField(backdrop, "distantSiegeLaunchPairs", new[] { launch, impact });
+
+            Invoke(backdrop, "Advance", 0f);
+            Assert.That((float)Field(backdrop, "nextLaunchAt"), Is.InRange(4.2f, 6.5f));
+            Assert.That(roof.sprite, Is.SameAs(frames[0]));
+            Invoke(backdrop, "Advance", 0.15f);
+            Assert.That(roof.sprite, Is.SameAs(frames[1]));
+            Assert.That(glow.color.a, Is.GreaterThan(0.4f));
+            Invoke(backdrop, "Advance", 6.5f);
+
+            SpriteRenderer boulder = backdrop.transform.Find("Distant Roman Fireball").GetComponent<SpriteRenderer>();
+            Assert.That(boulder.enabled, Is.True);
+            Assert.That(boulder.sortingLayerName, Is.EqualTo("BG3"));
+            Assert.That(boulder.sortingOrder, Is.EqualTo(3));
+            Assert.That(boulder.transform.localScale.x, Is.EqualTo(0.42f));
+            Assert.That((Vector2)boulder.transform.localPosition, Is.EqualTo(launch));
+            Invoke(backdrop, "Advance", 0.675f);
+            Assert.That(boulder.transform.localPosition.y, Is.GreaterThan(impact.y));
+            Invoke(backdrop, "Advance", 0.7f);
+            var flash = backdrop.transform.Find("Oppidum Impact Flash").GetComponent<SpriteRenderer>();
+            var smoke = backdrop.transform.Find("Oppidum Impact Smoke").GetComponent<SpriteRenderer>();
+            Assert.That(boulder.enabled, Is.False);
+            Assert.That(flash.enabled && smoke.enabled, Is.True);
+            Assert.That((Vector2)flash.transform.localPosition, Is.EqualTo(impact));
+            float smokeY = smoke.transform.localPosition.y;
+            Invoke(backdrop, "Advance", 0.4f);
+            Assert.That(flash.enabled, Is.False);
+            Assert.That(smoke.transform.localPosition.y, Is.GreaterThan(smokeY));
+            Invoke(backdrop, "Advance", 0.6f);
+            Assert.That(smoke.enabled, Is.False);
+            LogAssert.NoUnexpectedReceived();
         }
 
         private EnemyUnitController Enemy(string id, float x)
@@ -361,6 +586,22 @@ namespace EpochOfWar.Tests.EditMode
 
         private static object Field(object target, string name) =>
             target.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(target);
+
+        private static void SetField(object target, string name, object value) =>
+            target.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
+
+        private Sprite[] TestFrames(int count)
+        {
+            var texture = new Texture2D(count * 2, 2);
+            objects.Add(texture);
+            var frames = new Sprite[count];
+            for (int i = 0; i < count; i++)
+            {
+                frames[i] = Sprite.Create(texture, new Rect(i * 2, 0, 2, 2), Vector2.one * 0.5f, 16f);
+                objects.Add(frames[i]);
+            }
+            return frames;
+        }
 
         private static string LabelText(CombatHudController hud, string name)
         {

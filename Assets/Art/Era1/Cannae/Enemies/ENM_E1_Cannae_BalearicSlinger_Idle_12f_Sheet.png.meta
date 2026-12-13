@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 77340bb2c1dcc7c4285def2ccb492638
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1189928785921784668
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_0
+  - first:
+      213: -5243635410482101547
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_1
+  - first:
+      213: 6914935750207943871
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_2
+  - first:
+      213: -2934051786129433135
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_3
+  - first:
+      213: -3054647014529113227
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_4
+  - first:
+      213: 6638256001571059527
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_5
+  - first:
+      213: -7562716973104239741
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_6
+  - first:
+      213: 1719222161478438768
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_7
+  - first:
+      213: -6656157463553210692
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_8
+  - first:
+      213: 2586589385058376400
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_9
+  - first:
+      213: -5108814379842652427
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_10
+  - first:
+      213: 8627610474339671578
+    second: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b31e02de9738010800000000000000
+      internalID: 1189928785921784668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d20e8a406dda37b0800000000000000
+      internalID: -5243635410482101547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb43bcb8d69c6ff50800000000000000
+      internalID: 6914935750207943871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd972f12772847d0800000000000000
+      internalID: -2934051786129433135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573e8c879b6bb95d0800000000000000
+      internalID: -3054647014529113227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7477fb599a2df1c50800000000000000
+      internalID: 6638256001571059527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38bed416bf4db0790800000000000000
+      internalID: -7562716973104239741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07fc6e07277ebd710800000000000000
+      internalID: 1719222161478438768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb688df7d0490a3a0800000000000000
+      internalID: -6656157463553210692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da5334675965e320800000000000000
+      internalID: 2586589385058376400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f63212a368d919b0800000000000000
+      internalID: -5108814379842652427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e947fe30e6bb770800000000000000
+      internalID: 8627610474339671578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 73aadbbc5da22664da2868e357d0cfad
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: d027746bbb13bf24594793d0e5e19c38, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F01: 1189928785921784668
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F02: -5243635410482101547
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F03: 6914935750207943871
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F04: -2934051786129433135
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F05: -3054647014529113227
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F06: 6638256001571059527
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F07: -7562716973104239741
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F08: 1719222161478438768
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F09: -6656157463553210692
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F10: 2586589385058376400
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F11: -5108814379842652427
+      ENM_E1_Cannae_BalearicSlinger_Idle_12f_Sheet_F12: 8627610474339671578
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

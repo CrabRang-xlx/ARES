@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 73d2529e645820f49a383aba1e66ce41
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2183765798653207958
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_0
+  - first:
+      213: 7228221456164869124
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_1
+  - first:
+      213: -2827182577793743508
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_2
+  - first:
+      213: 5186087590485703627
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_3
+  - first:
+      213: -5193898160563661749
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_4
+  - first:
+      213: 6544540501356842772
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_5
+  - first:
+      213: -5486495043149539644
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_6
+  - first:
+      213: 5774051710057814331
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_7
+  - first:
+      213: -5517184958505635997
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_8
+  - first:
+      213: -5158870387044947182
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_9
+  - first:
+      213: 8205539154167970873
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_10
+  - first:
+      213: 191497345348168473
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_11
+  - first:
+      213: 2562471365600897329
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_12
+  - first:
+      213: -1609383504825574255
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_13
+  - first:
+      213: 3414111187245868129
+    second: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6952f5d7c6b4e4e10800000000000000
+      internalID: 2183765798653207958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 144
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404509c1e1dcf4460800000000000000
+      internalID: 7228221456164869124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 144
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c654e6fac64d3c8d0800000000000000
+      internalID: -2827182577793743508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb36fcbf2fa8f740800000000000000
+      internalID: 5186087590485703627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b445c0434219be7b0800000000000000
+      internalID: -5193898160563661749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 72
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f088959e0e2da50800000000000000
+      internalID: 6544540501356842772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 72
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c65123b3dd0cd3b0800000000000000
+      internalID: -5486495043149539644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 72
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b399bb4207d812050800000000000000
+      internalID: 5774051710057814331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36fa424f2850f63b0800000000000000
+      internalID: -5517184958505635997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21b67e147b20868b0800000000000000
+      internalID: -5158870387044947182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93cbdbac26eefd170800000000000000
+      internalID: 8205539154167970873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b68ec22d558a200800000000000000
+      internalID: 191497345348168473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2ac3fe390371e944a948677b5a8365a5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: e9072ae0efb14d548b8df41038aa327d, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F01: 2183765798653207958
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F02: 7228221456164869124
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F03: -2827182577793743508
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F04: 5186087590485703627
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F05: -5193898160563661749
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F06: 6544540501356842772
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F07: -5486495043149539644
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F08: 5774051710057814331
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F09: -5517184958505635997
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F10: -5158870387044947182
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F11: 8205539154167970873
+      ENM_E1_Gaul_Drummer_WarCry_12f_Sheet_F12: 191497345348168473
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

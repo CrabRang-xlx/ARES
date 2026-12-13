@@ -24,8 +24,10 @@ namespace EpochOfWar.Editor
         private const string StageArt = "Assets/Art/Era1/StageAlesia";
         private const string EnemyArt = "Assets/Art/Era1/Enemies/Alesia";
         private const string PropsAnim = "Assets/Art/Era1/PropsAnim/";
+        private const string PixelArt = "Assets/Art/Era1/StageGate2/FX_Pixel_Particle.png";
         private const string GeneratedRoot = "Alesia Siege";
         private const float BankY = -2.85f;
+        private const float TrenchBankY = -2.72f;
         private const float DeckY = 3.25f;
         private const int GroundLayer = 10;
         private const int DeckLayer = 11;
@@ -91,6 +93,10 @@ namespace EpochOfWar.Editor
             var layout = new StageLayout(new GameObject(GeneratedRoot).transform, hero.transform, lit, unlit);
             layout.BuildRoutes();
             layout.BuildEnemies();
+            if (!hero.TryGetComponent(out CombatFeedbackDirector feedback))
+                feedback = hero.AddComponent<CombatFeedbackDirector>();
+            feedback.warCryAuraFrames = layout.Art("VFX_GaulWarCryAura_12f_Sheet");
+            EditorUtility.SetDirty(feedback);
             hero.transform.position = new Vector3(6f, 0.04f, hero.transform.position.z);
             ConfigureCamera(camera);
             ConfigureTelemetry(canvas, hud);
@@ -150,6 +156,7 @@ namespace EpochOfWar.Editor
 
             try
             {
+                cam.rect = new Rect(0f, 0f, 1f, 1f);
                 cam.targetTexture = rt;
                 WaterShockwaveBus.Reset();
                 if (director)
@@ -159,6 +166,10 @@ namespace EpochOfWar.Editor
                 Vector3[] basePositions = director != null && director.parallaxLayers != null
                     ? director.parallaxLayers.Select(l => l != null && l.layerRoot != null ? l.layerRoot.position : Vector3.zero).ToArray()
                     : Array.Empty<Vector3>();
+
+                // Warm up URP 2D sprite batching so Shot 0 (S1) renders clouds and water identically to S2-S7.
+                cam.transform.position = initialCamPos;
+                cam.Render();
 
                 foreach (var shot in shots)
                 {
@@ -208,52 +219,69 @@ namespace EpochOfWar.Editor
             for (int i = sky.childCount - 1; i >= 0; i--)
                 Object.DestroyImmediate(sky.GetChild(i).gameObject);
 
-            var skySr = sky.GetComponent<SpriteRenderer>();
-            if (!skySr) skySr = sky.gameObject.AddComponent<SpriteRenderer>();
+            SpriteRenderer existingRootSkySr = sky.GetComponent<SpriteRenderer>();
+            if (existingRootSkySr)
+                Object.DestroyImmediate(existingRootSkySr);
+
             if (primarySky)
             {
-                // Exact world bounds: bottom strictly at -2.85u (above waterline -2.90u so alpha==0 in water!), top at +16.00u (+1.4u above viewport top!)
+                // Exact 1:1 horizontal Zero-Mixel tiling on camera-locked sky (zero star stretching!)
+                // Vertical bounds: bottom strictly at -2.85u (above waterline -2.90u so alpha==0 in water), top at +16.00u.
+                float spriteW = Mathf.Max(1f, primarySky.bounds.size.x);
                 float spriteH = Mathf.Max(1f, primarySky.bounds.size.y);
                 const float desiredBottom = -2.85f;
                 const float desiredTop = 16.00f;
                 float desiredH = desiredTop - desiredBottom;
                 float scaleY = desiredH / spriteH;
                 float pivotFracY = -primarySky.bounds.min.y / spriteH;
-                sky.position = new Vector3(140f, desiredBottom + pivotFracY * desiredH, 0f);
-                sky.localScale = new Vector3(1f, scaleY, 1f);
+                float pivotOffsetX = -primarySky.bounds.center.x;
+                sky.position = new Vector3(20f, desiredBottom + pivotFracY * desiredH, 0f);
+                sky.localScale = Vector3.one;
 
-                skySr.sprite = primarySky;
-                skySr.sharedMaterial = skyMat;
-                skySr.sortingLayerID = skySortLayer;
-                skySr.sortingOrder = skySortOrder;
-                skySr.drawMode = SpriteDrawMode.Tiled;
-                skySr.size = new Vector2(380f, primarySky.bounds.size.y);
+                for (int i = -1; i <= 1; i++)
+                {
+                    var tileGo = new GameObject($"AlesiaSkyTile_{i + 1}");
+                    tileGo.transform.SetParent(sky, false);
+                    tileGo.transform.localPosition = new Vector3(i * spriteW + pivotOffsetX, 0f, 0f);
+                    tileGo.transform.localScale = new Vector3(1f, scaleY, 1f);
+                    var tileSr = tileGo.AddComponent<SpriteRenderer>();
+                    tileSr.sprite = primarySky;
+                    tileSr.sharedMaterial = skyMat;
+                    tileSr.sortingLayerID = skySortLayer;
+                    tileSr.sortingOrder = skySortOrder;
+                    tileSr.drawMode = SpriteDrawMode.Simple;
+                }
             }
 
             // Ensure twilight clouds span smoothly across all 7 screens with top well above +14.6u (zero y=34px seam on S1!)
             if (clouds)
             {
-                var cloudSprites = clouds.GetComponentsInChildren<SpriteRenderer>(true);
-                Sprite primaryCloud = cloudSprites.Select(s => s.sprite).FirstOrDefault(s => s != null);
-                Material cloudMat = cloudSprites.Select(s => s.sharedMaterial).FirstOrDefault(m => m != null);
-                if (primaryCloud)
+                SpriteRenderer source = clouds.GetComponentsInChildren<SpriteRenderer>(true).FirstOrDefault(sr => sr.sprite);
+                if (source)
                 {
-                    int sortLayer = cloudSprites[0].sortingLayerID;
-                    int sortOrder = cloudSprites[0].sortingOrder;
-                    Color tint = cloudSprites[0].color;
+                    Sprite primaryCloud = source.sprite;
+                    Material cloudMat = source.sharedMaterial;
+                    int sortLayer = source.sortingLayerID;
+                    int sortOrder = source.sortingOrder;
+                    Color tint = source.color;
                     float cloudY = 9.25f;
                     float tileW = primaryCloud.bounds.size.x;
-                    if (clouds.TryGetComponent<DriftingCloudLayer>(out var drift))
-                        Object.DestroyImmediate(drift);
+                    if (!clouds.TryGetComponent(out DriftingCloudLayer drift))
+                        drift = clouds.gameObject.AddComponent<DriftingCloudLayer>();
+                    drift.driftSpeedUnitsPerSec = 0.45f;
+                    drift.tileWidthUnits = tileW;
+                    drift.pixelsPerUnit = 16;
                     for (int i = clouds.childCount - 1; i >= 0; i--)
                         Object.DestroyImmediate(clouds.GetChild(i).gameObject);
                     clouds.position = Vector3.zero;
+                    clouds.localScale = Vector3.one;
                     int idx = 0;
-                    for (float cx = -40f; cx < 340f; cx += tileW)
+                    // Keep one extra tile on the right to cover the drift before the wrap.
+                    for (float cx = -80f; cx < 380f + tileW; cx += tileW)
                     {
                         var tileGo = new GameObject("AlesiaCloud_" + idx++);
                         tileGo.transform.SetParent(clouds, false);
-                        tileGo.transform.position = new Vector3(cx + tileW * 0.5f, cloudY, 0f);
+                        tileGo.transform.position = new Vector3(cx - primaryCloud.bounds.min.x, cloudY, 0f);
                         tileGo.transform.localScale = new Vector3(1f, 1.14f, 1f);
                         var sr = tileGo.AddComponent<SpriteRenderer>();
                         sr.sprite = primaryCloud;
@@ -275,6 +303,12 @@ namespace EpochOfWar.Editor
             min.vector2Value = new Vector2(20f, min.vector2Value.y);
             max.vector2Value = new Vector2(260f, max.vector2Value.y);
             rig.ApplyModifiedPropertiesWithoutUndo();
+            Camera cam = camera.GetComponent<Camera>();
+            if (cam)
+            {
+                cam.rect = new Rect(0f, 0f, 1f, 1f);
+                EditorUtility.SetDirty(cam);
+            }
             Vector3 position = camera.transform.position;
             camera.transform.position = new Vector3(20f, position.y, position.z);
         }
@@ -303,13 +337,14 @@ namespace EpochOfWar.Editor
             director.enableCatapultSalvos = true;
             director.catapultIntervalSec = 7.5f;
             director.catapultAnchors = layout.CatapultAnchors();
+            director.catapultFireFrames = layout.Art("PROP_Alesia_OnagerCatapult_Fire_12f_Sheet");
             director.catapultBoulderFrames = layout.Art("VFX_CatapultFireBoulder_8f_Sheet");
             director.flickeringBraziers = layout.Fires.ToArray();
             director.parallaxLayers = new[]
             {
                 Parallax("Sky", sky, 0f, 0f),
                 Parallax("Clouds", clouds, 0.06f, 0.45f),
-                Parallax("BG3", layout.Backdrop("BG3_AlesiaLayer", "BG3_Alesia_BurningOppidum", "BG3"), 0.14f, 0.86f),
+                Parallax("BG3", layout.LivingBackdrop(camera), 0.14f, 0.86f),
                 Parallax("BG2", layout.Backdrop("BG2_AlesiaLayer", "BG2_Alesia_CircumvallationPines", "BG2"), 0.38f, 0.96f)
             };
             EditorUtility.SetDirty(director);
@@ -318,6 +353,8 @@ namespace EpochOfWar.Editor
                 relay = go.AddComponent<AlesiaRampartVolleyRelay>();
             var settings = new SerializedObject(relay);
             AssignSprites(settings.FindProperty("fireArrowFrames"), LoadSheet(PropsAnim + "VFX_FireArrow_16f_Sheet.png"));
+            AssignSprites(settings.FindProperty("trenchArcherFrames"), layout.Art("VFX_Alesia_TrenchArchers_12f_Sheet"));
+            AssignTransforms(settings.FindProperty("trenchArcherSquads"), layout.BuildTrenchBattle());
             settings.FindProperty("arrowMaterial").objectReferenceValue = layout.Unlit;
             settings.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -339,6 +376,13 @@ namespace EpochOfWar.Editor
             property.arraySize = sprites.Length;
             for (int i = 0; i < sprites.Length; i++)
                 property.GetArrayElementAtIndex(i).objectReferenceValue = sprites[i];
+        }
+
+        private static void AssignTransforms(SerializedProperty property, IReadOnlyList<Transform> transforms)
+        {
+            property.arraySize = transforms.Count;
+            for (int i = 0; i < transforms.Count; i++)
+                property.GetArrayElementAtIndex(i).objectReferenceValue = transforms[i];
         }
 
         private static Transform Place(Transform parent, string name, float x = 0f, float y = 0f)
@@ -431,78 +475,78 @@ namespace EpochOfWar.Editor
                 Box(Place(terrain, "Western Boundary", -8f, 5f), GroundLayer, new Vector2(0.5f, 13f));
                 Place(root, Stage.bottomBandType, 0f, Stage.waterLineWorldY);
 
-                // Dark muddy trench shadow backing spanning y = -1.60u .. -2.88u (seals S3/S6 trench cutouts down to waterline -2.90u while staying strictly above water alpha==0 band!)
-                Sprite px = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Era1/StageGate2/FX_Pixel_Particle.png");
+                // Opaque mud backing spanning y = -1.50u .. -2.89u (compensating for FX_Pixel_Particle's 1px transparent border so y_px=278..279 are 100% solid while waterline -2.90u stays alpha==0).
+                Sprite px = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
                 if (px)
                 {
-                    Transform trenchBack = Place(terrain, "TrenchMudShadowBacking", 140f, -2.24f);
-                    var tbSr = Renderer(trenchBack, px, Unlit, "BG2", 2);
-                    tbSr.color = new Color32(24, 19, 21, 255);
-                    trenchBack.localScale = new Vector3(360f / px.bounds.size.x, 1.28f / px.bounds.size.y, 1f);
+                    Transform trenchBack = Place(terrain, "TrenchMudShadowBacking", 140f, -2.195f);
+                    var tbSr = Renderer(trenchBack, px, Unlit, "PlayBack", -1);
+                    tbSr.color = new Color32(49, 36, 34, 255);
+                    trenchBack.localScale = new Vector3(600f / px.bounds.size.x, 1.8533f / px.bounds.size.y, 1f);
                 }
 
                 Transform s1 = screens[0];
                 Prop(s1, "LM_Alesia_S1_CampGatehouse", 8f);
                 Shrine(s1, "ShrineAres_Alesia_Start", 14f);
-                Quiver(s1, 1, 19f, -0.02f);
+                Quiver(s1, 1, 19f, 0f);
                 Prop(s1, "PROP_Alesia_Palisade_Wall", 24f, 0f);
                 Prop(s1, "PROP_Alesia_Palisade_Wall", 30f, 0f);
-                PropFront(s1, Stakes, 32f, -2.25f);
+                PropFront(s1, Stakes, 32f, TrenchBankY);
 
                 Transform s2 = screens[1];
-                Prop(s2, "LM_Alesia_S2_TestudoRam", 43.2f);
-                FireLightOnly(Prop(s2, "PROP_Alesia_BurningBarricade", 61.5f), 0.3f, 1.1f, 2.0f);
+                FireLightOnly(Prop(s2, "PROP_Alesia_BurningBarricade", 68.5f), 0.3f, 1.1f, 2.0f);
                 Prop(s2, "PROP_Alesia_BoarStandard", 74.0f);
-                Tower(s2, 50.5f, 48.0f, 53.0f);
-                Tower(s2, 78.5f, 76.0f, 81.0f);
-                Prop(s2, Bridge, 59.0f, 0.06f);
-                Prop(s2, Bridge, 70.5f, 0.06f);
-                Platform(s2, "Screen 2 Upper Deck", 53.0f, 76.0f, DeckY);
-                Quiver(s2, 2, 60.5f, 3.23f);
+                Tower(s2, 50.5f);
+                Tower(s2, 78.5f);
+                Prop(s2, Bridge, 59.0f);
+                Prop(s2, Bridge, 70.5f);
+                Platform(s2, "Screen 2 Upper Deck", 48.0f, 81.0f, DeckY);
+                Quiver(s2, 2, 60.5f, DeckY);
 
                 Transform s3 = screens[2];
-                Prop(s3, "LM_Alesia_S3_CollapsedTrestle", 94.0f, -1.65f);
-                Prop(s3, "LM_Alesia_S3_CollapsedTrestle", 106.5f, -1.65f);
-                Prop(s3, "LM_Alesia_S3_WreckedCart", 100.2f);
+                Prop(s3, "LM_Alesia_S3_CollapsedTrestle", 94.0f, TrenchBankY);
+                Prop(s3, "LM_Alesia_S3_CollapsedTrestle", 106.5f, TrenchBankY);
+                Prop(s3, "LM_Alesia_S3_WreckedCart", 97.2f);
                 foreach (float x in new[] { 91.2f, 96.8f, 103.8f, 109.2f })
-                    PropFront(s3, Stakes, x, -2.25f);
-                Tower(s3, 86.5f, 84.0f, 89.0f);
-                Tower(s3, 114.5f, 112.0f, 117.0f);
-                Prop(s3, Bridge, 95.0f, 0.06f);
-                Prop(s3, Bridge, 106.5f, 0.06f);
-                Platform(s3, "Trench Overpass", 89.0f, 112.0f, DeckY);
+                    PropFront(s3, Stakes, x, TrenchBankY);
+                Tower(s3, 101.0f);
+                Tower(s3, 115.5f);
+                Prop(s3, Bridge, 108.25f);
+                Platform(s3, "Trench Overpass", 98.5f, 118.0f, DeckY);
+                Drawbridge(s3, "Western Moat Drawbridge", 92.0f, 96.0f, 0f);
 
                 Transform s4 = screens[3];
                 FireLightOnly(Prop(s4, "LM_Alesia_S4_CampTentForge", 129f), 1.4f, 1.0f, 2.2f);
                 Shrine(s4, "ShrineAres_Alesia_Mid", 142f);
-                Quiver(s4, 3, 148f, -0.02f);
-                Prop(s4, "PROP_Alesia_OnagerCatapult", 155.5f);
+                Quiver(s4, 3, 148f, 0f);
+                Prop(s4, "LM_Alesia_S2_TestudoRam", 153.8f);
 
                 Transform s5 = screens[4];
-                Transform ramp = Prop(s5, "LM_Alesia_S5_AssaultRamp", 166.5f, 0.10f);
+                Transform ramp = Prop(s5, "LM_Alesia_S5_AssaultRamp", 166.5f);
                 ramp.gameObject.layer = GroundLayer;
                 ramp.gameObject.AddComponent<EdgeCollider2D>().points = new[]
                 {
-                    new Vector2(162.2f - 166.5f, 0f), new Vector2(170.5f - 166.5f, DeckY)
+                    new Vector2(162.2f - 166.5f, 0f), new Vector2(167.5f - 166.5f, DeckY),
+                    new Vector2(170.0f - 166.5f, DeckY)
                 };
-                FireLightOnly(Prop(s5, "LM_Alesia_S5_PitchCauldron", 176.0f), 0f, 1.15f, 2.1f);
-                Transform s5b1 = Prop(s5, Bridge, 176.0f, 0.06f);
+                FireLightOnly(Prop(s5, "LM_Alesia_S5_PitchCauldron", 174.2f), 0f, 1.15f, 2.1f);
+                Transform s5b1 = Prop(s5, Bridge, 176.0f);
                 if (s5b1.TryGetComponent(out SpriteRenderer s5b1Sr)) s5b1Sr.sortingOrder = 1;
-                Prop(s5, Bridge, 187.5f, 0.06f);
-                Tower(s5, 195.8f, 193.3f, 198.3f);
-                Platform(s5, "Screen 5 Wall Walk", 170.0f, 193.3f, DeckY);
+                Prop(s5, Bridge, 187.5f);
+                Tower(s5, 195.8f);
+                Platform(s5, "Screen 5 Wall Walk", 170.0f, 198.3f, DeckY);
 
                 Transform s6 = screens[5];
                 Transform longhouse = Prop(s6, "LM_Alesia_S6_BurningLonghouse", 208f);
                 FireLightOnly(longhouse, 0.8f, 3.0f, 2.4f);
                 Loop(longhouse, "VFX_WatchtowerSmoke_16f_Sheet.png", "Longhouse Smoke", 3.3f);
-                Prop(s6, "LM_Alesia_S6_OakAndMenhir", 219.5f);
-                Prop(s6, "LM_Alesia_S3_CollapsedTrestle", 228.5f, -1.65f);
-                FireLightOnly(Prop(s6, "PROP_Alesia_BurningBarricade", 228.5f, -1.95f), 0.2f, 1.35f, 2.0f);
-                PropFront(s6, Stakes, 225.8f, -2.25f);
-                PropFront(s6, Stakes, 231.2f, -2.25f);
-                Platform(s6, "Breach Timber Step", 226.5f, 230.5f, 1.4f);
-                Quiver(s6, 4, 235f, -0.02f);
+                Prop(s6, "LM_Alesia_S6_OakAndMenhir", 218.5f);
+                FireLightOnly(Prop(s6, "PROP_Alesia_BurningBarricade", 213.8f, 0f), 0.2f, 1.35f, 2.0f);
+                Prop(s6, "LM_Alesia_S3_CollapsedTrestle", 228.5f, TrenchBankY);
+                PropFront(s6, Stakes, 225.8f, TrenchBankY);
+                PropFront(s6, Stakes, 231.2f, TrenchBankY);
+                Drawbridge(s6, "Breach Moat Drawbridge", 226.5f, 230.5f, 0f);
+                Quiver(s6, 4, 235f, 0f);
 
                 Transform s7 = screens[6];
                 Prop(s7, "LM_Alesia_S7_MurusGallicusGate", 264f, 2f);
@@ -527,10 +571,88 @@ namespace EpochOfWar.Editor
                 return layer;
             }
 
+            public Transform LivingBackdrop(Camera camera)
+            {
+                Transform layer = Backdrop("BG3_AlesiaLayer", "BG3_Alesia_BurningOppidum", "BG3");
+                Sprite[] smokeFrames = Art("VFX_BG_OppidumSmoke_12f_Sheet");
+                Sprite pixel = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
+                var smokeAnchors = new List<Transform>();
+                var fireAnchors = new List<Transform>();
+                var launchPairs = new List<Vector2>();
+                foreach (Transform tile in layer)
+                {
+                    Sprite sprite = tile.GetComponent<SpriteRenderer>().sprite;
+                    Vector2 AtPixel(float x, float yFromBottom) => (Vector2)tile.position +
+                        (new Vector2(x, yFromBottom) - sprite.pivot) / sprite.pixelsPerUnit;
+
+                    // The BG3 tile is 640x220. These sockets line up with the painted roof fires and siege line.
+                    foreach (Vector2 roof in new[] { AtPixel(201f, 171f), AtPixel(241f, 154f) })
+                    {
+                        Transform smoke = Place(tile, "Oppidum Roof Smoke", roof.x, roof.y);
+                        smoke.localScale = Vector3.one * 0.48f;
+                        Renderer(smoke, smokeFrames.FirstOrDefault(), Unlit, "BG3", 2).color = new Color(0.8f, 0.74f, 0.77f, 0.86f);
+                        smokeAnchors.Add(smoke);
+
+                        Transform glow = Place(tile, "Oppidum Roof Firelight", roof.x, roof.y);
+                        glow.localScale = Vector3.one * 2.4f;
+                        Renderer(glow, pixel, Unlit, "BG3", 1).color = new Color(1f, 0.55f, 0.18f, 0.44f);
+                        fireAnchors.Add(glow);
+                    }
+
+                    launchPairs.Add(layer.InverseTransformPoint(AtPixel(336f, 98f)));
+                    launchPairs.Add(layer.InverseTransformPoint(AtPixel(187f, 150f)));
+                }
+
+                var settings = new SerializedObject(layer.gameObject.AddComponent<AlesiaLivingBackdrop>());
+                AssignSprites(settings.FindProperty("oppidumSmokeFrames"), smokeFrames);
+                AssignSprites(settings.FindProperty("fireBoulderFrames"), Art("VFX_CatapultFireBoulder_8f_Sheet"));
+                settings.FindProperty("pixelSprite").objectReferenceValue = pixel;
+                settings.FindProperty("unlitMaterial").objectReferenceValue = Unlit;
+                settings.FindProperty("trackedCamera").objectReferenceValue = camera;
+                AssignTransforms(settings.FindProperty("smokeAnchors"), smokeAnchors);
+                AssignTransforms(settings.FindProperty("fireGlowAnchors"), fireAnchors);
+                SerializedProperty pairs = settings.FindProperty("distantSiegeLaunchPairs");
+                pairs.arraySize = launchPairs.Count;
+                for (int i = 0; i < launchPairs.Count; i++)
+                    pairs.GetArrayElementAtIndex(i).vector2Value = launchPairs[i];
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                return layer;
+            }
+
+            public Transform[] BuildTrenchBattle()
+            {
+                Transform trench = Place(root, "Lower Siege Trench");
+                Sprite[] clashFrames = Art("VFX_Alesia_TrenchClash_12f_Sheet");
+                float[] clashPositions = { 24f, 64f, 115.5f, 150f, 190f, 214f, 264f };
+                for (int i = 0; i < clashPositions.Length; i++)
+                {
+                    Transform clash = Place(trench, "Roman–Gaul Trench Clash", clashPositions[i], TrenchBankY);
+                    var loop = clash.gameObject.AddComponent<AnimatedSpriteLoop2D>();
+                    loop.targetRenderer = Renderer(clash, clashFrames.FirstOrDefault(), Unlit, "PlayFront", 2);
+                    loop.frames = clashFrames;
+                    loop.framesPerSecond = 10f + i % 3;
+                    loop.initialPhaseOffset = i * 2.5f;
+                }
+
+                Sprite archerIdle = Art("VFX_Alesia_TrenchArchers_12f_Sheet").FirstOrDefault();
+                return new[] { 16f, 52f, 84.5f, 136f, 178f, 244f }.Select(x =>
+                {
+                    Transform squad = Place(trench, "Roman Siege Archer Squad", x, TrenchBankY);
+                    Renderer(squad, archerIdle, Unlit, "PlayFront", 2);
+                    return squad;
+                }).ToArray();
+            }
+
             public Transform[] CatapultAnchors()
             {
-                Transform onagers = Place(root, "Distant Roman Onagers");
-                return new[] { 62f, 138f, 184f, 232f }.Select(x => Place(onagers, "Onager Anchor", x, 3.6f)).ToArray();
+                Transform onagers = Place(root, "Roman Onagers");
+                Sprite idle = Art("PROP_Alesia_OnagerCatapult_Fire_12f_Sheet").FirstOrDefault();
+                return new[] { 44.5f, 138f, 160.8f, 232f }.Select(x =>
+                {
+                    Transform onager = Place(onagers, "Roman Onager", x, 0f);
+                    Renderer(onager, idle, lit, "PlayBack", 0);
+                    return onager;
+                }).ToArray();
             }
 
             private void Ground(Transform parent, string art, string name, float left, float right, float y)
@@ -562,17 +684,50 @@ namespace EpochOfWar.Editor
                 BoxCollider2D box = Box(deck, DeckLayer, new Vector2(right - left, 0.16f));
                 box.offset = new Vector2(0f, -0.08f);
                 box.usedByEffector = true;
-                deck.gameObject.AddComponent<PlatformEffector2D>().useOneWay = true;
+                var effector = deck.gameObject.AddComponent<PlatformEffector2D>();
+                effector.useOneWay = true;
+                effector.useOneWayGrouping = true;
+                effector.surfaceArc = 120f;
+                effector.useSideFriction = false;
+                effector.useSideBounce = false;
             }
 
-            private void Tower(Transform parent, float x, float deckLeft, float deckRight)
+            private void Tower(Transform parent, float x)
             {
                 Transform tower = Prop(parent, "PROP_Alesia_Watchtower_2Tier", x);
-                int climbable = LayerMask.NameToLayer("Climbable");
-                Transform ladder = Place(tower, "Ladder", x, DeckY * 0.5f);
-                Box(ladder, climbable >= 0 ? climbable : 0, new Vector2(1.25f, DeckY)).isTrigger = true;
-                Platform(tower, "Ladder Foothold", x - 1f, x + 1f, 1.55f);
-                Platform(tower, "Tower Deck", deckLeft, deckRight, DeckY);
+                Transform rail = Place(tower, "PROP_Alesia_Watchtower_FrontRail", x, 0f);
+                Renderer(rail, Art(rail.name).FirstOrDefault(), lit, "PlayFront", 1);
+            }
+
+            private void Drawbridge(Transform parent, string name, float hingeX, float gapRightX, float deckY)
+            {
+                Transform bridge = Place(parent, name, hingeX, deckY);
+                Transform pulley = Place(bridge, "PROP_Alesia_Drawbridge_Pulley", hingeX - 0.6f, deckY);
+                Renderer(pulley, Art(pulley.name).FirstOrDefault(), lit, "PlayBack", 1);
+
+                const float raisedAngle = 78f;
+                const float leafThickness = 0.35f;
+                float leafWidth = gapRightX - hingeX + 0.2f;
+                Transform pivot = Place(bridge, "BridgeLeafPivot", hingeX + 0.12f, deckY + 0.28f);
+                Renderer(pivot, Art("PROP_Alesia_Drawbridge_Leaf").FirstOrDefault(), lit, "Play", 3);
+                BoxCollider2D walkable = Box(pivot, GroundLayer, new Vector2(leafWidth, leafThickness));
+                walkable.offset = new Vector2(leafWidth * 0.5f, -0.28f - leafThickness * 0.5f);
+                walkable.enabled = false;
+                pivot.localRotation = Quaternion.Euler(0f, 0f, raisedAngle);
+
+                Transform rope = Place(bridge, "Drawbridge Rope", hingeX + 0.20f, deckY + 3.05f);
+                rope.localScale = new Vector3(1f, 0.72f, 1f);
+                rope.localRotation = Quaternion.Euler(0f, 0f, -15f);
+                Renderer(rope, Art("PROP_Alesia_Drawbridge_Rope").FirstOrDefault(), lit, "Play", 4);
+                BoxCollider2D hit = Box(rope, LayerMask.NameToLayer("Default"), new Vector2(1.35f, 1.85f));
+                hit.isTrigger = true;
+                var settings = new SerializedObject(rope.gameObject.AddComponent<ShootableRopeDrawbridge>());
+                settings.FindProperty("bridgeLeafPivot").objectReferenceValue = pivot;
+                settings.FindProperty("ropeVisual").objectReferenceValue = rope.gameObject;
+                settings.FindProperty("ropeHitCollider").objectReferenceValue = hit;
+                settings.FindProperty("walkableBridgeCollider").objectReferenceValue = walkable;
+                settings.FindProperty("raisedAngleDeg").floatValue = raisedAngle;
+                settings.ApplyModifiedPropertiesWithoutUndo();
             }
 
             private Transform Prop(Transform parent, string art, float x, float y = 0f)

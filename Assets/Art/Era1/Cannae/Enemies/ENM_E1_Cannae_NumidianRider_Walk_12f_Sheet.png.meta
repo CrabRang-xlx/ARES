@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 3c2c630922d757c4ba0a318c9d8e4b12
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5104213161553347
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_0
+  - first:
+      213: -8130309132763729366
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_1
+  - first:
+      213: 4350255479413294623
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_2
+  - first:
+      213: 8780573522002086042
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_3
+  - first:
+      213: 4148316247456811276
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_4
+  - first:
+      213: -1153707221833934982
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_5
+  - first:
+      213: -3577424879760980922
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_6
+  - first:
+      213: -2607651620152644632
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_7
+  - first:
+      213: 6436081061474432296
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_8
+  - first:
+      213: 5557975876359851793
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_9
+  - first:
+      213: 6292418375139961962
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_10
+  - first:
+      213: 3000195531368843567
+    second: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd2a5c3142221000800000000000000
+      internalID: 5104213161553347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 128
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22f0838be65b2f80800000000000000
+      internalID: -8130309132763729366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 128
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1640a45f463f5c30800000000000000
+      internalID: 4350255479413294623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 128
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a988227c81ddad970800000000000000
+      internalID: 8780573522002086042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0905a9f5a7c19930800000000000000
+      internalID: 4148316247456811276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 64
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7719c3f4653dffe0800000000000000
+      internalID: -1153707221833934982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 64
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 644c33f960f6a5ec0800000000000000
+      internalID: -3577424879760980922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 64
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb64dadaa2cfcbd0800000000000000
+      internalID: -2607651620152644632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8257dc620ad815950800000000000000
+      internalID: 6436081061474432296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f8e94bc95e12d40800000000000000
+      internalID: 5557975876359851793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6cab5c6c29235750800000000000000
+      internalID: 6292418375139961962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 88
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2944f7a0f5d2a920800000000000000
+      internalID: 3000195531368843567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fa29816e32c76894dab959c9d7f13815
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 06b2633fb40137a43b03fefabec83ee3, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F01: 5104213161553347
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F02: -8130309132763729366
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F03: 4350255479413294623
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F04: 8780573522002086042
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F05: 4148316247456811276
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F06: -1153707221833934982
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F07: -3577424879760980922
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F08: -2607651620152644632
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F09: 6436081061474432296
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F10: 5557975876359851793
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F11: 6292418375139961962
+      ENM_E1_Cannae_NumidianRider_Walk_12f_Sheet_F12: 3000195531368843567
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

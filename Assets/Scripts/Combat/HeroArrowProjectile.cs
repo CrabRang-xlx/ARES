@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
@@ -8,9 +9,9 @@ namespace EpochOfWar.Combat
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class HeroArrowProjectile : MonoBehaviour
     {
-        private const float Gravity = 2.5f;
+        private const float Gravity = HeroArrowBallistics.Gravity;
         private const float MaxAge = 2.2f;
-        private readonly RaycastHit2D[] hits = new RaycastHit2D[24];
+        private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(24);
         private static Sprite fallback;
         private ContactFilter2D filter;
         private SpriteRenderer art;
@@ -20,6 +21,7 @@ namespace EpochOfWar.Combat
         private Vector2 velocity;
         private float age;
         private int enemyLayer;
+        private int groundLayer;
 
         internal static HeroArrowProjectile Create(Scene scene, SpriteRenderer shooter)
         {
@@ -34,20 +36,28 @@ namespace EpochOfWar.Combat
             return projectile;
         }
 
-        public void Launch(Vector3 origin, float sign, WeaponData bow, HeroVitalsAndFervor owner, Sprite[] flightFrames)
+        public void Launch(Vector3 origin, float sign, WeaponData bow, HeroVitalsAndFervor owner, Sprite[] flightFrames) =>
+            LaunchWithDirection(origin, Vector2.right * sign, bow, owner, flightFrames);
+
+        public void LaunchAimed(Vector3 origin, Vector2 direction, WeaponData bow, HeroVitalsAndFervor owner,
+            Sprite[] flightFrames) => LaunchWithDirection(origin, direction.normalized, bow, owner, flightFrames);
+
+        private void LaunchWithDirection(Vector3 origin, Vector2 direction, WeaponData bow, HeroVitalsAndFervor owner,
+            Sprite[] flightFrames)
         {
             if (!art)
             {
                 art = GetComponent<SpriteRenderer>();
                 filter = new ContactFilter2D { useTriggers = true };
-                filter.SetLayerMask(LayerMask.GetMask("Enemy", "Ground"));
+                filter.SetLayerMask(LayerMask.GetMask("Default", "Enemy", "Ground", "Hazard"));
                 enemyLayer = LayerMask.NameToLayer("Enemy");
+                groundLayer = LayerMask.NameToLayer("Ground");
             }
 
             weapon = bow;
             hero = owner;
             frames = flightFrames;
-            velocity = new Vector2(sign * bow.projectileSpeedPx / 16f, 0f);
+            velocity = direction * (bow.projectileSpeedPx / 16f);
             age = 0f;
             transform.position = origin;
             UpdatePose();
@@ -67,20 +77,32 @@ namespace EpochOfWar.Combat
 
             Vector2 step = velocity * delta + Vector2.down * (0.5f * Gravity * delta * delta);
             velocity.y -= Gravity * delta;
-            int count = Physics2D.CircleCast(transform.position, 0.07f, step.normalized, filter, hits, step.magnitude);
+            Vector2 direction = velocity.normalized;
+            int count = gameObject.scene.GetPhysicsScene2D().CircleCast(transform.position, 0.07f, step.normalized,
+                step.magnitude, filter, hits);
             for (int i = 0; i < count; i++)
             {
                 RaycastHit2D hit = hits[i];
                 if (!hit.collider)
                     continue;
 
-                if (hit.collider.gameObject.layer == enemyLayer)
+                IShootableTarget shootable = hit.collider.GetComponentInParent<IShootableTarget>();
+                if (shootable != null && shootable.IsShootableActive &&
+                    shootable.OnShotByHeroArrow(hit.point, direction, hero.gameObject))
+                {
+                    gameObject.SetActive(false);
+                    if (hero && hero.TryGetComponent(out CombatFeedbackDirector feedback))
+                        feedback.ShowTargetSpark(new Vector3(hit.point.x, hit.point.y, transform.position.z), direction);
+                    return;
+                }
+
+                int layer = hit.collider.gameObject.layer;
+                if (layer == enemyLayer)
                 {
                     IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                     if (target == null || !target.IsAlive)
                         continue;
 
-                    Vector2 direction = velocity.normalized;
                     int hitstop = weapon.hitstopFrames is { Length: > 0 } ? weapon.hitstopFrames[0] : 0;
                     var payload = new DamagePayload(weapon.baseDamage, weapon.poiseBreak, direction, 1f,
                         false, weapon.fervorGainPerHit, hitstop, hero.gameObject, true);
@@ -88,7 +110,7 @@ namespace EpochOfWar.Combat
                     hero.ResolveBowImpact(new Vector3(hit.point.x, hit.point.y, transform.position.z),
                         direction, result, weapon);
                 }
-                else if (hit.collider.isTrigger)
+                else if (layer != groundLayer || hit.collider.isTrigger)
                 {
                     continue;
                 }

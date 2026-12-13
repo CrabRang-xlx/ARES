@@ -121,6 +121,7 @@ namespace EpochOfWar.Rendering
                     m_ProjectileRenderer.enabled = false;
                     if (m_EmitImpactShockwave)
                         WaterShockwaveBus.EmitShockwave(m_ImpactPoint.x, 4.4f, 0.58f);
+                    CombatEventBus.RaiseCombatSound(CombatSound.BoulderImpact);
                     WaterShockwaveBus.RaiseHeavyImpact(m_TraumaAmount, new Vector2(0.25f, -1f));
 
                     // Brief impact splash glow

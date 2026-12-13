@@ -17,3 +17,8 @@ All 15 combat audio files in this directory are verified Creative Commons Zero (
 - `sfx_skill_enchant.wav` — RPG Sound Pack (`battle/sword-unsheathe.wav`) by artisticdude (CC0)
 - `sfx_skill_linebreaker.ogg` — 100 CC0 SFX (`explosion.ogg`) by rubberduck (CC0)
 - `sfx_skill_ares_edict.ogg` — 100 CC0 SFX #2 (`sfx100v2_thunder_01.ogg`) by rubberduck (CC0)
+- `sfx_gaul_warcry.ogg` — Mixed CC0 1.0 Celtic Carnyx bronze war-horn + war-drum (`Hunting horn tone.ogg` + `Djembe accompaniment.ogg`, Wikimedia Commons CC0 1.0)
+- `sfx_rope_snap.ogg` — 100 CC0 SFX (`shot_01.ogg`) by rubberduck (CC0) — crisp taut rope snap
+- `sfx_drawbridge_drop.ogg` — 100 CC0 SFX (`slam_06.ogg`) by rubberduck (CC0) — heavy timber drawbridge crash
+- `sfx_boulder_impact.ogg` — 100 CC0 SFX (`slam_04.ogg`) by rubberduck (CC0) — heavy catapult stone impact
+- `sfx_elephant_roar.ogg` — Wikimedia Commons CC0 1.0 (`Elephant voice - trumpeting.ogg`) — genuine war elephant trumpet roar

@@ -35,6 +35,8 @@ namespace EpochOfWar.Player
         private const string GladiusId = "wep_e1_gladius";
         private const string BronzeAxeId = "wep_e1_bronze_axe";
         private const float PixelsPerUnit = 16f;
+        private const float BowRestHeight = 1.953125f;
+        private const float BowRestForward = 30f / 32f;
         private const float VolleyTargetDistance = 9f;
 
         private readonly Collider2D[] meleeHits = new Collider2D[64];
@@ -68,6 +70,10 @@ namespace EpochOfWar.Player
         private bool volleyFacingRight;
         private string volleyWeaponId;
         private bool bowReleased;
+        private bool aiming;
+        private Transform aimPreview;
+        private readonly Transform[] aimDots = new Transform[5];
+        private static Sprite aimPixel;
 
         public int PendingVolleyWaves => pendingVolleyWaves;
         public string CurrentMeleeWeaponName => equippedMelee?.nameZh;
@@ -113,18 +119,24 @@ namespace EpochOfWar.Player
                 TryGetComponent(out vitals);
             RefreshWeapon();
             if (vitals && !vitals.IsAlive)
+            {
+                EndAim();
                 return;
+            }
 
             TickVolley(Time.timeAsDouble);
             if (movement.MovementLocked)
+            {
+                EndAim();
                 return;
+            }
 
             ReadAttackInput();
             bool attacking = IsCombo || CurrentState == HeroCombatState.DashAttack ||
                 CurrentState == HeroCombatState.JumpAttack;
             animator.SetFacingRight(attacking ? swingDirection.x > 0f : movement.FacingRight);
 
-            if (HeroCombatTime.IsInHitstop)
+            if (aiming || HeroCombatTime.IsInHitstop)
                 return;
 
             switch (CurrentState)
@@ -149,8 +161,7 @@ namespace EpochOfWar.Player
                         LandPlunge();
                     break;
                 case HeroCombatState.BowShot:
-                    if (!bowReleased && animator.CurrentFrameIndex >=
-                        Mathf.RoundToInt((animator.GetClipLength(HeroAnimClip.RangedShot) - 1) * bowReleasePoint))
+                    if (!bowReleased && animator.CurrentFrameIndex >= BowReleaseFrame)
                         ReleaseBow();
                     if (animator.IsFinished)
                         ResumeLocomotion();
@@ -182,6 +193,7 @@ namespace EpochOfWar.Player
 
         public void InterruptAttack()
         {
+            EndAim();
             if (!movement || !animator)
                 return;
 
@@ -268,7 +280,27 @@ namespace EpochOfWar.Player
             movement.ApplyImpulseVelocity(Vector2.down * plungeSpeed);
         }
 
-        public bool TriggerBowShot()
+        private int BowReleaseFrame =>
+            Mathf.RoundToInt((animator.GetClipLength(HeroAnimClip.RangedShot) - 1) * bowReleasePoint);
+
+        public bool TriggerBowShot() => TryStartBowShot(false, Vector2.zero);
+
+        public bool TriggerAimedBowShot(Vector2 aimDirection)
+        {
+            if (!TryStartBowShot(true, aimDirection))
+                return false;
+
+            Vector2 direction = aimDirection.normalized;
+            if (direction == Vector2.zero || !float.IsFinite(direction.x) || !float.IsFinite(direction.y))
+                direction = movement.FacingRight ? Vector2.right : Vector2.left;
+            bowReleased = true;
+            CombatEventBus.RaiseHeroAimedArrowReleased(gameObject, GetBowOrigin(), direction,
+                data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId), heroArrowFrames);
+            CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
+            return true;
+        }
+
+        private bool TryStartBowShot(bool immediate, Vector2 aimDirection)
         {
             if (!vitals)
                 TryGetComponent(out vitals);
@@ -278,7 +310,9 @@ namespace EpochOfWar.Player
 
             ClearAttackInput();
             bowReleased = false;
-            SetAttackState(HeroCombatState.BowShot, HeroAnimClip.RangedShot);
+            if (immediate && !aiming && float.IsFinite(aimDirection.x) && aimDirection.x != 0f)
+                movement.Face(aimDirection.x > 0f);
+            SetAttackState(HeroCombatState.BowShot, HeroAnimClip.RangedShot, immediate ? BowReleaseFrame : 0);
             movement.ApplyImpulseVelocity(new Vector2(0f, movement.Body.linearVelocity.y));
             return true;
         }
@@ -287,11 +321,21 @@ namespace EpochOfWar.Player
         {
             bowReleased = true;
             float sign = movement.FacingRight ? 1f : -1f;
-            float feetY = heroCollider ? heroCollider.bounds.min.y : transform.position.y;
-            Vector3 origin = new Vector3(transform.position.x + sign * 0.75f, feetY + 1.55f, transform.position.z);
+            Vector3 origin = GetBowOrigin();
+            // Preserve the old socket for callers with no authored bow release frame.
+            if (animator.rangedShotFrames is not { Length: > 0 } || !animator.rangedShotFrames[BowReleaseFrame])
+                origin = new Vector3(transform.position.x + sign * 0.75f, origin.y - BowRestHeight + 1.55f, origin.z);
             CombatEventBus.RaiseHeroArrowReleased(gameObject, origin, sign,
                 data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId), heroArrowFrames);
             CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
+        }
+
+        private Vector3 GetBowOrigin()
+        {
+            float sign = movement.FacingRight ? 1f : -1f;
+            float feetY = heroCollider ? heroCollider.bounds.min.y : transform.position.y;
+            // HiRes32 F06 arrow rest at (102, 49.5 from the top), pivot at (72, 8 from the bottom).
+            return new Vector3(transform.position.x + sign * BowRestForward, feetY + BowRestHeight, transform.position.z);
         }
 
         public void TriggerNavalVolley()
@@ -373,6 +417,7 @@ namespace EpochOfWar.Player
             bool bowPressed = false;
             if (movement.UsesSimulatedInput)
             {
+                EndAim();
                 movement.ConsumeSimulatedAttackInput(out dashPressed, out attackPressed);
             }
             else
@@ -384,8 +429,10 @@ namespace EpochOfWar.Player
                 attackPressed = (keyboard != null && keyboard.jKey.wasPressedThisFrame) ||
                     (mouse != null && mouse.leftButton.wasPressedThisFrame);
                 volleyPressed = keyboard != null && keyboard.eKey.wasPressedThisFrame;
-                bowPressed = (keyboard != null && keyboard.uKey.wasPressedThisFrame) ||
-                    (mouse != null && mouse.rightButton.wasPressedThisFrame);
+                bowPressed = keyboard != null && keyboard.uKey.wasPressedThisFrame;
+                if (!bowPressed && !volleyPressed && ReadBowAim(mouse))
+                    return;
+                EndAim();
                 if (keyboard != null && keyboard.tabKey.wasPressedThisFrame && vitals && !movement.MovementLocked)
                 {
                     CycleMeleeWeapon();
@@ -401,6 +448,121 @@ namespace EpochOfWar.Player
                 TriggerDashAttack();
             else if (attackPressed)
                 TriggerComboAttack();
+        }
+
+        private bool ReadBowAim(Mouse mouse)
+        {
+            if (!CanStartAttack() || (!aiming && (mouse == null || !mouse.rightButton.wasPressedThisFrame)))
+                return false;
+
+            bool released = mouse == null || mouse.rightButton.wasReleasedThisFrame || !mouse.rightButton.isPressed;
+            if (!released && animator.CurrentClip != HeroAnimClip.RangedShot && animator.HasClip(HeroAnimClip.RangedShot))
+            {
+                int pose = Mathf.Max(0, BowReleaseFrame - 1);
+                animator.PlayClip(HeroAnimClip.RangedShot, false, pose, pose);
+            }
+            aiming = true;
+
+            Camera camera = Camera.main;
+            bool hasCursor = mouse != null && camera && !Application.isBatchMode;
+            Vector2 cursor = default;
+            if (hasCursor)
+            {
+                Vector3 screen = mouse.position.ReadValue();
+                screen.z = camera.WorldToScreenPoint(transform.position).z;
+                cursor = camera.ScreenToWorldPoint(screen);
+                if (cursor.x != transform.position.x)
+                    movement.Face(cursor.x > transform.position.x);
+            }
+
+            Vector3 origin = GetBowOrigin();
+            Vector2 direction = hasCursor ? (cursor - (Vector2)origin).normalized : Vector2.zero;
+            if (direction == Vector2.zero)
+                direction = movement.FacingRight ? Vector2.right : Vector2.left;
+
+            if (released)
+            {
+                TriggerAimedBowShot(direction);
+                EndAim();
+            }
+            else if (hasCursor)
+            {
+                DrawAim(origin, cursor, direction);
+            }
+            else if (aimPreview)
+            {
+                aimPreview.gameObject.SetActive(false);
+            }
+            return true;
+        }
+
+        private void EndAim()
+        {
+            if (!aiming)
+                return;
+
+            aiming = false;
+            if (aimPreview)
+                aimPreview.gameObject.SetActive(false);
+            if (CurrentState != HeroCombatState.BowShot && animator && animator.CurrentClip == HeroAnimClip.RangedShot)
+                SyncLocomotion(force: true);
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused)
+                EndAim();
+        }
+
+        private Transform CreateAimMark(Vector2 offset, Vector2 size)
+        {
+            if (!aimPixel)
+            {
+                aimPixel = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1),
+                    Vector2.one * 0.5f, PixelsPerUnit, 0, SpriteMeshType.FullRect);
+                aimPixel.hideFlags = HideFlags.HideAndDontSave;
+            }
+            var mark = new GameObject("Bow aim mark").AddComponent<SpriteRenderer>();
+            mark.transform.SetParent(aimPreview, false);
+            mark.transform.localPosition = offset / PixelsPerUnit;
+            mark.transform.localScale = new Vector3(size.x, size.y, 1f);
+            mark.sprite = aimPixel;
+            mark.sortingLayerName = "PlayFront";
+            mark.sortingOrder = 30;
+            mark.color = new Color32(207, 231, 214, 222);
+            return mark.transform;
+        }
+
+        private static Vector3 SnapAim(Vector3 p) => new Vector3(
+            Mathf.Round(p.x * PixelsPerUnit) / PixelsPerUnit,
+            Mathf.Round(p.y * PixelsPerUnit) / PixelsPerUnit, p.z);
+
+        private void DrawAim(Vector3 origin, Vector2 cursor, Vector2 direction)
+        {
+            if (!aimPreview)
+            {
+                aimPreview = new GameObject("Bow aim preview").transform;
+                aimPreview.SetParent(transform, false);
+                for (int sign = -1; sign <= 1; sign += 2)
+                {
+                    CreateAimMark(Vector2.right * (3 * sign), new Vector2(2, 1));
+                    CreateAimMark(Vector2.up * (3 * sign), new Vector2(1, 2));
+                }
+                for (int i = 0; i < aimDots.Length; i++)
+                    aimDots[i] = CreateAimMark(Vector2.zero, Vector2.one);
+            }
+
+            aimPreview.position = SnapAim(new Vector3(cursor.x, cursor.y, origin.z));
+            float speed = data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId).projectileSpeedPx / PixelsPerUnit;
+            float span = Mathf.Min(Vector2.Distance(origin, cursor), speed * 0.4f);
+            for (int i = 0; i < aimDots.Length; i++)
+            {
+                float distance = span * (i + 1) / (aimDots.Length + 1);
+                float time = distance / Mathf.Max(speed, 0.01f);
+                Vector2 offset = direction * distance + Vector2.down * (0.5f * HeroArrowBallistics.Gravity * time * time);
+                aimDots[i].position = SnapAim(origin + (Vector3)offset);
+            }
+            aimPreview.gameObject.SetActive(true);
         }
 
         public void CycleMeleeWeapon()
@@ -546,7 +708,7 @@ namespace EpochOfWar.Player
             dashBufferedUntil = double.NegativeInfinity;
         }
 
-        private void SyncLocomotion()
+        private void SyncLocomotion(bool force = false)
         {
             HeroCombatState state = HeroCombatState.Jump;
             if (movement.IsGrounded)
@@ -554,7 +716,7 @@ namespace EpochOfWar.Player
 
             if (animator.CurrentClip == HeroAnimClip.Hurt && !animator.IsFinished && movement.IsGrounded)
                 return;
-            if (state == CurrentState && animator.CurrentClip != HeroAnimClip.Hurt)
+            if (!force && state == CurrentState && animator.CurrentClip != HeroAnimClip.Hurt)
                 return;
 
             CurrentState = state;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
@@ -18,6 +19,8 @@ namespace EpochOfWar.Combat
             public Color Tint;
             public float Seconds;
             public bool Loop;
+            public float EndScale;
+            public bool Fade;
         }
 
         private sealed class Popup
@@ -36,6 +39,13 @@ namespace EpochOfWar.Combat
         private FervorSkillVfxBridge vfx;
         private static Sprite pixel;
         private static Font font;
+        private static Sprite[] radialAuraFallback;
+        private static Sprite[] pitchBurstFallback;
+        private Sprite[] loadedWarCryAura;
+        private Sprite[] loadedPitchBurst;
+
+        public Sprite[] warCryAuraFrames;
+        [SerializeField] private Sprite[] pitchFireFrames;
 
         internal static Font CombatFont
         {
@@ -101,6 +111,8 @@ namespace EpochOfWar.Combat
             CombatEventBus.OnQuiverPickedUp += QuiverPickedUp;
             CombatEventBus.OnHealAmount += ShowHeal;
             CombatEventBus.OnHeroArrowReleased += LaunchArrow;
+            CombatEventBus.OnHeroAimedArrowReleased += LaunchAimedArrow;
+            EnemyUnitController.OnWarCryCast += ShowWarCry;
             if (hero)
                 hero.OnOutOfArrows += OutOfArrows;
         }
@@ -116,6 +128,8 @@ namespace EpochOfWar.Combat
             CombatEventBus.OnQuiverPickedUp -= QuiverPickedUp;
             CombatEventBus.OnHealAmount -= ShowHeal;
             CombatEventBus.OnHeroArrowReleased -= LaunchArrow;
+            CombatEventBus.OnHeroAimedArrowReleased -= LaunchAimedArrow;
+            EnemyUnitController.OnWarCryCast -= ShowWarCry;
             if (hero)
                 hero.OnOutOfArrows -= OutOfArrows;
             foreach (Burst burst in bursts)
@@ -141,9 +155,19 @@ namespace EpochOfWar.Combat
 
         private void LaunchArrow(GameObject source, Vector3 position, float sign, WeaponData weapon, Sprite[] frames)
         {
-            if (!hero || source != hero.gameObject || weapon == null)
-                return;
+            if (hero && source == hero.gameObject && weapon != null)
+                GetArrow().Launch(position, sign, weapon, hero, frames);
+        }
 
+        private void LaunchAimedArrow(GameObject source, Vector3 position, Vector2 direction, WeaponData weapon,
+            Sprite[] frames)
+        {
+            if (hero && source == hero.gameObject && weapon != null)
+                GetArrow().LaunchAimed(position, direction, weapon, hero, frames);
+        }
+
+        private HeroArrowProjectile GetArrow()
+        {
             HeroArrowProjectile arrow = arrows.Find(item => !item.gameObject.activeSelf);
             if (!arrow)
             {
@@ -151,7 +175,7 @@ namespace EpochOfWar.Combat
                 arrow = HeroArrowProjectile.Create(gameObject.scene, renderer);
                 arrows.Add(arrow);
             }
-            arrow.Launch(position, sign, weapon, hero, frames);
+            return arrow;
         }
 
         private void Update()
@@ -213,6 +237,95 @@ namespace EpochOfWar.Combat
             if (!hero || hero.IsAlive)
                 Play(CombatSound.HeroHurt);
             ShowPopup("-" + amount, transform.position + Vector3.up * 2.4f, new Color(1f, 0.33f, 0.31f), 0.8f);
+        }
+
+        internal void ShowTargetSpark(Vector3 point, Vector2 direction)
+        {
+            if (!isActiveAndEnabled)
+                return;
+            if (!vfx)
+                TryGetComponent(out vfx);
+            SpawnBurst(vfx?.HitSparkFrames, point, 0.2f, 0.8f, new Color(1f, 0.85f, 0.5f), direction.x < 0f);
+        }
+
+        private void ShowWarCry(Vector3 origin, float radius)
+        {
+            Sprite[] frames = warCryAuraFrames is { Length: > 0 } && warCryAuraFrames[0]
+                ? warCryAuraFrames
+                : loadedWarCryAura ??= LoadFrames("Enemies/Alesia", "VFX_GaulWarCryAura_12f_Sheet");
+            if (frames.Length == 0)
+                frames = radialAuraFallback ??= CreateGroundRing(
+                    new Color32(247, 207, 126, 230), new Color32(97, 201, 147, 178), false);
+            SpawnGroundBurst(frames, origin, 0.75f, radius, fade: frames == radialAuraFallback);
+            ShowPopup("战吼激励!", origin + Vector3.up * 3.7f, new Color32(255, 205, 98, 255), 0.85f);
+        }
+
+        internal void ShowPitchFire(Vector3 position, float radius)
+        {
+            if (!isActiveAndEnabled)
+                return;
+            Sprite[] frames = pitchFireFrames is { Length: > 0 } && pitchFireFrames[0]
+                ? pitchFireFrames
+                : loadedPitchBurst ??= LoadFrames("VFX", "VFX_Skill_TemperFlame_12f_Sheet");
+            if (frames.Length == 0)
+                frames = pitchBurstFallback ??= CreateGroundRing(
+                    new Color32(255, 221, 125, 240), new Color32(241, 79, 30, 195), true);
+            SpawnGroundBurst(frames, position, 0.65f, radius, fade: frames == pitchBurstFallback);
+        }
+
+        private void SpawnGroundBurst(Sprite[] frames, Vector3 position, float duration, float radius, bool fade)
+        {
+            float scale = 2f * radius / frames[0].bounds.size.x;
+            SpawnBurst(frames, position, duration, scale, Color.white, expand: true, fade: fade);
+        }
+
+        private static Sprite[] LoadFrames(string folder, string sheet)
+        {
+            Sprite[] frames = Resources.LoadAll<Sprite>(sheet);
+            if (frames.Length == 0)
+                frames = Resources.LoadAll<Sprite>(folder + "/" + sheet);
+#if UNITY_EDITOR
+            if (frames.Length == 0)
+                frames = UnityEditor.AssetDatabase.LoadAllAssetsAtPath(
+                    "Assets/Art/Era1/" + folder + "/" + sheet + ".png").OfType<Sprite>().ToArray();
+#endif
+            System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+            return frames;
+        }
+
+        private static Sprite[] CreateGroundRing(Color32 edge, Color32 glow, bool flames)
+        {
+            const int width = 64;
+            const int height = 24;
+            var pixels = new Color32[width * height];
+            for (int x = 0; x < width; x++)
+            {
+                for (int y = 0; y < height; y++)
+                {
+                    float u = (x - 31.5f) / 31f;
+                    float v = (y - 10.5f) / 8f;
+                    float radius = u * u + v * v;
+                    if (radius > 0.76f && radius < 1f)
+                        pixels[y * width + x] = edge;
+                    else if (radius > 0.53f && radius <= 0.76f)
+                        pixels[y * width + x] = glow;
+                    else if (flames && y > 12 && radius is > 1f and < 2f && (x + y / 2) % 8 < 2)
+                        pixels[y * width + x] = glow;
+                }
+            }
+
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height),
+                new Vector2(0.5f, 0.17f), 16f, 0, SpriteMeshType.FullRect);
+            sprite.hideFlags = HideFlags.HideAndDontSave;
+            return new[] { sprite };
         }
 
         private void HeroDied() => Play(CombatSound.HeroDeath);
@@ -303,7 +416,7 @@ namespace EpochOfWar.Combat
         }
 
         internal SpriteRenderer SpawnBurst(Sprite[] frames, Vector3 position, float duration, float scale, Color tint,
-            bool flip = false, Transform follow = null, bool loop = false)
+            bool flip = false, Transform follow = null, bool loop = false, bool expand = false, bool fade = false)
         {
             Burst burst = bursts.Find(item => !item.Renderer.gameObject.activeSelf);
             if (burst == null)
@@ -323,6 +436,8 @@ namespace EpochOfWar.Combat
             burst.Started = Time.unscaledTime;
             burst.Seconds = Mathf.Max(0.02f, duration);
             burst.Loop = loop;
+            burst.EndScale = expand ? scale : 0f;
+            burst.Fade = fade;
             burst.Tint = tint;
             burst.Renderer.color = tint;
             burst.Renderer.flipX = flip;
@@ -339,6 +454,18 @@ namespace EpochOfWar.Combat
         {
             if (burst.Frames is { Length: > 0 })
             {
+                if (burst.EndScale > 0f)
+                {
+                    float remaining = 1f - progress;
+                    float scale = burst.EndScale * (1f - 0.8f * remaining * remaining);
+                    burst.Renderer.transform.localScale = new Vector3(scale, scale, 1f);
+                }
+                if (burst.Fade)
+                {
+                    Color tint = burst.Tint;
+                    tint.a *= 1f - progress;
+                    burst.Renderer.color = tint;
+                }
                 burst.Renderer.sprite = burst.Frames[Mathf.Min(burst.Frames.Length - 1, (int)(progress * burst.Frames.Length))];
             }
             else

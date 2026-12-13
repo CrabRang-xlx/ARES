@@ -75,7 +75,8 @@ namespace EpochOfWar.Editor
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = new Vector2(0.5f, 1f / 32f);
                 }
-                if (TryGetAlesiaStagePivot(assetPath, out Vector2 stagePivot))
+                if (TryGetAlesiaStagePivot(assetPath, out Vector2 stagePivot) ||
+                    TryGetCannaeStagePivot(assetPath, out stagePivot))
                 {
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = stagePivot;
@@ -231,6 +232,16 @@ namespace EpochOfWar.Editor
                 pivot = new Vector2(0.5f, 1f);
                 return true;
             }
+            if (fileName == "PROP_Alesia_Drawbridge_Leaf.png")
+            {
+                pivot = new Vector2(0.04f, 0.5f);
+                return true;
+            }
+            if (fileName == "PROP_Alesia_Drawbridge_Rope.png")
+            {
+                pivot = new Vector2(0.5f, 0.5f);
+                return true;
+            }
 
             if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
                 fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
@@ -244,6 +255,33 @@ namespace EpochOfWar.Editor
                 fileName.StartsWith("BG2_Alesia_", System.StringComparison.Ordinal);
         }
 
+        public static bool TryGetCannaeStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            string normalizedPath = path.Replace('\\', '/');
+            if (!normalizedPath.StartsWith("Assets/Art/Era1/StageCannae/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(normalizedPath);
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            if (fileName is "TILE_Cannae_ScorchedEarth.png" or "TILE_Cannae_AqueductStone.png")
+                pivot = new Vector2(0.5f, 1f);
+            else if (fileName is "PROP_Cannae_HangingCauldron.png" or "BG_Sky_CannaeBloodDusk.png")
+                pivot = new Vector2(0.5f, 0.5f);
+            else if (fileName.StartsWith("BG3_Cannae_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Cannae_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("PROP_Cannae_", System.StringComparison.Ordinal))
+                pivot = new Vector2(0.5f, 0f);
+            else
+                return false;
+
+            return true;
+        }
+
         private static (int rows, int width, int height, int pivotX, int pivotY) AlesiaSheetSpec(string fileName)
         {
             switch (fileName)
@@ -251,6 +289,10 @@ namespace EpochOfWar.Editor
                 case "VFX_GaulJavelin_8f_Sheet.png": return (2, 28, 12, 14, 6);
                 case "VFX_GaulWarCryAura_12f_Sheet.png": return (3, 64, 64, 32, 6);
                 case "VFX_CatapultFireBoulder_8f_Sheet.png": return (2, 24, 24, 12, 12);
+                case "VFX_Alesia_TrenchClash_12f_Sheet.png": return (3, 112, 48, 56, 0);
+                case "VFX_Alesia_TrenchArchers_12f_Sheet.png": return (3, 96, 48, 48, 0);
+                case "PROP_Alesia_OnagerCatapult_Fire_12f_Sheet.png": return (3, 80, 56, 40, 0);
+                case "VFX_BG_OppidumSmoke_12f_Sheet.png": return (3, 48, 64, 24, 0);
             }
 
             bool chieftain = fileName.StartsWith("ENM_E1_Gaul_Elite_Chieftain_", System.StringComparison.Ordinal);
@@ -273,6 +315,62 @@ namespace EpochOfWar.Editor
             return default;
         }
 
+        private static (int rows, int width, int height, int pivotY) CannaeSheetSpec(string path, string fileName)
+        {
+            if (path.StartsWith("Assets/Art/Era1/StageCannae/", System.StringComparison.Ordinal))
+            {
+                return fileName switch
+                {
+                    "VFX_Cannae_LowerBattleClash_12f_Sheet.png" => (3, 128, 48, 0),
+                    "VFX_Cannae_VolturnusDust_12f_Sheet.png" => (3, 128, 48, 24),
+                    _ => default
+                };
+            }
+
+            const string cannaeRoot = "Assets/Art/Era1/Cannae/";
+            bool twelveFrames = fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal);
+            if (path.StartsWith(cannaeRoot + "Boss/", System.StringComparison.Ordinal) && twelveFrames)
+            {
+                if (fileName.StartsWith("BOSS_E1_WarElephant_", System.StringComparison.Ordinal))
+                    return (3, 192, 144, 6);
+                if (fileName.StartsWith("BOSS_E1_Hannibal_", System.StringComparison.Ordinal))
+                    return (3, 72, 64, 4);
+            }
+
+            if (path.StartsWith(cannaeRoot + "VFX/", System.StringComparison.Ordinal))
+            {
+                return fileName switch
+                {
+                    "VFX_Cannae_NumidianCavalry_12f_Sheet.png" => (3, 96, 64, 4),
+                    "VFX_Cannae_GroundShockwave_12f_Sheet.png" => (3, 96, 40, 4),
+                    "VFX_Cannae_WarBannerDrop_8f_Sheet.png" => (2, 48, 80, 4),
+                    _ => default
+                };
+            }
+
+            if (!path.StartsWith(cannaeRoot + "Enemies/", System.StringComparison.Ordinal))
+                return default;
+
+            if (fileName == "VFX_Cannae_SlingStone_8f_Sheet.png")
+                return (2, 20, 20, 10);
+            if (fileName == "VFX_Cannae_PunicJavelin_8f_Sheet.png")
+                return (2, 32, 12, 6);
+            if (!twelveFrames)
+                return default;
+
+            if (fileName.StartsWith("ENM_E1_Cannae_LibyanShieldwall_", System.StringComparison.Ordinal))
+                return (3, 72, 64, 4);
+            if (fileName.StartsWith("ENM_E1_Cannae_BalearicSlinger_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("ENM_E1_Cannae_IberianFalcata_", System.StringComparison.Ordinal))
+                return (3, 64, 64, 4);
+            if (fileName.StartsWith("ENM_E1_Cannae_NumidianRider_", System.StringComparison.Ordinal))
+                return (3, 88, 64, 4);
+            if (fileName.StartsWith("ENM_E1_Cannae_ElephantWarden_", System.StringComparison.Ordinal))
+                return (3, 72, 72, 4);
+
+            return default;
+        }
+
         public static bool TryGetSheetSpec(
             string path,
             out int cols,
@@ -284,6 +382,16 @@ namespace EpochOfWar.Editor
         {
             string fileName = Path.GetFileName(path);
             string normalizedPath = path.Replace('\\', '/');
+            var cannae = CannaeSheetSpec(normalizedPath, fileName);
+            if (cannae.rows > 0)
+            {
+                cols = 4;
+                (rows, cellW, cellH) = (cannae.rows, cannae.width, cannae.height);
+                pivotNorm = new Vector2(0.5f, (float)cannae.pivotY / cellH);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+
             if (normalizedPath.StartsWith("Assets/Art/Era1/Enemies/Alesia/", System.StringComparison.Ordinal) ||
                 normalizedPath.StartsWith("Assets/Art/Era1/StageAlesia/", System.StringComparison.Ordinal))
             {

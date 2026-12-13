@@ -4,6 +4,7 @@ using System;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace EpochOfWar.Combat
 {
@@ -99,15 +100,23 @@ namespace EpochOfWar.Combat
         private int patternIndex;
         private HostileArrowProjectile[] arrowPool;
         private double nextRangedShotAt;
+        private double nextCavalryLungeAt;
+        private double cavalryLungeEndsAt;
         private double nextWarCryAt;
         private double warCryEndsAt = double.NegativeInfinity;
         private float warCrySpeedMultiplier = 1f;
         private int warCryPoiseBonus;
         private bool isSettlingCorpse;
         private double corpseSettleDeadline;
+        private Transform wardenVolley;
+        private readonly SpriteRenderer[] volleyJavelins = new SpriteRenderer[3];
+        private double volleyStartsAt;
+        private Vector2 volleyTarget;
 
-        private bool IsSupport => data.role == "SupportBuffer" && rules.warCryBuff != null;
-        private bool IsRanged => data.role == "HighGroundRanged";
+        private bool IsWarden => data.role == "BeastSupport" && rules.cannae != null;
+        private bool IsCavalry => data.role == "CavalryFlanker";
+        private bool IsSupport => (data.role == "SupportBuffer" || IsWarden) && rules.warCryBuff != null;
+        private bool IsRanged => data.role == "HighGroundRanged" || (IsCavalry && hostileArrowFrames is { Length: > 0 });
         private bool UsesEliteRotation => data.isElite && data.eraOrder == 1 && data.role == "StageEndElite";
 
         public string EnemyId => enemyId;
@@ -228,7 +237,10 @@ namespace EpochOfWar.Combat
             patrolRight = facingRight;
             recoilEndsAt = double.NegativeInfinity;
             nextRangedShotAt = double.NegativeInfinity;
+            nextCavalryLungeAt = double.NegativeInfinity;
+            cavalryLungeEndsAt = double.NegativeInfinity;
             nextWarCryAt = double.NegativeInfinity;
+            ClearWardenVolley();
             ClearWarCryBuff();
             isSettlingCorpse = false;
             CancelMove();
@@ -268,6 +280,10 @@ namespace EpochOfWar.Combat
                     TickCorpse(now);
                 return;
             }
+
+            TickWardenVolley(now);
+            if (!IsAlive || !isActiveAndEnabled)
+                return;
 
             if (IsGuarding || ActiveMove != EnemyMoveId.None)
             {
@@ -313,6 +329,7 @@ namespace EpochOfWar.Combat
         private void OnDisable()
         {
             ClearWarCryBuff();
+            ClearWardenVolley();
             if (flashing)
                 SetHitFlash(false);
         }
@@ -344,7 +361,7 @@ namespace EpochOfWar.Combat
                 SetFacing(offset.x > 0f);
 
             float distance = Mathf.Abs(offset.x);
-            if (IsRanged)
+            if (IsRanged && !IsCavalry)
             {
                 // Back away on safe ground while continuing to face the target.
                 if (distance < rules.preferredMinRange && TryMove(!facingRight, faceTravel: false))
@@ -352,6 +369,12 @@ namespace EpochOfWar.Combat
                 SetHorizontalSpeed(0f);
                 if (now >= nextRangedShotAt)
                     BeginMove(EnemyMoveId.RangedShot, now);
+                return;
+            }
+
+            if (IsCavalry && IsRanged && distance >= rules.preferredMinRange && now >= nextRangedShotAt)
+            {
+                BeginMove(EnemyMoveId.RangedShot, now);
                 return;
             }
 
@@ -366,7 +389,7 @@ namespace EpochOfWar.Combat
             Vector2 targetCenter = targetCollider ? targetCollider.bounds.center : playerTarget.position;
             if (Mathf.Abs(targetCenter.x - bounds.center.x) > GetMoveRange(move))
             {
-                TryMove(facingRight);
+                TryMove(facingRight, speedMultiplier: CavalryApproachMultiplier(now));
                 return;
             }
 
@@ -380,6 +403,19 @@ namespace EpochOfWar.Combat
                 patternIndex = (patternIndex + 1) % length;
             }
             BeginMove(move, now);
+        }
+
+        private float CavalryApproachMultiplier(double now)
+        {
+            CannaeEnemyCombatRules cannae = rules.cannae;
+            if (!IsCavalry || cannae == null)
+                return 1f;
+            if (now >= nextCavalryLungeAt)
+            {
+                cavalryLungeEndsAt = now + cannae.cavalryLungeSeconds;
+                nextCavalryLungeAt = now + cannae.cavalryLungeCooldownSeconds;
+            }
+            return now < cavalryLungeEndsAt ? cannae.cavalryLungeSpeedMultiplier : 1f;
         }
 
         private void PositionForWarCry(float distance, double now)
@@ -437,7 +473,24 @@ namespace EpochOfWar.Combat
             if (move != EnemyMoveId.BasicAttack)
                 return GetMoveRules(move).range;
 
-            return data.role == "Heavy" ? Mathf.Max(rules.attackRange, rules.heavyAttackRange) : rules.attackRange;
+            return data.role switch
+            {
+                "Heavy" => Mathf.Max(rules.attackRange, rules.heavyAttackRange),
+                "ShieldWall" when rules.cannae != null => rules.cannae.shieldWallRange,
+                _ => rules.attackRange
+            };
+        }
+
+        private float BasicWindup()
+        {
+            if (rules.cannae == null)
+                return rules.windupSeconds;
+            return rules.windupSeconds * (data.role switch
+            {
+                "CavalryFlanker" => rules.cannae.cavalryWindupMultiplier,
+                "ShieldSkirmisher" => rules.cannae.skirmisherWindupMultiplier,
+                _ => 1f
+            });
         }
 
         private void BeginMove(EnemyMoveId move, double now)
@@ -454,8 +507,10 @@ namespace EpochOfWar.Combat
             lastOffensiveMove = move;
             ActiveMove = move;
             activeMoveRules = GetMoveRules(move);
+            float recoverSeconds = data.role == "ShieldSkirmisher" && rules.cannae != null
+                ? rules.recoverSeconds * rules.cannae.skirmisherRecoverMultiplier : rules.recoverSeconds;
             MoveDurationSeconds = move == EnemyMoveId.BasicAttack
-                ? rules.windupSeconds + rules.recoverSeconds
+                ? BasicWindup() + recoverSeconds
                 : activeMoveRules.durationSeconds;
             EnterState(EnemyAiState.Windup, now);
         }
@@ -466,7 +521,7 @@ namespace EpochOfWar.Combat
             if (!IsGuarding)
             {
                 bool basic = ActiveMove == EnemyMoveId.BasicAttack;
-                float firstContact = basic ? rules.windupSeconds : activeMoveRules.contactSeconds[0];
+                float firstContact = basic ? BasicWindup() : activeMoveRules.contactSeconds[0];
                 float activeEnd = basic ? firstContact + activeMoveRules.frameSeconds[activeMoveRules.contactFrames[0] - 1]
                     : activeMoveRules.activeUntilSeconds;
                 EnemyAiState pose = MoveElapsedSeconds < firstContact ? EnemyAiState.Windup :
@@ -563,8 +618,94 @@ namespace EpochOfWar.Combat
             }
 
             if (Application.isPlaying)
-                CombatEventBus.RaiseCombatSound(CombatSound.NavalHorn);
+                CombatEventBus.RaiseCombatSound(CombatSound.GaulWarCry);
+            if (IsWarden && playerTarget)
+                BeginWardenVolley(now);
             OnWarCryCast?.Invoke(origin, buff.radius);
+        }
+
+        private void BeginWardenVolley(double now)
+        {
+            ClearWardenVolley();
+            volleyStartsAt = now;
+            CannaeEnemyCombatRules cannae = rules.cannae;
+            volleyTarget = playerTarget.position;
+            if (targetCollider)
+                volleyTarget.y = targetCollider.bounds.min.y;
+
+            var root = new GameObject("Elephant Warden Volley");
+            if (root.scene != gameObject.scene)
+                SceneManager.MoveGameObjectToScene(root, gameObject.scene);
+            wardenVolley = root.transform;
+            CannaeBossController.CreateWarningStrip(wardenVolley, spriteRenderer,
+                volleyTarget + Vector2.up * (1f / PixelsPerUnit),
+                new Vector2(cannae.wardenVolleyWidth, 3f / PixelsPerUnit));
+            for (int i = 0; i < volleyJavelins.Length; i++)
+            {
+                SpriteRenderer javelin = CannaeBossController.CreateEffectRenderer(wardenVolley, spriteRenderer, "Punic Sky Javelin");
+                javelin.transform.rotation = Quaternion.Euler(0f, 0f, -90f);
+                if (hostileArrowFrames is { Length: > 0 } && hostileArrowFrames[0])
+                {
+                    javelin.sprite = hostileArrowFrames[0];
+                }
+                else
+                {
+                    javelin.sprite = CombatFeedbackDirector.Pixel;
+                    javelin.color = new Color32(251, 186, 107, 255);
+                    javelin.transform.localScale = new Vector3(13f, 2f, 1f);
+                }
+                javelin.enabled = false;
+                volleyJavelins[i] = javelin;
+            }
+        }
+
+        private void TickWardenVolley(double now)
+        {
+            if (!wardenVolley)
+                return;
+
+            CannaeEnemyCombatRules cannae = rules.cannae;
+            float elapsed = (float)(now - volleyStartsAt);
+            float descent = Mathf.Clamp01(elapsed / cannae.wardenVolleyDelaySeconds * 3f - 2f);
+            for (int i = 0; i < volleyJavelins.Length; i++)
+            {
+                SpriteRenderer javelin = volleyJavelins[i];
+                javelin.enabled = descent > 0f;
+                if (!javelin.enabled)
+                    continue;
+                float x = volleyTarget.x + (i - 1) * cannae.wardenVolleyWidth / 3f;
+                float y = volleyTarget.y + Mathf.Lerp(cannae.wardenVolleyHeight * 2f, 0f, descent);
+                javelin.transform.position = new Vector2(x, y);
+                if (hostileArrowFrames is { Length: > 0 })
+                {
+                    int frame = Mathf.Min((int)(descent * hostileArrowFrames.Length), hostileArrowFrames.Length - 1);
+                    if (hostileArrowFrames[frame])
+                        javelin.sprite = hostileArrowFrames[frame];
+                }
+            }
+            if (elapsed < cannae.wardenVolleyDelaySeconds)
+                return;
+
+            ClearWardenVolley();
+            var center = volleyTarget + Vector2.up * (cannae.wardenVolleyHeight * 0.5f);
+            var size = new Vector2(cannae.wardenVolleyWidth, cannae.wardenVolleyHeight);
+            int count = Physics2D.OverlapBox(center, size, 0f, playerFilter, playerHits);
+            for (int i = 0; i < count; i++)
+            {
+                IDamageable target = playerHits[i] ? playerHits[i].GetComponentInParent<IDamageable>() : null;
+                if (target == null || !target.IsAlive)
+                    continue;
+                target.ApplyDamage(new DamagePayload(data.attackDamage, 0, Vector2.down, rules.knockbackImpulse,
+                    false, 0, 0, gameObject, false));
+                break;
+            }
+        }
+
+        private void ClearWardenVolley()
+        {
+            if (wardenVolley)
+                CannaeBossController.DestroyTemporary(wardenVolley.gameObject);
+            wardenVolley = null;
         }
 
         private void ApplyWarCryBuff(float duration, float speedMultiplier, int poiseBonus, double now)
@@ -655,11 +796,11 @@ namespace EpochOfWar.Combat
 
         public Bounds BodyBounds => mainCollider ? mainCollider.bounds : new Bounds(transform.position, Vector3.one);
 
-        private bool TryMove(bool right, bool faceTravel = true)
+        private bool TryMove(bool right, bool faceTravel = true, float speedMultiplier = 1f)
         {
             if (faceTravel)
                 SetFacing(right);
-            float speed = data.moveSpeedPx / PixelsPerUnit * WarCrySpeedMultiplier;
+            float speed = data.moveSpeedPx / PixelsPerUnit * WarCrySpeedMultiplier * speedMultiplier;
             float sign = right ? 1f : -1f;
             Bounds bounds = BodyBounds;
             // Probe one pixel beyond the leading edge and the next physics step.
@@ -795,6 +936,7 @@ namespace EpochOfWar.Combat
         private void Die(in DamagePayload payload)
         {
             ClearWarCryBuff();
+            ClearWardenVolley();
             CancelMove();
             EnterState(EnemyAiState.Dead, Time.timeAsDouble);
             isSettlingCorpse = body && body.simulated && mainCollider && !mainCollider.isTrigger;

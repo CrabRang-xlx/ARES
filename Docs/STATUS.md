@@ -1,30 +1,36 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-14 02:48 (Asia/Shanghai)
-> **当前阶段**：**Era 1 第二关 · 阿莱西亚围城战（`Era1_Alesia.unity`）全量落地、4 轮视觉精修达成 `7 / 7` FULL PASS 与 `96 / 96` EditMode 单测全绿（主 Agent Gemini + `gpt-6.3-astra` + `gpt-6.2-sol` 协同，尾段由主 Agent 接管收口零耗 GPT 额度）**：
-> - **高卢 5 敌独立阵营全套原生 `PPU=16` 动画 + 法线图（`Assets/Art/Era1/Enemies/Alesia/`，64 张 PNG / 392 帧）**：严格锚定已获批 Batch 3B 造型，完成圆盾狂战士、标枪投掷手、双手巨斧重兵、野猪头凯尔特长号战鼓手（Carnyx）、以及 **9 招二阶段 55px 鹿角战酋精英**全套动作表 + 3 套专属战斗 VFX（高卢铁标枪、金绿战吼光环、投石机燃烧火石）及 100% 配对法线贴图；
-> - **15 套阿莱西亚历史地标/道具 + `BG3/BG2` 无缝视差层（`Assets/Art/Era1/StageAlesia/`，48 张 PNG 含法线图）**：从 3 张主理人签核预审图精切 Zero-Mixel 落地——焚毁高卢山城 `BG3`、罗马外围木垒松林 `BG2`、泥石木护岸主路/石垒瓦片、罗马营门牌楼（S1）、覆顶轮式冲车棚（S2）、双坍塌拒马断桥与残车（S3）、罗马军帐与炽红铁砧打铁铺（S4）、阶梯斜坡攻城木道与沸油火锅（S5）、焚烧高卢长屋与古橡树凯尔特符文碑（S6）、宏伟石木内城门 `Murus Gallicus` 与双巨型篝火（S7）；
-> - **差异化战斗 AI、投石机远景齐射与 7 屏多路线关卡搭建器**：
->   - `EnemyUnitController` 新增 **`SupportBuffer` 战号鼓手 AI**（吹响 Carnyx 长号为范围内高卢友军施加定时移速 + 韧性强化光环，参数全走 `enemies.json` `warCryBuff`，全敌伤害严守开发锁 `1`）、巨斧重兵加长重劈判定、`EnemySpriteAnimator` 战吼金绿脉冲表现；
->   - `BattlefieldStageDirector` & `DistantSalvoFx` 扩展罗马 Onager 投石机远景燃烧巨石弧线齐射与战壕波纹联动；新增 `AlesiaRampartVolleyRelay` 确保 `E` 键三波火箭齐射在无海船的阿莱西亚由外围罗马塔楼无缝发射；`CombatHudController` 自动切换「高卢部族战酋 · GAUL TRIBAL CHIEFTAIN」与「二阶段 · 部族狂怒」徽章；
->   - `AlesiaStageBuilderUtility.cs` 一键构建 280u 7 屏一屏一景多路线 `Assets/Scenes/Era1_Alesia.unity`（双层上下分叉栈桥、可攀爬木塔、实测可行走斜坡攻城木道、跨积水战壕断桥跑酷与坠亡复活、`TrenchMoatWater` 无噪点镜面水波 `-2.90u`、双阿瑞斯神龛与 4 处落地箭篓，并注册进 `EditorBuildSettings`）；
-> - **真实验证全绿**：Unity 6.6 `EditMode` **`96 / 96` 全绿（`0` 失败，含 8 项阿莱西亚系统新测）** · 全部 **7 屏（S1–S7）1080p GPU 渲染截图经 4 轮独立视觉质检 `7 / 7 FULL PASS`**。
-> **最近健康提交**：即将提交 `Era 1 Stage 2 Alesia: 5 Gaul enemies 392f pack, 15-landmark 7-screen multi-route Era1_Alesia.unity, Carnyx SupportBuffer AI, Onager catapult salvos & 96/96 tests`
+> **最后更新**：2026-12-14 06:10 (Asia/Shanghai)
+> **当前阶段**：**Gate 3 阿莱西亚全面大修 + Gate 4 Era 1 关底·前 216 坎尼会战（8 屏多垂直立体关卡 + 巨型重甲战象与汉尼拔三阶段 Boss）全量落地，`116 / 116` EditMode 测试全绿（0 错误/0 警告）且 15 屏 1080p GPU 实机渲染质检 `15 / 15 PASS — SHIP-READY`**（主 Agent Gemini + `gpt-6.3-astra` + `gpt-6.2-sol` 协同完成）：
+> - **Gate 3 阿莱西亚围城战全面重制（`Assets/Scenes/Era1_Alesia.unity` · 7 屏 `7/7 PASS`）**：
+>   - 彻底根除箭塔下与平台衔接处的隐形空气墙与角色穿模/浮空，为箭塔补齐 `PlayFront` 前栏杆遮挡层；修复天空 1:1 零拉伸（消除星空拉伸条与竖纹）、攻城槌移至 S4 开阔阵地、壕沟泥地背板精确封口至 `-2.89u`（保留水下倒影）；
+>   - **主角长弓全面升级**：发射点精确校准至弓弦实际高度 `1.953125u`（告别脚部出箭），**右键（RMB）按住可自由方向瞄准射击**（像素准星 + 5 点抛物线落点预览，同时向后兼容 `U` 键快射），并落地 **`ShootableRopeDrawbridge.cs` 射断拉绳放吊桥解谜机关**（S3 西壕沟 & S6 缺口壕沟）；
+>   - **活战场下层战壕 + 真实远程齐射源**：路基下方改造成实时厮杀的罗马 vs 高卢战壕搏杀小队（`VFX_Alesia_TrenchClash_12f_Sheet`）与巨盾掩护的罗马战壕弓手小队（`VFX_Alesia_TrenchArchers_12f_Sheet`），`E` 键三波战意火箭齐射改由活着的战壕弓手齐射而出；
+>   - **水面波纹 Shader 重写**：重写 `WaterShockwaveBus.cs` / `WaterReflectionRendererFeature2D.cs` / `KingdomMirrorWater2D.shader`（统一时钟 `_WaterNowTime`、精确 `ViewportToWorldPoint` 视锥世界坐标、岸线锚定 `0.22u` + `3.6×` 透视压扁 + `1px` 细银波峰，彻底根除错位与橙色粗圆环）；
+>   - **可见可开火罗马 Onager 投石机 + 围城活背景 + 凯尔特长号战鼓升级**：4 门动画投石机（`PROP_Alesia_OnagerCatapult_Fire_12f_Sheet`）全部实装可见并同步开火动画；新增 `AlesiaLivingBackdrop.cs` 驱动远景被围攻山城持续冒烟、屋顶火光与远距火石抛射；战鼓手补全 `12f` 战吼动画、`VFX_GaulWarCryAura_12f_Sheet` 激励光环 + `"战吼激励!"` 飘字与 CC0 凯尔特长号战鼓实录音效（`sfx_gaul_warcry.ogg`）。
+> - **Gate 4 Era 1 终局 · 前 216 坎尼会战（`Assets/Scenes/Era1_Boss_Cannae.unity` · 8 屏 `320u` · `8/8 PASS`）**：
+>   - **115 张全新高规格原生 `PPU=16` 像素美术 + 100% 配对 Sobel 法线图**（`Assets/Art/Era1/Cannae/` & `Assets/Art/Era1/StageCannae/`）：无水面、纯血暮红尘阿普利亚焦土多垂直战地（双层罗马攻城塔 `3.25u/6.50u`、双拱石砌输水道、木栈道、干涸奥菲杜斯河床、射绳放吊桥、5 座可射落灼热沥青火锅机关 `ShootableHangingTrap.cs`、下层罗马 vs 迦太基血战厮杀与沃尔图努斯风沙动效 `CannaeLivingBackdrop.cs`）；
+>   - **5 种全新迦太基/布匿敌兵**（`libyan_shieldwall` 利比亚重盾兵、`balearic_slinger` 巴利阿里投石兵、`iberian_falcata` 伊比利亚弯刀手、`numidian_rider` 努米底亚轻骑、`elephant_warden` 驯象重卫，全员严格执行 `DEC-005` `attackDamage = 1`）；
+>   - **Boss 战前电影感开场演出（`BossIntroDirector.cs`）**：跨过 `x=228` 自动锁定操作、上下黑边滑入、镜头平滑右移扫过坎尼血暮角斗场、揭示汉尼拔与巨型重甲战象、触发 CC0 真实象吼（`sfx_elephant_roar.ogg`）+ `0.75` 强震屏 + 双语标题卡，随后镜头归位切入实战；
+>   - **巨型重甲战象（`192×144px` = `12u×9u`，8 套动作表）+ 象舆汉尼拔·巴卡（`72×64px`，3 套动作表）多阶段 Boss（`CannaeBossController.cs`）**：**3 阶段 + 15% 绝境狂怒共 9 招清晰前摇招式**（象鼻重砸、獠牙冲锋、大地践踏冲击波、努米底亚骑兵波次突袭、迦太基战旗空投等），`420 HP`、`attackDamage = 1`、`hazardDamage = 1`、`150` 金币奖励，完整对接实时 Boss 血条与阶段徽章。
+> - **5 条新增人耳审核 CC0 1.0 实录音效**（`sfx_gaul_warcry.ogg`、`sfx_elephant_roar.ogg`、`sfx_rope_snap.ogg`、`sfx_drawbridge_drop.ogg`、`sfx_boulder_impact.ogg`，全部登记于 `ATTRIBUTION_CC0.txt`）。
+> - **真实验证全绿**：Unity 6.6 `EditMode` **`116 / 116` 全绿（`0` 失败、`0` CS 警告/错误）** · 全部 **15 屏（Alesia 7 屏 + Cannae 8 屏）1080p GPU 实机渲染截图经独立视觉评审 `15 / 15 PASS — SHIP-READY`**。
+> **最近健康提交**：即将提交 `Gate 3 Overhaul + Gate 4 Cannae 8-Screen Multi-Tier Finale & Colossal War Elephant Boss (116/116 tests, 15/15 GPU QA)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
 | :--- | :--- | :--- | :--- |
-| **Gate 0** | 游戏与技术设计文档 + 美术圣经 + 主控提示词 | **已批准** | `DESIGN_DOC.md` v1.0 / `ART_BIBLE_AND_ASSETS.md` v2 / `AGENTS.md` 预审门禁 |
-| **Gate 1** | Era 1 静态/关键造型美术把关 | **温泉关 + 阿莱西亚 + 古铜 HUD 全过；坎尼 Boss 送审中** | Batch 1–4、古铜 HUD、阿莱西亚 15 件套地标已全数落地 |
+| **Gate 0** | 游戏与技术设计文档 + 美术圣经 + 主控提示词 | **已批准** | `DESIGN_DOC.md` v1.0 / `ART_BIBLE_AND_ASSETS.md` v2 / `AGENTS.md` |
+| **Gate 1** | Era 1 静态/关键造型美术把关 | **全部通过** | 温泉关、阿莱西亚、古铜 HUD、坎尼 115 张高规格资产全部落地验证 |
 | **Gate 2** | Unity 6 工程 + 正式《王国》280u 温泉关活战场 | **已验收通过 (`e3dda73`)** | 15/15 门禁单测 + Zero-Mixel |
-| **Gate 3** | 温泉关 H1 全套实战 (`142325c`) + **阿莱西亚第二关全量落地** | **全部完成（待主理人进场景复玩）** | **96/96 EditMode 单测全绿** · 温泉关 + 阿莱西亚双 7 屏完整可玩，15 条人耳精选 CC0 实录音效 |
-| **Gate 4** | **前 216 坎尼会战 Boss（汉尼拔·巴卡 + 迦太基重甲战象）+ 古羊皮纸世界地图闭环** | **美术预审图制作中（0 耗 GPT 额度）** | 严守 `DEC-003` 先送 Boss 造型与血暮沙尘战场概念图把关，待签核再开工 |
-| **Gate 5** | Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
+| **Gate 3** | 温泉关 H1 + **阿莱西亚全面大修（自由瞄准弓/射绳吊桥/战壕活战场/重写水波/可见投石机/活围城背景）** | **全部完成（`7/7` GPU QA）** | 含全部 15+ 条主理人问题修复与 CC0 音效升级 |
+| **Gate 4** | **前 216 坎尼会战 8 屏多垂直终局（5 迦太基新兵 + 战前过场演出 + 巨型战象 & 汉尼拔 3 阶段 9 招 Boss）** | **场景与 Boss 战全量完成（`8/8` GPU QA）；待世界地图闭环与主理人试玩验收** | **`116/116` EditMode 全绿**，严守 `DEC-005`（全敌/Boss 伤害锁 `1`）与锁定原版 `HiRes32` 主角 |
+| **Gate 5** | Era 1 古羊皮纸大富翁世界地图串联 + Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
 
 ## 环境与 `team` 工具状态
-- **Unity Editor**：`6000.6.7f1`（已打通 GPU batchmode 1080p 渲染审计 + 自动化 96 项 EditMode 测试）
-- **额度与分工提醒**：Codex Plus（`gpt-6.2-sol` / `gpt-6.3-astra`）小时额度至 04:23 AM 恢复；在此期间所有 Gate 4 美术预审概念图与收口工作均由主 Agent（Google Ultra）直接完成，**0 消耗 GPT 额度**。
+- **Unity Editor**：`6000.6.7f1`（已打通 GPU batchmode 1080p 双场景 15 屏渲染审计 + 自动化 116 项 EditMode 测试）
+- **协作分工**：本轮 Gate 3 大修与 Gate 4 坎尼由主 Agent（Gemini）+ `gpt-6.3-astra`（美术/像素动画/Shader）+ `gpt-6.2-sol`（战斗系统/Boss AI/场景搭建）全量协作产出，尾段由主 Agent 完成 5 轮 GPU 实机渲染像素级质检与终验收口。
 
 ## 当前阻塞与下一步
-- **阻塞**：无（`96/96` 单测全绿，`7/7` 视觉质检通过）
-- **下一步**：交付 Stage 2 阿莱西亚终验报告，同时呈交 **Gate 4 坎尼会战 Boss（汉尼拔·巴卡 + 迦太基重甲战象）与血暮沙尘战场预审包**供主理人把关。
+- **阻塞**：无（`116/116` 单测全绿，`15/15` GPU 渲染质检 `SHIP-READY`，仓库零冗余文件）。
+- **下一步**：请主理人在 Unity 中实机试玩 `Assets/Scenes/Era1_Alesia.unity` 与 `Assets/Scenes/Era1_Boss_Cannae.unity` 并验收手感与演出；确认后进入 **Era 1 古羊皮纸世界地图（投骰子 + 硝烟值 + 铁匠铺/行商/事件节点）与三关完整串联**。

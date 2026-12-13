@@ -1,0 +1,473 @@
+fileFormatVersion: 2
+guid: 0ef00a7eeb6eda5429f33b10cf827273
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6173299921319499987
+    second: VFX_Alesia_TrenchClash_12f_Sheet_0
+  - first:
+      213: 2314767307771067632
+    second: VFX_Alesia_TrenchClash_12f_Sheet_1
+  - first:
+      213: -8223735175240388833
+    second: VFX_Alesia_TrenchClash_12f_Sheet_2
+  - first:
+      213: -2364117439522995473
+    second: VFX_Alesia_TrenchClash_12f_Sheet_3
+  - first:
+      213: -4245354520743037060
+    second: VFX_Alesia_TrenchClash_12f_Sheet_4
+  - first:
+      213: 7588316033423604712
+    second: VFX_Alesia_TrenchClash_12f_Sheet_5
+  - first:
+      213: -8894900469747395659
+    second: VFX_Alesia_TrenchClash_12f_Sheet_6
+  - first:
+      213: -3626258197052810186
+    second: VFX_Alesia_TrenchClash_12f_Sheet_7
+  - first:
+      213: 3020401721526400516
+    second: VFX_Alesia_TrenchClash_12f_Sheet_8
+  - first:
+      213: 8742065541512384243
+    second: VFX_Alesia_TrenchClash_12f_Sheet_9
+  - first:
+      213: 5215612995882666437
+    second: VFX_Alesia_TrenchClash_12f_Sheet_10
+  - first:
+      213: 782587145756069452
+    second: VFX_Alesia_TrenchClash_12f_Sheet_11
+  - first:
+      213: 4527671859869844727
+    second: VFX_Alesia_TrenchClash_12f_Sheet_12
+  - first:
+      213: 2062638761623216315
+    second: VFX_Alesia_TrenchClash_12f_Sheet_13
+  - first:
+      213: -6222265415263282812
+    second: VFX_Alesia_TrenchClash_12f_Sheet_14
+  - first:
+      213: 2503468911579896868
+    second: VFX_Alesia_TrenchClash_12f_Sheet_15
+  - first:
+      213: 6743839203953066071
+    second: VFX_Alesia_TrenchClash_12f_Sheet_16
+  - first:
+      213: 7899252418612373573
+    second: VFX_Alesia_TrenchClash_12f_Sheet_17
+  - first:
+      213: -5983734499498359952
+    second: VFX_Alesia_TrenchClash_12f_Sheet_18
+  - first:
+      213: -8614891646407854244
+    second: VFX_Alesia_TrenchClash_12f_Sheet_19
+  - first:
+      213: -3408152890214202032
+    second: VFX_Alesia_TrenchClash_12f_Sheet_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d812362297fba550800000000000000
+      internalID: 6173299921319499987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcb16d2a94bf1020800000000000000
+      internalID: 2314767307771067632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 96
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f69e8ed6c6fdd80800000000000000
+      internalID: -8223735175240388833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 96
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe20de1e6b7f03fd0800000000000000
+      internalID: -2364117439522995473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7733856e887515c0800000000000000
+      internalID: -4245354520743037060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb7d9f4a3d1f4960800000000000000
+      internalID: 7588316033423604712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 48
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b350446627fe8480800000000000000
+      internalID: -8894900469747395659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 48
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c91dce161fcadc0800000000000000
+      internalID: -3626258197052810186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4063f8aec5f9ae920800000000000000
+      internalID: 3020401721526400516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe4705ea4e025970800000000000000
+      internalID: 8742065541512384243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c94f71e264916840800000000000000
+      internalID: 5215612995882666437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Alesia_TrenchClash_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 112
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ec39cdcde4cda00800000000000000
+      internalID: 782587145756069452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 80fb655d29b73f94e95b0e99c039ef31
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: cc4d2ab38fc66fd4ebf2668ca3190f40, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_Alesia_TrenchClash_12f_Sheet_F01: 6173299921319499987
+      VFX_Alesia_TrenchClash_12f_Sheet_F02: 2314767307771067632
+      VFX_Alesia_TrenchClash_12f_Sheet_F03: -8223735175240388833
+      VFX_Alesia_TrenchClash_12f_Sheet_F04: -2364117439522995473
+      VFX_Alesia_TrenchClash_12f_Sheet_F05: -4245354520743037060
+      VFX_Alesia_TrenchClash_12f_Sheet_F06: 7588316033423604712
+      VFX_Alesia_TrenchClash_12f_Sheet_F07: -8894900469747395659
+      VFX_Alesia_TrenchClash_12f_Sheet_F08: -3626258197052810186
+      VFX_Alesia_TrenchClash_12f_Sheet_F09: 3020401721526400516
+      VFX_Alesia_TrenchClash_12f_Sheet_F10: 8742065541512384243
+      VFX_Alesia_TrenchClash_12f_Sheet_F11: 5215612995882666437
+      VFX_Alesia_TrenchClash_12f_Sheet_F12: 782587145756069452
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

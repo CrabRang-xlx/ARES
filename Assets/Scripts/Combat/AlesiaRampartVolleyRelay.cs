@@ -10,6 +10,8 @@ namespace EpochOfWar.Combat
     {
         [SerializeField] private Sprite[] fireArrowFrames;
         [SerializeField] private Material arrowMaterial;
+        [SerializeField] private Transform[] trenchArcherSquads;
+        [SerializeField] private Sprite[] trenchArcherFrames;
 
         private readonly Queue<NavalVolleyRequest> pending = new Queue<NavalVolleyRequest>();
         private readonly List<FireArrowProjectile> arrows = new List<FireArrowProjectile>();
@@ -24,6 +26,10 @@ namespace EpochOfWar.Combat
         private double firstArrowAt;
         private int nextArrow;
         private bool firing;
+        private Transform firingSquad;
+        private SpriteRenderer animatedSquad;
+        private double drawStartedAt;
+        private float drawDuration;
 
         private void OnEnable() => NavalArcherVolleyBus.OnVolleyRequested += OnVolleyRequested;
 
@@ -32,6 +38,7 @@ namespace EpochOfWar.Combat
             NavalArcherVolleyBus.OnVolleyRequested -= OnVolleyRequested;
             pending.Clear();
             firing = false;
+            ResetSquadAnimation();
         }
 
         private void OnDestroy()
@@ -71,6 +78,7 @@ namespace EpochOfWar.Combat
 
         private void AdvanceVolley(double now)
         {
+            AdvanceSquadAnimation(now);
             if (!firing)
             {
                 if (pending.Count == 0)
@@ -92,6 +100,7 @@ namespace EpochOfWar.Combat
             {
                 firing = false;
                 pending.Clear();
+                ResetSquadAnimation();
                 return;
             }
 
@@ -117,18 +126,76 @@ namespace EpochOfWar.Combat
             shockwaveStrength = skill.waterShockwaveStrength;
             volley = request;
             weapon = data.GetWeapon(request.RangedWeaponId) ?? data.GetWeapon("wep_e1_recurve_bow");
+            ResetSquadAnimation();
             // Match the trireme's 16-frame windup and release window per requested wave.
             float fps = request.IsScheduledWave ? Mathf.Max(16f, 16f / skill.navalVolleyWaveIntervalSec) : 16f;
-            firstArrowAt = now + 8f / fps;
+            drawDuration = 8f / fps;
+            firstArrowAt = now + drawDuration;
             arrowInterval = Mathf.Min(0.24f, 7f / fps) / Mathf.Max(1, request.ArrowsPerShip - 1);
             nextArrow = 0;
             firing = true;
+            firingSquad = FindTrenchSquad(request);
+            if (firingSquad && trenchArcherFrames is { Length: > 0 } && firingSquad.TryGetComponent(out SpriteRenderer renderer))
+            {
+                animatedSquad = renderer;
+                animatedSquad.flipX = !request.FacingRight;
+                drawStartedAt = now;
+                animatedSquad.sprite = trenchArcherFrames[0];
+            }
+        }
+
+        private Transform FindTrenchSquad(NavalVolleyRequest request)
+        {
+            if (trenchArcherSquads == null)
+                return null;
+
+            float sourceX = request.Source ? request.Source.transform.position.x : request.Origin.x;
+            float sign = request.FacingRight ? 1f : -1f;
+            const float maxLead = 4f;
+            float bestDistance = 26f;
+            Transform nearest = null;
+            foreach (Transform squad in trenchArcherSquads)
+            {
+                if (!squad || !squad.gameObject.activeInHierarchy)
+                    continue;
+
+                float delta = squad.position.x - sourceX;
+                float distance = Mathf.Abs(delta);
+                if (delta * sign <= maxLead && distance <= bestDistance)
+                {
+                    bestDistance = distance;
+                    nearest = squad;
+                }
+            }
+            return nearest;
+        }
+
+        private void AdvanceSquadAnimation(double now)
+        {
+            if (!animatedSquad)
+                return;
+
+            // Frame six is the loose pose. The second half plays through the remaining arrows in the wave.
+            float progress = (float)(now - drawStartedAt) / (2f * drawDuration);
+            if (progress >= 1f)
+                ResetSquadAnimation();
+            else
+                animatedSquad.sprite = trenchArcherFrames[Mathf.FloorToInt(Mathf.Clamp01(progress) * trenchArcherFrames.Length)];
+        }
+
+        private void ResetSquadAnimation()
+        {
+            if (animatedSquad)
+                animatedSquad.sprite = trenchArcherFrames[0];
+            animatedSquad = null;
         }
 
         private void FireArrow(int index)
         {
             float sign = volley.FacingRight ? 1f : -1f;
-            var origin = new Vector3(volley.Origin.x - sign * 7.5f, volley.Origin.y + 6.5f);
+            Vector3 origin = firingSquad && firingSquad.gameObject.activeInHierarchy
+                ? firingSquad.position + new Vector3(sign * 0.35f, 1.45f, 0f)
+                : new Vector3(volley.Origin.x - sign * 7.5f, volley.Origin.y + 6.5f);
             Vector2 target = volley.TargetGroundPos;
             if (volley.ArrowsPerShip > 1)
             {

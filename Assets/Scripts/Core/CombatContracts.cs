@@ -58,6 +58,17 @@ namespace EpochOfWar.Core
         Bounds BodyBounds { get; }
     }
 
+    public interface IShootableTarget
+    {
+        bool IsShootableActive { get; }
+        bool OnShotByHeroArrow(Vector2 hitPoint, Vector2 arrowDirection, GameObject shooter);
+    }
+
+    public static class HeroArrowBallistics
+    {
+        public const float Gravity = 2.5f;
+    }
+
     public interface IDamageable
     {
         int CurrentHp { get; }
@@ -161,6 +172,7 @@ namespace EpochOfWar.Core
     {
         public static event Action<GameObject> OnHeroReady;
         public static event Action<GameObject, Vector3, float, WeaponData, Sprite[]> OnHeroArrowReleased;
+        public static event Action<GameObject, Vector3, Vector2, WeaponData, Sprite[]> OnHeroAimedArrowReleased;
         public static event Action<Vector3, Vector2, DamageResult, bool> OnPlayerImpact;
         public static event Action<Vector2, int> OnHeroHurt;
         public static event Action<CombatSound> OnCombatSound;
@@ -180,6 +192,9 @@ namespace EpochOfWar.Core
         public static void RaiseHeroReady(GameObject hero) => OnHeroReady?.Invoke(hero);
         public static void RaiseHeroArrowReleased(GameObject hero, Vector3 origin, float sign, WeaponData weapon,
             Sprite[] frames) => OnHeroArrowReleased?.Invoke(hero, origin, sign, weapon, frames);
+
+        public static void RaiseHeroAimedArrowReleased(GameObject hero, Vector3 origin, Vector2 direction,
+            WeaponData weapon, Sprite[] frames) => OnHeroAimedArrowReleased?.Invoke(hero, origin, direction, weapon, frames);
 
         public static void RaisePlayerImpact(Vector3 position, Vector2 direction, DamageResult result, bool heavy)
         {
@@ -211,6 +226,7 @@ namespace EpochOfWar.Core
         {
             OnHeroReady = null;
             OnHeroArrowReleased = null;
+            OnHeroAimedArrowReleased = null;
             OnPlayerImpact = null;
             OnHeroHurt = null;
             OnCombatSound = null;

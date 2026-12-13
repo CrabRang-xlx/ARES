@@ -232,6 +232,22 @@ namespace EpochOfWar.Core
         public EnemyMoveRules imperialSweep;
         public HostileProjectileRules hostileProjectile;
         public EnemyAnimationRules animation;
+        public CannaeEnemyCombatRules cannae;
+    }
+
+    [Serializable]
+    public sealed class CannaeEnemyCombatRules
+    {
+        public float shieldWallRange;
+        public float cavalryLungeSpeedMultiplier;
+        public float cavalryLungeSeconds;
+        public float cavalryLungeCooldownSeconds;
+        public float cavalryWindupMultiplier;
+        public float skirmisherWindupMultiplier;
+        public float skirmisherRecoverMultiplier;
+        public float wardenVolleyDelaySeconds;
+        public float wardenVolleyWidth;
+        public float wardenVolleyHeight;
     }
 
     [Serializable]
@@ -329,10 +345,13 @@ namespace EpochOfWar.Core
         public bool triggersVictoryEnding;
         public int maxHp;
         public float phase2HpThresholdPct;
+        public float phase3HpThresholdPct;
+        public float finaleHpThresholdPct;
         public int attackDamage;
         public int hazardDamage;
         public int goldReward;
         public BossPhaseData[] phases;
+        public CannaeBossCombatRules cannae;
         public string spriteId;
         public string summonSpriteId;
     }
@@ -344,6 +363,45 @@ namespace EpochOfWar.Core
         public string[] moves;
         public string stageEvent;
         public float elephantChargeCameraShake;
+    }
+
+    [Serializable]
+    public sealed class CannaeBossCombatRules
+    {
+        public float openingDelaySeconds;
+        public float phaseRoarSeconds;
+        public float phaseRoarShake;
+        public float firstTierY;
+        public float secondTierY;
+        public CannaeHazardRules javelin;
+        public CannaeHazardRules shockwave;
+        public CannaeHazardRules cavalry;
+        public CannaeHazardRules banner;
+        public CannaeBossMoveRules[] moves;
+    }
+
+    [Serializable]
+    public sealed class CannaeHazardRules
+    {
+        public float speed;
+        public float range;
+        public float hitWidth;
+        public float hitHeight;
+    }
+
+    [Serializable]
+    public sealed class CannaeBossMoveRules
+    {
+        public string id;
+        public float windupSeconds;
+        public float repeatIntervalSeconds;
+        public int repeatCount;
+        public float recoverySeconds;
+        public float range;
+        public float speed;
+        public float hitWidth;
+        public float hitHeight;
+        public float shake;
     }
 
     [Serializable]

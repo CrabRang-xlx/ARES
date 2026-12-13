@@ -6,13 +6,15 @@ namespace EpochOfWar.Core
     public enum CombatSound
     {
         SwingLight, SwingHeavy, HitFlesh, HitHeavy, ShieldClang, BowRelease, NavalHorn, HeroHurt, HeroDeath,
-        BrazierIgnite, QuiverPickup, SkillHeal, SkillEnchant, SkillLinebreaker, SkillAresEdict
+        BrazierIgnite, QuiverPickup, SkillHeal, SkillEnchant, SkillLinebreaker, SkillAresEdict,
+        GaulWarCry, RopeSnap, DrawbridgeDrop, ElephantRoar, BoulderImpact
     }
 
     public static class ProceduralCombatAudio
     {
         private const int SampleRate = 22050;
         private static readonly Dictionary<CombatSound, AudioClip> Clips = new Dictionary<CombatSound, AudioClip>();
+        private static AudioClip pendingRecordingSilence;
 
         public static AudioClip GetClip(CombatSound sound)
         {
@@ -36,10 +38,26 @@ namespace EpochOfWar.Core
                 CombatSound.SkillEnchant => "sfx_skill_enchant",
                 CombatSound.SkillLinebreaker => "sfx_skill_linebreaker",
                 CombatSound.SkillAresEdict => "sfx_skill_ares_edict",
+                CombatSound.GaulWarCry => "sfx_gaul_warcry",
+                CombatSound.RopeSnap => "sfx_rope_snap",
+                CombatSound.DrawbridgeDrop => "sfx_drawbridge_drop",
+                CombatSound.ElephantRoar => "sfx_elephant_roar",
+                CombatSound.BoulderImpact => "sfx_boulder_impact",
                 _ => null
             };
             if (resourceName != null)
                 clip = Resources.Load<AudioClip>("Audio/SFX/" + resourceName);
+            if (!clip && sound is CombatSound.GaulWarCry or CombatSound.RopeSnap or CombatSound.DrawbridgeDrop
+                or CombatSound.ElephantRoar or CombatSound.BoulderImpact)
+            {
+                // Retry the resource next time so recently installed recordings replace the silence.
+                if (!pendingRecordingSilence)
+                {
+                    pendingRecordingSilence = AudioClip.Create("Pending combat recording", 1, 1, SampleRate, false);
+                    pendingRecordingSilence.hideFlags = HideFlags.HideAndDontSave;
+                }
+                return pendingRecordingSilence;
+            }
             if (!clip)
                 clip = CreateFallback(sound);
 

@@ -1,0 +1,452 @@
+fileFormatVersion: 2
+guid: cd274da9869058e439a6222359d8e69e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7710466701936880117
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_0
+  - first:
+      213: 4024748298628215433
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_1
+  - first:
+      213: 4252853579963656695
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_2
+  - first:
+      213: 7038096070997109807
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_3
+  - first:
+      213: 1997087311848931323
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_4
+  - first:
+      213: -6637009377061685626
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_5
+  - first:
+      213: 9094991991766719947
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_6
+  - first:
+      213: -6722628951273995416
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_7
+  - first:
+      213: -7745855658990665827
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_8
+  - first:
+      213: -9059862591954460202
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_9
+  - first:
+      213: 2773793719954594252
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_10
+  - first:
+      213: 3071431515997558124
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_11
+  - first:
+      213: -8757595868828213726
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_12
+  - first:
+      213: -6055721864346519404
+    second: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06139ae26beef490800000000000000
+      internalID: -7710466701936880117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982b71ae047cad730800000000000000
+      internalID: 4024748298628215433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f96b736ccb250b30800000000000000
+      internalID: 4252853579963656695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ceade46175ca160800000000000000
+      internalID: 7038096070997109807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfff130445417bb10800000000000000
+      internalID: 1997087311848931323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6863d4dc22b94e3a0800000000000000
+      internalID: -6637009377061685626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd17487707e73e70800000000000000
+      internalID: 9094991991766719947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8638e8a369c64b2a0800000000000000
+      internalID: -6722628951273995416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f79644151318490800000000000000
+      internalID: -7745855658990665827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d164bc49f6e44280800000000000000
+      internalID: -9059862591954460202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc95a1e21be7e7620800000000000000
+      internalID: 2773793719954594252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6559fec0baef9a20800000000000000
+      internalID: 3071431515997558124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dc25fba6106171743b811bdbae25802f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 7811cde40ed8b7a49b256d6ef9959f30, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F01: -7710466701936880117
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F02: 4024748298628215433
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F03: 4252853579963656695
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F04: 7038096070997109807
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F05: 1997087311848931323
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F06: -6637009377061685626
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F07: 9094991991766719947
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F08: -6722628951273995416
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F09: -7745855658990665827
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F10: -9059862591954460202
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F11: 2773793719954594252
+      BOSS_E1_WarElephant_TrunkSlam_12f_Sheet_F12: 3071431515997558124
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

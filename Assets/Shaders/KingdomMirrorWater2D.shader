@@ -47,12 +47,14 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
             float _WaterLineUV;
             float _CamWorldMinX;
             float _CamWorldWidth;
+            float _CamWorldHeight;
             float2 _VirtualRes;
             float _WaterLineWorldY;
 
             // Global shockwave ring buffer pushed by EpochOfWar.Core.WaterShockwaveBus
             // x = worldX, y = startTime, z = maxRadius (world units), w = strength
             float4 _WaterShockwaves[8];
+            float _WaterNowTime;
             int _WaterShockwaveCount;
             float _WaterReflectionEnabled;
 
@@ -85,7 +87,7 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 float depthUV = max(0.0, _WaterLineUV - snapUV.y);
                 float depthNorm = saturate(depthUV / max(_WaterLineUV, 0.001));
                 float depthPx = depthUV * res.y;
-                float t = _Time.y;
+                float t = _WaterNowTime > 0.001 ? _WaterNowTime : _Time.y;
 
                 // Anchor the water grid to the world and measure rows down from the bank.
                 float worldX = _CamWorldMinX + snapUV.x * _CamWorldWidth;
@@ -98,8 +100,10 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 float amplitude = lerp(0.18, _RippleAmplitudePx, smoothstep(0.0, 0.14, depthNorm));
                 float ripplePx = (wave1 * 0.65 + wave2 * 0.35) * amplitude;
 
-                // Reactive oval ripples from impact splashes, Fervor skills and oar wakes.
-                float worldDepth = depthUV * (_CamWorldWidth * (res.y / res.x));
+                // Project the near-bank impact and the height of one virtual scanline.
+                float worldDepth = depthUV * _CamWorldHeight;
+                float dy = (worldDepth - 0.22) * 3.6;
+                float rowHeight = 3.6 * _CamWorldHeight / res.y;
                 float shockOffsetPx = 0.0;
                 float shockFoam = 0.0;
 
@@ -119,18 +123,17 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                     float maxR = max(sw.z, 2.0);
                     float currentR = maxR * saturate(age / 1.65);
                     float dx = worldX - sw.x;
-                    // Elliptical perspective foreshortening across open water & Trireme lane + subtle organic pixel wave breakup
-                    float dy = (worldDepth - 1.35) * 1.45;
-                    float wavePerturb = sin(worldX * 2.2 + t * 2.6) * 0.16 + sin(worldDepth * 5.0 - t * 3.1) * 0.10;
-                    float dist = sqrt(dx * dx + dy * dy) + wavePerturb;
-                    float ringDelta = dist - currentR;
-                    float ringWidth = 0.60 + age * 0.50;
-                    float envelope = exp(-(ringDelta * ringDelta) / max(0.08, ringWidth * ringWidth));
-                    float rippleWave = sin(ringDelta * 8.5 - age * 7.5) * envelope * life * strength;
+                    float delta = length(float2(dx, dy)) - currentR;
+                    float envelope = 1.0 - smoothstep(0.08, 0.65, abs(delta + 0.13));
+                    shockOffsetPx += cos(delta * 10.0) * envelope * life * strength * _ShockwaveDistortPx;
 
-                    shockOffsetPx += rippleWave * _ShockwaveDistortPx;
-                    float crest = smoothstep(0.40, 0.90, cos(ringDelta * 8.5 - age * 7.5));
-                    shockFoam = max(shockFoam, saturate(envelope * life * strength * crest));
+                    // Solve the leading edge per column and fade the vertical tips.
+                    // Light at most one virtual row per side of this wave.
+                    float crestY = sqrt(max(0.0, currentR * currentR - dx * dx));
+                    float crest = 1.0 - step(0.5 * rowHeight, abs(abs(dy) - crestY));
+                    crest *= smoothstep(0.05, 0.5, crestY / max(currentR, 0.001));
+                    crest *= 0.65 + 0.35 * sin(waterPx.x * 0.17 + rowBand * 0.9);
+                    shockFoam = max(shockFoam, 0.18 * saturate(life * strength * crest));
                 }
 
                 // Snap horizontal distortion strictly to virtual pixel increments (Zero Mixels)
@@ -161,8 +164,8 @@ Shader "EpochOfWar/2D/KingdomMirrorWater"
                 half3 twilight = lerp(half3(0.53h, 0.28h, 0.12h), half3(0.42h, 0.15h, 0.24h), rose);
                 float sheenDepth = (1.0 - smoothstep(0.05, 0.94, depthNorm));
                 waterRgb += twilight * (0.025 + sheen * sheen * 0.16) * sheenDepth;
-                half3 rippleCrestCol = lerp(_ShoreFoamColor.rgb, half3(0.76h, 0.42h, 0.24h), 0.62h);
-                waterRgb = lerp(waterRgb, rippleCrestCol, saturate(shockFoam * 0.42));
+                half3 rippleCrestCol = lerp(half3(0.72h, 0.78h, 0.84h), half3(0.87h, 0.78h, 0.68h), WarmLight(reflCol));
+                waterRgb = lerp(waterRgb, rippleCrestCol, shockFoam);
 
                 // Soft contact shadow below the wet stones, fading over seven virtual pixels.
                 waterRgb *= lerp(0.52, 1.0, smoothstep(0.0, 7.0, depthPx));

@@ -88,6 +88,7 @@ namespace EpochOfWar.Rendering
             private static readonly int s_WaterLineUVId = Shader.PropertyToID("_WaterLineUV");
             private static readonly int s_CamWorldMinXId = Shader.PropertyToID("_CamWorldMinX");
             private static readonly int s_CamWorldWidthId = Shader.PropertyToID("_CamWorldWidth");
+            private static readonly int s_CamWorldHeightId = Shader.PropertyToID("_CamWorldHeight");
             private static readonly int s_VirtualResId = Shader.PropertyToID("_VirtualRes");
             private static readonly int s_WaterLineWorldYId = Shader.PropertyToID("_WaterLineWorldY");
 
@@ -119,6 +120,7 @@ namespace EpochOfWar.Rendering
                 public float waterLineUV;
                 public float camWorldMinX;
                 public float camWorldWidth;
+                public float camWorldHeight;
                 public Vector2 virtualRes;
                 public float waterLineWorldY;
             }
@@ -152,15 +154,18 @@ namespace EpochOfWar.Rendering
                     ? Shader.GetGlobalFloat(s_WaterLineWorldYId)
                     : m_FallbackWaterLineWorldY;
 
-                float orthoH = cam.orthographicSize * 2f;
-                float camBottomY = cam.transform.position.y - cam.orthographicSize;
-                float waterLineUV = Mathf.Clamp01((waterWorldY - camBottomY) / Mathf.Max(0.0001f, orthoH));
+                // Match the active projection, including Pixel Perfect Camera cropping.
+                Vector3 bottomLeft = cam.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
+                Vector3 topRight = cam.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));
+                float camWorldWidth = topRight.x - bottomLeft.x;
+                float camWorldHeight = topRight.y - bottomLeft.y;
+                if (camWorldWidth <= 0f || camWorldHeight <= 0f)
+                    return;
+
+                float waterLineUV = Mathf.Clamp01((waterWorldY - bottomLeft.y) / camWorldHeight);
 
                 if (waterLineUV <= 0.002f)
                     return;
-
-                float camWorldWidth = orthoH * Mathf.Max(0.1f, cam.aspect);
-                float camWorldMinX = cam.transform.position.x - camWorldWidth * 0.5f;
 
                 // Derive temp copy descriptor from activeColor (never construct a bare TextureDesc)
                 TextureDesc copyDesc = renderGraph.GetTextureDesc(activeColor);
@@ -187,8 +192,9 @@ namespace EpochOfWar.Rendering
                     passData.material = m_Material;
                     passData.propertyBlock = m_PropertyBlock;
                     passData.waterLineUV = waterLineUV;
-                    passData.camWorldMinX = camWorldMinX;
+                    passData.camWorldMinX = bottomLeft.x;
                     passData.camWorldWidth = camWorldWidth;
+                    passData.camWorldHeight = camWorldHeight;
                     passData.virtualRes = m_VirtualResolution;
                     passData.waterLineWorldY = waterWorldY;
 
@@ -204,6 +210,7 @@ namespace EpochOfWar.Rendering
                         mpb.SetFloat(s_WaterLineUVId, data.waterLineUV);
                         mpb.SetFloat(s_CamWorldMinXId, data.camWorldMinX);
                         mpb.SetFloat(s_CamWorldWidthId, data.camWorldWidth);
+                        mpb.SetFloat(s_CamWorldHeightId, data.camWorldHeight);
                         mpb.SetVector(s_VirtualResId, data.virtualRes);
                         mpb.SetFloat(s_WaterLineWorldYId, data.waterLineWorldY);
 

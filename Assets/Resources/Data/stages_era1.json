@@ -57,15 +57,22 @@
       "id": "Era1_Boss_Cannae",
       "eraOrder": 1,
       "nameZh": "前 216 年 · 坎尼会战",
-      "lengthScreens": 2.5,
-      "verticalSpanScreens": 1.6,
+      "lengthScreens": 8,
+      "verticalSpanScreens": 3.0,
       "cameraVerticalFollow": true,
       "bottomBandEnabled": false,
-      "bottomBandType": "None",
+      "bottomBandType": "CannaeTrenchClash",
       "waterLineWorldY": -99.0,
-      "killZoneWorldY": -6.0,
-      "checkpointCount": 1,
+      "killZoneWorldY": -6.5,
+      "checkpointCount": 4,
       "bossId": "boss_e1_hannibal",
+      "enemyPool": [
+        "enm_e1_cannae_libyan_shieldwall",
+        "enm_e1_cannae_balearic_slinger",
+        "enm_e1_cannae_numidian_rider",
+        "enm_e1_cannae_iberian_falcata",
+        "enm_e1_cannae_elephant_warden"
+      ],
       "variants": [
         { "id": "cannae_blood_dust", "nameZh": "血暮尘暴", "weather": "BloodDustStorm", "elephantWaveCooldownSec": 14.0 }
       ]

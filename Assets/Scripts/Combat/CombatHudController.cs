@@ -84,6 +84,7 @@ namespace EpochOfWar.Combat
         private HeroMovementController movement;
         private EnemyUnitController[] enemies = System.Array.Empty<EnemyUnitController>();
         private EnemyUnitController elite;
+        private CannaeBossController cannaeBoss;
         private float nextScan;
         private AresStatueSavepoint sanctuary;
         private GameObject uiRoot;
@@ -101,6 +102,8 @@ namespace EpochOfWar.Combat
         private Text toast;
         private GameObject bossPanel;
         private EnemyUnitController shownElite;
+        private CannaeBossController shownCannaeBoss;
+        private GameObject poisePanel;
         private Image hurtOverlay;
         private Image deathOverlay;
         private Image skyOverlay;
@@ -113,8 +116,10 @@ namespace EpochOfWar.Combat
         private float toastUntil;
 
         public EnemyUnitController TrackedElite => elite;
-        public float BossHealthRatio => elite ? (float)elite.CurrentHp / elite.MaxHp : 0f;
-        public bool BossPhaseTwo => elite && elite.IsAlive && elite.ElitePhase == 2;
+        public float BossHealthRatio => cannaeBoss && cannaeBoss.IsAlive ? (float)cannaeBoss.CurrentHp / cannaeBoss.MaxHp :
+            elite ? (float)elite.CurrentHp / elite.MaxHp : 0f;
+        public bool BossPhaseTwo => cannaeBoss && cannaeBoss.IsAlive ? cannaeBoss.CurrentPhase == 2 :
+            elite && elite.IsAlive && elite.ElitePhase == 2;
         public bool IsSanctuaryOpenFor(AresStatueSavepoint statue) => sanctuary && sanctuary == statue;
 
         private void Awake()
@@ -238,6 +243,21 @@ namespace EpochOfWar.Combat
                     nearest = distance;
                 }
             }
+
+            cannaeBoss = null;
+            nearest = float.PositiveInfinity;
+            foreach (CannaeBossController candidate in FindObjectsByType<CannaeBossController>())
+            {
+                if (candidate.gameObject.scene != gameObject.scene || !candidate.isActiveAndEnabled || !candidate.IsAlive ||
+                    (!candidate.IsActive && candidate.CurrentHp == candidate.MaxHp))
+                    continue;
+                float distance = ((Vector2)(candidate.transform.position - hero.transform.position)).sqrMagnitude;
+                if (distance < nearest)
+                {
+                    cannaeBoss = candidate;
+                    nearest = distance;
+                }
+            }
         }
 
         private void UpdateHero()
@@ -279,13 +299,41 @@ namespace EpochOfWar.Combat
 
         private void UpdateBoss()
         {
+            if (cannaeBoss && cannaeBoss.IsAlive)
+            {
+                bossPanel.SetActive(true);
+                poisePanel.SetActive(false);
+                if (shownCannaeBoss != cannaeBoss)
+                {
+                    shownCannaeBoss = cannaeBoss;
+                    shownElite = null;
+                    bossHpBar.ResetFill(BossHealthRatio);
+                }
+
+                bossName.text = "前 216 坎尼 · 汉尼拔与重甲战象";
+                phaseBadgeLabel.text = cannaeBoss.IsFinaleTriggered ? "终局 · 坎尼之钳" : cannaeBoss.CurrentPhase switch
+                {
+                    2 => "二阶段 · 战象破阵",
+                    3 => "三阶段 · 双翼合围",
+                    _ => string.Empty
+                };
+                phaseBadge.SetActive(phaseBadgeLabel.text.Length > 0);
+                bossHpBar.UpdateFill(BossHealthRatio);
+                return;
+            }
+
+            shownCannaeBoss = null;
             const float displayDistance = 24f;
             bool visible = elite && elite.IsAlive &&
                 ((Vector2)(hero.transform.position - elite.transform.position)).sqrMagnitude <= displayDistance * displayDistance;
             bossPanel.SetActive(visible);
             if (!visible)
+            {
+                shownElite = null;
                 return;
+            }
 
+            poisePanel.SetActive(true);
             if (shownElite != elite)
             {
                 shownElite = elite;
@@ -331,7 +379,7 @@ namespace EpochOfWar.Combat
 
         private void OnEnemyKilled(string id, bool isElite, int reward)
         {
-            if (isElite)
+            if (isElite && id != "boss_e1_hannibal")
                 ShowToast("强敌已斩 · 温泉关通道肃清");
         }
 
@@ -544,6 +592,7 @@ namespace EpochOfWar.Combat
             bossHpBar = CreateBar(health, Vector2.zero, new Vector2(630f, 22f), Crimson, hpBarFill);
             RectTransform poise = Mount(boss, "Elite Poise Frame", Vector2.one * 0.5f,
                 new Vector2(0f, -40f), new Vector2(490f, 24f), bossPoiseFrame);
+            poisePanel = poise.gameObject;
             poiseBar = CreateBar(poise, Vector2.zero, new Vector2(426f, 8f), Gold, fervorSegmentFill, false);
 
             RectTransform phase = Mount(boss, "Phase Two Badge", Vector2.one * 0.5f,

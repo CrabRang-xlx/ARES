@@ -1,0 +1,590 @@
+fileFormatVersion: 2
+guid: f71b12a1f3b58a845a7e33a6219ceaf3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1766989319558816014
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_0
+  - first:
+      213: 6476593631873063404
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_1
+  - first:
+      213: 2685318822871065960
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_2
+  - first:
+      213: 3164898697520602141
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_3
+  - first:
+      213: -3255881221992998415
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_4
+  - first:
+      213: 2122554470113859031
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_5
+  - first:
+      213: 5603783064380708386
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_6
+  - first:
+      213: 7656283608386258267
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_7
+  - first:
+      213: 7868312962040796981
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_8
+  - first:
+      213: 4171648214293363945
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_9
+  - first:
+      213: -8495373215360860827
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_10
+  - first:
+      213: 8083295826281676760
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_11
+  - first:
+      213: -6871456637101604162
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_12
+  - first:
+      213: 8196366776666941153
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_13
+  - first:
+      213: -7088599165945951268
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_14
+  - first:
+      213: 8132923973425841709
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_15
+  - first:
+      213: 1564254219779208072
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_16
+  - first:
+      213: -5234667258416257886
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_17
+  - first:
+      213: 6622376769883610582
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_18
+  - first:
+      213: -77480508450060025
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_19
+  - first:
+      213: 3917044103251716894
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_20
+  - first:
+      213: 1145691570084577111
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_21
+  - first:
+      213: 2092945887332368029
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_22
+  - first:
+      213: 722115768610049284
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_23
+  - first:
+      213: 3524776736224842965
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_24
+  - first:
+      213: 7738230891710563831
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_25
+  - first:
+      213: 8631735945091688094
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_26
+  - first:
+      213: -2907615214644801228
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_27
+  - first:
+      213: -2934406153606103889
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_28
+  - first:
+      213: -6373086014481305531
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_29
+  - first:
+      213: -5722219425558773426
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_30
+  - first:
+      213: 6290678557944027301
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_31
+  - first:
+      213: 701588916990771033
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_32
+  - first:
+      213: 1536406825261863593
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_33
+  - first:
+      213: -3392047949305714403
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_34
+  - first:
+      213: -3058114925489092322
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_35
+  - first:
+      213: -7098411789738554985
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_36
+  - first:
+      213: -643262442326418608
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_37
+  - first:
+      213: -5122415232370997876
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_38
+  - first:
+      213: 5506921126288138266
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_39
+  - first:
+      213: -2981319448379074438
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_40
+  - first:
+      213: -7643886773726887562
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_41
+  - first:
+      213: 7529253381971511872
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_42
+  - first:
+      213: 5361025035924969777
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_43
+  - first:
+      213: 6678126281500471378
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_44
+  - first:
+      213: 5563155553142003822
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_45
+  - first:
+      213: -2442172171193576340
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_46
+  - first:
+      213: -4072525474909268520
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_47
+  - first:
+      213: -416946378596966865
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_48
+  - first:
+      213: 1401032426909547447
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_49
+  - first:
+      213: -5002862276105235064
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_50
+  - first:
+      213: -6192597764671451882
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_51
+  - first:
+      213: -7319860068767435301
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_52
+  - first:
+      213: 5234619985281693366
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_53
+  - first:
+      213: 456872742133915973
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_54
+  - first:
+      213: -816835531980002103
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_55
+  - first:
+      213: -6759046338740922439
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_56
+  - first:
+      213: -7874525288100825795
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_57
+  - first:
+      213: -7211875574493606202
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_58
+  - first:
+      213: 7866290223511489948
+    second: VFX_Cannae_VolturnusDust_12f_Sheet_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fe99c563946a77e0800000000000000
+      internalID: -1766989319558816014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce9d95ef79b71e950800000000000000
+      internalID: 6476593631873063404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 96
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86566e1fd3b244520800000000000000
+      internalID: 2685318822871065960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1cdfc7d89afbeb20800000000000000
+      internalID: 3164898697520602141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f91e3c6749c0d2d0800000000000000
+      internalID: -3255881221992998415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 48
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5dd877b04d47d10800000000000000
+      internalID: 2122554470113859031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 48
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22613c6c103a4cd40800000000000000
+      internalID: 5603783064380708386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 48
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5542898065904a60800000000000000
+      internalID: 7656283608386258267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5371b0c63fcd13d60800000000000000
+      internalID: 7868312962040796981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ec39d4d2fba4e930800000000000000
+      internalID: 4171648214293363945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d3c00321f5a1a80800000000000000
+      internalID: -8495373215360860827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_Cannae_VolturnusDust_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dfbae31ab2ad2070800000000000000
+      internalID: 8083295826281676760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8627e18dd94e3934694b3630d2b2ca55
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 77c6c87b91a04804194f253098648194, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_Cannae_VolturnusDust_12f_Sheet_F01: -1766989319558816014
+      VFX_Cannae_VolturnusDust_12f_Sheet_F02: 6476593631873063404
+      VFX_Cannae_VolturnusDust_12f_Sheet_F03: 2685318822871065960
+      VFX_Cannae_VolturnusDust_12f_Sheet_F04: 3164898697520602141
+      VFX_Cannae_VolturnusDust_12f_Sheet_F05: -3255881221992998415
+      VFX_Cannae_VolturnusDust_12f_Sheet_F06: 2122554470113859031
+      VFX_Cannae_VolturnusDust_12f_Sheet_F07: 5603783064380708386
+      VFX_Cannae_VolturnusDust_12f_Sheet_F08: 7656283608386258267
+      VFX_Cannae_VolturnusDust_12f_Sheet_F09: 7868312962040796981
+      VFX_Cannae_VolturnusDust_12f_Sheet_F10: 4171648214293363945
+      VFX_Cannae_VolturnusDust_12f_Sheet_F11: -8495373215360860827
+      VFX_Cannae_VolturnusDust_12f_Sheet_F12: 8083295826281676760
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

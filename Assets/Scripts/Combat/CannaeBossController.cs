@@ -69,8 +69,7 @@ namespace EpochOfWar.Combat
             public int Damage;
             public float Age;
             public bool Contacted;
-            public Vector2 LaneEntry;
-            public float LaneEntryFraction;
+            public Action OnLanding;
         }
 
         [SerializeField] private string bossId = "boss_e1_hannibal";
@@ -104,6 +103,8 @@ namespace EpochOfWar.Combat
         [SerializeField] private Sprite[] groundShockwaveFrames;
         [SerializeField] private Sprite[] warBannerDropFrames;
         [SerializeField] private Sprite[] javelinFrames;
+        [SerializeField] private Sprite[] towerArrowFrames;
+        [SerializeField] private Sprite[] bannerDustFrames;
         [SerializeField] private Material vfxMaterial;
 
         private const float FramesPerSecond = 12f;
@@ -130,6 +131,11 @@ namespace EpochOfWar.Combat
         private float currentKneeDrop;
         private float towerVolleyStarted = float.NegativeInfinity;
         private float towerVolleyFps;
+        private float ambientTowerTime;
+        private int nextAmbientTower;
+        private SpriteRenderer ambientTower;
+        private SpriteRenderer ambientTowerGlint;
+        private float ambientTowerRecovery = -1f;
         private bool introPlaying;
         private bool introRoaring;
         private bool phaseRoaring;
@@ -326,6 +332,8 @@ namespace EpochOfWar.Combat
                 return;
             if (!playerTarget || (hero && !hero.IsAlive))
             {
+                ResetAmbientTower();
+                ambientTowerTime = 0f;
                 if (currentMove != Move.None || hazards.Count > 0)
                 {
                     InterruptAttack(clearHazards: true);
@@ -342,9 +350,13 @@ namespace EpochOfWar.Combat
                     phaseRoaring = false;
                     SelectMove();
                 }
+                if (currentMove != Move.HowdahCrossfireVolley)
+                    TickAmbientTower(dt);
                 return;
             }
 
+            if (currentMove != Move.HowdahCrossfireVolley)
+                TickAmbientTower(dt);
             CannaeBossMoveRules rules = moveRules[currentMove];
             moveAge += dt;
             PulseWarnings();
@@ -569,54 +581,126 @@ namespace EpochOfWar.Combat
             var lanes = new[]
             {
                 groundY + offset, groundY + settings.firstTierY + offset,
-                groundY + (settings.firstTierY + settings.secondTierY) * 0.5f, groundY + settings.secondTierY + offset
+                groundY + settings.secondTierY - offset, groundY + settings.secondTierY + offset
             };
-            float left = Mathf.Max(arenaMinX, HeroPosition.x - settings.javelin.range * 0.5f);
-            float right = Mathf.Min(arenaMaxX, HeroPosition.x + settings.javelin.range * 0.5f);
-            foreach (float y in lanes)
-                WarnStrip(new Vector2((left + right) * 0.5f, y), new Vector2(right - left, rules.hitHeight));
-            Vector2 aimedSpearTarget = HeroPosition;
-            WarnLine(howdahAnchor.position, aimedSpearTarget, 3f * PixelSize);
-            hannibalClip.Play(hannibalRenderer, hannibalCommandFrames, false);
-
+            float focusX = Mathf.Clamp(HeroPosition.x, arenaMinX, arenaMaxX);
+            float left = Mathf.Max(arenaMinX, focusX - settings.javelin.range * 0.5f);
+            float right = Mathf.Min(arenaMaxX, focusX + settings.javelin.range * 0.5f);
+            float speed = settings.javelin.speed * rules.projectileSpeedMultiplier;
+            float flightTime = (right - left) / speed;
+            float waveInterval = rules.windupSeconds + flightTime + rules.repeatIntervalSeconds;
+            if (ambientTower && ambientTowerRecovery < 0f)
+                ambientTowerTime = Mathf.Min(ambientTowerTime, settings.towerShotIntervalSeconds - settings.towerWindupSeconds);
+            ResetAmbientTower();
+            ClearHazards();
+            moveEnd += flightTime;
             ScheduleRepeats(rules, (wave, at) =>
             {
+                int firstLane = wave % 2;
+                void WarnLanes()
+                {
+                    hannibalClip.Play(hannibalRenderer, hannibalCommandFrames, false);
+                    for (int lane = firstLane; lane < lanes.Length; lane += 2)
+                        WarnStrip(new Vector2((left + right) * 0.5f, lanes[lane]), new Vector2(right - left, rules.hitHeight));
+                }
+                if (wave == 0)
+                    WarnLanes();
+                else
+                    At(at - rules.windupSeconds, WarnLanes);
+
                 if (flankingArcherTowers is { Length: > 0 } && punicArcherTowerFrames is { Length: > TowerLooseFrame })
                 {
-                    float duration = rules.repeatIntervalSeconds > 0f ? Mathf.Min(0.48f, rules.repeatIntervalSeconds) : 0.48f;
-                    towerVolleyFps = punicArcherTowerFrames.Length / duration;
-                    float start = Mathf.Max(0f, at - TowerLooseFrame / towerVolleyFps);
+                    towerVolleyFps = punicArcherTowerFrames.Length / 0.48f;
+                    float start = at - TowerLooseFrame / towerVolleyFps;
                     At(start, () => towerVolleyStarted = start);
                 }
                 At(at, () =>
                 {
-                    if (wave == rules.repeatCount - 1)
-                        ClearWarnings();
-                    if (wave == 0)
-                        ThrowJavelin(howdahAnchor.position, aimedSpearTarget, 0f);
-                    else
+                    ClearWarnings();
+                    hannibalClip.Play(hannibalRenderer, hannibalAttackFrames, false);
+                    PlaySound(CombatSound.BowRelease);
+                    for (int lane = firstLane; lane < lanes.Length; lane += 2)
                     {
-                        hannibalClip.Play(hannibalRenderer, hannibalAttackFrames, false);
-                        PlaySound(CombatSound.BowRelease);
-                    }
-                    for (int lane = 0; lane < lanes.Length; lane++)
-                    {
-                        bool fromLeft = (lane + wave) % 2 == 0;
-                        int towerIndex = fromLeft ? 0 : 1;
-                        SpriteRenderer tower = flankingArcherTowers != null && towerIndex < flankingArcherTowers.Length
-                            ? flankingArcherTowers[towerIndex] : null;
                         float laneY = lanes[lane];
-                        Vector2 origin = tower && tower.enabled && tower.gameObject.activeInHierarchy
-                            ? tower.transform.position + Vector3.up * (lane >= 2 ? 6.8f : 4.5f)
-                            : new Vector2(fromLeft ? arenaMinX : arenaMaxX, laneY);
+                        bool fromLeft = (lane / 2 + wave) % 2 == 0;
+                        var origin = new Vector2(fromLeft ? left : right, laneY);
                         var destination = new Vector2(fromLeft ? right : left, laneY);
-                        float entryX = fromLeft ? Mathf.Clamp(origin.x, left, Mathf.Lerp(left, right, 0.25f))
-                            : Mathf.Clamp(origin.x, Mathf.Lerp(left, right, 0.75f), right);
                         LaunchHazard("Crossfire Javelin", javelinFrames, settings.javelin, origin, destination,
-                            bossData.attackDamage, angleAlongPath: true, laneEntry: new Vector2(entryX, laneY));
+                            bossData.attackDamage, angleAlongPath: true, speedOverride: speed);
                     }
                 });
-            });
+            }, waveInterval);
+        }
+
+        private void TickAmbientTower(float dt)
+        {
+            if (flankingArcherTowers is not { Length: > 0 } ||
+                punicArcherTowerFrames is not { Length: > TowerLooseFrame } || settings.towerArrow == null)
+                return;
+
+            ambientTowerTime += dt;
+            if (ambientTowerRecovery >= 0f)
+            {
+                ambientTowerRecovery += dt;
+                int recoveryFrame = TowerLooseFrame + Mathf.FloorToInt(ambientTowerRecovery * FramesPerSecond);
+                if (recoveryFrame < punicArcherTowerFrames.Length)
+                    SetTowerSprite(ambientTower, recoveryFrame);
+                else
+                    ResetAmbientTower();
+                return;
+            }
+
+            float drawTime = ambientTowerTime - (settings.towerShotIntervalSeconds - settings.towerWindupSeconds);
+            if (drawTime < 0f)
+                return;
+
+            if (!ambientTower)
+            {
+                ambientTower = flankingArcherTowers[nextAmbientTower];
+                if (!ambientTower || !ambientTower.enabled || !ambientTower.gameObject.activeInHierarchy)
+                {
+                    AdvanceAmbientTower();
+                    return;
+                }
+            }
+
+            var origin = (Vector2)ambientTower.transform.position + Vector2.up * 6.8f;
+            if (drawTime < settings.towerWindupSeconds)
+            {
+                int frame = Mathf.FloorToInt(drawTime / settings.towerWindupSeconds * TowerLooseFrame);
+                SetTowerSprite(ambientTower, frame);
+                if (frame == TowerLooseFrame - 1 && !ambientTowerGlint)
+                    ambientTowerGlint = CreateWarningStrip(EffectRoot(), elephantRenderer, origin, new Vector2(1.15f, 0.14f));
+                return;
+            }
+
+            if (ambientTowerGlint)
+                DestroyTemporary(ambientTowerGlint.gameObject);
+            ambientTowerGlint = null;
+            SetTowerSprite(ambientTower, TowerLooseFrame);
+            Vector2 target = HeroPosition;
+            LaunchHazard("Punic Tower Arrow", towerArrowFrames, settings.towerArrow, origin, target,
+                bossData.attackDamage, angleAlongPath: true);
+            PlaySound(CombatSound.BowRelease);
+            ambientTowerRecovery = 0f;
+            AdvanceAmbientTower();
+        }
+
+        private void AdvanceAmbientTower()
+        {
+            ambientTowerTime = 0f;
+            nextAmbientTower = (nextAmbientTower + 1) % flankingArcherTowers.Length;
+        }
+
+        private void ResetAmbientTower()
+        {
+            if (ambientTower)
+                SetTowerSprite(ambientTower, 0);
+            if (ambientTowerGlint)
+                DestroyTemporary(ambientTowerGlint.gameObject);
+            ambientTower = null;
+            ambientTowerGlint = null;
+            ambientTowerRecovery = -1f;
         }
 
         private void TickTowerVolley()
@@ -639,14 +723,14 @@ namespace EpochOfWar.Combat
 
         private void SetTowerFrame(int index)
         {
-            Sprite sprite = punicArcherTowerFrames[index];
-            if (!sprite)
-                return;
             foreach (SpriteRenderer tower in flankingArcherTowers)
-            {
-                if (tower)
-                    tower.sprite = sprite;
-            }
+                SetTowerSprite(tower, index);
+        }
+
+        private void SetTowerSprite(SpriteRenderer tower, int index)
+        {
+            if (tower && punicArcherTowerFrames[index])
+                tower.sprite = punicArcherTowerFrames[index];
         }
 
         private void ScheduleStomps(CannaeBossMoveRules rules)
@@ -699,32 +783,37 @@ namespace EpochOfWar.Combat
             IsFinaleTriggered = true;
             float x = (arenaMinX + arenaMaxX) * 0.5f;
             var center = new Vector2(x, groundY);
+            float dropHeight = settings.banner.range;
             WarnLane(arenaMinX, arenaMaxX, groundY);
+            WarnStrip(center + Vector2.up * (dropHeight * 0.5f), new Vector2(1.2f, dropHeight));
             WarnCircle(center, settings.banner.hitWidth * 0.5f);
             elephantClip.Play(elephantRenderer, elephantRoarFrames, false);
             hannibalClip.Play(hannibalRenderer, hannibalCommandFrames, false);
             PlaySound(CombatSound.GaulWarCry);
-            var origin = new Vector2(howdahAnchor ? howdahAnchor.position.x : transform.position.x,
-                groundY + settings.banner.range);
-            float landingTime = Vector2.Distance(origin, center) / settings.banner.speed;
-            moveEnd += landingTime;
+            var origin = center + Vector2.up * dropHeight;
+            moveEnd += dropHeight / settings.banner.speed;
             At(rules.windupSeconds, () =>
             {
                 ClearWarnings();
                 hannibalClip.Play(hannibalRenderer, hannibalAttackFrames, false);
                 LaunchHazard("Cannae War Banner", warBannerDropFrames, settings.banner, origin, center,
-                    bossData.hazardDamage, groundEffect: true, playOnce: true);
-                Impact(rules.shake);
+                    bossData.hazardDamage, groundEffect: true, playOnce: true, onLanding: () =>
+                    {
+                        Impact(rules.shake);
+                        LaunchShockwaves(x);
+                        if (bannerDustFrames is { Length: > 0 } && hero &&
+                            hero.TryGetComponent(out CombatFeedbackDirector feedback) && feedback.isActiveAndEnabled)
+                        {
+                            feedback.SpawnBurst(bannerDustFrames, center, 0.5f, 0.7f,
+                                new Color(1f, 0.81f, 0.66f, 0.68f), expand: true, fade: true);
+                        }
+                        finaleStaggered = true;
+                        finaleStaggerStart = moveAge;
+                        moveEnd = moveAge + rules.recoverySeconds;
+                        elephantClip.Play(elephantRenderer, elephantHurtFrames, false);
+                    });
                 LaunchRider(fromLeft: true);
                 LaunchRider(fromLeft: false);
-                LaunchShockwaves(x);
-            });
-            At(rules.windupSeconds + landingTime, () =>
-            {
-                finaleStaggered = true;
-                finaleStaggerStart = moveAge;
-                moveEnd = moveAge + rules.recoverySeconds;
-                elephantClip.Play(elephantRenderer, elephantHurtFrames, false);
             });
         }
 
@@ -795,7 +884,7 @@ namespace EpochOfWar.Combat
 
         private void LaunchHazard(string name, Sprite[] frames, CannaeHazardRules rules, Vector2 start, Vector2 end,
             int damage, Vector2? hitSize = null, float arc = 0f, bool angleAlongPath = false,
-            bool groundEffect = false, bool playOnce = false, Vector2? laneEntry = null)
+            bool groundEffect = false, bool playOnce = false, float? speedOverride = null, Action onLanding = null)
         {
             if (!IsActive || !isActiveAndEnabled)
                 return;
@@ -811,8 +900,9 @@ namespace EpochOfWar.Combat
                     visual.transform.position += Vector3.up * size.y * 0.5f;
             }
             visual.flipX = !angleAlongPath && end.x < start.x;
-            float entryLength = laneEntry.HasValue ? Vector2.Distance(start, laneEntry.Value) : 0f;
-            float distance = entryLength + Vector2.Distance(laneEntry ?? start, end);
+            if (angleAlongPath)
+                visual.transform.rotation = Quaternion.Euler(0f, 0f,
+                    Mathf.Atan2(end.y - start.y, end.x - start.x) * Mathf.Rad2Deg);
             hazards.Add(new Hazard
             {
                 Visual = visual,
@@ -821,13 +911,12 @@ namespace EpochOfWar.Combat
                 End = end,
                 HitSize = size,
                 HitOffset = groundEffect ? Vector2.up * size.y * 0.5f : Vector2.zero,
-                Duration = Mathf.Max(Time.fixedDeltaTime, distance / rules.speed),
-                LaneEntry = laneEntry ?? start,
-                LaneEntryFraction = distance > 0f ? entryLength / distance : 0f,
+                Duration = Mathf.Max(Time.fixedDeltaTime, Vector2.Distance(start, end) / (speedOverride ?? rules.speed)),
                 Arc = arc,
                 AngleAlongPath = angleAlongPath,
                 PlayOnce = playOnce,
-                Damage = damage
+                Damage = damage,
+                OnLanding = onLanding
             });
         }
 
@@ -850,6 +939,7 @@ namespace EpochOfWar.Combat
                 {
                     DestroyTemporary(hazard.Visual.gameObject);
                     hazards.RemoveAt(i);
+                    hazard.OnLanding?.Invoke();
                     continue;
                 }
 
@@ -872,12 +962,6 @@ namespace EpochOfWar.Combat
         private static Vector2 HazardPosition(Hazard hazard)
         {
             float t = hazard.Age / hazard.Duration;
-            if (hazard.LaneEntryFraction > 0f)
-            {
-                if (t <= hazard.LaneEntryFraction)
-                    return Vector2.Lerp(hazard.Start, hazard.LaneEntry, t / hazard.LaneEntryFraction);
-                return Vector2.Lerp(hazard.LaneEntry, hazard.End, (t - hazard.LaneEntryFraction) / (1f - hazard.LaneEntryFraction));
-            }
             return Vector2.Lerp(hazard.Start, hazard.End, t) + Vector2.up * (4f * hazard.Arc * t * (1f - t));
         }
 
@@ -952,14 +1036,8 @@ namespace EpochOfWar.Combat
 
         public DamageResult ApplyDamage(in DamagePayload payload)
         {
-            if (!IsAlive || payload.Amount <= 0 || !isActiveAndEnabled)
+            if (!IsActive || introPlaying || !IsAlive || payload.Amount <= 0 || !isActiveAndEnabled)
                 return default;
-            if (!IsActive)
-            {
-                if (!payload.IsPlayerAttack && (!payload.Source || !payload.Source.GetComponentInParent<HeroVitalsAndFervor>()))
-                    return default;
-                ActivateBossFight();
-            }
 
             int damage = Mathf.Min(currentHp, payload.Amount);
             currentHp -= damage;
@@ -998,7 +1076,7 @@ namespace EpochOfWar.Combat
             if (FinaleReady() && !phaseRoaring)
             {
                 InterruptAttack(clearHazards: true);
-                if (!introPlaying && playerTarget)
+                if (playerTarget)
                     BeginMove(Move.CannaePincerFinale);
             }
             else if (CurrentPhase == priorPhase && currentMove == Move.None && !introRoaring && !phaseRoaring)
@@ -1014,6 +1092,7 @@ namespace EpochOfWar.Combat
             IsActive = false;
             introRoaring = false;
             InterruptAttack(clearHazards: true);
+            ResetAmbientTower();
             if (bodyCollider)
                 bodyCollider.enabled = false;
             elephantClip.Play(elephantRenderer, elephantDeathFrames, false);
@@ -1050,8 +1129,12 @@ namespace EpochOfWar.Combat
             cues.Clear();
             ClearWarnings();
             ResetTowerVolley();
-            if (!clearHazards)
-                return;
+            if (clearHazards)
+                ClearHazards();
+        }
+
+        private void ClearHazards()
+        {
             foreach (Hazard hazard in hazards)
                 DestroyTemporary(hazard.Visual.gameObject);
             hazards.Clear();
@@ -1060,6 +1143,8 @@ namespace EpochOfWar.Combat
         private void OnDisable()
         {
             InterruptAttack(clearHazards: true);
+            ResetAmbientTower();
+            ambientTowerTime = 0f;
             introPlaying = false;
             introRoaring = false;
             phaseRoaring = false;

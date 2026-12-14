@@ -527,7 +527,7 @@ namespace EpochOfWar.Editor
                 Ground(s4, Stone, "Shrine Bastion Lower Step", 136.5f, 138f, 0.67f);
                 Ground(s4, Stone, "Shrine Bastion Upper Step", 138f, 139.5f, 1.34f);
                 Ground(s4, Stone, "Shrine Raised Bastion", 139.5f, 146f, 2f);
-                Shrine(s4, "ShrineAres_Alesia_Mid", 142f, 2f);
+                Shrine(s4, "ShrineAres_Alesia_Mid", 141.6f, 2f);
                 Quiver(s4, 3, 148f, 0f);
                 Prop(s4, "LM_Alesia_S2_TestudoRam", 153.8f);
 
@@ -864,7 +864,7 @@ namespace EpochOfWar.Editor
                 Transform shrine = Prop(parent, "PROP_Alesia_AresShrine", x, y);
                 shrine.name = name;
                 shrine.localScale = Vector3.one * 1.32f;
-                Transform brazier = Prop(shrine, "PROP_Alesia_IronBrazier", x + 1.8f, y);
+                Transform brazier = Prop(parent, "PROP_Alesia_IronBrazier", x + 2.55f, y);
                 var (flame, light) = Fire(brazier, 0.85f);
                 flame.gameObject.SetActive(false);
                 light.enabled = false;

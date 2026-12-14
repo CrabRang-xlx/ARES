@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using EpochOfWar.Combat;
 using EpochOfWar.Core;
@@ -10,6 +11,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace EpochOfWar.Tests.EditMode
@@ -160,45 +162,173 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.That(leaf.enabled, Is.True);
             }
             var shrine = Array.Find(root.GetComponentsInChildren<AresStatueSavepoint>(), item => item.name == "ShrineAres_Alesia_Mid");
+            Assert.That(shrine.transform.position.x, Is.EqualTo(141.6f).Within(0.001f));
             Assert.That(shrine.transform.position.y, Is.EqualTo(2f));
             Assert.That(shrine.transform.localScale, Is.EqualTo(Vector3.one * 1.32f));
+            var flame = (GameObject)Field(shrine, "brazierFireObject");
+            Transform brazier = flame.transform.parent;
+            Assert.That(brazier.parent, Is.SameAs(shrine.transform.parent));
+            Assert.That(brazier.position.x, Is.EqualTo(144.15f).Within(0.001f));
+            Assert.That(brazier.lossyScale, Is.EqualTo(Vector3.one));
+            Assert.That(flame.activeSelf, Is.False);
         }
 
-        [Test]
-        public void AresPrompt_UpdatesInRangeAndClearsGuidanceWhenLit()
+        [TestCase(GameLanguage.Zh, "阿瑞斯圣火已燃", "战神休整")]
+        [TestCase(GameLanguage.En, "Sacred Flame Lit", "Rested at Shrine")]
+        public void AresPrompt_ShrineHasNoFloatingPromptOrGuidanceAndKeepsLocalizedToasts(
+            GameLanguage language, string ignition, string rest)
         {
             var shrine = Create("Shrine", 0f).AddComponent<AresStatueSavepoint>();
-            var hero = Hero(8f);
+            var hero = Hero(1f);
             SetField(shrine, "hero", hero);
+            string directory = Path.Combine(Path.GetTempPath(), "EpochOfWarAres_" + Guid.NewGuid().ToString("N"));
+            var saves = new CheckpointSaveService(Path.Combine(directory, "checkpoint.json"));
+            SetField(shrine, "defaultSaveService", saves);
             GameLanguage previous = LocalizationService.CurrentLanguage;
-            LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
-            Invoke(shrine, "OnDisable");
-            Invoke(shrine, "OnEnable");
+            var toasts = new List<string>();
+            CombatEventBus.OnToast += toasts.Add;
             try
             {
-                Invoke(shrine, "BuildPresentation");
-                var prompt = (GameObject)Field(shrine, "prompt");
-                var guidance = (GameObject)Field(shrine, "guidance");
-                var label = prompt.GetComponentInChildren<TextMesh>();
-                Assert.That(prompt.activeSelf && guidance.activeSelf, Is.True);
-                Assert.That(guidance.transform.childCount, Is.EqualTo(6));
-                Assert.That(label.text, Is.EqualTo("[F] 点燃阿瑞斯雕像"));
-
-                LocalizationService.SetLanguage(GameLanguage.En, persist: false);
-                Assert.That(label.text, Is.EqualTo("[F] Ignite Ares Shrine"));
-                Invoke(shrine, "SetLit", true);
-                Assert.That(guidance.activeSelf, Is.False);
-                Assert.That(label.text, Is.EqualTo("[F] Ares Shrine"));
-
-                hero.transform.position += Vector3.right;
-                Invoke(shrine, "UpdatePresentation");
-                Assert.That(prompt.activeSelf, Is.False);
+                LocalizationService.SetLanguage(language, persist: false);
+                Invoke(shrine, "Start");
+                Assert.That(shrine.transform.childCount, Is.Zero);
+                Assert.That(shrine.TryActivate(hero, saves), Is.True);
+                Assert.That(shrine.IsLit, Is.True);
+                Assert.That(shrine.TryActivate(hero, saves), Is.True);
+                Assert.That(shrine.GetComponentsInChildren<TextMesh>(true), Is.Empty);
+                Assert.That(shrine.transform.childCount, Is.Zero);
+                Assert.That(toasts, Is.EqualTo(new[]
+                {
+                    LocalizationService.Get("hud.toast.checkpoint_lit"),
+                    LocalizationService.Get("hud.toast.checkpoint_rest")
+                }));
+                Assert.That(toasts[0], Does.StartWith(ignition));
+                Assert.That(toasts[1], Does.StartWith(rest));
             }
             finally
             {
-                Invoke(shrine, "OnDisable");
+                CombatEventBus.OnToast -= toasts.Add;
                 LocalizationService.SetLanguage(previous, persist: false);
+                if (Directory.Exists(directory))
+                    Directory.Delete(directory, recursive: true);
             }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CombatPopup_UsesHdCanvasTextAndProjectsFromTheWorld(bool hasStageCanvas)
+        {
+            var director = Create("Combat feedback", 0f).AddComponent<CombatFeedbackDirector>();
+            Canvas stageCanvas = null;
+            Camera camera = null;
+            if (hasStageCanvas)
+            {
+                var overlay = new GameObject("UI_HD_OverlayCanvas", typeof(RectTransform), typeof(Canvas));
+                SceneManager.MoveGameObjectToScene(overlay, testScene);
+                objects.Add(overlay);
+                stageCanvas = overlay.GetComponent<Canvas>();
+                stageCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+
+                camera = Create("Popup camera", 0f).AddComponent<Camera>();
+                camera.tag = "MainCamera";
+                camera.orthographic = true;
+                camera.transform.position += Vector3.back * 10f;
+            }
+
+            Invoke(director, "ShowPopup", "盾挡减伤 +6", director.transform.position + new Vector3(2f, 1f), Color.white);
+            var layer = (RectTransform)Field(director, "popupLayer");
+            Text popup = layer.GetComponentInChildren<Text>();
+            Canvas canvas = layer.GetComponentInParent<Canvas>();
+            if (!hasStageCanvas)
+                objects.Add(canvas.gameObject);
+            Assert.That(layer.name, Is.EqualTo("CombatPopupLayer"));
+            Assert.That(canvas.renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
+            Assert.That(layer.GetComponentsInChildren<TextMesh>(true), Is.Empty);
+            Assert.That(popup.text, Is.EqualTo("盾挡减伤 +6"));
+            Assert.That(popup.fontSize, Is.EqualTo(26));
+            Assert.That(popup.fontStyle, Is.EqualTo(FontStyle.Bold));
+            Assert.That(popup.font, Is.Not.SameAs(GameTypography.PixelFont));
+            Assert.That(popup.raycastTarget, Is.False);
+            Assert.That(popup.GetComponent<Outline>().effectDistance, Is.EqualTo(new Vector2(1.2f, -1.2f)));
+            if (hasStageCanvas)
+            {
+                Assert.That(canvas, Is.SameAs(stageCanvas));
+                Assert.That(popup.rectTransform.anchoredPosition.x, Is.GreaterThan(0f));
+                Assert.That(popup.rectTransform.anchoredPosition.y, Is.GreaterThan(0f));
+                camera.transform.position += Vector3.right * 3f;
+                Invoke(director, "LateUpdate");
+                Assert.That(popup.rectTransform.anchoredPosition.x, Is.LessThan(0f));
+            }
+            else
+            {
+                Assert.That(canvas.GetComponent<CanvasScaler>().referenceResolution, Is.EqualTo(new Vector2(1920f, 1080f)));
+                Assert.That(popup.rectTransform.anchoredPosition, Is.EqualTo(Vector2.zero));
+            }
+        }
+
+        [Test]
+        public void HudTypography_UsesHdFontForLocalizedTextAndImportsPixelGlyphsAtIntegerScale()
+        {
+            var label = Create("HD label", 0f).AddComponent<Text>();
+            label.text = "箭矢 12 | Arrows";
+            GameTypography.StyleHudPixel(label, 24, Color.white);
+            Assert.That(label.font, Is.Not.SameAs(GameTypography.PixelFont));
+            Assert.That(label.fontSize, Is.EqualTo(24));
+            Assert.That(label.GetComponent<Outline>().effectDistance, Is.EqualTo(new Vector2(1.2f, -1.2f)));
+            string importer = File.ReadAllText(Path.Combine(Application.dataPath, "Resources", "Fonts", "FusionPixel12px.ttf.meta"));
+            Assert.That(importer, Does.Contain("fontSize: 24").And.Contain("fontRenderingMode: 2"));
+        }
+
+        [Test]
+        public void EnemyHitFromBeyondAggroRange_ChasesAndClearsAlertOnRespawn()
+        {
+            var enemy = Enemy(BerserkerId, 0f);
+            var hero = Hero(-(rules.aggroRange + 6f));
+            enemy.SetTarget(null);
+            var payload = new DamagePayload(1, 0, Vector2.right, 0f, false, 0, 0, hero.gameObject, true);
+
+            Assert.That(enemy.ApplyDamage(payload).Applied, Is.True);
+            Assert.That(enemy.IsAlerted, Is.True);
+            Assert.That(enemy.CurrentState, Is.EqualTo(EnemyAiState.Chase));
+            Assert.That(enemy.FacingRight, Is.False);
+            Assert.That(Field(enemy, "playerTarget"), Is.SameAs(hero.transform));
+            Invoke(enemy, "TickAi", (double)Field(enemy, "recoilEndsAt") + 0.1d);
+            Assert.That(enemy.CurrentState, Is.EqualTo(EnemyAiState.Chase));
+
+            Invoke(enemy, "ResetForRespawn", "checkpoint", hero.transform.position);
+            Assert.That(enemy.IsAlerted, Is.False);
+            Invoke(enemy, "TickAi", (double)Field(enemy, "recoilEndsAt") + 0.2d);
+            Assert.That(enemy.CurrentState, Is.Not.EqualTo(EnemyAiState.Chase));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void HeroArrow_ClipsFlightAtRangeOrHorizontalViewport(bool hasStageCamera)
+        {
+            var hero = Hero(0f);
+            Vector3 origin = hero.transform.position + Vector3.up * 30f;
+            const float viewportLimit = 7.2f;
+            if (hasStageCamera)
+            {
+                Camera camera = Create("Arrow viewport", 0f).AddComponent<Camera>();
+                camera.tag = "MainCamera";
+                camera.orthographic = true;
+                camera.orthographicSize = 4f;
+                camera.aspect = 1.5f;
+                camera.transform.position = origin + Vector3.back * 10f;
+            }
+
+            var arrow = Create("Capped arrow", 0f).AddComponent<HeroArrowProjectile>();
+            WeaponData bow = GameDataLoader.LoadAll().GetWeapon(RecurveBowId);
+            arrow.Launch(origin, 1f, bow, hero, TestFrames(1));
+            Invoke(arrow, "StepFlight", 0.1f);
+            Assert.That(arrow.gameObject.activeSelf, Is.True);
+            Invoke(arrow, "StepFlight", 1.5f);
+            Assert.That(arrow.gameObject.activeSelf, Is.False);
+            if (hasStageCamera)
+                Assert.That(arrow.transform.position.x - origin.x, Is.EqualTo(viewportLimit).Within(0.001f));
+            else
+                Assert.That(Vector2.Distance(origin, arrow.transform.position), Is.EqualTo(20f).Within(0.001f));
         }
 
         [Test]

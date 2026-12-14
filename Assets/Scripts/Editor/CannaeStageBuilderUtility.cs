@@ -147,7 +147,7 @@ namespace EpochOfWar.Editor
             {
                 ("live_cannae_s1_beachhead.png", 15f, 0.04f, 20f, 4.35f),
                 ("live_cannae_s2_punic_aqueduct.png", 49f, 6.54f, 58f, 5.45f),
-                ("live_cannae_s3_dry_aufidus.png", 94f, -1.41f, 100f, 4.35f),
+                ("live_cannae_s3_dry_aufidus.png", 93.8f, -1.41f, 100f, 4.35f),
                 ("live_cannae_s4_punic_war_camp.png", 132f, 6.54f, 140f, 4.85f),
                 ("live_cannae_s5_scorched_siegeworks.png", 174f, 3.29f, 180f, 4.85f),
                 ("live_cannae_s6_punic_encirclement.png", 218f, 0.04f, 221f, 4.35f),
@@ -331,6 +331,7 @@ namespace EpochOfWar.Editor
             private const string Rope = AlesiaArt + "PROP_Alesia_Drawbridge_Rope.png";
             private const string SlingStone = EnemyArt + "VFX_Cannae_SlingStone_8f_Sheet.png";
             private const string Javelin = EnemyArt + "VFX_Cannae_PunicJavelin_8f_Sheet.png";
+            private const string TowerArrow = "Assets/Art/Era1/Hero/Native16/VFX_HeroWarArrow_8f_Sheet.png";
             private const string QuiverFull = "Assets/Art/Era1/VFX/PROP_ArrowQuiver_Full.png";
             private const string QuiverEmpty = "Assets/Art/Era1/VFX/PROP_ArrowQuiver_Empty.png";
 
@@ -369,7 +370,7 @@ namespace EpochOfWar.Editor
                 foreach (string path in new[]
                 {
                     Road, AqueductStone, Clash, Dust, Archers, Smoke, PixelArt, SolidSprite,
-                    Rope, SlingStone, Javelin, QuiverFull, QuiverEmpty,
+                    Rope, SlingStone, Javelin, TowerArrow, QuiverFull, QuiverEmpty,
                     AlesiaArt + "PROP_Alesia_AresShrine.png", AlesiaArt + "PROP_Alesia_IronBrazier.png",
                     AlesiaArt + "PROP_Alesia_Drawbridge_Leaf.png", AlesiaArt + "PROP_Alesia_Drawbridge_Pulley.png",
                     PropsAnim + "VFX_BrazierFire_16f_Sheet.png", PropsAnim + "VFX_FireArrow_16f_Sheet.png",
@@ -455,11 +456,11 @@ namespace EpochOfWar.Editor
                     screens[i] = Place(root, "Screen " + (i + 1), 0f, 0f);
 
                 Transform terrain = Place(root, "Terrain", 0f, 0f);
-                Ground(terrain, "Western Scorched Road", -20f, 92f, 0f);
-                Ground(terrain, "Eastern Scorched Road", 96f, 320f, 0f);
+                Ground(terrain, "Western Scorched Road", -20f, 90f, 0f);
+                Ground(terrain, "Eastern Scorched Road", 97.5f, 320f, 0f);
                 // Keep Dry Aufidus Bed visual cleanly clipped flush to road bottom (-3.45f) so no dark rectangle pokes into lower strata.
                 {
-                    float bedLeft = 89f, bedRight = 99f, bedY = -1.45f;
+                    float bedLeft = 87.5f, bedRight = 100f, bedY = -1.45f;
                     float bedW = bedRight - bedLeft;
                     Transform bed = Place(terrain, "Dry Aufidus Bed", (bedLeft + bedRight) * 0.5f, bedY);
                     Box(bed, GroundLayer, new Vector2(bedW, 2f), Vector2.down);
@@ -492,17 +493,17 @@ namespace EpochOfWar.Editor
                 Catwalk(s1, "Beachhead Timber Deck", 25.5f, 35.5f, Tier1);
 
                 Transform s2 = screens[1];
-                Catwalk(s2, "Aqueduct West Step", 39.5f, 45.0f, Tier1);
-                Aqueduct(s2, "West Aqueduct Deck", 45.0f, 54.0f);
-                Drawbridge(s2, "Upper Aqueduct Drawbridge", 54.0f, 58.0f, Tier2);
-                Aqueduct(s2, "East Aqueduct Deck", 58.0f, 67.0f);
+                Catwalk(s2, "Aqueduct West Step", 39.5f, 44.0f, Tier1);
+                Aqueduct(s2, "West Aqueduct Deck", 44.0f, 51.5f);
+                Drawbridge(s2, "Upper Aqueduct Drawbridge", 51.5f, 59.0f, Tier2);
+                Aqueduct(s2, "East Aqueduct Deck", 59.0f, 67.0f);
                 Tower(s2, 71.0f);
 
                 Transform s3 = screens[2];
-                Prop(s3, "ChariotWreck", 100.8f);
-                Prop(s3, "FallenAquila", 104.5f);
-                Drawbridge(s3, "Dry Gorge Drawbridge", 92.0f, 96.0f, 0f);
-                Catwalk(s3, "West Gorge Lookout", 81.5f, 89.0f, Tier1);
+                Prop(s3, "ChariotWreck", 101.8f);
+                Prop(s3, "FallenAquila", 105.5f);
+                Drawbridge(s3, "Dry Gorge Drawbridge", 90.0f, 97.5f, 0f);
+                Catwalk(s3, "West Gorge Lookout", 80.5f, 87.8f, Tier1);
                 Catwalk(s3, "East Gorge Lookout", 111.5f, 119.0f, Tier1);
                 HangingTrap(s3, 108.0f, 6.4f);
 
@@ -513,7 +514,7 @@ namespace EpochOfWar.Editor
                 Campfire(s4, 144.5f);
                 Prop(s4, "PunicBanner", 146.5f);
                 Catwalk(s4, "Ares Shrine Elevated Deck", 149f, 159.5f, Tier1);
-                Shrine(s4, 156f, Tier1, "ShrineAres_Cannae_Mid");
+                Shrine(s4, 154.8f, Tier1, "ShrineAres_Cannae_Mid", "ShrineAres_Cannae_156");
 
                 Transform s5 = screens[4];
                 Campfire(s5, 161.2f);
@@ -550,7 +551,7 @@ namespace EpochOfWar.Editor
 
                 (float x, float y)[] quivers =
                 {
-                    (16f, 0f), (48f, Tier2), (88f, 0f), (130f, Tier2),
+                    (16f, 0f), (48f, Tier2), (85.5f, 0f), (130f, Tier2),
                     (174f, Tier1), (219.5f, 0f), (236f, Tier1), (296.0f, Tier2)
                 };
                 for (int i = 0; i < quivers.Length; i++)
@@ -622,23 +623,27 @@ namespace EpochOfWar.Editor
                 Render(pulley, Frames(AlesiaArt + "PROP_Alesia_Drawbridge_Pulley.png")[0], lit, "PlayBack", 1);
 
                 const float raisedAngle = 78f;
-                float width = right - left;
-                Transform pivot = Place(bridge, "BridgeLeafPivot", left - 0.24f, y + 0.04f);
+                float leafWidth = right - left + 0.2f;
+                Transform pivot = Place(bridge, "BridgeLeafPivot", left - 0.1f, y + 0.04f);
                 Sprite leafArt = Frames(AlesiaArt + "PROP_Alesia_Drawbridge_Leaf.png")[0];
                 Transform leaf = Place(pivot, "Drawbridge Leaf", pivot.position.x, pivot.position.y);
                 Render(leaf, leafArt, lit, "Play", 3);
-                float scaleX = (width + 0.28f) / leafArt.bounds.size.x;
+                float scaleX = leafWidth / leafArt.bounds.size.x;
                 leaf.localScale = new Vector3(scaleX, 1f, 1f);
                 leaf.localPosition = new Vector3(-leafArt.bounds.min.x * scaleX, -0.22f, 0f);
-                BoxCollider2D deck = OneWayDeck(pivot, width + 0.28f, (width + 0.28f) * 0.5f);
-                deck.offset = new Vector2((width + 0.28f) * 0.5f, -0.12f);
+                float halfWidth = leafWidth * 0.5f;
+                BoxCollider2D deck = OneWayDeck(pivot, leafWidth, halfWidth);
+                deck.offset = new Vector2(halfWidth, -0.12f);
                 deck.enabled = false;
+                Transform barrier = Place(pivot, "Raised Leaf Barrier", pivot.position.x, pivot.position.y);
+                BoxCollider2D raisedLeaf = Box(barrier, GroundLayer, new Vector2(leafWidth, 0.35f),
+                    new Vector2(halfWidth, -0.215f));
                 pivot.localRotation = Quaternion.Euler(0f, 0f, raisedAngle);
 
                 Sprite pulleySprite = Frames(AlesiaArt + "PROP_Alesia_Drawbridge_Pulley.png")[0];
                 float pulleyTopY = y + pulleySprite.bounds.size.y - 0.35f;
                 Vector3 ropeTop = new Vector3(pulley.position.x + 0.42f, pulleyTopY);
-                Vector3 ropeBottom = pivot.TransformPoint(new Vector3((width + 0.28f) * 0.55f, -0.22f));
+                Vector3 ropeBottom = pivot.TransformPoint(new Vector3(leafWidth * 0.55f, -0.22f));
                 Vector3 ropeCenter = (ropeTop + ropeBottom) * 0.5f;
                 Vector3 ropeSpan = ropeTop - ropeBottom;
                 Transform rope = Place(bridge, "Drawbridge Rope", ropeCenter.x, ropeCenter.y);
@@ -656,6 +661,7 @@ namespace EpochOfWar.Editor
                 settings.FindProperty("ropeVisual").objectReferenceValue = ropeVisual.gameObject;
                 settings.FindProperty("ropeHitCollider").objectReferenceValue = ropeHit;
                 settings.FindProperty("walkableBridgeCollider").objectReferenceValue = deck;
+                settings.FindProperty("raisedLeafCollider").objectReferenceValue = raisedLeaf;
                 settings.FindProperty("raisedAngleDeg").floatValue = raisedAngle;
                 settings.ApplyModifiedPropertiesWithoutUndo();
             }
@@ -722,13 +728,13 @@ namespace EpochOfWar.Editor
                 return (flame.gameObject, WarmLight(brazier, x, y + 0.85f, 2.2f));
             }
 
-            private void Shrine(Transform parent, float x, float y = 0f, string name = null)
+            private void Shrine(Transform parent, float x, float y = 0f, string name = null, string checkpointId = null)
             {
-                string checkpointId = $"ShrineAres_Cannae_{x:0}";
+                checkpointId ??= $"ShrineAres_Cannae_{x:0}";
                 Transform shrine = Place(parent, name ?? checkpointId, x, y);
                 shrine.localScale = Vector3.one * 1.32f;
                 Render(shrine, Frames(AlesiaArt + "PROP_Alesia_AresShrine.png")[0], lit, "PlayBack", 0);
-                var (flame, light) = Campfire(shrine, x + 1.8f, y);
+                var (flame, light) = Campfire(parent, x + 2.55f, y);
                 flame.SetActive(false);
                 light.enabled = false;
                 var settings = new SerializedObject(shrine.gameObject.AddComponent<AresStatueSavepoint>());
@@ -833,6 +839,8 @@ namespace EpochOfWar.Editor
                 foreach (var effect in BossEffects)
                     AssignArray(settings, effect.field, Frames(CannaeArt + "VFX/" + effect.sheet));
                 AssignArray(settings, "javelinFrames", Frames(Javelin));
+                AssignArray(settings, "towerArrowFrames", Frames(TowerArrow));
+                AssignArray(settings, "bannerDustFrames", Frames(Dust));
                 Sprite[] towerFrames = Frames(PunicTowerArt, required: false);
                 AssignArray(settings, "punicArcherTowerFrames", towerFrames);
                 if (towerFrames.Length > 0)

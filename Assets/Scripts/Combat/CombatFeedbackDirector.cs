@@ -3,10 +3,13 @@ using System.Linq;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace EpochOfWar.Combat
 {
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(60)]
     public sealed class CombatFeedbackDirector : MonoBehaviour
     {
         private sealed class Burst
@@ -25,7 +28,7 @@ namespace EpochOfWar.Combat
 
         private sealed class Popup
         {
-            public TextMesh Text;
+            public Text Text;
             public Vector3 Origin;
             public Color Color;
             public float Age;
@@ -34,6 +37,9 @@ namespace EpochOfWar.Combat
         private readonly List<Burst> bursts = new List<Burst>();
         private readonly List<Popup> popups = new List<Popup>();
         private readonly List<HeroArrowProjectile> arrows = new List<HeroArrowProjectile>();
+        private static readonly Vector2 OverlayResolution = new Vector2(1920f, 1080f);
+        private RectTransform popupLayer;
+        private Canvas fallbackPopupCanvas;
         private AudioSource audioSource;
         private HeroVitalsAndFervor hero;
         private FervorSkillVfxBridge vfx;
@@ -45,8 +51,6 @@ namespace EpochOfWar.Combat
 
         public Sprite[] warCryAuraFrames;
         [SerializeField] private Sprite[] pitchFireFrames;
-
-        internal static Font CombatFont => GameTypography.PixelFont;
 
         internal static Sprite Pixel
         {
@@ -122,13 +126,26 @@ namespace EpochOfWar.Combat
             foreach (Burst burst in bursts)
                 burst.Renderer.gameObject.SetActive(false);
             foreach (Popup popup in popups)
-                popup.Text.gameObject.SetActive(false);
+            {
+                if (popup.Text)
+                    popup.Text.gameObject.SetActive(false);
+            }
             foreach (HeroArrowProjectile arrow in arrows)
                 arrow.gameObject.SetActive(false);
         }
 
         private void OnDestroy()
         {
+            GameObject popupRoot = fallbackPopupCanvas ? fallbackPopupCanvas.gameObject :
+                popupLayer ? popupLayer.gameObject : null;
+            if (popupRoot)
+            {
+                if (Application.isPlaying)
+                    Destroy(popupRoot);
+                else
+                    DestroyImmediate(popupRoot);
+            }
+
             foreach (HeroArrowProjectile arrow in arrows)
             {
                 if (!arrow)
@@ -183,7 +200,14 @@ namespace EpochOfWar.Combat
                 burst.Renderer.transform.position = Snap(burst.Follow ? burst.Follow.position + burst.Offset : burst.Offset);
                 SetBurstFrame(burst, Mathf.Repeat(progress, 1f));
             }
+        }
 
+        private void LateUpdate()
+        {
+            if (!popupLayer)
+                return;
+
+            Camera camera = PopupCamera();
             foreach (Popup popup in popups)
             {
                 if (!popup.Text.gameObject.activeSelf)
@@ -195,7 +219,7 @@ namespace EpochOfWar.Combat
                     continue;
                 }
 
-                popup.Text.transform.position = Snap(popup.Origin + Vector3.up * (popup.Age * 1.55f));
+                PositionPopup(popup, camera);
                 Color tint = popup.Color;
                 tint.a *= 1f - Mathf.InverseLerp(0.45f, 0.85f, popup.Age);
                 popup.Text.color = tint;
@@ -221,7 +245,7 @@ namespace EpochOfWar.Combat
                     : LocalizationService.Get("combat.popup.block");
             else if (result.GuardBroken)
                 message = LocalizationService.Get("combat.popup.guard_break") + " " + message;
-            ShowPopup(message, position + Vector3.up * 0.5f, tint, heavy ? 0.92f : 0.67f);
+            ShowPopup(message, position + Vector3.up * 0.5f, tint);
             Play(block ? CombatSound.ShieldClang : heavy ? CombatSound.HitHeavy : CombatSound.HitFlesh);
         }
 
@@ -229,7 +253,7 @@ namespace EpochOfWar.Combat
         {
             if (!hero || hero.IsAlive)
                 Play(CombatSound.HeroHurt);
-            ShowPopup("-" + amount, transform.position + Vector3.up * 2.4f, new Color(1f, 0.33f, 0.31f), 0.8f);
+            ShowPopup("-" + amount, transform.position + Vector3.up * 2.4f, new Color(1f, 0.33f, 0.31f));
         }
 
         internal void ShowTargetSpark(Vector3 point, Vector2 direction)
@@ -252,7 +276,7 @@ namespace EpochOfWar.Combat
             SpawnGroundBurst(frames, origin, 0.75f, Mathf.Min(radius, 1.6f), fade: true,
                 tint: new Color(1f, 0.96f, 0.82f, 0.62f), sortingLayer: "PlayBack");
             ShowPopup(LocalizationService.Get("combat.popup.war_cry"), origin + Vector3.up * 3.7f,
-                new Color32(255, 205, 98, 255), 0.85f);
+                new Color32(255, 205, 98, 255));
         }
 
         internal void ShowPitchFire(Vector3 position, float radius)
@@ -327,7 +351,7 @@ namespace EpochOfWar.Combat
 
         private void HeroDied() => Play(CombatSound.HeroDeath);
         private void ShowHeal(int amount, Vector3 position) => ShowPopup("+" + amount, position,
-            new Color(0.72f, 1f, 0.49f), 0.85f);
+            new Color(0.72f, 1f, 0.49f));
         private void OutOfArrows() => CombatEventBus.RaiseToast(LocalizationService.Get("hud.toast.out_of_arrows"));
         private void BrazierIgnited(Vector3 position) => Play(CombatSound.BrazierIgnite);
 
@@ -335,7 +359,7 @@ namespace EpochOfWar.Combat
         {
             Play(CombatSound.QuiverPickup);
             ShowPopup(LocalizationService.Format("combat.popup.arrows_gain", amount), position,
-                new Color(1f, 0.76f, 0.33f), 0.75f);
+                new Color(1f, 0.76f, 0.33f));
         }
 
         private void SkillCast(string id, int spent)
@@ -383,20 +407,21 @@ namespace EpochOfWar.Combat
             audioSource.PlayOneShot(clip, volume);
         }
 
-        private void ShowPopup(string message, Vector3 position, Color color, float size)
+        private void ShowPopup(string message, Vector3 position, Color color)
         {
+            if (!popupLayer)
+                BuildPopupLayer();
+
             Popup popup = popups.Find(item => !item.Text.gameObject.activeSelf);
             if (popup == null)
             {
-                var go = new GameObject("Combat Popup");
-                go.transform.SetParent(transform, false);
-                var label = go.AddComponent<TextMesh>();
-                GameTypography.StyleHudPixel(label, 24, Color.white);
-                label.anchor = TextAnchor.MiddleCenter;
-                label.alignment = TextAlignment.Center;
-                var renderer = go.GetComponent<MeshRenderer>();
-                renderer.sortingLayerName = "PlayFront";
-                renderer.sortingOrder = 32;
+                var go = new GameObject("Combat Popup", typeof(RectTransform));
+                go.transform.SetParent(popupLayer, false);
+                var label = go.AddComponent<Text>();
+                label.rectTransform.sizeDelta = new Vector2(640f, 52f);
+                label.alignment = TextAnchor.MiddleCenter;
+                label.horizontalOverflow = HorizontalWrapMode.Overflow;
+                label.verticalOverflow = VerticalWrapMode.Overflow;
                 popup = new Popup { Text = label };
                 popups.Add(popup);
             }
@@ -405,10 +430,79 @@ namespace EpochOfWar.Combat
             popup.Origin = position;
             popup.Color = color;
             popup.Text.text = message;
-            popup.Text.color = color;
-            popup.Text.characterSize = size / 4.5f;
-            popup.Text.transform.position = Snap(position);
+            GameTypography.StylePopup(popup.Text, 26, color);
+            PositionPopup(popup, PopupCamera());
             popup.Text.gameObject.SetActive(true);
+        }
+
+        private Camera PopupCamera()
+        {
+            float focusX = transform.position.x;
+            static bool Matches(Camera candidate, Scene scene, float targetX)
+            {
+                if (!candidate || !candidate.isActiveAndEnabled || candidate.gameObject.scene != scene || !candidate.orthographic)
+                    return false;
+                float halfW = candidate.orthographicSize * Mathf.Max(1f, candidate.aspect);
+                return Mathf.Abs(candidate.transform.position.x - targetX) <= halfW + 6f;
+            }
+
+            Camera mainCam = Camera.main;
+            if (Matches(mainCam, gameObject.scene, focusX))
+                return mainCam;
+            foreach (Camera candidate in Camera.allCameras)
+            {
+                if (candidate.CompareTag("MainCamera") && Matches(candidate, gameObject.scene, focusX))
+                    return candidate;
+            }
+            return null;
+        }
+
+        private void PositionPopup(Popup popup, Camera camera)
+        {
+            Vector3 viewport = camera
+                ? camera.WorldToViewportPoint(popup.Origin + Vector3.up * (popup.Age * 1.55f))
+                : new Vector3(0.5f, 0.5f, 1f);
+            popup.Text.enabled = viewport.z >= 0f;
+            Vector2 size = popupLayer.rect.size;
+            if (size.x <= 0f || size.y <= 0f)
+                size = OverlayResolution;
+            popup.Text.rectTransform.anchoredPosition = Vector2.Scale((Vector2)viewport - Vector2.one * 0.5f, size);
+        }
+
+        private void BuildPopupLayer()
+        {
+            popups.Clear();
+            Canvas canvas = null;
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            {
+                if (root.name == "UI_HD_OverlayCanvas" && root.activeInHierarchy &&
+                    root.TryGetComponent(out Canvas candidate) && candidate.renderMode == RenderMode.ScreenSpaceOverlay)
+                {
+                    canvas = candidate;
+                    break;
+                }
+            }
+            if (!canvas)
+            {
+                var root = new GameObject("Combat Popup Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+                if (root.scene != gameObject.scene)
+                    SceneManager.MoveGameObjectToScene(root, gameObject.scene);
+                fallbackPopupCanvas = canvas = root.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                canvas.sortingOrder = 29;
+                canvas.pixelPerfect = true;
+                var scaler = root.GetComponent<CanvasScaler>();
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = OverlayResolution;
+                scaler.matchWidthOrHeight = 0.5f;
+            }
+
+            popupLayer = new GameObject("CombatPopupLayer", typeof(RectTransform)).GetComponent<RectTransform>();
+            popupLayer.SetParent(canvas.transform, false);
+            popupLayer.anchorMin = Vector2.zero;
+            popupLayer.anchorMax = Vector2.one;
+            popupLayer.sizeDelta = Vector2.zero;
+            popupLayer.anchoredPosition = Vector2.zero;
         }
 
         internal SpriteRenderer SpawnBurst(Sprite[] frames, Vector3 position, float duration, float scale, Color tint,

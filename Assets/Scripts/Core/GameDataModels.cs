@@ -377,6 +377,9 @@ namespace EpochOfWar.Core
         public CannaeHazardRules shockwave;
         public CannaeHazardRules cavalry;
         public CannaeHazardRules banner;
+        public CannaeHazardRules towerArrow;
+        public float towerShotIntervalSeconds;
+        public float towerWindupSeconds;
         public CannaeBossMoveRules[] moves;
     }
 
@@ -399,6 +402,7 @@ namespace EpochOfWar.Core
         public float recoverySeconds;
         public float range;
         public float speed;
+        public float projectileSpeedMultiplier;
         public float hitWidth;
         public float hitHeight;
         public float shake;

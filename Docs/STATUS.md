@@ -1,7 +1,7 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-14 11:10 (Asia/Shanghai)
-> **当前阶段**：**Era 1 全三关实玩反馈 14 项综合大精修 + 中英双语实时切换全量落地，`130 / 130` EditMode 测试全绿（0 警告/0 错误）且 15 屏 1080p GPU 实机渲染质检 `15 / 15 PASS — SHIP-READY`**（主 Agent Gemini + `gpt-6.3-astra` + `gpt-6.2-sol` + `DeepSeek V4.1 Flash` 四方协同完成）：
+> **最后更新**：2026-12-14 11:51 (Asia/Shanghai)
+> **当前阶段**：**Era 1 三大战役关卡（温泉关 / 阿莱西亚 / 坎尼会战）终版封版全绿：`141 / 141` EditMode 测试全绿（0 警告/0 错误）+ `15 / 15 PASS — SHIP-READY` GPU 视觉终审**（完成最后 8 项实玩收口：1080p HD 清晰飘字与 24px HintedRaster 字体修复、移除雕像顶字与火盆防重叠 `x+2.55f`、坎尼 7.5u 防跳吊桥、两侧箭塔定时放箭 + 2 线宽敞躲避交叉箭雨 + 垂直战旗砸落、敌兵受击强制追击、箭矢 20u/视口防白嫖与开战前 Boss 无敌保护）：
 > - **全局操作、战斗与 UI / 字体 / 双语体系全面升级**：
 >   - **单按 `S`（或 `↓`）快速下穿单向平台**（全关卡通用，同时兼容 `S+Space`）；
 >   - **右键（RMB）持弓瞄准慢步动画（4A）**：`gpt-6.3-astra` 按锁定 `HiRes32` 主角规范新制 `HERO_E1_Bow_WalkAim_12f_Sheet.png`（12 帧 + 法线图，精确匹配 `1.953125u` 箭台偏移），按住右键以 `55%` 战术移速自然迈步瞄准，已同步接入温泉关、阿莱西亚、坎尼三关；
@@ -19,8 +19,8 @@
 >   - **汉尼拔精确站入战象象舆**：修复朝向二次取反 Bug 并将高度微调至 `5.25u`，汉尼拔在左右转身、咆哮、冲锋与跪地全态下均严丝合缝站实木筐底沿；
 >   - **高对比象牙白金 + 黑曜石描边预警**：全面替换血红背景下的红色预警条，Boss 与督师预警清晰锐利；
 >   - **Boss 角斗场两侧实装 2 座迦太基背景箭塔**（`PROP_Cannae_PunicArcherTower_Fire_8f_Sheet.png`，独立开阔 bay `x=250.8` & `291.2`，零穿模），带弓手拉弓金光闪耀动画，跨场齐射箭矢实景由两侧箭塔与汉尼拔象舆射出。
-> - **真实验证全绿**：Unity 6.6 `EditMode` **`130 / 130` 全绿（`0` 失败、`0` CS 警告/错误）** · 全部 **15 屏 1080p GPU 实机渲染截图 `15 / 15 PASS — SHIP-READY`**。
-> **最近健康提交**：即将提交 `Era 1 Comprehensive Polish Pass (14 fixes) + Bilingual ZH/EN Live Toggle & Option C Typography (130/130 tests, 15/15 GPU QA)`
+> - **真实验证全绿**：Unity 6.6 `EditMode` **`141 / 141` 全绿（`0` 失败、`0` CS 警告/错误）** · 全部 **15 屏 1080p GPU 实机渲染截图 `15 / 15 PASS — SHIP-READY`**。
+> **最近健康提交**：即将提交 `Era 1 Final Playtest Lock: Crisp 1080p Popups & Fonts, Clean Shrines, 7.5u Cannae Drawbridges, Active Towers, Fair 2-Lane Crossfire, Vertical Banner, Hit-Aggro & Anti-Snipe (141/141 tests, 15/15 GPU QA)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
@@ -33,5 +33,5 @@
 | **Gate 5** | Era 1 古羊皮纸大富翁世界地图串联 + Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
 
 ## 当前阻塞与下一步
-- **阻塞**：无（`130/130` 单测全绿，`15/15` GPU 渲染质检 `SHIP-READY`，仓库零冗余文件）。
-- **下一步**：请主理人重新打开 Unity 试玩精修后的 `Era1_Alesia.unity` 与 `Era1_Boss_Cannae.unity`（并实测右上角 `中/EN` 实时双语切换、`S` 下穿、`RMB` 持弓慢步与 7.5u 射绳放桥）；确认验收后立即启动 **Era 1 古羊皮纸大富翁世界地图（投骰子 + 硝烟值 + 铁匠铺/行商/随机事件节点）**！
+- **阻塞**：无（**`141 / 141` 单测全绿，`15 / 15` GPU 终审 `SHIP-READY`**，Era 1 三大战役关卡全部封版就绪）。
+- **下一步**：正式进入下一大阶段 —— **Era 1 古羊皮纸大富翁世界地图闭环（主 UI 世界地图、投骰子推进动画、硝烟值满进 Boss、时代偏好保底、铁匠铺武器升级、行商道具购买、随机事件与三关无缝串联）**！

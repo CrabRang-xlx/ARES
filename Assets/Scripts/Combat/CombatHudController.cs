@@ -217,7 +217,7 @@ namespace EpochOfWar.Combat
                     if (label.name != "TelemetryText")
                         continue;
                     telemetryLabel = label;
-                    GameTypography.StyleHudPixel(telemetryLabel, 18, Cream);
+                    GameTypography.StyleHudPixel(telemetryLabel, 22, Cream);
                     break;
                 }
                 keybindStrip.SetActive(false);
@@ -474,14 +474,14 @@ namespace EpochOfWar.Combat
         private void RefreshStaticLabels()
         {
             sanctuaryTitle.text = LocalizationService.Get("shrine.ares.title");
-            GameTypography.StyleEpicTitle(sanctuaryTitle, 34, Gold);
+            GameTypography.StyleEpicTitle(sanctuaryTitle, 32, Gold);
             for (int i = 0; i < sanctuaryOptions.Length; i++)
             {
                 sanctuaryOptions[i].text = LocalizationService.Get(SanctuaryOptionKeys[i]);
                 GameTypography.StyleEpicTitle(sanctuaryOptions[i], 24, Cream);
             }
             GameTypography.StyleEpicTitle(bossName, 27, Gold);
-            GameTypography.StyleEpicTitle(phaseBadgeLabel, 21, new Color32(255, 175, 103, 255));
+            GameTypography.StyleEpicTitle(phaseBadgeLabel, 22, new Color32(255, 175, 103, 255));
             languageLabel.text = LocalizationService.Get("ui.lang.toggle");
             if (rangedFallback)
                 rangedFallback.text = LocalizationService.Get("hud.fallback.ranged.bow");
@@ -619,7 +619,7 @@ namespace EpochOfWar.Combat
             sanctuaryPanel = sanctuaryRect.gameObject;
             if (!sanctuaryTablet)
                 Graphic(sanctuaryRect, Obsidian);
-            sanctuaryTitle = Label(sanctuaryRect, "Title", "", new Vector2(0f, 108f), new Vector2(620f, 42f), 34);
+            sanctuaryTitle = Label(sanctuaryRect, "Title", "", new Vector2(0f, 108f), new Vector2(620f, 42f), 32);
             sanctuaryTitle.color = Gold;
             for (int i = 0; i < sanctuaryOptions.Length; i++)
             {

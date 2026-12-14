@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -241,27 +242,71 @@ namespace EpochOfWar.Tests.EditMode
 
                 var shrine = testScene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<AresStatueSavepoint>())
                     .Single(item => item.name == "ShrineAres_Cannae_Mid");
+                Assert.That(shrine.transform.position.x, Is.EqualTo(154.8f).Within(0.001f));
                 Assert.That(shrine.transform.position.y, Is.EqualTo(3.25f));
                 Assert.That(shrine.transform.localScale, Is.EqualTo(Vector3.one * 1.32f));
+                Assert.That(shrine.CheckpointId, Is.EqualTo("ShrineAres_Cannae_156"));
+                var flame = (GameObject)Field(shrine, "brazierFireObject");
+                Transform brazier = flame.transform.parent;
+                Assert.That(brazier.parent, Is.SameAs(shrine.transform.parent));
+                Assert.That(brazier.position.x, Is.EqualTo(157.35f).Within(0.001f));
+                Assert.That(brazier.lossyScale, Is.EqualTo(Vector3.one));
+                Assert.That(flame.activeSelf, Is.False);
 
-                Invoke(boss, "Awake");
-                boss.ActivateBossFight();
-                Type move = typeof(CannaeBossController).GetNestedType("Move", BindingFlags.NonPublic);
-                Invoke(boss, "BeginMove", Enum.Parse(move, "HowdahCrossfireVolley"));
-                float windup = GameDataLoader.LoadAll().GetBoss(BossId).cannae.moves
-                    .Single(rules => rules.id == "HowdahCrossfireVolley").windupSeconds;
-                SetField(boss, "moveAge", windup - Time.fixedDeltaTime * 0.5f);
-                Invoke(boss, "FixedUpdate");
-                Assert.That(towers.All(tower => tower.sprite == frames[5]), Is.True);
-                var effects = (Transform)Field(boss, "effectRoot");
-                Vector3[] origins = effects.Cast<Transform>().Where(shot => shot.name == "Crossfire Javelin")
-                    .Select(shot => shot.position).ToArray();
-                Assert.That(origins, Is.EquivalentTo(new[]
+                Assert.That((Sprite[])Field(boss, "towerArrowFrames"), Has.Length.EqualTo(8));
+                Assert.That((Sprite[])Field(boss, "bannerDustFrames"), Has.Length.EqualTo(12));
+            }
+            finally
+            {
+                SceneManager.SetActiveScene(active);
+            }
+        }
+
+        [Test]
+        public void CannaeDrawbridges_SpanTheWiderGapsAndSwapSolidBarriersForWalkableDecks()
+        {
+            Type layoutType = typeof(CannaeStageBuilderUtility).GetNestedType("StageLayout", BindingFlags.NonPublic);
+            object layout = Activator.CreateInstance(layoutType, new object[] { null, null });
+            Scene active = SceneManager.GetActiveScene();
+            SceneManager.SetActiveScene(testScene);
+            try
+            {
+                layoutType.GetMethod("BuildRoutes").Invoke(layout, null);
+                Transform root = testScene.GetRootGameObjects().Single(obj => obj.name == "Cannae Siege").transform;
+                BoxCollider2D FindBox(string name) => root.GetComponentsInChildren<BoxCollider2D>(true).Single(box => box.name == name);
+                float Left(BoxCollider2D box) => box.transform.position.x + box.offset.x - box.size.x * 0.5f;
+                float Right(BoxCollider2D box) => box.transform.position.x + box.offset.x + box.size.x * 0.5f;
+                foreach (var route in new[]
                 {
-                    new Vector3(250.8f, 4.5f), new Vector3(291.2f, 4.5f),
-                    new Vector3(250.8f, 6.8f), new Vector3(291.2f, 6.8f)
-                }));
-                Assert.That(effects.Find("Aimed Punic Javelin").position, Is.EqualTo(((Transform)Field(boss, "howdahAnchor")).position));
+                    (left: "West Aqueduct Deck", right: "East Aqueduct Deck", start: 51.5f, end: 59f),
+                    (left: "Western Scorched Road", right: "Eastern Scorched Road", start: 90f, end: 97.5f)
+                })
+                {
+                    Assert.That(Right(FindBox(route.left)), Is.EqualTo(route.start).Within(0.001f));
+                    Assert.That(Left(FindBox(route.right)), Is.EqualTo(route.end).Within(0.001f));
+                    Assert.That(Left(FindBox(route.right)) - Right(FindBox(route.left)), Is.GreaterThanOrEqualTo(7.5f));
+                }
+
+                var bed = FindBox("Dry Aufidus Bed");
+                Assert.That(Left(bed), Is.EqualTo(87.5f));
+                Assert.That(Right(bed), Is.EqualTo(100f));
+                Assert.That(bed.transform.position.y, Is.EqualTo(-1.45f));
+                var ropes = root.GetComponentsInChildren<ShootableRopeDrawbridge>();
+                Assert.That(ropes, Has.Length.EqualTo(2));
+                foreach (ShootableRopeDrawbridge rope in ropes)
+                {
+                    var barrier = (BoxCollider2D)Field(rope, "raisedLeafCollider");
+                    var deck = (BoxCollider2D)Field(rope, "walkableBridgeCollider");
+                    Invoke(rope, "Awake");
+                    Assert.That(barrier.name, Is.EqualTo("Raised Leaf Barrier"));
+                    Assert.That(barrier.enabled && !barrier.isTrigger && !barrier.usedByEffector, Is.True);
+                    Assert.That(deck.enabled, Is.False);
+                    Assert.That(deck.size.x, Is.EqualTo(7.7f).Within(0.001f));
+                    Assert.That(rope.OnShotByHeroArrow(rope.transform.position, Vector2.right, null), Is.True);
+                    Assert.That(barrier.enabled || deck.enabled, Is.False);
+                    Invoke(rope, "AdvanceDrop", 1f);
+                    Assert.That(rope.IsLowered && deck.enabled && !deck.isTrigger, Is.True);
+                }
             }
             finally
             {
@@ -338,10 +383,15 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.That(intro.IsPlaying, Is.False);
                 Assert.That(boss.IsActive, Is.False);
                 Assert.That(movement.MovementLocked, Is.False);
+                int fullHp = boss.CurrentHp;
+                AssertBossDamageIgnored(boss, hero, fullHp);
+                Assert.That(boss.IsActive, Is.False);
 
                 hero.transform.position = new Vector3(228f, 0f);
                 Invoke(intro, "LateUpdate");
                 Assert.That(intro.IsPlaying && movement.MovementLocked, Is.True);
+                Assert.That(boss.IsActive, Is.False);
+                AssertBossDamageIgnored(boss, hero, fullHp);
                 Assert.That(boss.IsActive, Is.False);
 
                 intro.StepIntro(0.375f);
@@ -368,11 +418,125 @@ namespace EpochOfWar.Tests.EditMode
                 Invoke(intro, "LateUpdate");
                 Assert.That(intro.IsPlaying, Is.False);
                 Assert.That(sounds.Count(sound => sound == CombatSound.ElephantRoar), Is.EqualTo(1));
+                Invoke(boss, "SetIntroPlaying", true);
+                AssertBossDamageIgnored(boss, hero, fullHp);
+                Invoke(boss, "SetIntroPlaying", false);
+                Assert.That(boss.ApplyDamage(Hit(hero, 1)).DamageDealt, Is.EqualTo(1));
             }
             finally
             {
                 CombatEventBus.OnCombatSound -= sounds.Add;
             }
+        }
+
+        [Test]
+        public void CannaeCrossfire_AlternatesTwoTelegraphedHorizontalLanesPerWave()
+        {
+            var hero = Hero(260f, 0f);
+            var boss = Boss(hero, 266f, Frames(3));
+            boss.ActivateBossFight();
+            BeginBossMove(boss, "HowdahCrossfireVolley");
+            CannaeBossCombatRules rules = GameDataLoader.LoadAll().GetBoss(BossId).cannae;
+            CannaeBossMoveRules crossfire = rules.moves.Single(move => move.id == "HowdahCrossfireVolley");
+            Assert.That(crossfire.windupSeconds, Is.EqualTo(1.13f).Within(0.001f));
+            var warnings = (List<SpriteRenderer>)Field(boss, "warnings");
+            float[][] lanes = {
+                new[] { rules.javelin.hitHeight, rules.secondTierY - rules.javelin.hitHeight },
+                new[] { rules.firstTierY + rules.javelin.hitHeight, rules.secondTierY + rules.javelin.hitHeight }
+            };
+            float[][] safeFootHeights = { new[] { 3.25f, 6.5f }, new[] { 0f, 4f } };
+
+            for (int wave = 0; wave < lanes.Length; wave++)
+            {
+                StepUntil(boss, hero, () => warnings.Count > 0);
+                Assert.That(warnings.Select(warning => warning.transform.position.y), Is.EquivalentTo(lanes[wave]));
+                Assert.That(EffectsNamed(boss, "Crossfire Javelin"), Is.Empty);
+                StepUntil(boss, hero, () => EffectsNamed(boss, "Crossfire Javelin").Length > 0);
+                Assert.That(warnings, Is.Empty);
+                Assert.That(EffectsNamed(boss, "Crossfire Javelin").Select(shot => shot.position.y), Is.EquivalentTo(lanes[wave]));
+                Assert.That(EffectsNamed(boss, "Aimed Punic Javelin"), Is.Empty);
+
+                var hazards = (IList)Field(boss, "hazards");
+                Assert.That(hazards, Has.Count.EqualTo(2));
+                foreach (object hazard in hazards)
+                {
+                    Type type = hazard.GetType();
+                    var start = (Vector2)type.GetField("Start").GetValue(hazard);
+                    var end = (Vector2)type.GetField("End").GetValue(hazard);
+                    float duration = (float)type.GetField("Duration").GetValue(hazard);
+                    Assert.That(end.y, Is.EqualTo(start.y));
+                    Assert.That(Vector2.Distance(start, end) / duration, Is.EqualTo(rules.javelin.speed * 0.82f).Within(0.001f));
+                    foreach (float feet in safeFootHeights[wave])
+                    {
+                        float halfHeight = rules.javelin.hitHeight * 0.5f;
+                        Assert.That(start.y + halfHeight < feet || start.y - halfHeight > feet + 2.45f, Is.True);
+                    }
+                }
+                StepUntil(boss, hero, () => EffectsNamed(boss, "Crossfire Javelin").Length == 0);
+            }
+        }
+
+        [Test]
+        public void CannaeFinale_BannerFallsStraightDownAndTriggersShockwavesAtLanding()
+        {
+            var hero = Hero(252f, 0f);
+            var boss = Boss(hero, 266f, Frames(3));
+            boss.ActivateBossFight();
+            BeginBossMove(boss, "CannaePincerFinale");
+            float center = ((float)Field(boss, "arenaMinX") + (float)Field(boss, "arenaMaxX")) * 0.5f;
+            var warnings = (List<SpriteRenderer>)Field(boss, "warnings");
+            Assert.That(warnings.Any(warning => warning.transform.position == new Vector3(center, 5.75f) &&
+                Mathf.Approximately(warning.transform.localScale.y / 16f, 11.5f)), Is.True);
+
+            StepUntil(boss, hero, () => EffectsNamed(boss, "Cannae War Banner").Length == 1);
+            Transform banner = EffectsNamed(boss, "Cannae War Banner").Single();
+            Assert.That(banner.position, Is.EqualTo(new Vector3(center, 11.5f)));
+            Assert.That(EffectsNamed(boss, "Cannae Ground Shockwave"), Is.Empty);
+            TickBoss(boss, hero);
+            Assert.That(banner.position.x, Is.EqualTo(center));
+            Assert.That(banner.position.y, Is.LessThan(11.5f));
+            StepUntil(boss, hero, () => EffectsNamed(boss, "Cannae War Banner").Length == 0);
+            Assert.That(EffectsNamed(boss, "Cannae Ground Shockwave"), Has.Length.EqualTo(2));
+            Assert.That((bool)Field(boss, "finaleStaggered"), Is.True);
+        }
+
+        [Test]
+        public void CannaeAmbientTowers_DrawGlintAndAlternatePeriodicShotsOutsideCrossfire()
+        {
+            var hero = Hero(269f, 3.25f);
+            var boss = Boss(hero, 266f, Frames(3));
+            var left = Create("West tower", 251f).AddComponent<SpriteRenderer>();
+            var right = Create("East tower", 291f).AddComponent<SpriteRenderer>();
+            Sprite[] frames = Frames(8);
+            left.sprite = right.sprite = frames[0];
+            SetField(boss, "flankingArcherTowers", new[] { left, right });
+            SetField(boss, "punicArcherTowerFrames", frames);
+            SetField(boss, "towerArrowFrames", Frames(1));
+            SetField(boss, "ambientTowerTime", 5.65f);
+            TickBoss(boss, hero);
+            Assert.That((float)Field(boss, "ambientTowerTime"), Is.EqualTo(5.65f));
+            boss.ActivateBossFight();
+            SetField(boss, "restRemaining", 30f);
+
+            StepUntil(boss, hero, () => EffectsNamed(boss, "Punic Attack Warning").Length == 1);
+            Assert.That(left.sprite, Is.SameAs(frames[4]));
+            Assert.That(right.sprite, Is.SameAs(frames[0]));
+            Assert.That(EffectsNamed(boss, "Punic Tower Arrow"), Is.Empty);
+            StepUntil(boss, hero, () => EffectsNamed(boss, "Punic Tower Arrow").Length == 1);
+            Assert.That(left.sprite, Is.SameAs(frames[5]));
+            Assert.That(EffectsNamed(boss, "Punic Tower Arrow").Single().position, Is.EqualTo(new Vector3(251f, 6.8f)));
+            object arrow = ((IList)Field(boss, "hazards"))[0];
+            Assert.That(arrow.GetType().GetField("Damage").GetValue(arrow), Is.EqualTo(1));
+
+            StepUntil(boss, hero, () => EffectsNamed(boss, "Punic Tower Arrow").Length == 0);
+            StepUntil(boss, hero, () => EffectsNamed(boss, "Punic Tower Arrow").Length == 1);
+            Assert.That(EffectsNamed(boss, "Punic Tower Arrow").Single().position, Is.EqualTo(new Vector3(291f, 6.8f)));
+            BeginBossMove(boss, "HowdahCrossfireVolley");
+            SetField(boss, "ambientTowerTime", 5.9f);
+            for (int tick = 0; tick < 20; tick++)
+                TickBoss(boss, hero);
+            Assert.That((float)Field(boss, "ambientTowerTime"), Is.EqualTo(5.9f));
+            Assert.That(EffectsNamed(boss, "Punic Tower Arrow"), Is.Empty);
         }
 
         [Test]
@@ -616,6 +780,32 @@ namespace EpochOfWar.Tests.EditMode
             // EditMode steps many fixed ticks at one wall-clock time. Let each distinct hit reach the HP check.
             SetField(hero, "invulnerableUntil", double.NegativeInfinity);
             Invoke(boss, "FixedUpdate");
+        }
+
+        private static void BeginBossMove(CannaeBossController boss, string name)
+        {
+            Type move = typeof(CannaeBossController).GetNestedType("Move", BindingFlags.NonPublic);
+            Invoke(boss, "BeginMove", Enum.Parse(move, name));
+        }
+
+        private static Transform[] EffectsNamed(CannaeBossController boss, string name) =>
+            Field(boss, "effectRoot") is Transform effects
+                ? effects.Cast<Transform>().Where(effect => effect.name == name).ToArray()
+                : Array.Empty<Transform>();
+
+        private static void StepUntil(CannaeBossController boss, HeroVitalsAndFervor hero, Func<bool> condition)
+        {
+            for (int tick = 0; tick < 900 && !condition(); tick++)
+                TickBoss(boss, hero);
+            Assert.That(condition(), Is.True, $"Expected condition during {boss.CurrentMoveName}.");
+        }
+
+        private static void AssertBossDamageIgnored(CannaeBossController boss, HeroVitalsAndFervor hero, int hp)
+        {
+            DamageResult hit = boss.ApplyDamage(Hit(hero, hp));
+            Assert.That(hit.Applied, Is.False);
+            Assert.That(hit.DamageDealt, Is.Zero);
+            Assert.That(boss.CurrentHp, Is.EqualTo(hp));
         }
 
         private static void DamageTo(CannaeBossController boss, HeroVitalsAndFervor hero, int hp)

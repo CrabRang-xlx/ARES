@@ -88,6 +88,8 @@ namespace EpochOfWar.Combat
         private bool patrolRight;
         private double stateEndsAt;
         private double recoilEndsAt;
+        private const double HitAlertDurationSeconds = 12.0;
+        private double alertedUntil = double.NegativeInfinity;
         private double flashEndsAt;
         private bool flashing;
         private Collider2D targetCollider;
@@ -134,6 +136,7 @@ namespace EpochOfWar.Combat
         public float WarCrySpeedMultiplier => IsWarCryBuffed ? warCrySpeedMultiplier : 1f;
         public EnemyMoveId ActiveMove { get; private set; }
         public bool IsGuarding => CurrentState == EnemyAiState.Guard;
+        public bool IsAlerted => Time.timeAsDouble < alertedUntil;
         public bool IsGuardOpen { get { EnsureInitialized(); return !CanBlockFront(); } }
         public float MoveElapsedSeconds { get; private set; }
         public float MoveDurationSeconds { get; private set; }
@@ -157,7 +160,13 @@ namespace EpochOfWar.Combat
 
         private void Awake() => EnsureInitialized();
 
-        private void OnEnable() => CombatEventBus.OnAlliedSiegeImpact += OnAlliedSiegeImpact;
+        private void OnEnable()
+        {
+            CombatEventBus.OnAlliedSiegeImpact += OnAlliedSiegeImpact;
+            CombatEventBus.OnHeroRespawned += ResetForRespawn;
+        }
+
+        private void ResetForRespawn(string checkpointId, Vector3 position) => alertedUntil = double.NegativeInfinity;
 
         private void Start()
         {
@@ -238,6 +247,7 @@ namespace EpochOfWar.Combat
             spawnX = transform.position.x;
             patrolRight = facingRight;
             recoilEndsAt = double.NegativeInfinity;
+            alertedUntil = double.NegativeInfinity;
             nextRangedShotAt = double.NegativeInfinity;
             nextCavalryLungeAt = double.NegativeInfinity;
             cavalryLungeEndsAt = double.NegativeInfinity;
@@ -311,7 +321,7 @@ namespace EpochOfWar.Combat
                 float aggroRange = IsRanged ? rules.rangedAttackRange : rules.aggroRange;
                 if (IsSupport)
                     aggroRange += 4f;
-                if (offset.sqrMagnitude <= aggroRange * aggroRange)
+                if (now < alertedUntil || offset.sqrMagnitude <= aggroRange * aggroRange)
                 {
                     Chase(offset, now);
                     return;
@@ -331,6 +341,7 @@ namespace EpochOfWar.Combat
         private void OnDisable()
         {
             CombatEventBus.OnAlliedSiegeImpact -= OnAlliedSiegeImpact;
+            CombatEventBus.OnHeroRespawned -= ResetForRespawn;
             ClearWarCryBuff();
             ClearWardenVolley();
             if (flashing)
@@ -375,6 +386,11 @@ namespace EpochOfWar.Combat
             float distance = Mathf.Abs(offset.x);
             if (IsRanged && !IsCavalry)
             {
+                if (offset.sqrMagnitude > rules.rangedAttackRange * rules.rangedAttackRange)
+                {
+                    TryMove(facingRight);
+                    return;
+                }
                 // Back away on safe ground while continuing to face the target.
                 if (distance < rules.preferredMinRange && TryMove(!facingRight, faceTravel: false))
                     return;
@@ -901,6 +917,17 @@ namespace EpochOfWar.Combat
             bool canBlock = CanBlockFront();
             bool blocked = canBlock && relativeDirection < 0f && !payload.GuardBreak;
             bool guardBroken = canBlock && (payload.GuardBreak || relativeDirection > 0f);
+            HeroVitalsAndFervor attacker = payload.Source ? payload.Source.GetComponentInParent<HeroVitalsAndFervor>() : null;
+            bool playerHit = payload.IsPlayerAttack || attacker;
+            if (playerHit)
+            {
+                alertedUntil = now + HitAlertDurationSeconds;
+                if (!playerTarget && attacker)
+                    SetTarget(attacker.transform);
+                float attackerOffsetX = attacker ? attacker.transform.position.x - transform.position.x : -payload.Direction.x;
+                if (attackerOffsetX != 0f)
+                    SetFacing(attackerOffsetX > 0f);
+            }
             int damage = Mathf.Min(currentHp, blocked ? Mathf.Max(1, Mathf.RoundToInt(payload.Amount * 0.5f)) : payload.Amount);
             int poiseDamage = blocked ? Mathf.Max(1, payload.PoiseDamage / 2) : payload.PoiseDamage;
             currentHp -= damage;
@@ -917,6 +944,10 @@ namespace EpochOfWar.Combat
             }
             else
             {
+                if (playerHit && playerTarget && !staggered &&
+                    CurrentState is EnemyAiState.Idle or EnemyAiState.Patrol)
+                    EnterState(EnemyAiState.Chase, now);
+
                 if (staggered && CurrentState != EnemyAiState.Staggered)
                 {
                     CancelMove();

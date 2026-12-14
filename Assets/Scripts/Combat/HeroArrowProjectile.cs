@@ -11,6 +11,8 @@ namespace EpochOfWar.Combat
     {
         private const float Gravity = HeroArrowBallistics.Gravity;
         private const float MaxAge = 2.2f;
+        private const float MaxTravelDistance = 20f;
+        private const float ViewportMargin = 1.2f;
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(24);
         private static Sprite fallback;
         private ContactFilter2D filter;
@@ -18,6 +20,7 @@ namespace EpochOfWar.Combat
         private Sprite[] frames;
         private HeroVitalsAndFervor hero;
         private WeaponData weapon;
+        private Vector2 launchOrigin;
         private Vector2 velocity;
         private float age;
         private int enemyLayer;
@@ -58,6 +61,7 @@ namespace EpochOfWar.Combat
             hero = owner;
             frames = flightFrames;
             velocity = direction * (bow.projectileSpeedPx / 16f);
+            launchOrigin = origin;
             age = 0f;
             transform.position = origin;
             UpdatePose();
@@ -77,8 +81,17 @@ namespace EpochOfWar.Combat
 
             Vector2 step = velocity * delta + Vector2.down * (0.5f * Gravity * delta * delta);
             velocity.y -= Gravity * delta;
+            Vector2 position = transform.position;
+            float travelFraction = AllowedTravelFraction(position, step);
+            if (travelFraction <= 0f)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
+            step *= travelFraction;
             Vector2 direction = velocity.normalized;
-            int count = gameObject.scene.GetPhysicsScene2D().CircleCast(transform.position, 0.07f, step.normalized,
+            int count = gameObject.scene.GetPhysicsScene2D().CircleCast(position, 0.07f, step.normalized,
                 step.magnitude, filter, hits);
             for (int i = 0; i < count; i++)
             {
@@ -120,7 +133,59 @@ namespace EpochOfWar.Combat
             }
 
             transform.position += (Vector3)step;
+            if (travelFraction < 1f)
+                gameObject.SetActive(false);
             UpdatePose();
+        }
+
+        private float AllowedTravelFraction(Vector2 position, Vector2 step)
+        {
+            Vector2 offset = position - launchOrigin;
+            const float maxDistanceSquared = MaxTravelDistance * MaxTravelDistance;
+            if (offset.sqrMagnitude > maxDistanceSquared)
+                return 0f;
+
+            float fraction = 1f;
+            if ((offset + step).sqrMagnitude > maxDistanceSquared)
+            {
+                // Clip the physics sweep at the range boundary, including large fixed steps.
+                float dot = Vector2.Dot(offset, step);
+                float lengthSquared = step.sqrMagnitude;
+                float discriminant = dot * dot + lengthSquared * (maxDistanceSquared - offset.sqrMagnitude);
+                fraction = (Mathf.Sqrt(discriminant) - dot) / lengthSquared;
+            }
+
+            Camera camera = StageCamera();
+            if (!camera)
+                return fraction;
+
+            float cameraOffset = position.x - camera.transform.position.x;
+            float limit = camera.orthographicSize * camera.aspect + ViewportMargin;
+            if (Mathf.Abs(cameraOffset) > limit)
+                return 0f;
+            if (Mathf.Abs(cameraOffset + step.x) > limit)
+                fraction = Mathf.Min(fraction, (Mathf.Sign(step.x) * limit - cameraOffset) / step.x);
+            return fraction;
+        }
+
+        private Camera StageCamera()
+        {
+            static bool Matches(Camera candidate, Scene scene, float heroX) =>
+                candidate && candidate.isActiveAndEnabled && candidate.gameObject.scene == scene && candidate.orthographic &&
+                Mathf.Abs(candidate.transform.position.x - heroX) <=
+                candidate.orthographicSize * Mathf.Max(1f, candidate.aspect) + 6f;
+
+            float heroX = hero.transform.position.x;
+            Scene scene = gameObject.scene;
+            Camera main = Camera.main;
+            if (Matches(main, scene, heroX))
+                return main;
+            foreach (Camera candidate in Camera.allCameras)
+            {
+                if (Matches(candidate, scene, heroX))
+                    return candidate;
+            }
+            return null;
         }
 
         private void UpdatePose()

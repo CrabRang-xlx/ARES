@@ -275,5 +275,53 @@ namespace EpochOfWar.Tests.EditMode
                 Object.DestroyImmediate(tex);
             }
         }
+
+        [Test]
+        public void ChainGrappler_StaysLockedOnOverheadRail_StrikesStandingHero_AndSinksIntoRiverOnDeath()
+        {
+            var heroGo = new GameObject("HeroGrapplerTarget");
+            var grapplerGo = new GameObject("ChainGrapplerTest");
+            bool splashdownFired = false;
+            EncounterSignalBus.OnSignalPublished += s => { if (s.Kind == "theater.splashdown") splashdownFired = true; };
+
+            try
+            {
+                heroGo.transform.position = new Vector3(56.5f, 0.0f, 0f);
+                var vitals = heroGo.AddComponent<EpochOfWar.Player.HeroVitalsAndFervor>();
+                var heroCol = heroGo.AddComponent<BoxCollider2D>();
+                heroCol.size = new Vector2(0.9f, 2.0f);
+                heroCol.offset = new Vector2(0f, 1.0f);
+                int hpBefore = vitals.CurrentHp;
+
+                grapplerGo.transform.position = new Vector3(55.5f, 1.15f, 0f);
+                var actor = grapplerGo.AddComponent<ModularEnemyActor>();
+                actor.Configure("enm_e2_orl_chain_grappler", EnemyMotorKind.PendulumRail, 45, 16, false, WeakPointTag.ChainAnchor, false, heroGo.transform);
+                var mod = new ChainGrapplerModule(null, 49.0f, 64.0f, 16f);
+                actor.AddModule(mod);
+
+                // Step through engage + windup + forward sweep: trolley y must stay locked at 1.15u AND Hero takes strictly 1 DEC-005 damage!
+                for (int i = 0; i < 16; i++)
+                {
+                    actor.StepTick(0.05f);
+                    Assert.AreEqual(1.15f, grapplerGo.transform.position.y, 0.001f, "ChainGrappler trolley must stay locked to overhead railY!");
+                }
+                Assert.AreEqual(hpBefore - 1, vitals.CurrentHp, "ChainGrappler sweep must reach standing Hero and deal strictly 1 damage.");
+
+                // Move over open Loire water (guaranteed no bridge deck collider beneath) and kill:
+                // corpse must fall smoothly under gravity, fire theater.splashdown, and deactivate instead of floating mid-air!
+                grapplerGo.transform.position = new Vector3(-250.0f, 1.15f, 0f);
+                actor.ApplyDamage(new DamagePayload(100, 50, Vector2.right, 2f, true, 0, 1, heroGo, false));
+                Assert.IsFalse(actor.IsAlive);
+                for (int i = 0; i < 30 && grapplerGo.activeSelf; i++)
+                    actor.StepTick(0.05f);
+                Assert.IsTrue(splashdownFired, "Unsupported airborne corpse must plunge into Loire and fire theater.splashdown.");
+                Assert.IsFalse(grapplerGo.activeSelf, "Sunken corpse must deactivate so it never floats above water.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(heroGo);
+                Object.DestroyImmediate(grapplerGo);
+            }
+        }
     }
 }

@@ -786,16 +786,16 @@ namespace EpochOfWar.Editor
 
                 // === SCREEN 2 (40..80): Rain-Lashed Causeway + Overhead Chain Rail + Oil Cart Escort ===
                 Transform s2 = screens[1];
-                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 47.0f), 0.88f, 1.20f, 3.0f, 6.8f, 0.3f);
+                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 47.0f), 0.88f, 1.0f, 3.0f, 6.8f, 0.3f);
                 Prop(s2, "PROP_Orleans_Banners", 53.5f);
-                Prop(s2, "PROP_Orleans_Banners", 73.0f);
-                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 77.0f), 0.88f, 1.20f, 3.0f, 6.8f, 1.4f);
+                Prop(s2, "PROP_Orleans_Banners", 72.5f);
+                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 77.5f), 0.88f, 1.0f, 3.0f, 6.8f, 1.4f);
                 Quiver(s2, 2, 62.0f, 0f);
-                OverheadIronRail(s2, "S2_GrapplerRail", 49.0f, 64.0f, 9.05f);
+                OverheadIronRail(s2, "S2_GrapplerRail", 49.0f, 64.0f, 6.275f);
 
                 // === SCREEN 3 (80..120): Ram Breach + Pier Caps + 4 Sequential Collapsing Bridge Planks Chase! ===
                 Transform s3 = screens[2];
-                AnimatedBonfire(Prop(s3, "LM_Orleans_SiegeBarricade", 83.0f), 0.80f, 1.15f, 2.6f, 6.2f, 0.9f);
+                AnimatedBonfire(Prop(s3, "LM_Orleans_SiegeBarricade", 83.0f), 0.80f, 1.0f, 2.6f, 6.2f, 0.9f);
                 // Clean broken stone pier end-caps eliminate mid-arch scissor cuts!
                 Sprite pierCap = Art("PROP_OrleansV2_StonePierCap").FirstOrDefault();
                 foreach (float capX in new[] { RamBreachLeft - 0.55f, RamBreachRight + 0.55f, CollapseStart - 0.55f, CollapseEnd + 0.55f })
@@ -815,7 +815,7 @@ namespace EpochOfWar.Editor
                     pcol.offset = new Vector2(0f, -0.225f);
                     plank.gameObject.AddComponent<CollapsingBridgePlank>();
                 }
-                OverheadIronRail(s3, "S3_GrapplerRail", 96.5f, 113.5f, 9.15f);
+                OverheadIronRail(s3, "S3_GrapplerRail", 96.5f, 113.5f, 6.375f);
                 Prop(s3, "PROP_Orleans_Banners", 115.2f);
 
                 // === SCREEN 4 (120..160): Les Tourelles Boiling-Oil Gatehouse + Animated Oil Stream + Shootable Oil Valve ===
@@ -860,8 +860,8 @@ namespace EpochOfWar.Editor
                     cwsr.drawMode = SpriteDrawMode.Tiled;
                     cwsr.size = new Vector2(3.6f, plankSprite ? plankSprite.bounds.size.y : 1.0f);
                 }
-                OverheadIronRail(s5, "S5_GrapplerRail", 175.0f, 188.0f, 10.30f);
-                AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 168.0f), 0.88f, 1.20f, 3.0f, 6.8f, 0.8f);
+                OverheadIronRail(s5, "S5_GrapplerRail", 175.0f, 188.0f, 9.225f);
+                AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 168.0f), 0.88f, 1.0f, 3.0f, 6.8f, 0.8f);
 
                 // Inner gate: the iron portcullis lives INSIDE a stone gatehouse arch and is clipped by a SpriteMask to the
                 // arch opening, so when the roof winch hoists it, it slides up into the masonry instead of floating in the sky.
@@ -902,13 +902,13 @@ namespace EpochOfWar.Editor
                 // === SCREEN 6 (200..240): Inner Causeway + Burning Gothic Chapel + Ambush Gauntlet ===
                 Transform s6 = screens[5];
                 Transform chapel = Prop(s6, "LM_Orleans_RuinedChapel", 212.5f);
-                Light2D chapelLight = AnimatedBonfire(chapel, 2.00f, 1.35f, 3.6f, 8.4f, 0.5f);
+                Light2D chapelLight = AnimatedBonfire(chapel, 2.00f, 1.0f, 3.6f, 8.4f, 0.5f);
                 Transform chapelFlame = chapel.Find("BonfireFlame_16f");
                 if (chapelFlame) chapelFlame.localPosition = new Vector3(-0.55f, 2.00f, 0f);
                 if (chapelLight) chapelLight.transform.localPosition = new Vector3(-0.55f, 2.55f, 0f);
                 Transform chapelSmoke = Loop(chapel, "VFX_WatchtowerSmoke_16f_Sheet.png", "Chapel Smoke", 3.05f);
                 chapelSmoke.localPosition = new Vector3(-0.55f, 3.05f, 0f);
-                AnimatedBonfire(Prop(s6, "LM_Orleans_SiegeBarricade", 226.0f), 0.80f, 1.15f, 2.8f, 6.6f, 1.8f);
+                AnimatedBonfire(Prop(s6, "LM_Orleans_SiegeBarricade", 226.0f), 0.80f, 1.0f, 2.8f, 6.6f, 1.8f);
                 Prop(s6, "PROP_Orleans_Banners", 232.0f);
                 Quiver(s6, 4, 236.0f, 0f);
 
@@ -917,10 +917,11 @@ namespace EpochOfWar.Editor
                 Transform eastGate = Prop(s7, "PROP_OrleansV2_OilGatehouse", 268.0f, 2.0f);
                 FireLightOnly(eastGate, -1.6f, 2.5f, 3.2f, 7.6f);
                 FireLightOnly(eastGate, 1.6f, 4.8f, 3.8f, 8.6f);
-                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 248.0f, 2.0f), 1.25f, 1.55f, 4.0f, 9.0f, 0.7f);
-                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 275.0f, 2.0f), 1.25f, 1.55f, 4.0f, 9.0f, 2.1f);
-                Prop(s7, "PROP_Orleans_Banners", 250.5f, 2.0f);
-                Prop(s7, "PROP_Orleans_Banners", 272.5f, 2.0f);
+                // Native 1.0x pixel flames (zero Mixels!) with generous horizontal clearance from courtyard banners
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 245.5f, 2.0f), 1.05f, 1.0f, 3.8f, 8.6f, 0.7f);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 277.0f, 2.0f), 1.05f, 1.0f, 3.8f, 8.6f, 2.1f);
+                Prop(s7, "PROP_Orleans_Banners", 251.2f, 2.0f);
+                Prop(s7, "PROP_Orleans_Banners", 273.5f, 2.0f);
 
                 // Two shootable Boiler Pressure Valves mounted cleanly on riveted Iron Pipe Stanchions rising from courtyard y=2.0u!
                 Sprite pipeArt = Art("PROP_OrleansV2_IronPipeStanchion").FirstOrDefault();
@@ -1037,14 +1038,14 @@ namespace EpochOfWar.Editor
                 SpawnModular(1, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 32.5f);
                 SpawnModular(1, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 37.5f);
 
-                // Screen 2: Overhead Chain Grappler + Rolling Boiling-Oil Cart
-                SpawnModular(2, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 3.85f, 56.5f, railSpan: 7.5f);
+                // Screen 2: Overhead Chain Grappler (locked to S2_GrapplerRail at y=6.275u, sweeps Hero at deck y=0!) + Rolling Oil Cart
+                SpawnModular(2, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 1.15f, 56.5f, railSpan: 7.5f);
                 SpawnModular(2, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 67.0f);
                 SpawnModular(2, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 74.5f);
 
                 // Screen 3: Collapsing Plank Chase — Sappers & Overhead Grappler!
                 SpawnModular(3, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 94.0f);
-                SpawnModular(3, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 3.95f, 105.0f, railSpan: 8.5f);
+                SpawnModular(3, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 1.25f, 105.0f, railSpan: 8.5f);
                 SpawnModular(3, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 117.5f);
 
                 // Screen 4: Les Tourelles Boiling-Oil Gatehouse Defenders (shoot valve to scald them!)
@@ -1053,7 +1054,7 @@ namespace EpochOfWar.Editor
 
                 // Screen 5: Single-Screen 3-Tier Vertical Crank Tower Defenders!
                 SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 173.0f);
-                SpawnModular(5, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 5.10f, 181.5f, railSpan: 6.5f);
+                SpawnModular(5, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 4.10f, 181.5f, railSpan: 6.5f);
                 SpawnModular(5, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, TowerMidDeckY + 0.04f, 185.0f);
                 SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, TowerRoofDeckY + 0.04f, 185.5f);
 

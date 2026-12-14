@@ -47,7 +47,8 @@ namespace EpochOfWar.Combat.OrleansV2
                     anim?.PlayIdle();
                     return;
                 }
-                actor.Face(dx >= 0f);
+                if (Mathf.Abs(dx) > 0.35f)
+                    actor.Face(dx >= 0f);
                 if (dist <= 2.35f)
                 {
                     priming = true;
@@ -55,12 +56,13 @@ namespace EpochOfWar.Combat.OrleansV2
                     actor.BeginTelegraph(1.40f);
                     anim?.PlayAttack();
                 }
+                else if (actor.MoveGroundedHorizontal(2.65f, dx, dt))
+                {
+                    anim?.PlayWalk();
+                }
                 else
                 {
-                    Vector3 pos = actor.transform.position;
-                    pos.x += Mathf.Sign(dx) * 3.1f * dt;
-                    actor.transform.position = pos;
-                    anim?.PlayWalk();
+                    anim?.PlayIdle();
                 }
             }
             else
@@ -199,59 +201,66 @@ namespace EpochOfWar.Combat.OrleansV2
             float dx = target.position.x - pos.x;
             switch (state)
             {
-                case 0: // Glide along overhead rail
+                case 0: // Glide along overhead rail (trolley stays pixel-locked to railY!)
                     if (Mathf.Abs(dx) > aggroRange)
                     {
                         anim?.PlayIdle();
                         return;
                     }
-                    actor.Face(dx >= 0f);
-                    pos.x = Mathf.Clamp(pos.x + Mathf.Sign(dx) * 3.4f * dt, minX, maxX);
-                    pos.y = railY + Mathf.Sin(Time.time * 3.2f) * 0.12f;
+                    if (Mathf.Abs(dx) > 0.35f)
+                        actor.Face(dx >= 0f);
+                    float nextX = Mathf.Clamp(pos.x + Mathf.Sign(dx) * 3.1f * dt, minX, maxX);
+                    bool moved = Mathf.Abs(nextX - pos.x) > 0.001f;
+                    pos.x = nextX;
+                    pos.y = railY;
                     actor.transform.position = pos;
-                    anim?.PlayWalk();
-                    if (Mathf.Abs(target.position.x - pos.x) <= 2.2f)
+                    if (moved) anim?.PlayWalk();
+                    else anim?.PlayIdle();
+                    if (Mathf.Abs(target.position.x - pos.x) <= 2.45f)
                     {
                         state = 1;
-                        stateTimer = 0.50f;
+                        stateTimer = 0.45f;
                         struckThisSwing = false;
-                        actor.BeginTelegraph(0.50f);
+                        actor.BeginTelegraph(0.45f);
                         anim?.PlayAttack();
                     }
                     break;
 
-                case 1: // Glint telegraph
+                case 1: // Backward coil windup (trolley stays locked on railY!)
                     stateTimer -= dt;
+                    pos.y = railY;
+                    actor.transform.position = pos;
                     if (stateTimer <= 0f)
                     {
                         state = 2;
-                        stateTimer = 0.42f;
+                        stateTimer = 0.44f;
                     }
                     break;
 
-                case 2: // Pendulum downward arc
+                case 2: // Forward pendulum boarding-hook whip (stays locked on railY; hook sweep hits standing Hero!)
                     stateTimer -= dt;
-                    float arc = Mathf.Sin((1f - Mathf.Clamp01(stateTimer / 0.42f)) * Mathf.PI);
-                    pos.y = railY - arc * 2.25f;
+                    float sign = actor.FacingRight ? 1f : -1f;
+                    pos.x = Mathf.Clamp(pos.x + sign * 1.4f * dt, minX, maxX);
+                    pos.y = railY;
                     actor.transform.position = pos;
                     if (!struckThisSwing)
                     {
-                        Vector2 hitPos = new Vector2(pos.x + (actor.FacingRight ? 0.6f : -0.6f), pos.y + 0.7f);
-                        if (actor.TryStrikeHero(hitPos, new Vector2(2.3f, 2.1f), new Vector2(actor.FacingRight ? 1f : -1f, 0.25f), 6.2f))
+                        Vector2 hitPos = new Vector2(pos.x + sign * 1.15f, pos.y + 0.15f);
+                        if (actor.TryStrikeHero(hitPos, new Vector2(2.8f, 2.7f), new Vector2(sign, 0.25f), 6.2f))
                             struckThisSwing = true;
                     }
                     if (stateTimer <= 0f)
                     {
                         actor.ClearTelegraph();
                         state = 3;
-                        stateTimer = struckThisSwing ? 0.85f : 1.40f; // Whiff = generous punish window!
+                        stateTimer = struckThisSwing ? 0.90f : 1.35f; // Whiff = generous punish window!
                         anim?.PlayIdle();
                     }
                     break;
 
-                case 3: // Recovery crouch
+                case 3: // Recovery sway on rail
                     stateTimer -= dt;
-                    pos.y = Mathf.MoveTowards(pos.y, railY, 4.5f * dt);
+                    pos.y = railY;
                     actor.transform.position = pos;
                     if (stateTimer <= 0f)
                         state = 0;
@@ -344,7 +353,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 return;
             }
 
-            actor.Face(dx >= 0f);
+            if (Mathf.Abs(dx) > 0.35f)
+                actor.Face(dx >= 0f);
             if (dist <= 3.1f && attackCooldown <= 0f)
             {
                 windingUp = true;
@@ -352,11 +362,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 actor.BeginTelegraph(0.52f);
                 anim?.PlayAttack();
             }
-            else if (dist > 2.4f)
+            else if (dist > 2.75f && actor.MoveGroundedHorizontal(1.65f, dx, dt))
             {
-                Vector3 pos = actor.transform.position;
-                pos.x += Mathf.Sign(dx) * 1.95f * dt;
-                actor.transform.position = pos;
                 anim?.PlayWalk();
             }
             else
@@ -396,8 +403,10 @@ namespace EpochOfWar.Combat.OrleansV2
         private readonly float aggroRange;
         private float cooldown;
         private float windup;
+        private float lungeTimer;
         private float followThrough;
         private bool winding;
+        private bool struckThisLunge;
 
         public string ModuleName => "OrleansV2.BridgeSapper";
 
@@ -426,13 +435,27 @@ namespace EpochOfWar.Combat.OrleansV2
                 if (windup <= 0f)
                 {
                     winding = false;
-                    float sign = actor.FacingRight ? 1f : -1f;
+                    lungeTimer = 0.16f;
+                    struckThisLunge = false;
+                }
+                return;
+            }
+
+            if (lungeTimer > 0f)
+            {
+                lungeTimer -= dt;
+                float sign = actor.FacingRight ? 1f : -1f;
+                actor.MoveGroundedHorizontal(3.4f, sign, dt, checkLedge: true);
+                if (!struckThisLunge)
+                {
                     Vector3 p = actor.transform.position;
-                    p.x += sign * 0.65f;
-                    actor.transform.position = p;
-                    actor.TryStrikeHero(new Vector2(p.x + sign * 1.15f, p.y + 0.65f), new Vector2(1.9f, 1.3f), new Vector2(sign, 0.2f), 5.8f);
+                    if (actor.TryStrikeHero(new Vector2(p.x + sign * 1.15f, p.y + 0.65f), new Vector2(2.0f, 1.4f), new Vector2(sign, 0.2f), 5.8f))
+                        struckThisLunge = true;
+                }
+                if (lungeTimer <= 0f)
+                {
                     actor.ClearTelegraph();
-                    followThrough = 0.45f;
+                    followThrough = 0.34f;
                     cooldown = 1.40f;
                 }
                 return;
@@ -452,19 +475,17 @@ namespace EpochOfWar.Combat.OrleansV2
                 return;
             }
 
-            actor.Face(dx >= 0f);
-            if (dist <= 2.1f && cooldown <= 0f)
+            if (Mathf.Abs(dx) > 0.35f)
+                actor.Face(dx >= 0f);
+            if (dist <= 2.30f && cooldown <= 0f)
             {
                 winding = true;
                 windup = 0.45f;
                 actor.BeginTelegraph(0.45f);
                 anim?.PlayAttack();
             }
-            else if (dist > 1.75f)
+            else if (dist > 2.05f && actor.MoveGroundedHorizontal(1.75f, dx, dt))
             {
-                Vector3 p = actor.transform.position;
-                p.x += Mathf.Sign(dx) * 3.55f * dt;
-                actor.transform.position = p;
                 anim?.PlayWalk();
             }
             else
@@ -591,7 +612,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 return;
             }
 
-            actor.Face(dx >= 0f);
+            if (Mathf.Abs(dx) > 0.35f)
+                actor.Face(dx >= 0f);
             if (dist <= 3.45f && attackCooldown <= 0f)
             {
                 winding = true;
@@ -599,11 +621,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 actor.BeginTelegraph(0.58f);
                 anim?.PlayAttack();
             }
-            else if (dist > 2.6f)
+            else if (dist > 2.95f && actor.MoveGroundedHorizontal(2.10f, dx, dt))
             {
-                Vector3 p = actor.transform.position;
-                p.x += Mathf.Sign(dx) * 2.35f * dt;
-                actor.transform.position = p;
                 anim?.PlayWalk();
             }
             else

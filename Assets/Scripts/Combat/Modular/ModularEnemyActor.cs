@@ -60,11 +60,16 @@ namespace EpochOfWar.Combat.Modular
         private bool facingRight = true;
         private float staggerRemaining;
         private float hurtFlashRemaining;
+        private float knockbackVelX;
+        private float corpseFallSpeed;
+        private bool corpseSplashed;
         private float telegraphStartedAt = float.NegativeInfinity;
         private float telegraphElapsed;
         private float telegraphDuration;
         private bool telegraphActive;
         private bool weakPointConsumed;
+        private const int SolidGroundLayerMask = 1 << 10;
+        private const float RiverSinkY = -3.35f;
 
         public string EnemyId => enemyId;
         public EnemyMotorKind MotorKind => motorKind;
@@ -145,8 +150,14 @@ namespace EpochOfWar.Combat.Modular
 
         public void StepTick(float dt)
         {
-            if (!IsAlive || dt <= 0f)
+            if (dt <= 0f)
                 return;
+
+            if (!IsAlive)
+            {
+                StepCorpsePhysics(dt);
+                return;
+            }
 
             if (hurtFlashRemaining > 0f)
                 hurtFlashRemaining = Mathf.Max(0f, hurtFlashRemaining - dt);
@@ -158,11 +169,96 @@ namespace EpochOfWar.Combat.Modular
             if (spriteRenderer)
                 spriteRenderer.color = hurtFlashRemaining > 0f ? new Color(1f, 0.52f, 0.46f, 1f) : Color.white;
 
+            if (Mathf.Abs(knockbackVelX) > 0.05f)
+            {
+                if (motorKind != EnemyMotorKind.PendulumRail)
+                    MoveGroundedHorizontal(Mathf.Abs(knockbackVelX), Mathf.Sign(knockbackVelX), dt, checkLedge: true);
+                knockbackVelX = Mathf.MoveTowards(knockbackVelX, 0f, 18f * dt);
+            }
+
             if (IsStaggered)
                 return;
 
             for (int i = 0; i < modules.Count; i++)
                 modules[i].Tick(this, dt);
+        }
+
+        /// <summary>
+        /// Moves a grounded enemy horizontally only if solid enabled ground exists ahead and no wall blocks the path.
+        /// Prevents skating off broken piers/collapsing gaps or clipping into closed gates.
+        /// </summary>
+        public bool MoveGroundedHorizontal(float speed, float dirSign, float dt, bool checkLedge = true)
+        {
+            if (speed <= 0f || dt <= 0f || Mathf.Abs(dirSign) < 0.01f)
+                return false;
+
+            float sign = dirSign >= 0f ? 1f : -1f;
+            float halfW = bodyCollider ? bodyCollider.size.x * 0.5f : 0.55f;
+            Vector3 pos = transform.position;
+
+            // Wall check at waist height
+            RaycastHit2D wallHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.85f), new Vector2(sign, 0f), halfW + 0.25f, SolidGroundLayerMask);
+            if (wallHit.collider && wallHit.collider.enabled)
+                return false;
+
+            // Ledge / gap check ahead so enemies never blindly walk off bridge breaches
+            if (checkLedge)
+            {
+                Vector2 probeOrigin = new Vector2(pos.x + sign * (halfW + 0.35f), pos.y + 0.55f);
+                RaycastHit2D groundAhead = Physics2D.Raycast(probeOrigin, Vector2.down, 1.35f, SolidGroundLayerMask);
+                if (!groundAhead.collider || !groundAhead.collider.enabled)
+                    return false;
+            }
+
+            pos.x += sign * speed * dt;
+            transform.position = pos;
+            return true;
+        }
+
+        private void StepCorpsePhysics(float dt)
+        {
+            if (corpseSplashed)
+                return;
+
+            Vector3 pos = transform.position;
+            // Check whether solid, currently-enabled bridge ground supports the corpse right underneath.
+            RaycastHit2D groundHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.45f), Vector2.down, 0.60f, SolidGroundLayerMask);
+            bool supported = groundHit.collider && groundHit.collider.enabled;
+            if (supported)
+            {
+                corpseFallSpeed = 0f;
+                if (Mathf.Abs(pos.y - groundHit.point.y) <= 0.45f)
+                {
+                    pos.y = groundHit.point.y;
+                    transform.position = pos;
+                }
+                return;
+            }
+
+            // Unsupported (airborne grappler, knocked off pier, or collapsing plank vanished): fall naturally into river!
+            corpseFallSpeed = Mathf.Min(18f, corpseFallSpeed + 26f * dt);
+            pos.y -= corpseFallSpeed * dt;
+
+            // Catch lower solid deck if falling onto bridge from overhead rail
+            RaycastHit2D landHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.35f), Vector2.down, 0.45f, SolidGroundLayerMask);
+            if (landHit.collider && landHit.collider.enabled && pos.y <= landHit.point.y + 0.15f)
+            {
+                pos.y = landHit.point.y;
+                corpseFallSpeed = 0f;
+                transform.position = pos;
+                return;
+            }
+
+            transform.position = pos;
+            if (pos.y <= RiverSinkY)
+            {
+                corpseSplashed = true;
+                WaterShockwaveBus.EmitShockwave(pos.x, 4.6f, 0.55f);
+                EncounterSignalBus.Publish(new EncounterSignal("theater.splashdown", pos, 4f, gameObject));
+                if (spriteRenderer)
+                    spriteRenderer.enabled = false;
+                gameObject.SetActive(false);
+            }
         }
 
         public void Face(bool right)
@@ -239,12 +335,21 @@ namespace EpochOfWar.Combat.Modular
             hurtFlashRemaining = 0.12f;
 
             bool killed = currentHp <= 0;
+            if (!killed && payload.KnockbackImpulse > 0.1f && Mathf.Abs(payload.Direction.x) > 0.05f)
+            {
+                float kbScale = isElite ? 0.25f : 0.65f;
+                knockbackVelX = Mathf.Sign(payload.Direction.x) * Mathf.Min(6.5f, payload.KnockbackImpulse * kbScale);
+                if (!isElite && staggerRemaining < 0.22f)
+                    staggerRemaining = 0.22f;
+            }
             if (killed)
             {
                 ClearTelegraph();
+                knockbackVelX = 0f;
+                corpseFallSpeed = 0f;
+                corpseSplashed = false;
                 if (bodyCollider)
                     bodyCollider.enabled = false;
-                // Keep the corpse resting on the deck: with its collider gone a dynamic body would drop through the bridge.
                 if (TryGetComponent(out Rigidbody2D body))
                 {
                     body.linearVelocity = Vector2.zero;

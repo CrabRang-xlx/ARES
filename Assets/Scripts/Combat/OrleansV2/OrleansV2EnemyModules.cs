@@ -68,8 +68,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 primeTimer -= dt;
                 if (actor.Renderer)
                 {
-                    float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 24f);
-                    actor.Renderer.color = Color.Lerp(Color.white, new Color(1f, 0.62f, 0.24f, 1f), pulse);
+                    float pulse = 0.5f + 0.5f * Mathf.Sin((1.40f - primeTimer) * 24f);
+                    actor.Renderer.color = Color.Lerp(Color.white, new Color(1f, 0.78f, 0.48f, 1f), pulse * 0.42f);
                 }
                 if (primeTimer <= 0f)
                     Detonate(actor, actor.gameObject);
@@ -104,6 +104,8 @@ namespace EpochOfWar.Combat.OrleansV2
             if (detonated)
                 return;
             detonated = true;
+            if (actor.Renderer)
+                actor.Renderer.color = Color.white;
 
             Vector2 center = (Vector2)actor.transform.position + new Vector2(0f, 0.9f);
             const float radius = 2.85f;
@@ -211,9 +213,9 @@ namespace EpochOfWar.Combat.OrleansV2
                     if (Mathf.Abs(target.position.x - pos.x) <= 2.2f)
                     {
                         state = 1;
-                        stateTimer = 0.55f;
+                        stateTimer = 0.50f;
                         struckThisSwing = false;
-                        actor.BeginTelegraph(0.55f);
+                        actor.BeginTelegraph(0.50f);
                         anim?.PlayAttack();
                     }
                     break;
@@ -267,8 +269,8 @@ namespace EpochOfWar.Combat.OrleansV2
             if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.ExplosionBlast)
             {
                 actor.ClearTelegraph();
-                state = 4; // Plunge into Loire River!
-                anim?.PlayHurt();
+                state = 4; // Severed chain: play snapped-chain fall animation while plunging into Loire!
+                anim?.PlayDeath();
                 return true;
             }
             return false;
@@ -285,6 +287,7 @@ namespace EpochOfWar.Combat.OrleansV2
         private readonly float aggroRange;
         private float attackCooldown = 1.2f;
         private float windupTimer;
+        private float followThroughTimer;
         private bool windingUp;
         private bool overturned;
 
@@ -302,10 +305,7 @@ namespace EpochOfWar.Combat.OrleansV2
         public void Tick(ModularEnemyActor actor, float dt)
         {
             if (overturned)
-            {
-                anim?.PlayHurt();
-                return;
-            }
+                return; // spilled: holds the last hurt frame, no more pushing
             Transform target = actor.PlayerTarget;
             if (!target)
                 return;
@@ -324,9 +324,17 @@ namespace EpochOfWar.Combat.OrleansV2
                     Vector2 splashCenter = (Vector2)actor.transform.position + new Vector2(sign * 2.1f, 0.85f);
                     actor.TryStrikeHero(splashCenter, new Vector2(2.8f, 1.8f), new Vector2(sign, 0.3f), 7.0f);
                     actor.ClearTelegraph();
-                    attackCooldown = 2.4f;
-                    anim?.PlayIdle();
+                    followThroughTimer = 0.42f;
+                    attackCooldown = 2.0f;
                 }
+                return;
+            }
+
+            if (followThroughTimer > 0f)
+            {
+                followThroughTimer -= dt;
+                if (followThroughTimer <= 0f)
+                    anim?.PlayIdle();
                 return;
             }
 
@@ -340,8 +348,8 @@ namespace EpochOfWar.Combat.OrleansV2
             if (dist <= 3.1f && attackCooldown <= 0f)
             {
                 windingUp = true;
-                windupTimer = 0.70f;
-                actor.BeginTelegraph(0.70f);
+                windupTimer = 0.52f;
+                actor.BeginTelegraph(0.52f);
                 anim?.PlayAttack();
             }
             else if (dist > 2.4f)
@@ -368,6 +376,7 @@ namespace EpochOfWar.Combat.OrleansV2
             {
                 overturned = true;
                 windingUp = false;
+                followThroughTimer = 0f;
                 actor.ApplyStagger(2.6f);
                 anim?.PlayHurt();
                 actor.ApplyDamage(new DamagePayload(28, 30, dir, 4f, true, 0, 2, instigator, false));
@@ -387,6 +396,7 @@ namespace EpochOfWar.Combat.OrleansV2
         private readonly float aggroRange;
         private float cooldown;
         private float windup;
+        private float followThrough;
         private bool winding;
 
         public string ModuleName => "OrleansV2.BridgeSapper";
@@ -422,9 +432,17 @@ namespace EpochOfWar.Combat.OrleansV2
                     actor.transform.position = p;
                     actor.TryStrikeHero(new Vector2(p.x + sign * 1.15f, p.y + 0.65f), new Vector2(1.9f, 1.3f), new Vector2(sign, 0.2f), 5.8f);
                     actor.ClearTelegraph();
-                    cooldown = 1.65f;
-                    anim?.PlayIdle();
+                    followThrough = 0.45f;
+                    cooldown = 1.40f;
                 }
+                return;
+            }
+
+            if (followThrough > 0f)
+            {
+                followThrough -= dt;
+                if (followThrough <= 0f)
+                    anim?.PlayIdle();
                 return;
             }
 
@@ -473,6 +491,7 @@ namespace EpochOfWar.Combat.OrleansV2
         private float ventTimer;
         private float attackCooldown = 1.1f;
         private float windup;
+        private float followThrough;
         private bool winding;
         private bool breachedPublished;
 
@@ -486,7 +505,16 @@ namespace EpochOfWar.Combat.OrleansV2
             aggroRange = aggro;
         }
 
-        public void Attach(ModularEnemyActor actor) { }
+        public void Attach(ModularEnemyActor actor)
+        {
+            actor.Killed += () =>
+            {
+                if (breachedPublished)
+                    return;
+                breachedPublished = true;
+                EncounterSignalBus.Publish(new EncounterSignal("theater.milestone", actor.transform.position, 0f, actor.gameObject, "orleans_gate_breached"));
+            };
+        }
 
         public void Detach(ModularEnemyActor actor)
         {
@@ -540,11 +568,20 @@ namespace EpochOfWar.Combat.OrleansV2
                     WaterShockwaveBus.RaiseHeavyImpact(0.32f, Vector2.down);
                     actor.ClearTelegraph();
                     boilerPressure = Mathf.Min(100f, boilerPressure + 18f);
+                    attackCooldown = 1.45f;
                     if (boilerPressure >= 100f)
                         TriggerOverpressureVent(actor);
-                    attackCooldown = 1.9f;
-                    anim?.PlayIdle();
+                    else
+                        followThrough = 0.62f;
                 }
+                return;
+            }
+
+            if (followThrough > 0f)
+            {
+                followThrough -= dt;
+                if (followThrough <= 0f)
+                    anim?.PlayIdle();
                 return;
             }
 
@@ -555,11 +592,11 @@ namespace EpochOfWar.Combat.OrleansV2
             }
 
             actor.Face(dx >= 0f);
-            if (dist <= 3.35f && attackCooldown <= 0f)
+            if (dist <= 3.45f && attackCooldown <= 0f)
             {
                 winding = true;
-                windup = 0.65f;
-                actor.BeginTelegraph(0.65f);
+                windup = 0.58f;
+                actor.BeginTelegraph(0.58f);
                 anim?.PlayAttack();
             }
             else if (dist > 2.6f)
@@ -599,6 +636,7 @@ namespace EpochOfWar.Combat.OrleansV2
         private void TriggerOverpressureVent(ModularEnemyActor actor)
         {
             winding = false;
+            followThrough = 0f;
             actor.ClearTelegraph();
             ventTimer = 4.0f;
             actor.ApplyStagger(0.45f);

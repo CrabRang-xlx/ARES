@@ -50,12 +50,18 @@ namespace EpochOfWar.Combat.Modular
 
         private readonly List<IEnemyBehaviorModule> modules = new List<IEnemyBehaviorModule>(6);
         private BoxCollider2D bodyCollider;
+
+        /// <summary>Raised after a hit lands (not raised for frontal shield blocks).</summary>
+        public event Action<DamageResult> Damaged;
+        /// <summary>Raised once when HP reaches zero.</summary>
+        public event Action Killed;
         private HeroVitalsAndFervor cachedHero;
         private int currentHp;
         private bool facingRight = true;
-        private float staggerUntil;
-        private float hurtFlashUntil;
+        private float staggerRemaining;
+        private float hurtFlashRemaining;
         private float telegraphStartedAt = float.NegativeInfinity;
+        private float telegraphElapsed;
         private float telegraphDuration;
         private bool telegraphActive;
         private bool weakPointConsumed;
@@ -67,8 +73,10 @@ namespace EpochOfWar.Combat.Modular
         public bool IsAlive => currentHp > 0;
         public bool IsElite => isElite;
         public bool FacingRight => facingRight;
-        public bool IsStaggered => Time.time < staggerUntil;
-        public bool IsTelegraphReady => telegraphActive && (Time.time - telegraphStartedAt) >= Mathf.Max(telegraphMinSec, telegraphDuration);
+        public bool IsStaggered => staggerRemaining > 0f;
+        public bool IsTelegraphReady => telegraphActive &&
+            (telegraphElapsed + 0.001f >= Mathf.Max(telegraphMinSec, telegraphDuration) ||
+             (Time.time - telegraphStartedAt + 0.001f) >= Mathf.Max(telegraphMinSec, telegraphDuration));
         public Transform PlayerTarget => playerTarget;
         public SpriteRenderer Renderer => spriteRenderer;
         public Bounds BodyBounds => bodyCollider ? bodyCollider.bounds : new Bounds(transform.position + Vector3.up, new Vector3(1.2f, 2.0f, 0.2f));
@@ -140,8 +148,15 @@ namespace EpochOfWar.Combat.Modular
             if (!IsAlive || dt <= 0f)
                 return;
 
+            if (hurtFlashRemaining > 0f)
+                hurtFlashRemaining = Mathf.Max(0f, hurtFlashRemaining - dt);
+            if (staggerRemaining > 0f)
+                staggerRemaining = Mathf.Max(0f, staggerRemaining - dt);
+            if (telegraphActive)
+                telegraphElapsed += dt;
+
             if (spriteRenderer)
-                spriteRenderer.color = Time.time < hurtFlashUntil ? new Color(1f, 0.52f, 0.46f, 1f) : Color.white;
+                spriteRenderer.color = hurtFlashRemaining > 0f ? new Color(1f, 0.52f, 0.46f, 1f) : Color.white;
 
             if (IsStaggered)
                 return;
@@ -160,6 +175,7 @@ namespace EpochOfWar.Combat.Modular
         public void BeginTelegraph(float durationSec)
         {
             telegraphStartedAt = Time.time;
+            telegraphElapsed = 0f;
             telegraphDuration = Mathf.Max(telegraphMinSec, durationSec);
             telegraphActive = true;
         }
@@ -168,13 +184,14 @@ namespace EpochOfWar.Combat.Modular
         {
             telegraphActive = false;
             telegraphStartedAt = float.NegativeInfinity;
+            telegraphElapsed = 0f;
             telegraphDuration = 0f;
         }
 
         public void ApplyStagger(float seconds)
         {
             ClearTelegraph();
-            staggerUntil = Mathf.Max(staggerUntil, Time.time + Mathf.Max(0.1f, seconds));
+            staggerRemaining = Mathf.Max(staggerRemaining, Mathf.Max(0.1f, seconds));
         }
 
         /// <summary>
@@ -219,7 +236,7 @@ namespace EpochOfWar.Combat.Modular
 
             int applied = Mathf.Max(1, payload.Amount);
             currentHp = Mathf.Max(0, currentHp - applied);
-            hurtFlashUntil = Time.time + 0.12f;
+            hurtFlashRemaining = 0.12f;
 
             bool killed = currentHp <= 0;
             if (killed)
@@ -227,9 +244,19 @@ namespace EpochOfWar.Combat.Modular
                 ClearTelegraph();
                 if (bodyCollider)
                     bodyCollider.enabled = false;
+                // Keep the corpse resting on the deck: with its collider gone a dynamic body would drop through the bridge.
+                if (TryGetComponent(out Rigidbody2D body))
+                {
+                    body.linearVelocity = Vector2.zero;
+                    body.bodyType = RigidbodyType2D.Kinematic;
+                }
                 CombatEventBus.RaiseEnemyKilled(enemyId, isElite, goldReward);
             }
-            return new DamageResult(true, false, brokeGuard, brokeGuard, killed, applied);
+            var result = new DamageResult(true, false, brokeGuard, brokeGuard, killed, applied);
+            Damaged?.Invoke(result);
+            if (killed)
+                Killed?.Invoke();
+            return result;
         }
 
         public bool OnWeakPointTriggered(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)

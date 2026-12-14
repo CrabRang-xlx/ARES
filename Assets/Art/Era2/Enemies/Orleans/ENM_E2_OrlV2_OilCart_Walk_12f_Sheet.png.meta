@@ -156,10 +156,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 160
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -176,12 +176,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F02
       rect:
         serializedVersion: 2
-        x: 112
+        x: 128
         y: 160
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -198,12 +198,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F03
       rect:
         serializedVersion: 2
-        x: 224
+        x: 256
         y: 160
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -220,12 +220,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F04
       rect:
         serializedVersion: 2
-        x: 336
+        x: 384
         y: 160
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -244,10 +244,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 80
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -264,12 +264,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F06
       rect:
         serializedVersion: 2
-        x: 112
+        x: 128
         y: 80
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -286,12 +286,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F07
       rect:
         serializedVersion: 2
-        x: 224
+        x: 256
         y: 80
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -308,12 +308,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F08
       rect:
         serializedVersion: 2
-        x: 336
+        x: 384
         y: 80
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -332,10 +332,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F10
       rect:
         serializedVersion: 2
-        x: 112
+        x: 128
         y: 0
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -374,12 +374,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F11
       rect:
         serializedVersion: 2
-        x: 224
+        x: 256
         y: 0
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -396,12 +396,12 @@ TextureImporter:
       name: ENM_E2_OrlV2_OilCart_Walk_12f_Sheet_F12
       rect:
         serializedVersion: 2
-        x: 336
+        x: 384
         y: 0
-        width: 112
+        width: 128
         height: 80
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.453125, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

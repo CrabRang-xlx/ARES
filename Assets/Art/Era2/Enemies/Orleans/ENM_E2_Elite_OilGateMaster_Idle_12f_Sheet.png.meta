@@ -155,11 +155,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 160
-        width: 96
-        height: 80
+        y: 192
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -176,12 +176,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F02
       rect:
         serializedVersion: 2
-        x: 96
-        y: 160
-        width: 96
-        height: 80
+        x: 128
+        y: 192
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -198,12 +198,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F03
       rect:
         serializedVersion: 2
-        x: 192
-        y: 160
-        width: 96
-        height: 80
+        x: 256
+        y: 192
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -220,12 +220,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F04
       rect:
         serializedVersion: 2
-        x: 288
-        y: 160
-        width: 96
-        height: 80
+        x: 384
+        y: 192
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,11 +243,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 80
-        width: 96
-        height: 80
+        y: 96
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -264,12 +264,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F06
       rect:
         serializedVersion: 2
-        x: 96
-        y: 80
-        width: 96
-        height: 80
+        x: 128
+        y: 96
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -286,12 +286,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F07
       rect:
         serializedVersion: 2
-        x: 192
-        y: 80
-        width: 96
-        height: 80
+        x: 256
+        y: 96
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -308,12 +308,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F08
       rect:
         serializedVersion: 2
-        x: 288
-        y: 80
-        width: 96
-        height: 80
+        x: 384
+        y: 96
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -332,10 +332,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 96
-        height: 80
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -352,12 +352,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F10
       rect:
         serializedVersion: 2
-        x: 96
+        x: 128
         y: 0
-        width: 96
-        height: 80
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -374,12 +374,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F11
       rect:
         serializedVersion: 2
-        x: 192
+        x: 256
         y: 0
-        width: 96
-        height: 80
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -396,12 +396,12 @@ TextureImporter:
       name: ENM_E2_Elite_OilGateMaster_Idle_12f_Sheet_F12
       rect:
         serializedVersion: 2
-        x: 288
+        x: 384
         y: 0
-        width: 96
-        height: 80
+        width: 128
+        height: 96
       alignment: 9
-      pivot: {x: 0.5, y: 0.05}
+      pivot: {x: 0.4765625, y: 0.041666668}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

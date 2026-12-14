@@ -162,7 +162,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 192
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -182,9 +182,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F02
       rect:
         serializedVersion: 2
-        x: 80
+        x: 96
         y: 192
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -204,9 +204,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F03
       rect:
         serializedVersion: 2
-        x: 160
+        x: 192
         y: 192
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -226,9 +226,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F04
       rect:
         serializedVersion: 2
-        x: 240
+        x: 288
         y: 192
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -250,7 +250,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 96
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -270,9 +270,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F06
       rect:
         serializedVersion: 2
-        x: 80
+        x: 96
         y: 96
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -292,9 +292,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F07
       rect:
         serializedVersion: 2
-        x: 160
+        x: 192
         y: 96
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -314,9 +314,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F08
       rect:
         serializedVersion: 2
-        x: 240
+        x: 288
         y: 96
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -338,7 +338,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -358,9 +358,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F10
       rect:
         serializedVersion: 2
-        x: 80
+        x: 96
         y: 0
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -380,9 +380,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F11
       rect:
         serializedVersion: 2
-        x: 160
+        x: 192
         y: 0
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}
@@ -402,9 +402,9 @@ TextureImporter:
       name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F12
       rect:
         serializedVersion: 2
-        x: 240
+        x: 288
         y: 0
-        width: 80
+        width: 96
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.083333336}

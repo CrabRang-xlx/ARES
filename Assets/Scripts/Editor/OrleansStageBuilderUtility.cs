@@ -863,11 +863,32 @@ namespace EpochOfWar.Editor
                 OverheadIronRail(s5, "S5_GrapplerRail", 175.0f, 188.0f, 10.30f);
                 AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 168.0f), 0.88f, 1.20f, 3.0f, 6.8f, 0.8f);
 
-                // Native 1.0x bottom-pivoted Iron Portcullis Gate flush on y=0.0u..5.0u (ZERO sinking through bridge!)
-                Transform portcullis = Place(s5, "InnerPortcullisGate", 196.5f, 0f);
-                Renderer(portcullis, Art("PROP_OrleansV2_PortcullisGate").FirstOrDefault(), lit, "Play", 5);
-                BoxCollider2D portCol = Box(portcullis, GroundLayer, new Vector2(1.0f, 5.0f));
-                portCol.offset = new Vector2(0f, 2.5f);
+                // Inner gate: the iron portcullis lives INSIDE a stone gatehouse arch and is clipped by a SpriteMask to the
+                // arch opening, so when the roof winch hoists it, it slides up into the masonry instead of floating in the sky.
+                const float innerGateX = 196.5f;
+                const float archHeight = 3.35f;
+                Transform innerGatehouse = Prop(s5, "PROP_OrleansV2_OilGatehouse", innerGateX, 0f);
+                innerGatehouse.name = "InnerGatehouse_Frame";
+                if (innerGatehouse.TryGetComponent(out SpriteRenderer igSr)) igSr.sortingOrder = 3;
+                FireLightOnly(innerGatehouse, 0f, 4.6f, 2.6f, 6.4f);
+                Transform portcullis = Place(s5, "InnerPortcullisGate", innerGateX, 0f);
+                SpriteRenderer portSr = Renderer(portcullis, Art("PROP_OrleansV2_PortcullisGate").FirstOrDefault(), lit, "PlayBack", 2);
+                portSr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                BoxCollider2D portCol = Box(portcullis, GroundLayer, new Vector2(1.0f, 7.0f));
+                portCol.offset = new Vector2(0f, 3.5f);
+                if (px)
+                {
+                    Transform archMask = Place(s5, "InnerGate_ArchMask", innerGateX, archHeight * 0.5f);
+                    var mask = archMask.gameObject.AddComponent<SpriteMask>();
+                    mask.sprite = px;
+                    int playBackLayer = SortingLayer.NameToID("PlayBack");
+                    mask.isCustomRangeActive = true;
+                    mask.backSortingLayerID = playBackLayer;
+                    mask.backSortingOrder = 1;
+                    mask.frontSortingLayerID = playBackLayer;
+                    mask.frontSortingOrder = 2;
+                    archMask.localScale = new Vector3(2.2f / px.bounds.size.x, archHeight / px.bounds.size.y, 1f);
+                }
 
                 // Visible spoked iron Roof Winch Crank seated squarely on the open left y=5.75u roof deck!
                 Transform winch = Place(s5, "RoofWinchCrank", 176.8f, TowerRoofDeckY);
@@ -876,7 +897,7 @@ namespace EpochOfWar.Editor
                 winchCol.offset = new Vector2(0f, 1.1f);
                 winchCol.isTrigger = true;
                 var crank = winch.gameObject.AddComponent<RoofWinchCrankMechanism>();
-                crank.Configure(hero, portcullis, 2.2f, 4.6f);
+                crank.Configure(hero, portcullis, 2.2f, archHeight - 0.50f);
 
                 // === SCREEN 6 (200..240): Inner Causeway + Burning Gothic Chapel + Ambush Gauntlet ===
                 Transform s6 = screens[5];

@@ -608,7 +608,7 @@ namespace EpochOfWar.Editor
 
             bool oilMaster = fileName.StartsWith("ENM_E2_Elite_OilGateMaster_", System.StringComparison.Ordinal);
             if (oilMaster && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
-                return (4, 96, 80, 48, 4);
+                return (4, 128, 96, 61, 4);
 
             bool captain = fileName.StartsWith("ENM_E2_Elite_SiegeCaptain_", System.StringComparison.Ordinal);
             if (captain && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
@@ -618,15 +618,15 @@ namespace EpochOfWar.Editor
                 return default;
 
             if (oilMaster)
-                return (3, 96, 80, 48, 4);
+                return (3, 128, 96, 61, 4);
             if (fileName.StartsWith("ENM_E2_OrlV2_PowderPorter_", System.StringComparison.Ordinal))
-                return (3, 80, 64, 40, 4);
+                return (3, 96, 80, 48, 4);
             if (fileName.StartsWith("ENM_E2_OrlV2_ChainGrappler_", System.StringComparison.Ordinal))
-                return (3, 80, 96, 40, 8);
+                return (3, 96, 96, 48, 8);
             if (fileName.StartsWith("ENM_E2_OrlV2_OilCart_", System.StringComparison.Ordinal))
-                return (3, 112, 80, 56, 4);
+                return (3, 128, 80, 58, 4);
             if (fileName.StartsWith("ENM_E2_OrlV2_BridgeSapper_", System.StringComparison.Ordinal))
-                return (3, 96, 64, 48, 4);
+                return (3, 96, 64, 44, 4);
             if (captain)
                 return (3, 96, 80, 44, 4);
             if (fileName.StartsWith("ENM_E2_Orl_Billman_", System.StringComparison.Ordinal))

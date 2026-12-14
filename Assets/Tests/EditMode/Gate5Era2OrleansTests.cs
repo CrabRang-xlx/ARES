@@ -141,6 +141,33 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsNotNull(gateMaster, "Missing Stage-End System Elite OilGateMaster.");
             Assert.IsTrue(gateMaster.IsElite);
 
+            // Verify every spawned enemy has full 12f/16f articulated animation clips wired (no missing walk/attack/hurt/death!)
+            foreach (ModularEnemyActor enemy in enemies)
+            {
+                ModularEnemyAnimator anim = enemy.GetComponent<ModularEnemyAnimator>();
+                Assert.IsNotNull(anim, $"Missing ModularEnemyAnimator on {enemy.name}");
+                Assert.GreaterOrEqual(anim.IdleFrames.Length, 12, $"Missing Idle frames on {enemy.name}");
+                Assert.GreaterOrEqual(anim.WalkFrames.Length, 12, $"Missing Walk frames on {enemy.name}");
+                Assert.GreaterOrEqual(anim.AttackFrames.Length, enemy.IsElite ? 16 : 12, $"Missing Attack frames on {enemy.name}");
+                Assert.GreaterOrEqual(anim.HurtFrames.Length, 12, $"Missing Hurt frames on {enemy.name}");
+                Assert.GreaterOrEqual(anim.DeathFrames.Length, enemy.IsElite ? 16 : 12, $"Missing Death frames on {enemy.name}");
+            }
+            ModularEnemyAnimator eliteAnim = gateMaster.GetComponent<ModularEnemyAnimator>();
+            Assert.AreEqual(16, eliteAnim.VentFrames.Length, "OilGateMaster must have 16f Vent clip wired.");
+            Assert.AreEqual(new Vector2(128f, 96f), eliteAnim.IdleFrames[0].rect.size, "OilGateMaster sheet must be sliced at 128x96.");
+
+            // Verify Screen 5 InnerPortcullisGate is enclosed inside InnerGatehouse_Frame + SpriteMask (never floating in sky!)
+            GameObject gatehouseFrame = GameObject.Find("InnerGatehouse_Frame");
+            GameObject archMaskGo = GameObject.Find("InnerGate_ArchMask");
+            GameObject innerPortcullis = GameObject.Find("InnerPortcullisGate");
+            Assert.IsNotNull(gatehouseFrame, "Missing InnerGatehouse_Frame on Screen 5.");
+            Assert.IsNotNull(archMaskGo, "Missing InnerGate_ArchMask on Screen 5.");
+            Assert.IsNotNull(archMaskGo.GetComponent<SpriteMask>(), "InnerGate_ArchMask must carry a SpriteMask.");
+            Assert.IsNotNull(innerPortcullis, "Missing InnerPortcullisGate on Screen 5.");
+            Assert.AreEqual(SpriteMaskInteraction.VisibleInsideMask,
+                innerPortcullis.GetComponent<SpriteRenderer>().maskInteraction,
+                "InnerPortcullisGate must be clipped inside InnerGate_ArchMask.");
+
             // Verify Era2_RainSiegeBridge is enabled in EditorBuildSettings
             Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.enabled && s.path == OrleansStageBuilderUtility.Destination),
                 "Era2_RainSiegeBridge.unity must be enabled in EditorBuildSettings.");

@@ -36,12 +36,12 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
                 "Assets/Art/Era2/Enemies/Orleans/ENM_E2_Elite_OilGateMaster_Vent_16f_Sheet.png",
                 out int ec, out int er, out int ew, out int eh, out _, out float eppu));
-            Assert.AreEqual((4, 4, 96, 80, 16f), (ec, er, ew, eh, eppu));
+            Assert.AreEqual((4, 4, 128, 96, 16f), (ec, er, ew, eh, eppu));
 
             Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
                 "Assets/Art/Era2/Enemies/Orleans/ENM_E2_OrlV2_OilCart_Walk_12f_Sheet.png",
                 out int oc, out int orows, out int ow, out int oh, out _, out float oppu));
-            Assert.AreEqual((4, 3, 112, 80, 16f), (oc, orows, ow, oh, oppu));
+            Assert.AreEqual((4, 3, 128, 80, 16f), (oc, orows, ow, oh, oppu));
         }
 
         [Test]
@@ -171,6 +171,108 @@ namespace EpochOfWar.Tests.EditMode
                 Object.DestroyImmediate(hero);
                 Object.DestroyImmediate(gate);
                 Object.DestroyImmediate(winchGo);
+            }
+        }
+
+        [Test]
+        public void EnemyAttackFollowThrough_OilGateMasterAndSapperPlayFullClipWithoutMidSwingAbort()
+        {
+            var heroGo = new GameObject("HeroTargetTest");
+            var masterGo = new GameObject("OilGateMasterAnimTest");
+            var sapperGo = new GameObject("BridgeSapperAnimTest");
+            var tex = new Texture2D(16, 16);
+            Sprite MakeDummy(string label)
+            {
+                Sprite s = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0f), 16f);
+                s.name = label;
+                return s;
+            }
+
+            try
+            {
+                Sprite[] idle12 = new Sprite[12];
+                Sprite[] walk12 = new Sprite[12];
+                Sprite[] atk12 = new Sprite[12];
+                Sprite[] atk16 = new Sprite[16];
+                for (int i = 0; i < 12; i++)
+                {
+                    idle12[i] = MakeDummy("Idle_" + i);
+                    walk12[i] = MakeDummy("Walk_" + i);
+                    atk12[i] = MakeDummy("Atk12_" + i);
+                }
+                for (int i = 0; i < 16; i++)
+                    atk16[i] = MakeDummy("Atk16_" + i);
+
+                heroGo.transform.position = new Vector3(10.0f, 0f, 0f);
+
+                // 1) OilGateMaster 16-frame overhead molten-ladle slam + follow-through
+                masterGo.transform.position = new Vector3(12.8f, 0f, 0f);
+                var masterSr = masterGo.AddComponent<SpriteRenderer>();
+                var masterActor = masterGo.AddComponent<ModularEnemyActor>();
+                masterActor.Configure("enm_e2_elite_oil_gate_master", EnemyMotorKind.Walk, 210, 65, true, WeakPointTag.FurnaceCore, false, heroGo.transform);
+                var masterAnim = masterGo.AddComponent<ModularEnemyAnimator>();
+                masterAnim.ConfigureClipsForTests(masterSr, idle12, walk12, atk16, clipFps: 14f);
+                masterActor.AddModule(new OilGateMasterModule(masterAnim));
+
+                // Drain initial 1.1s attack cooldown while in melee range
+                for (int k = 0; k < 24; k++)
+                {
+                    masterActor.StepTick(0.05f);
+                    masterAnim.StepAnimator(0.05f);
+                }
+                Assert.AreSame(atk16, masterAnim.CurrentClip, "OilGateMaster should start 16f Attack clip once cooldown clears.");
+
+                // Step past 0.58s windup into the downward cleave & floor fire splash frames (frames 8..15)
+                for (int k = 0; k < 13; k++)
+                {
+                    masterActor.StepTick(0.05f);
+                    masterAnim.StepAnimator(0.05f);
+                }
+                Assert.AreSame(atk16, masterAnim.CurrentClip, "OilGateMaster must NOT abort Attack clip into Idle right after windup!");
+                Assert.GreaterOrEqual(masterAnim.CurrentFrameIndex, 8, "OilGateMaster should reach downward cleave frames 8+.");
+
+                // Finish follow-through to frame 15, then verify clean return to Idle
+                int peakMasterFrame = masterAnim.CurrentFrameIndex;
+                for (int k = 0; k < 14; k++)
+                {
+                    masterActor.StepTick(0.05f);
+                    masterAnim.StepAnimator(0.05f);
+                    if (masterAnim.CurrentClip == atk16)
+                        peakMasterFrame = Mathf.Max(peakMasterFrame, masterAnim.CurrentFrameIndex);
+                }
+                Assert.AreEqual(15, peakMasterFrame, "OilGateMaster 16f Attack clip must play all the way to final frame 15.");
+                Assert.AreSame(idle12, masterAnim.CurrentClip, "OilGateMaster should return cleanly to Idle after full follow-through.");
+
+                // 2) BridgeSapper 12-frame crowbar windup + lunge + follow-through
+                sapperGo.transform.position = new Vector3(11.8f, 0f, 0f);
+                var sapperSr = sapperGo.AddComponent<SpriteRenderer>();
+                var sapperActor = sapperGo.AddComponent<ModularEnemyActor>();
+                sapperActor.Configure("enm_e2_orl_bridge_sapper", EnemyMotorKind.Crawl, 42, 14, false, WeakPointTag.None, false, heroGo.transform);
+                var sapperAnim = sapperGo.AddComponent<ModularEnemyAnimator>();
+                sapperAnim.ConfigureClipsForTests(sapperSr, idle12, walk12, atk12, clipFps: 14f);
+                sapperActor.AddModule(new BridgeSapperModule(sapperAnim));
+
+                sapperActor.StepTick(0.05f);
+                sapperAnim.StepAnimator(0.05f);
+                Assert.AreSame(atk12, sapperAnim.CurrentClip);
+
+                int peakSapperFrame = 0;
+                for (int k = 0; k < 20; k++)
+                {
+                    sapperActor.StepTick(0.05f);
+                    sapperAnim.StepAnimator(0.05f);
+                    if (sapperAnim.CurrentClip == atk12)
+                        peakSapperFrame = Mathf.Max(peakSapperFrame, sapperAnim.CurrentFrameIndex);
+                }
+                Assert.AreEqual(11, peakSapperFrame, "BridgeSapper 12f Attack clip must play all the way to final frame 11.");
+                Assert.AreSame(idle12, sapperAnim.CurrentClip);
+            }
+            finally
+            {
+                Object.DestroyImmediate(heroGo);
+                Object.DestroyImmediate(masterGo);
+                Object.DestroyImmediate(sapperGo);
+                Object.DestroyImmediate(tex);
             }
         }
     }

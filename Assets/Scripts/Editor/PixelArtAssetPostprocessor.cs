@@ -31,7 +31,16 @@ namespace EpochOfWar.Editor
             bool isNormalMap = fileName.EndsWith("_NormalMap.png");
             bool isMaskTex = fileName.EndsWith("_MaskTex.png");
 
-            importer.filterMode = fileName == "UI_WorldMap_ParchmentBase.png" ? FilterMode.Bilinear : FilterMode.Point;
+            bool isArtisanUi = fileName == "UI_WorldMap_ParchmentBase.png" ||
+                fileName == "UI_Map_BronzePanel_9Slice.png" ||
+                fileName == "UI_Map_TitlePlaque_9Slice.png" ||
+                fileName == "UI_Map_ParchmentCard_9Slice.png" ||
+                fileName == "UI_Map_VerticalParchment_9Slice.png" ||
+                fileName == "UI_Map_SlotCard_9Slice.png" ||
+                fileName == "UI_Map_BtnCrimson_9Slice.png" ||
+                fileName == "UI_Map_BtnBronze_9Slice.png" ||
+                fileName == "UI_Map_TooltipFrame_9Slice.png";
+            importer.filterMode = isArtisanUi ? FilterMode.Bilinear : FilterMode.Point;
             importer.mipmapEnabled = false;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.anisoLevel = 0;
@@ -56,7 +65,13 @@ namespace EpochOfWar.Editor
             importer.textureType = TextureImporterType.Sprite;
             bool isSlicedSheet = TryGetSheetSpec(assetPath, out _, out _, out _, out _, out _, out float sheetPpu);
             bool isUi9Slice = fileName == "UI_Map_BronzePanel_9Slice.png" ||
+                fileName == "UI_Map_TitlePlaque_9Slice.png" ||
                 fileName == "UI_Map_ParchmentCard_9Slice.png" ||
+                fileName == "UI_Map_VerticalParchment_9Slice.png" ||
+                fileName == "UI_Map_SlotCard_9Slice.png" ||
+                fileName == "UI_Map_BtnCrimson_9Slice.png" ||
+                fileName == "UI_Map_BtnBronze_9Slice.png" ||
+                fileName == "UI_Map_TooltipFrame_9Slice.png" ||
                 fileName == "UI_Map_WarSmokeFrame.png";
             importer.spritePixelsPerUnit = isSlicedSheet ? sheetPpu : (isUi9Slice ? 100f : BasePpu);
 
@@ -87,10 +102,19 @@ namespace EpochOfWar.Editor
                 importer.spriteImportMode = SpriteImportMode.Single;
             }
 
-            if (fileName == "UI_Map_BronzePanel_9Slice.png" || fileName == "UI_Map_ParchmentCard_9Slice.png")
-                settings.spriteBorder = new Vector4(16f, 16f, 16f, 16f);
-            else if (fileName == "UI_Map_WarSmokeFrame.png")
-                settings.spriteBorder = new Vector4(12f, 10f, 12f, 10f);
+            settings.spriteBorder = fileName switch
+            {
+                "UI_Map_BronzePanel_9Slice.png" => new Vector4(56f, 52f, 56f, 52f),
+                "UI_Map_TitlePlaque_9Slice.png" => new Vector4(86f, 14f, 86f, 14f),
+                "UI_Map_ParchmentCard_9Slice.png" => new Vector4(92f, 46f, 92f, 46f),
+                "UI_Map_VerticalParchment_9Slice.png" => new Vector4(28f, 28f, 28f, 28f),
+                "UI_Map_SlotCard_9Slice.png" => new Vector4(36f, 32f, 36f, 32f),
+                "UI_Map_BtnCrimson_9Slice.png" => new Vector4(34f, 22f, 34f, 22f),
+                "UI_Map_BtnBronze_9Slice.png" => new Vector4(28f, 20f, 28f, 20f),
+                "UI_Map_TooltipFrame_9Slice.png" => new Vector4(42f, 36f, 42f, 36f),
+                "UI_Map_WarSmokeFrame.png" => new Vector4(12f, 10f, 12f, 10f),
+                _ => settings.spriteBorder
+            };
 
             importer.SetTextureSettings(settings);
         }

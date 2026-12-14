@@ -650,11 +650,15 @@ namespace EpochOfWar.Core
             State.pendingBattleBonusGold = 0;
             State.pendingBattleIsBoss = false;
 
-            // Grant Era 2 starter Knight Bastard Sword alongside carried-over Classical arsenal
+            // Grant & auto-equip Era 2 starter Knight Bastard Sword (inheriting Era 1 OneHand sword upgrade level!)
             if (State.eraOrder == 2 && !OwnsWeapon("wep_e2_longsword"))
             {
+                int inherited = GetInheritedFamilyUpgradeLevel("wep_e2_longsword");
                 var owned = new List<string>(State.ownedWeaponIds ?? Array.Empty<string>()) { "wep_e2_longsword" };
                 State.ownedWeaponIds = owned.ToArray();
+                if (inherited > 0)
+                    SetWeaponUpgradeLevel("wep_e2_longsword", inherited);
+                State.equippedMeleeWeaponId = "wep_e2_longsword";
             }
 
             EraData nextEra = GetCurrentEra();
@@ -741,15 +745,49 @@ namespace EpochOfWar.Core
             return 0;
         }
 
+        public static string GetUpgradeFamilyKey(WeaponData weapon)
+        {
+            if (weapon == null)
+                return string.Empty;
+            if (string.Equals(weapon.slot, "Ranged", StringComparison.OrdinalIgnoreCase))
+                return "Ranged";
+            return !string.IsNullOrEmpty(weapon.motionFamily) ? weapon.motionFamily : "OneHand";
+        }
+
+        /// <summary>
+        /// Returns the highest upgrade level across all currently owned weapons sharing the same
+        /// weapon family (OneHand sword / Polearm spear / Heavy axe-hammer / Ranged bow-crossbow),
+        /// so unlocking an Era 2+ weapon automatically inherits previous-era forge upgrades.
+        /// </summary>
+        public int GetInheritedFamilyUpgradeLevel(string weaponId)
+        {
+            WeaponData target = data?.GetWeapon(weaponId);
+            if (State == null || target == null || State.ownedWeaponIds == null)
+                return 0;
+
+            string family = GetUpgradeFamilyKey(target);
+            int maxLvl = GetWeaponUpgradeLevel(weaponId);
+            foreach (string ownedId in State.ownedWeaponIds)
+            {
+                WeaponData ownedWep = data.GetWeapon(ownedId);
+                if (ownedWep != null && string.Equals(GetUpgradeFamilyKey(ownedWep), family, StringComparison.Ordinal))
+                    maxLvl = Math.Max(maxLvl, GetWeaponUpgradeLevel(ownedId));
+            }
+            return maxLvl;
+        }
+
         public bool TryBuyWeapon(string weaponId)
         {
             WeaponData weapon = data?.GetWeapon(weaponId);
             if (State == null || weapon == null || OwnsWeapon(weaponId) || State.gold < weapon.priceGold)
                 return false;
 
+            int inherited = GetInheritedFamilyUpgradeLevel(weaponId);
             State.gold -= weapon.priceGold;
             var list = new List<string>(State.ownedWeaponIds ?? Array.Empty<string>()) { weaponId };
             State.ownedWeaponIds = list.ToArray();
+            if (inherited > 0)
+                SetWeaponUpgradeLevel(weaponId, inherited);
             EquipWeapon(weaponId);
             Save();
             return true;

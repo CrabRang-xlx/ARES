@@ -23,7 +23,8 @@ namespace EpochOfWar.WorldMap
         Loadout = 5,
         PostBossChoice = 6,
         EraComplete = 7,
-        StagePreview = 8
+        StagePreview = 8,
+        BattleBroadcast = 9
     }
 
     /// <summary>
@@ -51,7 +52,13 @@ namespace EpochOfWar.WorldMap
         [SerializeField] private Sprite warSmokeFrameSprite;
         [SerializeField] private Sprite warSmokeFillSprite;
         [SerializeField] private Sprite bronzePanelSprite;
+        [SerializeField] private Sprite titlePlaqueSprite;
         [SerializeField] private Sprite parchmentCardSprite;
+        [SerializeField] private Sprite verticalParchmentSprite;
+        [SerializeField] private Sprite slotCardSprite;
+        [SerializeField] private Sprite btnCrimsonSprite;
+        [SerializeField] private Sprite btnBronzeSprite;
+        [SerializeField] private Sprite tooltipFrameSprite;
 
         [Header("Weapon & HUD Icons")]
         [SerializeField] private Sprite iconPilum;
@@ -71,12 +78,13 @@ namespace EpochOfWar.WorldMap
         private static readonly Color32 BronzeBtn = new Color32(96, 64, 38, 255);
         private static readonly Color32 BronzeBtnActive = new Color32(138, 92, 48, 255);
         private static readonly Color32 CrimsonBtn = new Color32(146, 30, 38, 255);
-        private static readonly Color32 GoldText = new Color32(244, 212, 142, 255);
-        private static readonly Color32 CreamText = new Color32(246, 234, 210, 255);
-        private static readonly Color32 MutedText = new Color32(198, 178, 148, 255);
+        private static readonly Color32 GoldText = new Color32(248, 218, 148, 255);
+        private static readonly Color32 CreamText = new Color32(254, 245, 224, 255);
+        private static readonly Color32 MutedText = new Color32(214, 196, 166, 255);
         private static readonly Color32 ParchmentBg = new Color32(216, 188, 142, 255);
-        private static readonly Color32 ParchmentInk = new Color32(28, 16, 10, 255);
-        private static readonly Color32 ParchmentSubInk = new Color32(44, 26, 16, 255);
+        private static readonly Color32 ParchmentInk = new Color32(20, 11, 5, 255);
+        private static readonly Color32 ParchmentSubInk = new Color32(34, 20, 10, 255);
+        private static readonly Color32 IconSocketBg = new Color32(34, 27, 23, 255);
         private const float MapTheaterZoom = 1.48f;
         private const float MapFocusX = 0.49f;
         private const float MapFocusY = 0.44f;
@@ -89,6 +97,12 @@ namespace EpochOfWar.WorldMap
         private Image baseMapImage;
         private RectTransform trackLayer;
         private RectTransform modalLayer;
+        private RectTransform tooltipPanel;
+        private Text tooltipTitle;
+        private Text tooltipTag;
+        private Text tooltipBody;
+        private bool tooltipVisible;
+        private bool tooltipPinnedForQa;
 
         // Top HUD elements
         private Text eraTitleLabel;
@@ -127,6 +141,8 @@ namespace EpochOfWar.WorldMap
         private string previewStageId = string.Empty;
         private bool previewStageIsBoss;
         private int previewStageBonusGold;
+        private int broadcastTileIndex = -1;
+        private Coroutine broadcastCountdownRoutine;
         private GameObject activeModalObject;
         private AudioSource sfxSource;
         private AudioClip diceClackClip;
@@ -182,6 +198,8 @@ namespace EpochOfWar.WorldMap
 
             if (toastPanel && toastPanel.activeSelf && Time.unscaledTime >= toastUntil)
                 toastPanel.SetActive(false);
+
+            UpdateFloatingTooltipPosition();
 
             var kb = Keyboard.current;
             if (kb != null)
@@ -348,6 +366,66 @@ namespace EpochOfWar.WorldMap
                 OpenEra2StagePreviewModal(stageId, isBoss, bonusGold);
                 return;
             }
+            OpenBattleBroadcastModal(stageId, nodeIndex, isBoss, bonusGold);
+        }
+
+        public void OpenBattleBroadcastModal(string stageId, int tileIndex, bool isBoss, int bonusGold = 0)
+        {
+            CloseActiveModal(checkSmokeTrigger: false);
+            activeModal = WorldMapModalKind.BattleBroadcast;
+            previewStageId = stageId;
+            broadcastTileIndex = tileIndex;
+            previewStageIsBoss = isBoss;
+            previewStageBonusGold = bonusGold;
+
+            RectTransform frame = CreateModalFrame("Battle Broadcast Modal", new Vector2(980f, 510f));
+            string bannerKey = isBoss ? "worldmap.broadcast.boss_title" : "worldmap.broadcast.title";
+            AddHeaderRibbon(frame, LocalizationService.Get(bannerKey), 186f, 30, width: 700f);
+
+            WorldMapNodeState node = runService?.State?.nodes != null && tileIndex >= 0 && tileIndex < runService.State.nodes.Length
+                ? runService.State.nodes[tileIndex] : null;
+            string locName = node != null ? LocalizationService.Get($"loc.{node.locationId}.name", node.locationId) : LocalizationService.Get($"stage.{stageId}.name", stageId);
+            string region = node != null ? LocalizationService.Get($"loc.{node.locationId}.region", string.Empty) : string.Empty;
+            string stageTitle = LocalizationService.Get($"stage.{stageId}.name", locName);
+            string stageDesc = LocalizationService.Get($"stage.{stageId}.desc", string.Empty);
+
+            Text placeLbl = CreateLabel(frame, "BattleLocation",
+                string.IsNullOrEmpty(region) ? stageTitle : $"{stageTitle}  ·  {region}",
+                new Vector2(0f, 98f), new Vector2(840f, 44f), 28, GoldText);
+            GameTypography.StyleEpicTitle(placeLbl, 28, GoldText, bold: true);
+
+            RectTransform descCard = CreateDarkSubRow(frame, "BroadcastCard", new Vector2(0f, 4f), new Vector2(820f, 118f));
+            Text descLbl = CreateLabel(descCard, "Desc", stageDesc, Vector2.zero, new Vector2(750f, 92f), 21, CreamText);
+            descLbl.horizontalOverflow = HorizontalWrapMode.Wrap;
+            descLbl.lineSpacing = 1.15f;
+            GameTypography.StyleHudPixel(descLbl, 21, CreamText);
+
+            CreateButton(frame, "EnterBattleNowBtn", LocalizationService.Get("worldmap.btn.enter_battle"),
+                new Vector2(0f, -112f), new Vector2(310f, 56f), CrimsonBtn, () => EnterBroadcastBattleScene(stageId));
+
+            Text hint = CreateLabel(frame, "AutoHint", LocalizationService.Get("worldmap.broadcast.auto_hint"),
+                new Vector2(0f, -168f), new Vector2(780f, 30f), 19, new Color32(226, 208, 180, 255));
+            GameTypography.StyleHudPixel(hint, 19, new Color32(226, 208, 180, 255));
+
+            PlayClip(forgeClangClip, 0.75f);
+            if (Application.isPlaying)
+                broadcastCountdownRoutine = StartCoroutine(AutoEnterBattleRoutine(stageId));
+        }
+
+        private IEnumerator AutoEnterBattleRoutine(string stageId)
+        {
+            yield return new WaitForSecondsRealtime(2.4f);
+            if (activeModal == WorldMapModalKind.BattleBroadcast && string.Equals(previewStageId, stageId, StringComparison.Ordinal))
+                EnterBroadcastBattleScene(stageId);
+        }
+
+        private void EnterBroadcastBattleScene(string stageId)
+        {
+            if (broadcastCountdownRoutine != null)
+            {
+                StopCoroutine(broadcastCountdownRoutine);
+                broadcastCountdownRoutine = null;
+            }
             string sceneName = runService.ResolveSceneNameForStageId(stageId);
             if (Application.isPlaying)
                 SceneManager.LoadScene(sceneName);
@@ -414,6 +492,12 @@ namespace EpochOfWar.WorldMap
         // ---------------- PUBLIC MODAL API (GAMEPLAY + QA) ----------------
         public void CloseActiveModal(bool checkSmokeTrigger = true)
         {
+            if (broadcastCountdownRoutine != null)
+            {
+                StopCoroutine(broadcastCountdownRoutine);
+                broadcastCountdownRoutine = null;
+            }
+            HideTooltip();
             bool wasPostBossShop = postBossShopActive;
             WorldMapModalKind previous = activeModal;
             activeModal = WorldMapModalKind.None;
@@ -466,7 +550,7 @@ namespace EpochOfWar.WorldMap
             {
                 var (nodeType, sealIdx, titleKey, descKey) = options[i];
                 float x = (i - 1) * 340f;
-                RectTransform card = CreateParchmentSurface(frame, $"PrefCard_{nodeType}", new Vector2(x, -42f), new Vector2(304f, 384f));
+                RectTransform card = CreateVerticalParchmentSurface(frame, $"PrefCard_{nodeType}", new Vector2(x, -42f), new Vector2(304f, 384f));
                 Button btn = card.gameObject.AddComponent<Button>();
                 btn.targetGraphic = card.GetComponent<Image>();
                 WorldMapNodeType captured = nodeType;
@@ -491,11 +575,11 @@ namespace EpochOfWar.WorldMap
                 GameTypography.StyleParchmentInk(title, 25, ParchmentInk, bold: true);
 
                 Text desc = CreateLabel(card, "Desc", LocalizationService.Get(descKey),
-                    new Vector2(0f, -52f), new Vector2(252f, 134f), 19, ParchmentInk);
+                    new Vector2(0f, -46f), new Vector2(248f, 134f), 19, ParchmentSubInk);
                 desc.horizontalOverflow = HorizontalWrapMode.Wrap;
                 desc.verticalOverflow = VerticalWrapMode.Truncate;
                 desc.lineSpacing = 1.15f;
-                GameTypography.StyleParchmentInk(desc, 19, ParchmentInk, bold: false);
+                GameTypography.StyleParchmentInk(desc, 19, ParchmentSubInk, bold: true);
 
                 RectTransform cta = CreateButton(card, "ChooseBtn", LocalizationService.Get("worldmap.btn.confirm"),
                     new Vector2(0f, -148f), new Vector2(204f, 46f), CrimsonBtn, () =>
@@ -516,61 +600,83 @@ namespace EpochOfWar.WorldMap
             activeModal = WorldMapModalKind.Blacksmith;
             postBossShopActive = isPostBossVisit;
 
-            RectTransform frame = CreateModalFrame("Blacksmith Modal", new Vector2(1180f, 720f));
+            RectTransform frame = CreateModalFrame("Blacksmith Modal", new Vector2(1180f, 740f));
             string smithTitleKey = IsEra2 ? "worldmap.blacksmith.era2.title" : "worldmap.blacksmith.title";
             string smithSubKey = IsEra2 ? "worldmap.blacksmith.era2.subtitle" : "worldmap.blacksmith.subtitle";
-            AddHeaderRibbon(frame, LocalizationService.Get(smithTitleKey), 296f, 32);
+            AddHeaderRibbon(frame, LocalizationService.Get(smithTitleKey), 300f, 30, width: 620f);
             Text sub = CreateLabel(frame, "Sub", LocalizationService.Get(smithSubKey),
-                new Vector2(0f, 232f), new Vector2(1020f, 32f), 20, MutedText);
-            GameTypography.StyleEpicTitle(sub, 20, MutedText, bold: false);
+                new Vector2(0f, 236f), new Vector2(1020f, 30f), 19, MutedText);
+            GameTypography.StyleEpicTitle(sub, 19, MutedText, bold: false);
 
             // Show current gold badge in modal top-right
-            CreateGoldPill(frame, new Vector2(460f, 296f));
+            CreateGoldPill(frame, new Vector2(464f, 300f));
 
             var eraWeapons = GetEraWeapons(runService.State.eraOrder);
             BlacksmithRules rules = runService.Data?.Weapons?.blacksmithRules;
             for (int i = 0; i < eraWeapons.Count && i < 4; i++)
             {
                 WeaponData weapon = eraWeapons[i];
-                float y = 148f - i * 112f;
-                RectTransform row = CreateDarkSubRow(frame, $"WeaponRow_{weapon.id}", new Vector2(0f, y), new Vector2(1080f, 98f));
+                float y = 150f - i * 110f;
+                RectTransform row = CreateDarkSubRow(frame, $"WeaponRow_{weapon.id}", new Vector2(0f, y), new Vector2(1056f, 98f));
 
-                // Weapon Icon box
-                RectTransform iconBox = CreateRect(row, "IconBox", new Vector2(0f, 0.5f), new Vector2(58f, 0f), new Vector2(72f, 72f));
-                AddGraphic(iconBox, Obsidian);
-                Image iconImg = AddGraphic(CreateRect(iconBox, "Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(58f, 58f)), Color.white);
+                // Weapon Icon socket with recessed bronze bezel
+                RectTransform iconRim = CreateRect(row, "IconBox", new Vector2(0f, 0.5f), new Vector2(58f, 0f), new Vector2(72f, 72f));
+                AddGraphic(iconRim, BronzeBorder);
+                RectTransform iconInner = CreateRect(iconRim, "Inner", Vector2.one * 0.5f, Vector2.zero, new Vector2(68f, 68f));
+                AddGraphic(iconInner, IconSocketBg);
+                Image iconImg = AddGraphic(CreateRect(iconInner, "Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(58f, 58f)), Color.white);
                 iconImg.sprite = ResolveWeaponSprite(weapon.id);
                 iconImg.preserveAspect = true;
 
                 bool owned = runService.OwnsWeapon(weapon.id);
-                int lvl = runService.GetWeaponUpgradeLevel(weapon.id);
+                int lvl = owned ? runService.GetWeaponUpgradeLevel(weapon.id) : runService.GetInheritedFamilyUpgradeLevel(weapon.id);
                 bool equipped = string.Equals(weapon.id, runService.State.equippedMeleeWeaponId, StringComparison.Ordinal) ||
                     string.Equals(weapon.id, runService.State.equippedRangedWeaponId, StringComparison.Ordinal);
 
                 string wName = LocalizationService.Get($"weapon.{weapon.id}.name", weapon.nameZh);
-                string titleStr = owned ? $"{wName}  +{lvl}" : wName;
-                Text nameTxt = CreateLabel(row, "Name", titleStr, new Vector2(-190f, 22f), new Vector2(460f, 32f), 24, GoldText);
+                string titleStr = owned
+                    ? $"{wName}  +{lvl}"
+                    : (lvl > 0 ? $"{wName}  [{LocalizationService.Format("worldmap.blacksmith.inherited", lvl)}]" : wName);
+                Text nameTxt = CreateLabel(row, "Name", titleStr, new Vector2(-178f, 22f), new Vector2(476f, 32f), 23, GoldText);
                 nameTxt.alignment = TextAnchor.MiddleLeft;
-                GameTypography.StyleEpicTitle(nameTxt, 24, GoldText, bold: true);
+                GameTypography.StyleEpicTitle(nameTxt, 23, GoldText, bold: true);
 
                 int curDmg = rules != null ? WeaponUpgradeCalculator.ComputeScaledDamage(weapon, lvl, rules) : weapon.baseDamage;
                 int nextCost = rules != null ? WeaponUpgradeCalculator.GetNextUpgradeCost(lvl, rules) : -1;
                 int nextDmg = rules != null && nextCost >= 0 ? WeaponUpgradeCalculator.ComputeScaledDamage(weapon, lvl + 1, rules) : curDmg;
-                string statStr = nextCost >= 0
-                    ? LocalizationService.Format("worldmap.blacksmith.dmg", curDmg, nextDmg) + "  ·  " + LocalizationService.Get($"weapon.{weapon.id}.desc")
-                    : $"{LocalizationService.Get("worldmap.blacksmith.max")} ({curDmg} DMG)";
-                Text statTxt = CreateLabel(row, "Stats", statStr, new Vector2(-170f, -18f), new Vector2(500f, 40f), 17, CreamText);
+                string wDesc = LocalizationService.Get($"weapon.{weapon.id}.desc");
+                string statStr;
+                if (!owned)
+                {
+                    statStr = (lvl > 0
+                        ? LocalizationService.Format("worldmap.blacksmith.inherited_dmg", lvl, curDmg)
+                        : LocalizationService.Format("worldmap.blacksmith.base_dmg", curDmg)) + "  ·  " + wDesc;
+                }
+                else
+                {
+                    statStr = nextCost >= 0
+                        ? LocalizationService.Format("worldmap.blacksmith.dmg", curDmg, nextDmg) + "  ·  " + wDesc
+                        : $"{LocalizationService.Get("worldmap.blacksmith.max")} ({curDmg} DMG)";
+                }
+                Text statTxt = CreateLabel(row, "Stats", statStr, new Vector2(-160f, -18f), new Vector2(494f, 40f), 17, CreamText);
                 statTxt.alignment = TextAnchor.MiddleLeft;
                 statTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
                 statTxt.verticalOverflow = VerticalWrapMode.Truncate;
                 GameTypography.StyleHudPixel(statTxt, 17, CreamText);
+
+                // Hover tooltip on every weapon row
+                string slotTag = LocalizationService.Get(string.Equals(weapon.slot, "Ranged", StringComparison.OrdinalIgnoreCase)
+                    ? "worldmap.tooltip.ranged" : "worldmap.tooltip.melee");
+                string tipBody = LocalizationService.Format("worldmap.tooltip.weapon_stats", curDmg, weapon.poiseBreak, weapon.fervorGainPerHit)
+                    + "\n" + wDesc;
+                BindTooltip(row.gameObject, titleStr, slotTag, tipBody);
 
                 string capturedId = weapon.id;
                 if (!owned)
                 {
                     bool canAfford = runService.State.gold >= weapon.priceGold;
                     string label = LocalizationService.Format("worldmap.blacksmith.btn.buy", weapon.priceGold);
-                    CreateButton(row, "BuyWeaponBtn", label, new Vector2(380f, 0f), new Vector2(246f, 52f),
+                    CreateButton(row, "BuyWeaponBtn", label, new Vector2(368f, 0f), new Vector2(246f, 52f),
                         canAfford ? CrimsonBtn : ObsidianDim, () =>
                         {
                             if (runService.TryBuyWeapon(capturedId))
@@ -587,7 +693,7 @@ namespace EpochOfWar.WorldMap
                     {
                         bool canAfford = runService.State.gold >= nextCost;
                         string upgLabel = LocalizationService.Format("worldmap.blacksmith.btn.upgrade", nextCost);
-                        CreateButton(row, "UpgradeBtn", upgLabel, new Vector2(262f, 0f), new Vector2(230f, 52f),
+                        CreateButton(row, "UpgradeBtn", upgLabel, new Vector2(250f, 0f), new Vector2(230f, 52f),
                             canAfford ? CrimsonBtn : ObsidianDim, () =>
                             {
                                 if (runService.TryUpgradeWeapon(capturedId))
@@ -601,11 +707,11 @@ namespace EpochOfWar.WorldMap
                     else
                     {
                         CreateButton(row, "MaxBtn", LocalizationService.Get("worldmap.blacksmith.max"),
-                            new Vector2(262f, 0f), new Vector2(230f, 52f), ObsidianDim, () => { });
+                            new Vector2(250f, 0f), new Vector2(230f, 52f), ObsidianDim, () => { });
                     }
 
                     string eqLabel = LocalizationService.Get(equipped ? "worldmap.blacksmith.btn.equipped" : "worldmap.blacksmith.btn.equip");
-                    CreateButton(row, "EquipBtn", eqLabel, new Vector2(452f, 0f), new Vector2(126f, 52f),
+                    CreateButton(row, "EquipBtn", eqLabel, new Vector2(440f, 0f), new Vector2(126f, 52f),
                         equipped ? BronzeBtnActive : BronzeBtn, () =>
                         {
                             if (!equipped && runService.EquipWeapon(capturedId))
@@ -627,16 +733,16 @@ namespace EpochOfWar.WorldMap
             activeModal = WorldMapModalKind.Merchant;
             postBossShopActive = isPostBossVisit;
 
-            RectTransform frame = CreateModalFrame("Merchant Modal", new Vector2(1280f, 800f));
-            AddHeaderRibbon(frame, LocalizationService.Get("worldmap.merchant.title"), 336f, 32);
+            RectTransform frame = CreateModalFrame("Merchant Modal", new Vector2(1296f, 844f));
+            AddHeaderRibbon(frame, LocalizationService.Get("worldmap.merchant.title"), 356f, 32);
             Text sub = CreateLabel(frame, "Sub", LocalizationService.Get("worldmap.merchant.subtitle"),
-                new Vector2(0f, 278f), new Vector2(1080f, 30f), 19, MutedText);
+                new Vector2(0f, 298f), new Vector2(1080f, 30f), 19, MutedText);
             GameTypography.StyleEpicTitle(sub, 19, MutedText, bold: false);
-            CreateGoldPill(frame, new Vector2(510f, 336f));
+            CreateGoldPill(frame, new Vector2(516f, 356f));
 
-            // Section 1: Active Items (4 cards across top row — strict non-overlapping vertical bands!)
+            // Section 1: Active Items (4 cards across top row — crisp 2-line copy, generous margins!)
             Text sec1 = CreateLabel(frame, "SecActive", LocalizationService.Get("worldmap.merchant.sec.active"),
-                new Vector2(-384f, 236f), new Vector2(400f, 28f), 21, GoldText);
+                new Vector2(-388f, 258f), new Vector2(400f, 28f), 21, GoldText);
             sec1.alignment = TextAnchor.MiddleLeft;
             GameTypography.StyleEpicTitle(sec1, 21, GoldText, bold: true);
 
@@ -644,29 +750,34 @@ namespace EpochOfWar.WorldMap
             for (int i = 0; i < items.Length && i < 4; i++)
             {
                 ActiveItemData item = items[i];
-                float x = (i - 1.5f) * 298f;
-                RectTransform card = CreateDarkSubRow(frame, $"ItemCard_{item.id}", new Vector2(x, 102f), new Vector2(284f, 234f));
+                float x = (i - 1.5f) * 300f;
+                RectTransform card = CreateDarkSubRow(frame, $"ItemCard_{item.id}", new Vector2(x, 130f), new Vector2(286f, 214f));
 
-                Image ico = AddGraphic(CreateRect(card, "Icon", Vector2.one * 0.5f, new Vector2(0f, 76f), new Vector2(52f, 52f)), Color.white);
+                Image ico = AddGraphic(CreateRect(card, "Icon", Vector2.one * 0.5f, new Vector2(0f, 68f), new Vector2(50f, 50f)), Color.white);
                 ico.sprite = GetIndexedSprite(itemAndRelicIcons, i);
                 ico.preserveAspect = true;
 
-                Text nm = CreateLabel(card, "Name", LocalizationService.Get($"item.{item.id}.name", item.nameZh),
-                    new Vector2(0f, 30f), new Vector2(256f, 28f), 20, GoldText);
+                string itemName = LocalizationService.Get($"item.{item.id}.name", item.nameZh);
+                string itemDesc = LocalizationService.Get($"item.{item.id}.desc", item.descriptionZh);
+                Text nm = CreateLabel(card, "Name", itemName,
+                    new Vector2(0f, 24f), new Vector2(254f, 28f), 20, GoldText);
                 nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 15; nm.resizeTextMaxSize = 20;
                 GameTypography.StyleEpicTitle(nm, 20, GoldText, bold: true);
 
-                Text ds = CreateLabel(card, "Desc", LocalizationService.Get($"item.{item.id}.desc", item.descriptionZh),
-                    new Vector2(0f, -22f), new Vector2(250f, 66f), 15, CreamText);
+                Text ds = CreateLabel(card, "Desc", itemDesc,
+                    new Vector2(0f, -18f), new Vector2(256f, 56f), 16, CreamText);
                 ds.horizontalOverflow = HorizontalWrapMode.Wrap;
                 ds.verticalOverflow = VerticalWrapMode.Truncate;
-                ds.lineSpacing = 0.98f;
-                GameTypography.StyleHudPixel(ds, 15, CreamText);
+                ds.lineSpacing = 1.04f;
+                GameTypography.StyleHudPixel(ds, 16, CreamText);
+
+                BindTooltip(card.gameObject, itemName, LocalizationService.Get("worldmap.tooltip.active_item"),
+                    itemDesc + "\n" + LocalizationService.Format("worldmap.tooltip.item_charges", item.maxCharges));
 
                 string capturedId = item.id;
                 bool canAfford = runService.State.gold >= item.priceGold;
                 CreateButton(card, "BuyItemBtn", LocalizationService.Format("worldmap.merchant.btn.buy", item.priceGold),
-                    new Vector2(0f, -84f), new Vector2(204f, 38f), canAfford ? CrimsonBtn : ObsidianDim, () =>
+                    new Vector2(0f, -72f), new Vector2(204f, 40f), canAfford ? CrimsonBtn : ObsidianDim, () =>
                     {
                         if (runService.TryBuyActiveItem(capturedId))
                         {
@@ -680,10 +791,10 @@ namespace EpochOfWar.WorldMap
                     });
             }
 
-            // Section 2: Passive Relics (6 cards in 3x2 grid — button strictly below description!)
+            // Section 2: Passive Relics (6 cards in 3x2 grid — recessed dark-slate bronze bezels + generous inset buy buttons!)
             int ownedRelicCount = runService.State.ownedRelicIds?.Length ?? 0;
             Text sec2 = CreateLabel(frame, "SecRelics", LocalizationService.Format("worldmap.merchant.sec.relics", ownedRelicCount),
-                new Vector2(-384f, -34f), new Vector2(400f, 28f), 21, GoldText);
+                new Vector2(-388f, -4f), new Vector2(400f, 28f), 21, GoldText);
             sec2.alignment = TextAnchor.MiddleLeft;
             GameTypography.StyleEpicTitle(sec2, 21, GoldText, bold: true);
 
@@ -693,29 +804,33 @@ namespace EpochOfWar.WorldMap
                 PassiveRelicData relic = relics[i];
                 int col = i % 3;
                 int rowIdx = i / 3;
-                float x = (col - 1) * 400f;
-                float y = -114f - rowIdx * 134f;
-                RectTransform card = CreateDarkSubRow(frame, $"RelicCard_{relic.id}", new Vector2(x, y), new Vector2(384f, 122f));
+                float x = (col - 1) * 404f;
+                float y = -98f - rowIdx * 150f;
+                RectTransform card = CreateDarkSubRow(frame, $"RelicCard_{relic.id}", new Vector2(x, y), new Vector2(390f, 138f));
 
-                RectTransform iconRim = CreateRect(card, "IconRim", new Vector2(0f, 0.5f), new Vector2(42f, 4f), new Vector2(64f, 64f));
+                RectTransform iconRim = CreateRect(card, "IconRim", new Vector2(0f, 0.5f), new Vector2(48f, 4f), new Vector2(66f, 66f));
                 AddGraphic(iconRim, BronzeBorder);
-                RectTransform iconBg = CreateRect(iconRim, "IconBacking", Vector2.one * 0.5f, Vector2.zero, new Vector2(60f, 60f));
-                AddGraphic(iconBg, new Color32(158, 132, 96, 255));
-                Image ico = AddGraphic(CreateRect(iconBg, "Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(52f, 52f)), Color.white);
+                RectTransform iconBg = CreateRect(iconRim, "IconBacking", Vector2.one * 0.5f, Vector2.zero, new Vector2(62f, 62f));
+                AddGraphic(iconBg, IconSocketBg);
+                Image ico = AddGraphic(CreateRect(iconBg, "Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(54f, 54f)), Color.white);
                 ico.sprite = GetIndexedSprite(itemAndRelicIcons, 4 + i);
                 ico.preserveAspect = true;
 
-                Text nm = CreateLabel(card, "Name", LocalizationService.Get($"relic.{relic.id}.name", relic.nameZh),
-                    new Vector2(32f, 38f), new Vector2(284f, 26f), 19, GoldText);
+                string relicName = LocalizationService.Get($"relic.{relic.id}.name", relic.nameZh);
+                string relicDesc = LocalizationService.Get($"relic.{relic.id}.desc", relic.descriptionZh);
+                Text nm = CreateLabel(card, "Name", relicName,
+                    new Vector2(38f, 44f), new Vector2(276f, 26f), 19, GoldText);
                 nm.alignment = TextAnchor.MiddleLeft;
                 GameTypography.StyleEpicTitle(nm, 19, GoldText, bold: true);
 
-                Text ds = CreateLabel(card, "Desc", LocalizationService.Get($"relic.{relic.id}.desc", relic.descriptionZh),
-                    new Vector2(32f, 4f), new Vector2(284f, 38f), 15, CreamText);
+                Text ds = CreateLabel(card, "Desc", relicDesc,
+                    new Vector2(38f, 8f), new Vector2(276f, 44f), 16, CreamText);
                 ds.alignment = TextAnchor.MiddleLeft;
                 ds.horizontalOverflow = HorizontalWrapMode.Wrap;
                 ds.verticalOverflow = VerticalWrapMode.Truncate;
-                GameTypography.StyleHudPixel(ds, 15, CreamText);
+                GameTypography.StyleHudPixel(ds, 16, CreamText);
+
+                BindTooltip(card.gameObject, relicName, LocalizationService.Get("worldmap.tooltip.relic"), relicDesc);
 
                 bool owned = runService.HasRelic(relic.id);
                 bool canAfford = !owned && runService.State.gold >= relic.priceGold;
@@ -723,7 +838,7 @@ namespace EpochOfWar.WorldMap
                 string btnLabel = owned
                     ? LocalizationService.Get("worldmap.merchant.owned")
                     : LocalizationService.Format("worldmap.merchant.btn.buy", relic.priceGold);
-                CreateButton(card, "BuyRelicBtn", btnLabel, new Vector2(104f, -38f), new Vector2(146f, 32f),
+                CreateButton(card, "BuyRelicBtn", btnLabel, new Vector2(88f, -39f), new Vector2(178f, 38f),
                     owned ? BronzeBtnActive : (canAfford ? CrimsonBtn : ObsidianDim), () =>
                     {
                         if (owned)
@@ -738,7 +853,7 @@ namespace EpochOfWar.WorldMap
             }
 
             CreateButton(frame, "LeaveBtn", LocalizationService.Get("worldmap.btn.leave"),
-                new Vector2(0f, -346f), new Vector2(300f, 48f), BronzeBtn, () => CloseActiveModal());
+                new Vector2(0f, -360f), new Vector2(300f, 48f), BronzeBtn, () => CloseActiveModal());
         }
 
         public void OpenEventModal(string eventId)
@@ -748,32 +863,32 @@ namespace EpochOfWar.WorldMap
             EventData evt = runService.GetEventData(eventId);
             activeEventId = evt != null ? evt.id : "evt_e1_arab_caravan";
 
-            RectTransform frame = CreateModalFrame("Event Modal", new Vector2(960f, 600f));
-            RectTransform scroll = CreateParchmentSurface(frame, "EventParchment", Vector2.zero, new Vector2(896f, 536f));
+            RectTransform frame = CreateModalFrame("Event Modal", new Vector2(1060f, 640f));
+            RectTransform scroll = CreateParchmentSurface(frame, "EventParchment", Vector2.zero, new Vector2(960f, 540f));
 
             string loc = LocalizationService.Get($"event.{activeEventId}.location", evt?.locationZh ?? string.Empty);
             string title = LocalizationService.Get($"event.{activeEventId}.title", evt?.titleZh ?? string.Empty);
             string body = LocalizationService.Get($"event.{activeEventId}.body", evt?.bodyZh ?? string.Empty);
 
             Text header = CreateLabel(scroll, "Header", $"{loc}  ·  {title}",
-                new Vector2(0f, 204f), new Vector2(780f, 44f), 29, ParchmentInk);
-            GameTypography.StyleParchmentInk(header, 29, ParchmentInk, bold: true);
+                new Vector2(0f, 188f), new Vector2(680f, 44f), 28, ParchmentInk);
+            GameTypography.StyleParchmentInk(header, 28, ParchmentInk, bold: true);
 
             Text narrative = CreateLabel(scroll, "Body", body,
-                new Vector2(0f, 102f), new Vector2(756f, 124f), 22, ParchmentInk);
+                new Vector2(0f, 96f), new Vector2(680f, 118f), 21, ParchmentSubInk);
             narrative.horizontalOverflow = HorizontalWrapMode.Wrap;
             narrative.lineSpacing = 1.18f;
-            GameTypography.StyleParchmentInk(narrative, 22, ParchmentInk, bold: false);
+            GameTypography.StyleParchmentInk(narrative, 21, ParchmentSubInk, bold: true);
 
             EventChoiceData[] choices = evt?.choices ?? Array.Empty<EventChoiceData>();
             for (int i = 0; i < choices.Length; i++)
             {
                 EventChoiceData choice = choices[i];
-                float y = -28f - i * 82f;
+                float y = -26f - i * 76f;
                 string label = LocalizationService.Get($"event.{activeEventId}.choice.{choice.id}", choice.labelZh);
                 EventChoiceData captured = choice;
                 RectTransform btnRect = CreateButton(scroll, $"EventChoice_{choice.id}", label,
-                    new Vector2(0f, y), new Vector2(768f, 66f), BronzeBtn, () =>
+                    new Vector2(0f, y), new Vector2(680f, 62f), BronzeBtn, () =>
                     {
                         if (!runService.TryApplyEventChoice(captured, out string ambushStage))
                         {
@@ -805,13 +920,13 @@ namespace EpochOfWar.WorldMap
         {
             CloseActiveModal(checkSmokeTrigger: false);
             activeModal = WorldMapModalKind.Loadout;
-            RectTransform frame = CreateModalFrame("Loadout Modal", new Vector2(1120f, 700f));
-            AddHeaderRibbon(frame, LocalizationService.Get("worldmap.loadout.title"), 286f, 32);
-            CreateGoldPill(frame, new Vector2(430f, 286f));
+            RectTransform frame = CreateModalFrame("Loadout Modal", new Vector2(1136f, 756f));
+            AddHeaderRibbon(frame, LocalizationService.Get("worldmap.loadout.title"), 312f, 32);
+            CreateGoldPill(frame, new Vector2(436f, 312f));
 
             // Weapons row
             Text wSec = CreateLabel(frame, "SecWep", LocalizationService.Get("worldmap.loadout.weapons"),
-                new Vector2(-310f, 212f), new Vector2(360f, 28f), 22, GoldText);
+                new Vector2(-316f, 236f), new Vector2(360f, 28f), 22, GoldText);
             wSec.alignment = TextAnchor.MiddleLeft;
             GameTypography.StyleEpicTitle(wSec, 22, GoldText, bold: true);
 
@@ -825,19 +940,32 @@ namespace EpochOfWar.WorldMap
                 bool eq = string.Equals(wid, runService.State.equippedMeleeWeaponId, StringComparison.Ordinal) ||
                     string.Equals(wid, runService.State.equippedRangedWeaponId, StringComparison.Ordinal);
 
-                float x = (i - 1.5f) * 252f;
-                RectTransform card = CreateDarkSubRow(frame, $"LoadoutWep_{wid}", new Vector2(x, 118f), new Vector2(236f, 138f));
-                Image ico = AddGraphic(CreateRect(card, "Ico", Vector2.one * 0.5f, new Vector2(0f, 34f), new Vector2(48f, 48f)), Color.white);
+                float x = (i - 1.5f) * 256f;
+                RectTransform card = CreateDarkSubRow(frame, $"LoadoutWep_{wid}", new Vector2(x, 134f), new Vector2(240f, 158f));
+                RectTransform icoRim = CreateRect(card, "IcoRim", Vector2.one * 0.5f, new Vector2(0f, 40f), new Vector2(56f, 56f));
+                AddGraphic(icoRim, BronzeBorder);
+                RectTransform icoBg = CreateRect(icoRim, "IcoBg", Vector2.one * 0.5f, Vector2.zero, new Vector2(52f, 52f));
+                AddGraphic(icoBg, IconSocketBg);
+                Image ico = AddGraphic(CreateRect(icoBg, "Ico", Vector2.one * 0.5f, Vector2.zero, new Vector2(44f, 44f)), Color.white);
                 ico.sprite = ResolveWeaponSprite(wid);
                 ico.preserveAspect = true;
-                Text nm = CreateLabel(card, "Name", $"{LocalizationService.Get($"weapon.{wid}.name", wd.nameZh)} +{lvl}",
-                    new Vector2(0f, -8f), new Vector2(218f, 26f), 17, GoldText);
-                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 13; nm.resizeTextMaxSize = 18;
-                GameTypography.StyleHudPixel(nm, 17, GoldText);
+                string wName = LocalizationService.Get($"weapon.{wid}.name", wd.nameZh);
+                Text nm = CreateLabel(card, "Name", $"{wName} +{lvl}",
+                    new Vector2(0f, -6f), new Vector2(216f, 26f), 18, GoldText);
+                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 14; nm.resizeTextMaxSize = 18;
+                GameTypography.StyleHudPixel(nm, 18, GoldText);
+
+                BlacksmithRules bRules = runService.Data?.Weapons?.blacksmithRules;
+                int wDmg = bRules != null ? WeaponUpgradeCalculator.ComputeScaledDamage(wd, lvl, bRules) : wd.baseDamage;
+                string wSlotTag = LocalizationService.Get(string.Equals(wd.slot, "Ranged", StringComparison.OrdinalIgnoreCase)
+                    ? "worldmap.tooltip.ranged" : "worldmap.tooltip.melee");
+                BindTooltip(card.gameObject, $"{wName} +{lvl}", wSlotTag,
+                    LocalizationService.Format("worldmap.tooltip.weapon_stats", wDmg, wd.poiseBreak, wd.fervorGainPerHit)
+                    + "\n" + LocalizationService.Get($"weapon.{wid}.desc"));
 
                 string captured = wid;
                 CreateButton(card, "EqBtn", LocalizationService.Get(eq ? "worldmap.blacksmith.btn.equipped" : "worldmap.blacksmith.btn.equip"),
-                    new Vector2(0f, -44f), new Vector2(156f, 32f), eq ? BronzeBtnActive : BronzeBtn, () =>
+                    new Vector2(0f, -44f), new Vector2(158f, 36f), eq ? BronzeBtnActive : BronzeBtn, () =>
                     {
                         if (!eq && runService.EquipWeapon(captured))
                             OpenLoadoutModal();
@@ -846,7 +974,7 @@ namespace EpochOfWar.WorldMap
 
             // Active Items row
             Text iSec = CreateLabel(frame, "SecItems", LocalizationService.Get("worldmap.loadout.items"),
-                new Vector2(-310f, 12f), new Vector2(400f, 28f), 22, GoldText);
+                new Vector2(-316f, 20f), new Vector2(400f, 28f), 22, GoldText);
             iSec.alignment = TextAnchor.MiddleLeft;
             GameTypography.StyleEpicTitle(iSec, 22, GoldText, bold: true);
 
@@ -854,19 +982,23 @@ namespace EpochOfWar.WorldMap
             {
                 ActiveItemSlotState slot = runService.State.activeItems != null && s < runService.State.activeItems.Length
                     ? runService.State.activeItems[s] : null;
-                float x = (s == 0 ? -254f : 254f);
-                RectTransform box = CreateDarkSubRow(frame, $"LoadoutItem_{s}", new Vector2(x, -56f), new Vector2(484f, 84f));
+                float x = (s == 0 ? -258f : 258f);
+                RectTransform box = CreateDarkSubRow(frame, $"LoadoutItem_{s}", new Vector2(x, -48f), new Vector2(492f, 84f));
                 bool has = slot != null && !string.IsNullOrEmpty(slot.itemId);
                 if (has)
                 {
                     int iconIdx = ResolveActiveItemIconIndex(slot.itemId);
-                    Image ico = AddGraphic(CreateRect(box, "Ico", new Vector2(0f, 0.5f), new Vector2(44f, 0f), new Vector2(52f, 52f)), Color.white);
+                    Image ico = AddGraphic(CreateRect(box, "Ico", new Vector2(0f, 0.5f), new Vector2(46f, 0f), new Vector2(52f, 52f)), Color.white);
                     ico.sprite = GetIndexedSprite(itemAndRelicIcons, iconIdx);
                     ico.preserveAspect = true;
-                    string label = $"[{s + 1}]  {LocalizationService.Get($"item.{slot.itemId}.name")}  ({slot.charges}/{slot.maxCharges})";
-                    Text t = CreateLabel(box, "Text", label, new Vector2(36f, 0f), new Vector2(374f, 34f), 20, CreamText);
+                    string itemNm = LocalizationService.Get($"item.{slot.itemId}.name");
+                    string label = $"[{s + 1}]  {itemNm}  ({slot.charges}/{slot.maxCharges})";
+                    Text t = CreateLabel(box, "Text", label, new Vector2(36f, 0f), new Vector2(378f, 34f), 20, CreamText);
                     t.alignment = TextAnchor.MiddleLeft;
                     GameTypography.StyleEpicTitle(t, 20, CreamText, bold: false);
+                    BindTooltip(box.gameObject, itemNm, LocalizationService.Get("worldmap.tooltip.active_item"),
+                        LocalizationService.Get($"item.{slot.itemId}.desc") + "\n" +
+                        LocalizationService.Format("worldmap.tooltip.item_charges", slot.maxCharges));
                 }
                 else
                 {
@@ -876,27 +1008,34 @@ namespace EpochOfWar.WorldMap
                 }
             }
 
-            // Passive Relics row
+            // Passive Relics row (recessed dark-slate bronze bezels + legible padded names)
             Text rSec = CreateLabel(frame, "SecRelics", LocalizationService.Get("worldmap.loadout.relics"),
-                new Vector2(-310f, -128f), new Vector2(360f, 28f), 22, GoldText);
+                new Vector2(-316f, -120f), new Vector2(360f, 28f), 22, GoldText);
             rSec.alignment = TextAnchor.MiddleLeft;
             GameTypography.StyleEpicTitle(rSec, 22, GoldText, bold: true);
 
             string[] relics = runService.State.ownedRelicIds ?? Array.Empty<string>();
             for (int r = 0; r < 6; r++)
             {
-                float x = (r - 2.5f) * 168f;
-                RectTransform cell = CreateDarkSubRow(frame, $"RelicSlot_{r}", new Vector2(x, -198f), new Vector2(156f, 86f));
+                float x = (r - 2.5f) * 170f;
+                RectTransform cell = CreateDarkSubRow(frame, $"RelicSlot_{r}", new Vector2(x, -198f), new Vector2(160f, 108f));
                 if (r < relics.Length && !string.IsNullOrEmpty(relics[r]))
                 {
-                    Image ico = AddGraphic(CreateRect(cell, "Ico", Vector2.one * 0.5f, new Vector2(0f, 16f), new Vector2(36f, 36f)), Color.white);
+                    string rName = LocalizationService.Get($"relic.{relics[r]}.name");
+                    RectTransform rRim = CreateRect(cell, "IcoRim", Vector2.one * 0.5f, new Vector2(0f, 18f), new Vector2(48f, 48f));
+                    AddGraphic(rRim, BronzeBorder);
+                    RectTransform rBack = CreateRect(rRim, "IcoBg", Vector2.one * 0.5f, Vector2.zero, new Vector2(44f, 44f));
+                    AddGraphic(rBack, IconSocketBg);
+                    Image ico = AddGraphic(CreateRect(rBack, "Ico", Vector2.one * 0.5f, Vector2.zero, new Vector2(38f, 38f)), Color.white);
                     ico.sprite = GetIndexedSprite(itemAndRelicIcons, ResolveRelicIconIndex(relics[r]));
                     ico.preserveAspect = true;
-                    Text nm = CreateLabel(cell, "Name", LocalizationService.Get($"relic.{relics[r]}.name"),
-                        new Vector2(0f, -20f), new Vector2(142f, 30f), 14, CreamText);
+                    Text nm = CreateLabel(cell, "Name", rName,
+                        new Vector2(0f, -24f), new Vector2(140f, 28f), 15, CreamText);
                     nm.horizontalOverflow = HorizontalWrapMode.Wrap;
-                    nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 12; nm.resizeTextMaxSize = 15;
-                    GameTypography.StyleHudPixel(nm, 14, CreamText);
+                    nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 13; nm.resizeTextMaxSize = 15;
+                    GameTypography.StyleHudPixel(nm, 15, CreamText);
+                    BindTooltip(cell.gameObject, rName, LocalizationService.Get("worldmap.tooltip.relic"),
+                        LocalizationService.Get($"relic.{relics[r]}.desc"));
                 }
                 else
                 {
@@ -907,7 +1046,7 @@ namespace EpochOfWar.WorldMap
             }
 
             CreateButton(frame, "CloseBtn", LocalizationService.Get("worldmap.btn.close"),
-                new Vector2(0f, -296f), new Vector2(260f, 48f), BronzeBtn, () => CloseActiveModal(checkSmokeTrigger: false));
+                new Vector2(0f, -314f), new Vector2(260f, 48f), BronzeBtn, () => CloseActiveModal(checkSmokeTrigger: false));
         }
 
         public void OpenPostBossChoiceModal()
@@ -924,34 +1063,40 @@ namespace EpochOfWar.WorldMap
             GameTypography.StyleEpicTitle(sub, 23, CreamText, bold: false);
 
             // Choice 1: Blacksmith Forge
-            RectTransform smithCard = CreateParchmentSurface(frame, "PostBoss_Blacksmith", new Vector2(-228f, -66f), new Vector2(416f, 296f));
-            Image sSeal = AddGraphic(CreateRect(smithCard, "Seal", Vector2.one * 0.5f, new Vector2(0f, 84f), new Vector2(84f, 84f)), Color.white);
+            RectTransform smithCard = CreateVerticalParchmentSurface(frame, "PostBoss_Blacksmith", new Vector2(-228f, -66f), new Vector2(416f, 304f));
+            Image sSeal = AddGraphic(CreateRect(smithCard, "Seal", Vector2.one * 0.5f, new Vector2(0f, 94f), new Vector2(80f, 80f)), Color.white);
             sSeal.sprite = GetIndexedSprite(prefWaxSeals, 0);
             sSeal.preserveAspect = true;
-            Text sTxt = CreateLabel(smithCard, "Title", LocalizationService.Get("boss.victory.choose_blacksmith"),
-                new Vector2(0f, -8f), new Vector2(332f, 68f), 21, ParchmentInk);
+            Text sHead = CreateLabel(smithCard, "CardTitle", LocalizationService.Get("worldmap.blacksmith.title"),
+                new Vector2(0f, 26f), new Vector2(340f, 36f), 25, ParchmentInk);
+            GameTypography.StyleParchmentInk(sHead, 25, ParchmentInk, bold: true);
+            Text sTxt = CreateLabel(smithCard, "Desc", LocalizationService.Get("boss.victory.choose_blacksmith"),
+                new Vector2(0f, -26f), new Vector2(332f, 64f), 19, ParchmentSubInk);
             sTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            sTxt.lineSpacing = 1.12f;
-            GameTypography.StyleParchmentInk(sTxt, 21, ParchmentInk, bold: true);
+            sTxt.lineSpacing = 1.15f;
+            GameTypography.StyleParchmentInk(sTxt, 19, ParchmentSubInk, bold: true);
             CreateButton(smithCard, "GoSmithBtn", LocalizationService.Get("worldmap.blacksmith.title"),
-                new Vector2(0f, -96f), new Vector2(276f, 46f), CrimsonBtn, () =>
+                new Vector2(0f, -104f), new Vector2(276f, 48f), CrimsonBtn, () =>
                 {
                     PlayClip(forgeClangClip, 0.7f);
                     OpenBlacksmithModal(isPostBossVisit: true);
                 });
 
             // Choice 2: Traveling Merchant
-            RectTransform merchCard = CreateParchmentSurface(frame, "PostBoss_Merchant", new Vector2(228f, -66f), new Vector2(416f, 296f));
-            Image mSeal = AddGraphic(CreateRect(merchCard, "Seal", Vector2.one * 0.5f, new Vector2(0f, 84f), new Vector2(84f, 84f)), Color.white);
+            RectTransform merchCard = CreateVerticalParchmentSurface(frame, "PostBoss_Merchant", new Vector2(228f, -66f), new Vector2(416f, 304f));
+            Image mSeal = AddGraphic(CreateRect(merchCard, "Seal", Vector2.one * 0.5f, new Vector2(0f, 94f), new Vector2(80f, 80f)), Color.white);
             mSeal.sprite = GetIndexedSprite(prefWaxSeals, 1);
             mSeal.preserveAspect = true;
-            Text mTxt = CreateLabel(merchCard, "Title", LocalizationService.Get("boss.victory.choose_merchant"),
-                new Vector2(0f, -8f), new Vector2(332f, 68f), 21, ParchmentInk);
+            Text mHead = CreateLabel(merchCard, "CardTitle", LocalizationService.Get("worldmap.merchant.title"),
+                new Vector2(0f, 26f), new Vector2(340f, 36f), 25, ParchmentInk);
+            GameTypography.StyleParchmentInk(mHead, 25, ParchmentInk, bold: true);
+            Text mTxt = CreateLabel(merchCard, "Desc", LocalizationService.Get("boss.victory.choose_merchant"),
+                new Vector2(0f, -26f), new Vector2(332f, 64f), 19, ParchmentSubInk);
             mTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            mTxt.lineSpacing = 1.12f;
-            GameTypography.StyleParchmentInk(mTxt, 21, ParchmentInk, bold: true);
+            mTxt.lineSpacing = 1.15f;
+            GameTypography.StyleParchmentInk(mTxt, 19, ParchmentSubInk, bold: true);
             CreateButton(merchCard, "GoMerchBtn", LocalizationService.Get("worldmap.merchant.title"),
-                new Vector2(0f, -96f), new Vector2(276f, 46f), CrimsonBtn, () =>
+                new Vector2(0f, -104f), new Vector2(276f, 48f), CrimsonBtn, () =>
                 {
                     PlayClip(coinChimeClip, 0.7f);
                     OpenMerchantModal(isPostBossVisit: true);
@@ -1053,16 +1198,127 @@ namespace EpochOfWar.WorldMap
             // 6. Bottom-Right Direct-Click 3-Tone Flat Pixel Bone Die (ZERO ROLL BUTTON!)
             BuildClickableBoneDie(canvasRect);
 
-            // 7. Modal Overlay Layer
+            // 7. Modal Overlay Layer & Top-most Hover Tooltip Layer
             modalLayer = CreateStretchRect(canvasRect, "ModalOverlayLayer");
+            BuildHoverTooltipPanel(canvasRect);
 
             RebuildTrackNodes();
             EnsureEventSystem();
         }
 
+        private void BuildHoverTooltipPanel(RectTransform parent)
+        {
+            tooltipPanel = CreateRect(parent, "FloatingItemTooltip", Vector2.zero, new Vector2(960f, 540f), new Vector2(408f, 148f));
+            Image bg = AddGraphic(tooltipPanel, tooltipFrameSprite ? Color.white : Obsidian);
+            bg.sprite = tooltipFrameSprite;
+            bg.type = tooltipFrameSprite && tooltipFrameSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            bg.pixelsPerUnitMultiplier = 1.55f;
+            bg.raycastTarget = false;
+
+            tooltipTitle = CreateLabel(tooltipPanel, "TipTitle", "", new Vector2(0f, 0f), new Vector2(354f, 30f), 21, GoldText);
+            tooltipTitle.rectTransform.anchorMin = tooltipTitle.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            tooltipTitle.rectTransform.anchoredPosition = new Vector2(0f, -30f);
+            tooltipTitle.alignment = TextAnchor.MiddleLeft;
+            GameTypography.StyleEpicTitle(tooltipTitle, 21, GoldText, bold: true);
+
+            tooltipTag = CreateLabel(tooltipPanel, "TipTag", "", new Vector2(0f, 0f), new Vector2(354f, 22f), 16, new Color32(224, 204, 170, 255));
+            tooltipTag.rectTransform.anchorMin = tooltipTag.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            tooltipTag.rectTransform.anchoredPosition = new Vector2(0f, -56f);
+            tooltipTag.alignment = TextAnchor.MiddleLeft;
+            GameTypography.StyleHudPixel(tooltipTag, 16, new Color32(224, 204, 170, 255));
+
+            tooltipBody = CreateLabel(tooltipPanel, "TipBody", "", new Vector2(0f, 0f), new Vector2(354f, 76f), 17, CreamText);
+            tooltipBody.rectTransform.anchorMin = tooltipBody.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            tooltipBody.rectTransform.pivot = new Vector2(0.5f, 1f);
+            tooltipBody.rectTransform.anchoredPosition = new Vector2(0f, -72f);
+            tooltipBody.alignment = TextAnchor.UpperLeft;
+            tooltipBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+            tooltipBody.verticalOverflow = VerticalWrapMode.Overflow;
+            tooltipBody.lineSpacing = 1.15f;
+            GameTypography.StyleHudPixel(tooltipBody, 17, CreamText);
+
+            tooltipPanel.gameObject.SetActive(false);
+        }
+
+        private void BindTooltip(GameObject target, string title, string tag, string body)
+        {
+            if (!target)
+                return;
+            Image ray = target.GetComponent<Image>();
+            if (ray)
+                ray.raycastTarget = true;
+            var trigger = target.GetComponent<EventTrigger>() ?? target.AddComponent<EventTrigger>();
+            var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+            enter.callback.AddListener(_ => ShowTooltip(title, tag, body));
+            var exit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+            exit.callback.AddListener(_ => HideTooltip());
+            trigger.triggers.Add(enter);
+            trigger.triggers.Add(exit);
+        }
+
+        public void ShowTooltip(string title, string tag, string body)
+        {
+            if (!tooltipPanel)
+                return;
+            tooltipPinnedForQa = false;
+            tooltipVisible = true;
+            tooltipTitle.text = title;
+            GameTypography.StyleEpicTitle(tooltipTitle, 21, GoldText, bold: true);
+            tooltipTag.text = tag;
+            GameTypography.StyleHudPixel(tooltipTag, 16, new Color32(224, 204, 170, 255));
+            tooltipBody.text = body;
+            GameTypography.StyleHudPixel(tooltipBody, 17, CreamText);
+
+            // Dynamically fit tooltip panel height to content (eliminates empty bottom void)
+            TextGenerationSettings settings = tooltipBody.GetGenerationSettings(new Vector2(354f, 0f));
+            float bodyH = Mathf.Clamp(tooltipBody.cachedTextGeneratorForLayout.GetPreferredHeight(body ?? string.Empty, settings), 28f, 148f);
+            tooltipBody.rectTransform.sizeDelta = new Vector2(354f, bodyH + 6f);
+            tooltipPanel.sizeDelta = new Vector2(408f, Mathf.Clamp(72f + bodyH + 26f, 122f, 240f));
+
+            tooltipPanel.SetAsLastSibling();
+            tooltipPanel.gameObject.SetActive(true);
+            UpdateFloatingTooltipPosition();
+        }
+
+        public void ShowTooltipForQa(string title, string tag, string body, Vector2 canvasPos)
+        {
+            ShowTooltip(title, tag, body);
+            tooltipPinnedForQa = true;
+            if (tooltipPanel)
+                tooltipPanel.anchoredPosition = canvasPos;
+        }
+
+        public void HideTooltip()
+        {
+            tooltipVisible = false;
+            tooltipPinnedForQa = false;
+            if (tooltipPanel)
+                tooltipPanel.gameObject.SetActive(false);
+        }
+
+        private void UpdateFloatingTooltipPosition()
+        {
+            if (!tooltipVisible || tooltipPinnedForQa || !tooltipPanel || Pointer.current == null)
+                return;
+
+            Vector2 screen = Pointer.current.position.ReadValue();
+            float sx = Screen.width > 0 ? screen.x / Screen.width * 1920f : 960f;
+            float sy = Screen.height > 0 ? screen.y / Screen.height * 1080f : 540f;
+            Vector2 size = tooltipPanel.sizeDelta;
+            float x = sx + size.x * 0.5f + 22f;
+            float y = sy - size.y * 0.5f - 18f;
+            if (x + size.x * 0.5f > 1896f)
+                x = sx - size.x * 0.5f - 22f;
+            if (y - size.y * 0.5f < 24f)
+                y = sy + size.y * 0.5f + 18f;
+            tooltipPanel.anchoredPosition = new Vector2(
+                Mathf.Clamp(x, size.x * 0.5f + 24f, 1896f - size.x * 0.5f),
+                Mathf.Clamp(y, size.y * 0.5f + 24f, 1056f - size.y * 0.5f));
+        }
+
         private void BuildTopLeftBanner(RectTransform parent)
         {
-            RectTransform panel = CreateBronzeSurface(parent, "TopLeft_EraBanner", new Vector2(0f, 1f), new Vector2(256f, -72f), new Vector2(476f, 108f));
+            RectTransform panel = CreateSlotHudSurface(parent, "TopLeft_EraBanner", new Vector2(0f, 1f), new Vector2(256f, -72f), new Vector2(476f, 108f));
 
             eraTitleLabel = CreateLabel(panel, "EraTitle", "", new Vector2(4f, 22f), new Vector2(424f, 36f), 26, GoldText);
             eraTitleLabel.alignment = TextAnchor.MiddleLeft;
@@ -1099,7 +1355,7 @@ namespace EpochOfWar.WorldMap
 
         private void BuildTopRightWarSmokeBar(RectTransform parent)
         {
-            RectTransform panel = CreateBronzeSurface(parent, "TopRight_WarSmokeBar", Vector2.one, new Vector2(-304f, -54f), new Vector2(572f, 70f));
+            RectTransform panel = CreateSlotHudSurface(parent, "TopRight_WarSmokeBar", Vector2.one, new Vector2(-304f, -54f), new Vector2(572f, 70f));
 
             warSmokeLabel = CreateLabel(panel, "WarSmokeTitle", "", new Vector2(-150f, 0f), new Vector2(224f, 34f), 22, GoldText);
             warSmokeLabel.alignment = TextAnchor.MiddleLeft;
@@ -1137,17 +1393,17 @@ namespace EpochOfWar.WorldMap
 
         private void BuildBottomLocationRibbon(RectTransform parent)
         {
-            RectTransform ribbon = CreateBronzeSurface(parent, "Bottom_LocationRibbon", new Vector2(0.5f, 0f), new Vector2(0f, 44f), new Vector2(1140f, 56f));
-            locationBannerLabel = CreateLabel(ribbon, "LocationText", "", Vector2.zero, new Vector2(1060f, 40f), 23, CreamText);
-            locationBannerLabel.resizeTextForBestFit = true; locationBannerLabel.resizeTextMinSize = 15; locationBannerLabel.resizeTextMaxSize = 23;
-            GameTypography.StyleEpicTitle(locationBannerLabel, 23, CreamText, bold: true);
+            RectTransform ribbon = CreateTitlePlaqueSurface(parent, "Bottom_LocationRibbon", new Vector2(0.5f, 0f), new Vector2(0f, 44f), new Vector2(1140f, 58f));
+            locationBannerLabel = CreateLabel(ribbon, "LocationText", "", Vector2.zero, new Vector2(960f, 40f), 22, CreamText);
+            locationBannerLabel.resizeTextForBestFit = true; locationBannerLabel.resizeTextMinSize = 15; locationBannerLabel.resizeTextMaxSize = 22;
+            GameTypography.StyleEpicTitle(locationBannerLabel, 22, CreamText, bold: true);
 
             // Toast notification near top center
-            RectTransform toastR = CreateBronzeSurface(parent, "ToastBanner", new Vector2(0.5f, 1f), new Vector2(0f, -118f), new Vector2(820f, 54f));
+            RectTransform toastR = CreateTitlePlaqueSurface(parent, "ToastBanner", new Vector2(0.5f, 1f), new Vector2(0f, -118f), new Vector2(840f, 56f));
             toastPanel = toastR.gameObject;
-            toastLabel = CreateLabel(toastR, "ToastText", "", Vector2.zero, new Vector2(760f, 40f), 22, GoldText);
-            toastLabel.resizeTextForBestFit = true; toastLabel.resizeTextMinSize = 15; toastLabel.resizeTextMaxSize = 22;
-            GameTypography.StyleEpicTitle(toastLabel, 22, GoldText, bold: true);
+            toastLabel = CreateLabel(toastR, "ToastText", "", Vector2.zero, new Vector2(680f, 40f), 21, GoldText);
+            toastLabel.resizeTextForBestFit = true; toastLabel.resizeTextMinSize = 15; toastLabel.resizeTextMaxSize = 21;
+            GameTypography.StyleEpicTitle(toastLabel, 21, GoldText, bold: true);
             toastPanel.SetActive(false);
         }
 
@@ -1166,15 +1422,14 @@ namespace EpochOfWar.WorldMap
             dieButton.navigation = new Navigation { mode = Navigation.Mode.None };
             dieButton.onClick.AddListener(TriggerDiceRoll);
 
-            // Clean dark pill hint cleanly inset 22px from screen right & bottom edges
-            RectTransform hintPill = CreateRect(parent, "DieHintPill", new Vector2(1f, 0f), new Vector2(-150f, 36f), new Vector2(256f, 32f));
-            AddGraphic(hintPill, new Color32(18, 12, 10, 200));
-            RectTransform hintR = CreateRect(hintPill, "DieHint", Vector2.one * 0.5f, Vector2.zero, new Vector2(244f, 28f));
+            // Forged bronze-rimmed dark-slate mini-plaque cleanly inset from screen edges (ZERO flat dark box!)
+            RectTransform hintPill = CreateSlotHudSurface(parent, "DieHintPill", new Vector2(1f, 0f), new Vector2(-156f, 38f), new Vector2(272f, 40f));
+            RectTransform hintR = CreateRect(hintPill, "DieHint", Vector2.one * 0.5f, Vector2.zero, new Vector2(246f, 28f));
             diceHintLabel = hintR.gameObject.AddComponent<Text>();
             diceHintLabel.alignment = TextAnchor.MiddleCenter;
-            diceHintLabel.resizeTextForBestFit = true; diceHintLabel.resizeTextMinSize = 13; diceHintLabel.resizeTextMaxSize = 18;
+            diceHintLabel.resizeTextForBestFit = true; diceHintLabel.resizeTextMinSize = 13; diceHintLabel.resizeTextMaxSize = 17;
             diceHintLabel.raycastTarget = false;
-            GameTypography.StyleHudPixel(diceHintLabel, 18, CreamText);
+            GameTypography.StyleHudPixel(diceHintLabel, 17, CreamText);
 
             SetRestingDieFace(runService?.State?.lastRolledDie ?? 1);
         }
@@ -1253,7 +1508,9 @@ namespace EpochOfWar.WorldMap
                 nodeImages.Add(img);
 
                 // Standard Era Banner Flag planted beside Start & cleared Battle nodes
-                RectTransform flagRect = CreateRect(rect, "RomanStandardFlag", Vector2.one * 0.5f, new Vector2(20f, 16f), new Vector2(24f, 36f));
+                Vector2 flagOffset = IsEra2 ? new Vector2(22f, 20f) : new Vector2(20f, 16f);
+                Vector2 flagSize = IsEra2 ? new Vector2(36f, 54f) : new Vector2(26f, 39f);
+                RectTransform flagRect = CreateRect(rect, "RomanStandardFlag", Vector2.one * 0.5f, flagOffset, flagSize);
                 Image flagImg = AddGraphic(flagRect, Color.white);
                 flagImg.sprite = IsEra2 ? (medievalStandardSprite ? medievalStandardSprite : romanStandardSprite) : romanStandardSprite;
                 flagImg.preserveAspect = true;
@@ -1436,6 +1693,7 @@ namespace EpochOfWar.WorldMap
                 case WorldMapModalKind.PostBossChoice: OpenPostBossChoiceModal(); break;
                 case WorldMapModalKind.EraComplete: OpenEraCompleteModal(); break;
                 case WorldMapModalKind.StagePreview: OpenEra2StagePreviewModal(previewStageId, previewStageIsBoss, previewStageBonusGold); break;
+                case WorldMapModalKind.BattleBroadcast: OpenBattleBroadcastModal(previewStageId, broadcastTileIndex, previewStageIsBoss, previewStageBonusGold); break;
             }
         }
 
@@ -1451,25 +1709,21 @@ namespace EpochOfWar.WorldMap
 
         private void AddHeaderRibbon(RectTransform parent, string title, float y, int sizePx, float width = 680f)
         {
-            RectTransform ribbon = CreateRect(parent, "HeaderRibbon", Vector2.one * 0.5f, new Vector2(0f, y), new Vector2(width, 54f));
-            AddGraphic(ribbon, BronzeBorder);
-            RectTransform inner = CreateRect(ribbon, "HeaderInner", Vector2.one * 0.5f, Vector2.zero, new Vector2(width - 6f, 48f));
-            AddGraphic(inner, PanelSlate);
-            Text lbl = CreateLabel(ribbon, "HeaderText", title, Vector2.zero, new Vector2(width - 36f, 42f), sizePx, GoldText);
-            lbl.resizeTextForBestFit = true; lbl.resizeTextMinSize = 19; lbl.resizeTextMaxSize = sizePx;
+            RectTransform ribbon = CreateTitlePlaqueSurface(parent, "HeaderRibbon", Vector2.one * 0.5f, new Vector2(0f, y), new Vector2(width, 60f));
+            Text lbl = CreateLabel(ribbon, "HeaderText", title, Vector2.zero, new Vector2(width - 150f, 40f), sizePx, GoldText);
+            lbl.resizeTextForBestFit = true; lbl.resizeTextMinSize = 18; lbl.resizeTextMaxSize = sizePx;
             GameTypography.StyleEpicTitle(lbl, sizePx, GoldText, bold: true);
         }
 
         private void CreateGoldPill(RectTransform parent, Vector2 pos)
         {
-            RectTransform pill = CreateRect(parent, "GoldPill", Vector2.one * 0.5f, pos, new Vector2(144f, 42f));
-            AddGraphic(pill, Obsidian);
-            Image ico = AddGraphic(CreateRect(pill, "Coin", new Vector2(0f, 0.5f), new Vector2(26f, 0f), new Vector2(28f, 28f)), Color.white);
+            RectTransform pill = CreateSlotHudSurface(parent, "GoldPill", Vector2.one * 0.5f, pos, new Vector2(146f, 44f));
+            Image ico = AddGraphic(CreateRect(pill, "Coin", new Vector2(0f, 0.5f), new Vector2(28f, 0f), new Vector2(28f, 28f)), Color.white);
             ico.sprite = iconGoldCoin;
             ico.preserveAspect = true;
-            Text lbl = CreateLabel(pill, "GoldVal", runService.State.gold.ToString(), new Vector2(18f, 0f), new Vector2(88f, 34f), 23, GoldText);
+            Text lbl = CreateLabel(pill, "GoldVal", runService.State.gold.ToString(), new Vector2(18f, 0f), new Vector2(86f, 34f), 22, GoldText);
             lbl.alignment = TextAnchor.MiddleLeft;
-            GameTypography.StyleHudPixel(lbl, 23, GoldText);
+            GameTypography.StyleHudPixel(lbl, 22, GoldText);
         }
 
         private RectTransform CreateBronzeSurface(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size)
@@ -1478,6 +1732,31 @@ namespace EpochOfWar.WorldMap
             Image img = AddGraphic(rect, bronzePanelSprite ? Color.white : PanelSlate);
             img.sprite = bronzePanelSprite;
             img.type = bronzePanelSprite && bronzePanelSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            img.pixelsPerUnitMultiplier = 1.65f;
+            img.raycastTarget = true;
+            return rect;
+        }
+
+        private RectTransform CreateSlotHudSurface(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size)
+        {
+            RectTransform rect = CreateRect(parent, name, anchor, pos, size);
+            Sprite sp = slotCardSprite ? slotCardSprite : bronzePanelSprite;
+            Image img = AddGraphic(rect, sp ? Color.white : PanelSlate);
+            img.sprite = sp;
+            img.type = sp && sp.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            img.pixelsPerUnitMultiplier = 2.0f;
+            img.raycastTarget = true;
+            return rect;
+        }
+
+        private RectTransform CreateTitlePlaqueSurface(Transform parent, string name, Vector2 anchor, Vector2 pos, Vector2 size)
+        {
+            RectTransform rect = CreateRect(parent, name, anchor, pos, size);
+            Sprite sp = titlePlaqueSprite ? titlePlaqueSprite : bronzePanelSprite;
+            Image img = AddGraphic(rect, sp ? Color.white : PanelSlate);
+            img.sprite = sp;
+            img.type = sp && sp.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            img.pixelsPerUnitMultiplier = 1.25f;
             img.raycastTarget = true;
             return rect;
         }
@@ -1488,6 +1767,19 @@ namespace EpochOfWar.WorldMap
             Image img = AddGraphic(rect, parchmentCardSprite ? Color.white : ParchmentBg);
             img.sprite = parchmentCardSprite;
             img.type = parchmentCardSprite && parchmentCardSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            img.pixelsPerUnitMultiplier = 1.0f;
+            img.raycastTarget = true;
+            return rect;
+        }
+
+        private RectTransform CreateVerticalParchmentSurface(Transform parent, string name, Vector2 pos, Vector2 size)
+        {
+            RectTransform rect = CreateRect(parent, name, Vector2.one * 0.5f, pos, size);
+            Sprite sp = verticalParchmentSprite ? verticalParchmentSprite : parchmentCardSprite;
+            Image img = AddGraphic(rect, sp ? Color.white : ParchmentBg);
+            img.sprite = sp;
+            img.type = sp && sp.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            img.pixelsPerUnitMultiplier = 1.2f;
             img.raycastTarget = true;
             return rect;
         }
@@ -1495,19 +1787,48 @@ namespace EpochOfWar.WorldMap
         private RectTransform CreateDarkSubRow(Transform parent, string name, Vector2 pos, Vector2 size)
         {
             RectTransform rect = CreateRect(parent, name, Vector2.one * 0.5f, pos, size);
-            AddGraphic(rect, BronzeBorder);
-            RectTransform inner = CreateRect(rect, "Inner", Vector2.one * 0.5f, Vector2.zero, size - new Vector2(4f, 4f));
-            AddGraphic(inner, PanelSlate);
+            if (slotCardSprite)
+            {
+                Image img = AddGraphic(rect, Color.white);
+                img.sprite = slotCardSprite;
+                img.type = slotCardSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                img.pixelsPerUnitMultiplier = 1.85f;
+                img.raycastTarget = true;
+            }
+            else
+            {
+                AddGraphic(rect, BronzeBorder);
+                RectTransform inner = CreateRect(rect, "Inner", Vector2.one * 0.5f, Vector2.zero, size - new Vector2(4f, 4f));
+                AddGraphic(inner, PanelSlate);
+            }
             return rect;
         }
 
         private RectTransform CreateButton(Transform parent, string name, string label, Vector2 pos, Vector2 size, Color tint, Action onClick)
         {
             RectTransform rect = CreateRect(parent, name, Vector2.one * 0.5f, pos, size);
-            AddGraphic(rect, BronzeBorder);
-            RectTransform fill = CreateRect(rect, "Fill", Vector2.one * 0.5f, Vector2.zero, size - new Vector2(4f, 4f));
-            Image bg = AddGraphic(fill, tint);
-            bg.raycastTarget = true;
+            bool isCrimson = tint.r > tint.g * 1.6f && tint.r > 0.45f;
+            bool isDisabled = tint.r < 0.15f && tint.g < 0.15f;
+            Sprite btnSprite = isCrimson ? btnCrimsonSprite : btnBronzeSprite;
+
+            Image bg;
+            if (btnSprite)
+            {
+                Color spriteTint = isDisabled ? new Color(0.45f, 0.42f, 0.40f, 0.92f)
+                    : (tint == BronzeBtnActive ? new Color(1.12f, 1.05f, 0.92f, 1f) : Color.white);
+                bg = AddGraphic(rect, spriteTint);
+                bg.sprite = btnSprite;
+                bg.type = btnSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                bg.pixelsPerUnitMultiplier = 1.75f;
+                bg.raycastTarget = true;
+            }
+            else
+            {
+                AddGraphic(rect, BronzeBorder);
+                RectTransform fill = CreateRect(rect, "Fill", Vector2.one * 0.5f, Vector2.zero, size - new Vector2(4f, 4f));
+                bg = AddGraphic(fill, tint);
+                bg.raycastTarget = true;
+            }
 
             var btn = rect.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
@@ -1515,8 +1836,9 @@ namespace EpochOfWar.WorldMap
             if (onClick != null)
                 btn.onClick.AddListener(() => onClick());
 
-            Text txt = CreateLabel(rect, "Label", label, Vector2.zero, size - new Vector2(18f, 6f), 21, CreamText);
-            GameTypography.StyleEpicTitle(txt, 21, CreamText, bold: true);
+            Text txt = CreateLabel(rect, "Label", label, Vector2.zero, size - new Vector2(44f, 8f), 20, CreamText);
+            txt.resizeTextForBestFit = true; txt.resizeTextMinSize = 13; txt.resizeTextMaxSize = 20;
+            GameTypography.StyleEpicTitle(txt, 20, CreamText, bold: true);
             return rect;
         }
 

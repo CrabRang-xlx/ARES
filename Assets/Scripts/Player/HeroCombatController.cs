@@ -857,8 +857,12 @@ namespace EpochOfWar.Player
             float enchantMultiplier = vitals ? vitals.ActiveMeleeDamageMultiplier : 1f;
             int scaledDamage = WeaponUpgradeCalculator.ComputeScaledDamage(weapon, level, data.Weapons.blacksmithRules);
             int damage = Mathf.Max(1, Mathf.RoundToInt(scaledDamage * comboMultiplier * enchantMultiplier));
-            var payload = new DamagePayload(damage, weapon.poiseBreak, swingDirection, rules.meleeKnockbackImpulse,
-                false, weapon.fervorGainPerHit, GetHitstopFrames(), gameObject, true);
+            bool dashOrPlunge = CurrentState == HeroCombatState.DashAttack || CurrentState == HeroCombatState.JumpAttack;
+            bool hasLaurel = dashOrPlunge && RunStateService.Active != null && RunStateService.Active.HasRelic("relic_iron_laurel");
+            int poiseBreak = hasLaurel ? Mathf.RoundToInt(weapon.poiseBreak * 1.25f) : weapon.poiseBreak;
+            int bonusLaurelFervor = hasLaurel ? Mathf.RoundToInt(RunStateService.Active.GetRelicData("relic_iron_laurel")?.statValue ?? 15f) : 0;
+            var payload = new DamagePayload(damage, poiseBreak, swingDirection, rules.meleeKnockbackImpulse,
+                false, weapon.fervorGainPerHit + bonusLaurelFervor, GetHitstopFrames(), gameObject, true);
 
             bool applied = false;
             for (int i = 0; i < count; i++)

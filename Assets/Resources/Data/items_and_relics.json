@@ -60,10 +60,10 @@
       "nameZh": "焦铁月桂环",
       "nameEn": "Scorched Iron Laurel",
       "priceGold": 115,
-      "hook": "OnParry",
-      "statKey": "parryFervorBonus",
+      "hook": "OnDashOrPlunge",
+      "statKey": "dashPlungeFervorBonus",
       "statValue": 15,
-      "descriptionZh": "精准弹反额外回复 15 点战意并延长敌人硬直。"
+      "descriptionZh": "冲刺攻击或跳跃下劈命中额外回复 15 点战意，并提升 25% 破韧。"
     },
     {
       "id": "relic_ash_medallion",

@@ -293,6 +293,57 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsNotNull(so.FindProperty("iconHalberd").objectReferenceValue, "iconHalberd missing.");
             Assert.IsNotNull(so.FindProperty("iconWarhammer").objectReferenceValue, "iconWarhammer missing.");
             Assert.IsNotNull(so.FindProperty("iconArbalest").objectReferenceValue, "iconArbalest missing.");
+            Assert.IsNotNull(so.FindProperty("titlePlaqueSprite").objectReferenceValue, "titlePlaqueSprite missing.");
+            Assert.IsNotNull(so.FindProperty("verticalParchmentSprite").objectReferenceValue, "verticalParchmentSprite missing.");
+            Assert.IsNotNull(so.FindProperty("slotCardSprite").objectReferenceValue, "slotCardSprite missing.");
+            Assert.IsNotNull(so.FindProperty("btnCrimsonSprite").objectReferenceValue, "btnCrimsonSprite missing.");
+            Assert.IsNotNull(so.FindProperty("btnBronzeSprite").objectReferenceValue, "btnBronzeSprite missing.");
+            Assert.IsNotNull(so.FindProperty("tooltipFrameSprite").objectReferenceValue, "tooltipFrameSprite missing.");
+        }
+
+        [Test]
+        public void CrossEraWeapons_InheritPreviousEraSameFamilyUpgrades_AndLaurelRelicHasNoParryCopy()
+        {
+            GameDataLoader data = GameDataLoader.LoadAll();
+            var run = new RunStateService(data, tempSavePath);
+            run.StartNewCampaign(seedOverride: 512);
+            run.State.gold = 3000;
+
+            // Upgrade all 4 Era 1 families: OneHand (+2), Polearm (+3), Heavy (+1), Ranged (+2)
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_gladius"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_gladius"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_pilum"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_pilum"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_pilum"));
+            Assert.IsTrue(run.TryBuyWeapon("wep_e1_bronze_axe"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_bronze_axe"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_recurve_bow"));
+            Assert.IsTrue(run.TryUpgradeWeapon("wep_e1_recurve_bow"));
+
+            // Advance into Era 2 -> granted Knight Bastard Sword (OneHand) automatically inherits Gladius +2!
+            Assert.IsTrue(run.AdvanceToNextEra());
+            Assert.AreEqual(2, run.GetWeaponUpgradeLevel("wep_e2_longsword"));
+
+            // Unlocking Era 2 Polearm / Heavy / Ranged automatically inherits Pilum +3 / Labrys +1 / Bow +2!
+            Assert.AreEqual(3, run.GetInheritedFamilyUpgradeLevel("wep_e2_halberd"));
+            Assert.IsTrue(run.TryBuyWeapon("wep_e2_halberd"));
+            Assert.AreEqual(3, run.GetWeaponUpgradeLevel("wep_e2_halberd"));
+
+            Assert.IsTrue(run.TryBuyWeapon("wep_e2_warhammer"));
+            Assert.AreEqual(1, run.GetWeaponUpgradeLevel("wep_e2_warhammer"));
+
+            Assert.IsTrue(run.TryBuyWeapon("wep_e2_arbalest"));
+            Assert.AreEqual(2, run.GetWeaponUpgradeLevel("wep_e2_arbalest"));
+
+            // Verify Scorched Iron Laurel no longer references non-existent Parry
+            PassiveRelicData laurel = run.GetRelicData("relic_iron_laurel");
+            Assert.IsNotNull(laurel);
+            Assert.AreEqual("OnDashOrPlunge", laurel.hook);
+            Assert.IsFalse(laurel.descriptionZh.Contains("弹反"));
+            LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
+            Assert.IsFalse(LocalizationService.Get("relic.relic_iron_laurel.desc").Contains("弹反"));
+            LocalizationService.SetLanguage(GameLanguage.En, persist: false);
+            Assert.IsFalse(LocalizationService.Get("relic.relic_iron_laurel.desc").ToLowerInvariant().Contains("parry"));
         }
 
         [Test]

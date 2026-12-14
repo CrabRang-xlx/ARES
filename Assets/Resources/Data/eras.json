@@ -79,7 +79,7 @@
       },
       "mapLocations": [
         { "id": "loc_e2_toledo", "nameZh": "托莱多古堡", "regionZh": "卡斯蒂利亚", "mapX": 0.446, "mapY": 0.432 },
-        { "id": "loc_e2_orleans", "nameZh": "奥尔良石桥", "regionZh": "法兰西腹地", "mapX": 0.468, "mapY": 0.394 },
+        { "id": "loc_e2_orleans", "nameZh": "奥尔良石桥", "regionZh": "法兰西腹地", "mapX": 0.464, "mapY": 0.410 },
         { "id": "loc_e2_venice", "nameZh": "威尼斯商港", "regionZh": "亚得里亚海", "mapX": 0.506, "mapY": 0.402 },
         { "id": "loc_e2_cyprus", "nameZh": "塞浦路斯补给港", "regionZh": "东地中海", "mapX": 0.540, "mapY": 0.458 },
         { "id": "loc_e2_acre", "nameZh": "阿卡攻城营", "regionZh": "黎凡特海岸", "mapX": 0.566, "mapY": 0.470 },
@@ -90,7 +90,7 @@
         { "id": "loc_e2_lubeck", "nameZh": "吕贝克商盟", "regionZh": "波罗的海", "mapX": 0.500, "mapY": 0.296 },
         { "id": "loc_e2_york", "nameZh": "约克军营", "regionZh": "英格兰北部", "mapX": 0.454, "mapY": 0.318 },
         { "id": "loc_e2_london", "nameZh": "伦敦塔港", "regionZh": "英格兰泰晤士", "mapX": 0.446, "mapY": 0.358 },
-        { "id": "loc_e2_agincourt", "nameZh": "阿金库尔泥战 · 1415 年", "regionZh": "法兰西北部", "mapX": 0.478, "mapY": 0.354 }
+        { "id": "loc_e2_agincourt", "nameZh": "阿金库尔泥战 · 1415 年", "regionZh": "法兰西北部", "mapX": 0.478, "mapY": 0.346 }
       ]
     },
     {

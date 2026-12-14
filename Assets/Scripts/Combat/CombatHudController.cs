@@ -118,6 +118,10 @@ namespace EpochOfWar.Combat
         private Text languageLabel;
         private readonly Image[] hudItemIcons = new Image[2];
         private readonly Text[] hudItemCharges = new Text[2];
+        private GameObject hudTooltipPanel;
+        private Text hudTooltipTitle;
+        private Text hudTooltipBody;
+        private int hoveredHudItemSlot = -1;
         private GameObject victoryPanel;
         private Text victoryTitleLabel;
         private Text victorySpoilsLabel;
@@ -258,6 +262,7 @@ namespace EpochOfWar.Combat
             UpdateHero();
             UpdateBoss();
             UpdateOverlays(now);
+            UpdateHudItemTooltip();
             if (victoryPendingShow && now >= victoryShowAt)
             {
                 victoryPendingShow = false;
@@ -428,6 +433,28 @@ namespace EpochOfWar.Combat
             }
         }
 
+        private void UpdateHudItemTooltip()
+        {
+            if (!hudTooltipPanel)
+                return;
+            RunStateService run = RunStateService.Active;
+            ActiveItemSlotState[] slots = run?.State?.activeItems;
+            if (hoveredHudItemSlot < 0 || slots == null || hoveredHudItemSlot >= slots.Length ||
+                string.IsNullOrEmpty(slots[hoveredHudItemSlot]?.itemId))
+            {
+                hudTooltipPanel.SetActive(false);
+                return;
+            }
+            ActiveItemSlotState slot = slots[hoveredHudItemSlot];
+            string nm = LocalizationService.Get($"item.{slot.itemId}.name", slot.itemId);
+            string ds = LocalizationService.Get($"item.{slot.itemId}.desc");
+            hudTooltipTitle.text = $"[{hoveredHudItemSlot + 1}] {nm} ({slot.charges}/{slot.maxCharges})";
+            GameTypography.StyleEpicTitle(hudTooltipTitle, 19, Gold, bold: true);
+            hudTooltipBody.text = ds;
+            GameTypography.StyleHudPixel(hudTooltipBody, 16, Cream);
+            hudTooltipPanel.SetActive(true);
+        }
+
         private void UpdateBoss()
         {
             if (cannaeBoss && cannaeBoss.IsAlive)
@@ -442,13 +469,7 @@ namespace EpochOfWar.Combat
                 }
 
                 bossName.text = LocalizationService.Get("hud.boss.cannae.name");
-                phaseBadgeLabel.text = LocalizationService.Get(cannaeBoss.IsFinaleTriggered ? "hud.boss.cannae.phase.finale" : cannaeBoss.CurrentPhase switch
-                {
-                    2 => "hud.boss.cannae.phase.2",
-                    3 => "hud.boss.cannae.phase.3",
-                    _ => string.Empty
-                });
-                phaseBadge.SetActive(phaseBadgeLabel.text.Length > 0);
+                phaseBadge.SetActive(false);
                 bossHpBar.UpdateFill(BossHealthRatio);
                 return;
             }
@@ -473,9 +494,7 @@ namespace EpochOfWar.Combat
             bool isChieftain = elite.EnemyId == "enm_e1_gaul_elite_chieftain";
             bossName.text = LocalizationService.Get(isChieftain
                 ? "hud.boss.elite.chieftain.name" : "hud.boss.elite.immortal.name");
-            phaseBadgeLabel.text = LocalizationService.Get(isChieftain
-                ? "hud.boss.elite.chieftain.phase.2" : "hud.boss.elite.immortal.phase.2");
-            phaseBadge.SetActive(BossPhaseTwo);
+            phaseBadge.SetActive(false);
             bossHpBar.UpdateFill(BossHealthRatio);
             poiseBar.UpdateFill((float)elite.CurrentPoise / Mathf.Max(1, elite.MaxPoise));
         }
@@ -896,8 +915,19 @@ namespace EpochOfWar.Combat
 
             for (int i = 0; i < 2; i++)
             {
+                int capturedSlot = i;
                 RectTransform slotRect = Mount(vitals, $"Item Slot {i + 1}", Vector2.one * 0.5f,
                     new Vector2(270f + i * 56f, -225f), new Vector2(48f, 48f), squareItemSlot);
+                Image slotBg = slotRect.GetComponent<Image>();
+                if (slotBg) slotBg.raycastTarget = true;
+                var trig = slotRect.gameObject.AddComponent<EventTrigger>();
+                var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+                enter.callback.AddListener(_ => hoveredHudItemSlot = capturedSlot);
+                var exit = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
+                exit.callback.AddListener(_ => { if (hoveredHudItemSlot == capturedSlot) hoveredHudItemSlot = -1; });
+                trig.triggers.Add(enter);
+                trig.triggers.Add(exit);
+
                 hudItemIcons[i] = Graphic(Rect(slotRect, "Item Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(34f, 34f)), Color.white);
                 hudItemIcons[i].preserveAspect = true;
                 hudItemIcons[i].enabled = false;
@@ -906,6 +936,18 @@ namespace EpochOfWar.Combat
                 hudItemCharges[i] = Label(slotRect, "Charge Count", "", new Vector2(14f, -14f), new Vector2(22f, 20f), 16);
                 hudItemCharges[i].enabled = false;
             }
+
+            RectTransform tipBox = Rect(vitals, "HUD Item Tooltip", Vector2.one * 0.5f, new Vector2(340f, -310f), new Vector2(360f, 110f));
+            Graphic(tipBox, Bronze);
+            Graphic(Rect(tipBox, "Inner", Vector2.one * 0.5f, Vector2.zero, new Vector2(354f, 104f)), Obsidian);
+            hudTooltipTitle = Label(tipBox, "TipTitle", "", new Vector2(0f, 28f), new Vector2(332f, 28f), 20);
+            hudTooltipTitle.alignment = TextAnchor.MiddleLeft;
+            hudTooltipTitle.color = Gold;
+            hudTooltipBody = Label(tipBox, "TipBody", "", new Vector2(0f, -16f), new Vector2(332f, 56f), 16);
+            hudTooltipBody.alignment = TextAnchor.UpperLeft;
+            hudTooltipBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+            hudTooltipPanel = tipBox.gameObject;
+            hudTooltipPanel.SetActive(false);
             RectTransform coin = Mount(vitals, "Gold Coin", Vector2.one * 0.5f, new Vector2(383f, -225f),
                 new Vector2(32f, 32f), iconGoldCoin);
             if (!iconGoldCoin)

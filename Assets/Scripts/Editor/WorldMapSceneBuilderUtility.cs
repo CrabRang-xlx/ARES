@@ -68,7 +68,14 @@ namespace EpochOfWar.Editor
                 $"{WorldMapArtDir}/UI_Map_WarSmokeFrame.png",
                 $"{WorldMapArtDir}/UI_Map_WarSmokeFill.png",
                 $"{WorldMapArtDir}/UI_Map_BronzePanel_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_TitlePlaque_9Slice.png",
                 $"{WorldMapArtDir}/UI_Map_ParchmentCard_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_VerticalParchment_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_SlotCard_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_BtnCrimson_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_BtnBronze_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_TooltipFrame_9Slice.png",
+                $"{WorldMapArtDir}/UI_Map_IronMedallionBase.png",
                 $"{HudArtDir}/UI_HUD_Icon_Longsword.png",
                 $"{HudArtDir}/UI_HUD_Icon_Halberd.png",
                 $"{HudArtDir}/UI_HUD_Icon_Warhammer.png",
@@ -95,10 +102,24 @@ namespace EpochOfWar.Editor
             cam.backgroundColor = new Color32(20, 14, 11, 255);
             camGo.transform.position = new Vector3(0f, 0f, -10f);
 
+            // Ensure WorldMapController.cs is properly registered as a MonoScript asset before creating the scene object
+            const string controllerScriptPath = "Assets/Scripts/WorldMap/WorldMapController.cs";
+            AssetDatabase.ImportAsset(controllerScriptPath, ImportAssetOptions.ForceUpdate);
+            MonoScript controllerScript = AssetDatabase.LoadAssetAtPath<MonoScript>(controllerScriptPath);
+            Debug.Log($"[WorldMapSceneBuilderUtility] controllerScript={controllerScript != null}, class={controllerScript?.GetClass()?.FullName ?? "NULL"}");
+
             // Root WorldMapController with all DEC-003 approved sprites wired
             var controllerGo = new GameObject("WorldMap_Director", typeof(WorldMapController));
             var controller = controllerGo.GetComponent<WorldMapController>();
+            MonoScript attachedScript = MonoScript.FromMonoBehaviour(controller);
+            Debug.Log($"[WorldMapSceneBuilderUtility] attachedScript path='{AssetDatabase.GetAssetPath(attachedScript)}', class={attachedScript?.GetClass()?.FullName ?? "NULL"}");
             var so = new SerializedObject(controller);
+            if (controllerScript && controllerScript.GetClass() == typeof(WorldMapController))
+            {
+                SerializedProperty scriptProp = so.FindProperty("m_Script");
+                if (scriptProp != null && scriptProp.objectReferenceValue != controllerScript)
+                    scriptProp.objectReferenceValue = controllerScript;
+            }
 
             so.FindProperty("parchmentBaseMap").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_WorldMap_ParchmentBase.png");
             AssignArray(so.FindProperty("boneDieFrames"), LoadSheet($"{WorldMapArtDir}/UI_Map_BoneDie_Sheet.png"));
@@ -114,7 +135,13 @@ namespace EpochOfWar.Editor
             so.FindProperty("warSmokeFrameSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_WarSmokeFrame.png");
             so.FindProperty("warSmokeFillSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_WarSmokeFill.png");
             so.FindProperty("bronzePanelSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_BronzePanel_9Slice.png");
+            so.FindProperty("titlePlaqueSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_TitlePlaque_9Slice.png");
             so.FindProperty("parchmentCardSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_ParchmentCard_9Slice.png");
+            so.FindProperty("verticalParchmentSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_VerticalParchment_9Slice.png");
+            so.FindProperty("slotCardSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_SlotCard_9Slice.png");
+            so.FindProperty("btnCrimsonSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_BtnCrimson_9Slice.png");
+            so.FindProperty("btnBronzeSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_BtnBronze_9Slice.png");
+            so.FindProperty("tooltipFrameSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_TooltipFrame_9Slice.png");
 
             // Weapon & Gold HUD icons (Era 1 + Era 2)
             so.FindProperty("iconPilum").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Pilum");
@@ -192,10 +219,29 @@ namespace EpochOfWar.Editor
             LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
 
             Scene scene = EditorSceneManager.OpenScene(WorldMapScenePath, OpenSceneMode.Single);
-            WorldMapController controller = UnityEngine.Object.FindAnyObjectByType<WorldMapController>();
-            Camera cam = UnityEngine.Object.FindAnyObjectByType<Camera>();
+            WorldMapController controller = UnityEngine.Object.FindAnyObjectByType<WorldMapController>(FindObjectsInactive.Include);
+            Camera cam = UnityEngine.Object.FindAnyObjectByType<Camera>(FindObjectsInactive.Include);
             if (!controller || !cam)
-                throw new InvalidOperationException("WorldMap_Main scene missing WorldMapController or Camera.");
+            {
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    if (!controller) controller = root.GetComponentInChildren<WorldMapController>(true);
+                    if (!cam) cam = root.GetComponentInChildren<Camera>(true);
+                }
+            }
+            if (!controller || !cam)
+            {
+                var diag = new System.Text.StringBuilder();
+                foreach (GameObject root in scene.GetRootGameObjects())
+                {
+                    diag.Append(root.name).Append('[');
+                    foreach (Component c in root.GetComponents<Component>())
+                        diag.Append(c ? c.GetType().FullName : "NULL_MISSING_SCRIPT").Append(',');
+                    diag.Append("] ");
+                }
+                MonoScript ms = AssetDatabase.LoadAssetAtPath<MonoScript>("Assets/Scripts/WorldMap/WorldMapController.cs");
+                throw new InvalidOperationException($"WorldMap_Main scene missing WorldMapController ({controller != null}) or Camera ({cam != null}). msClass={ms?.GetClass()?.FullName ?? "NULL"} Scene={diag}");
+            }
 
             // Trigger Awake/Start UI construction in EditMode safely via SendMessage
             controller.SendMessage("Awake");
@@ -238,13 +284,23 @@ namespace EpochOfWar.Editor
             controller.OpenEventModal("evt_e1_arab_caravan");
             CaptureCanvas(cam, canvas, Path.Combine(outDir, "05_event_scroll_modal.png"));
 
-            // 6. Legionary Loadout Modal (ZH)
+            // 6. Legionary Loadout Modal + Live Hover Tooltip Demo (ZH — positioned cleanly clear of cards & buttons)
             controller.OpenLoadoutModal();
+            controller.ShowTooltipForQa(
+                LocalizationService.Get("item.item_greek_fire_flask.name"),
+                LocalizationService.Get("worldmap.tooltip.active_item"),
+                LocalizationService.Get("item.item_greek_fire_flask.desc") + "\n" + LocalizationService.Format("worldmap.tooltip.item_charges", 2),
+                new Vector2(1615f, 492f));
             CaptureCanvas(cam, canvas, Path.Combine(outDir, "06_loadout_modal.png"));
+            controller.HideTooltip();
 
             // 7. Post-Boss Blacksmith vs Merchant Reward Choice Modal (ZH)
             controller.OpenPostBossChoiceModal();
             CaptureCanvas(cam, canvas, Path.Combine(outDir, "07_postboss_choice_modal.png"));
+
+            // 7b. Pre-Battle March Broadcast Overlay (ZH)
+            controller.OpenBattleBroadcastModal("Era1_Thermopylae", 4, isBoss: false, bonusGold: 0);
+            CaptureCanvas(cam, canvas, Path.Combine(outDir, "12_battle_broadcast_modal.png"));
 
             // 8. Live Bilingual English Switch on Main World Map Board
             controller.CloseActiveModal(checkSmokeTrigger: false);
@@ -252,8 +308,14 @@ namespace EpochOfWar.Editor
             controller.RefreshAllVisuals();
             CaptureCanvas(cam, canvas, Path.Combine(outDir, "08_worldmap_english_live.png"));
 
-            // 9. Era 1 -> Era 2 Medieval World Map Transition + Medieval Board & Blacksmith (ZH)
+            // 9. Era 1 -> Era 2 Medieval World Map Transition + Cross-Era Upgrade Inheritance Showcase (ZH)
             LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
+            // Forge Era 1 Gladius (+1) & Pilum (+2) so Era 2 Blacksmith visibly proves Cross-Era Family Inheritance!
+            run.State.gold = 900;
+            run.TryUpgradeWeapon("wep_e1_gladius");
+            run.TryUpgradeWeapon("wep_e1_pilum");
+            run.TryUpgradeWeapon("wep_e1_pilum");
+            run.State.gold = 245;
             controller.AdvanceIntoEra2();
             CaptureCanvas(cam, canvas, Path.Combine(outDir, "09_era2_medieval_preference.png"));
 
@@ -277,7 +339,7 @@ namespace EpochOfWar.Editor
             if (File.Exists(tempSave))
                 File.Delete(tempSave);
 
-            Debug.Log($"[WorldMapSceneBuilderUtility] Captured 11 1080p World Map QA screenshots (Era 1 + Era 2) into {outDir}");
+            Debug.Log($"[WorldMapSceneBuilderUtility] Captured 12 1080p World Map QA screenshots (Era 1 + Era 2 + Battle Broadcast) into {outDir}");
         }
 
         private static void CaptureCanvas(Camera cam, Canvas canvas, string outputPath)

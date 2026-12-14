@@ -470,16 +470,14 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That(badge.activeSelf, Is.False);
             chieftain.ApplyDamage(Hit((chieftain.MaxHp + 1) / 2));
             Invoke(hud, "UpdateBoss");
-            Assert.That(badge.activeSelf, Is.True);
-            Assert.That(LabelText(hud, "phaseBadgeLabel"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.chieftain.phase.2")));
+            Assert.That(badge.activeSelf, Is.False, "Director locked: Boss/Elite phase badge must stay hidden.");
 
             chieftain.ApplyDamage(Hit(chieftain.CurrentHp));
             immortal.ApplyDamage(Hit((immortal.MaxHp + 1) / 2));
             hud.TrackEnemies();
             Invoke(hud, "UpdateBoss");
-            Assert.That(badge.activeSelf, Is.True);
+            Assert.That(badge.activeSelf, Is.False, "Director locked: Boss/Elite phase badge must stay hidden.");
             Assert.That(LabelText(hud, "bossName"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.immortal.name")));
-            Assert.That(LabelText(hud, "phaseBadgeLabel"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.immortal.phase.2")));
         }
 
         [Test]

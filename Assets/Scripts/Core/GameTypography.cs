@@ -16,6 +16,7 @@ namespace EpochOfWar.Core
 
         private static Font pixelFont;
         private static Font serifZhFont;
+        private static Font serifZhBoldFont;
         private static Font serifEnFont;
         private static readonly Vector2 OutlineDistance = new Vector2(1.2f, -1.2f);
         private static readonly Vector2 ShadowDistance = new Vector2(0f, -1.5f);
@@ -44,7 +45,7 @@ namespace EpochOfWar.Core
             {
                 if (!serifEnFont)
                     serifEnFont = Font.CreateDynamicFontFromOSFont(
-                        new[] { "Palatino Linotype", "Georgia", "Cambria", "Times New Roman", "Noto Serif SC" }, 28);
+                        new[] { "Palatino Linotype", "Georgia", "Cambria", "Times New Roman", "Microsoft YaHei" }, 44);
                 return serifEnFont ? serifEnFont : ChineseSerif;
             }
         }
@@ -55,15 +56,26 @@ namespace EpochOfWar.Core
             {
                 if (!serifZhFont)
                     serifZhFont = Font.CreateDynamicFontFromOSFont(
-                        new[] { "Noto Serif SC", "Microsoft YaHei", "SimSun", "Noto Sans CJK SC",
-                            "PingFang SC", "Palatino Linotype", "Georgia" }, 28);
+                        new[] { "Microsoft YaHei", "Noto Serif SC", "SimSun", "Noto Sans CJK SC",
+                            "PingFang SC", "Palatino Linotype", "Georgia" }, 44);
                 return serifZhFont ? serifZhFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            }
+        }
+
+        private static Font ChineseSerifBold
+        {
+            get
+            {
+                if (!serifZhBoldFont)
+                    serifZhBoldFont = Font.CreateDynamicFontFromOSFont(
+                        new[] { "Microsoft YaHei Bold", "SimHei", "Noto Serif SC Bold", "Microsoft YaHei" }, 44);
+                return serifZhBoldFont ? serifZhBoldFont : ChineseSerif;
             }
         }
 
         public static void StyleHudPixel(Text text, int sizePx, Color color)
         {
-            StyleText(text, ChineseSerif, Mathf.Clamp(sizePx, 22, 32), color, FontStyle.Normal);
+            StyleText(text, ChineseSerif, Mathf.Clamp(sizePx, 14, 34), color, FontStyle.Normal);
         }
 
         public static void StylePopup(Text text, int sizePx, Color color)
@@ -75,7 +87,31 @@ namespace EpochOfWar.Core
 
         public static void StyleEpicTitle(Text text, int sizePx, Color color, bool bold = true)
         {
-            StyleText(text, TitleSerifFont, sizePx, color, bold ? FontStyle.Bold : FontStyle.Normal);
+            // Avoid Unity's blurry faux-bold synthesizer on CJK dynamic fonts: use true native bold OS font + FontStyle.Normal.
+            if (!LocalizationService.IsEnglish)
+                StyleText(text, bold ? ChineseSerifBold : ChineseSerif, sizePx, color, FontStyle.Normal);
+            else
+                StyleText(text, EnglishSerif, sizePx, color, bold ? FontStyle.Bold : FontStyle.Normal);
+        }
+
+        public static void StyleParchmentInk(Text text, int sizePx, Color color, bool bold = false)
+        {
+            if (!text)
+                return;
+            if (!LocalizationService.IsEnglish)
+            {
+                text.font = bold ? ChineseSerifBold : ChineseSerif;
+                text.fontStyle = FontStyle.Normal;
+            }
+            else
+            {
+                text.font = EnglishSerif;
+                text.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
+            }
+            text.fontSize = sizePx;
+            text.color = color;
+            foreach (Shadow effect in text.GetComponents<Shadow>())
+                effect.enabled = false;
         }
 
         private static void StyleText(Text text, Font font, int sizePx, Color color, FontStyle style)

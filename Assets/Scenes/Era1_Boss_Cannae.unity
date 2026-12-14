@@ -8520,9 +8520,9 @@ Camera:
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
-    y: 0
+    y: 0.125
     width: 1
-    height: 1
+    height: 0.75000006
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -15884,6 +15884,11 @@ MonoBehaviour:
   bossPoiseFrame: {fileID: 21300000, guid: a6a56967c9646444cb0382ff98c79ff5, type: 3}
   sanctuaryTablet: {fileID: 21300000, guid: d4de64723bae26d4282a046c72939a13, type: 3}
   toastRibbon: {fileID: 21300000, guid: fe70e014a0fd633479140c19d76aaa55, type: 3}
+  activeItemIcons:
+  - {fileID: 5924767886510794642, guid: 004b49bf96f95db478e58b1aa009ae29, type: 3}
+  - {fileID: -5759111336170626666, guid: 004b49bf96f95db478e58b1aa009ae29, type: 3}
+  - {fileID: -6467850750144073583, guid: 004b49bf96f95db478e58b1aa009ae29, type: 3}
+  - {fileID: -459165681688325691, guid: 004b49bf96f95db478e58b1aa009ae29, type: 3}
   keybindStrip: {fileID: 1835895138}
 --- !u!114 &1195081503
 MonoBehaviour:

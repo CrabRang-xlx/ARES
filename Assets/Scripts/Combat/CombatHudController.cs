@@ -67,6 +67,7 @@ namespace EpochOfWar.Combat
         [SerializeField] private Sprite bossPoiseFrame;
         [SerializeField] private Sprite sanctuaryTablet;
         [SerializeField] private Sprite toastRibbon;
+        [SerializeField] private Sprite[] activeItemIcons;
         [SerializeField] private GameObject keybindStrip;
 
         private static readonly Color Obsidian = new Color32(22, 16, 19, 240);
@@ -115,6 +116,20 @@ namespace EpochOfWar.Combat
         private Text telemetryLabel;
         private Button languageToggle;
         private Text languageLabel;
+        private readonly Image[] hudItemIcons = new Image[2];
+        private readonly Text[] hudItemCharges = new Text[2];
+        private GameObject victoryPanel;
+        private Text victoryTitleLabel;
+        private Text victorySpoilsLabel;
+        private Text victorySmokeLabel;
+        private Text victoryHintLabel;
+        private Text victoryReturnLabel;
+        private int stageSpoilsGold;
+        private bool victoryRecorded;
+        private bool victoryPendingShow;
+        private float victoryShowAt;
+        private int victoryEarnedGold;
+        private bool victoryWasBoss;
         private static readonly string[] SanctuaryOptionKeys =
         {
             "shrine.ares.option.rest", "shrine.ares.option.weapon", "shrine.ares.option.fervor", "shrine.ares.option.leave",
@@ -243,11 +258,30 @@ namespace EpochOfWar.Combat
             UpdateHero();
             UpdateBoss();
             UpdateOverlays(now);
+            if (victoryPendingShow && now >= victoryShowAt)
+            {
+                victoryPendingShow = false;
+                ShowVictoryOverlay(victoryEarnedGold, victoryWasBoss);
+            }
             var keyboard = Keyboard.current;
+            if (victoryPanel && victoryPanel.activeSelf && keyboard != null &&
+                (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
+                 keyboard.spaceKey.wasPressedThisFrame))
+            {
+                ReturnToWorldMapFromVictory();
+                return;
+            }
             if (keyboard != null && keyboard.f8Key.wasPressedThisFrame)
                 LocalizationService.ToggleLanguage();
             if (keybindStrip && keyboard != null && keyboard.hKey.wasPressedThisFrame)
                 keybindStrip.SetActive(!keybindStrip.activeSelf);
+            if (!sanctuary && keyboard != null)
+            {
+                if (keyboard.digit1Key.wasPressedThisFrame)
+                    hero.TryUseActiveItemSlot(0);
+                else if (keyboard.digit2Key.wasPressedThisFrame)
+                    hero.TryUseActiveItemSlot(1);
+            }
             ReadSanctuaryInput();
         }
 
@@ -356,6 +390,42 @@ namespace EpochOfWar.Combat
                 fervorPips[i].fillAmount = charge;
                 fervorPips[i].color = charge >= 1f ? (fervorSegmentFill ? Color.white : Gold) : Ember;
             }
+
+            UpdateActiveItemSlots();
+        }
+
+        private void UpdateActiveItemSlots()
+        {
+            RunStateService run = RunStateService.Active;
+            ActiveItemSlotState[] slots = run?.State?.activeItems;
+            for (int i = 0; i < 2; i++)
+            {
+                if (!hudItemIcons[i] || !hudItemCharges[i])
+                    continue;
+                ActiveItemSlotState slot = slots != null && i < slots.Length ? slots[i] : null;
+                bool has = slot != null && !string.IsNullOrEmpty(slot.itemId);
+                hudItemIcons[i].enabled = has;
+                if (has)
+                {
+                    int iconIdx = slot.itemId switch
+                    {
+                        "item_war_salve" => 0,
+                        "item_greek_fire_flask" => 1,
+                        "item_ares_draught" => 2,
+                        "item_iron_smoke_pot" => 3,
+                        _ => 0
+                    };
+                    hudItemIcons[i].sprite = activeItemIcons != null && iconIdx < activeItemIcons.Length
+                        ? activeItemIcons[iconIdx] : null;
+                    hudItemIcons[i].color = slot.charges > 0 ? Color.white : new Color(0.45f, 0.42f, 0.4f, 0.75f);
+                    hudItemCharges[i].text = slot.charges.ToString();
+                    hudItemCharges[i].enabled = true;
+                }
+                else
+                {
+                    hudItemCharges[i].enabled = false;
+                }
+            }
         }
 
         private void UpdateBoss()
@@ -440,16 +510,79 @@ namespace EpochOfWar.Combat
 
         private void OnEnemyKilled(string id, bool isElite, int reward)
         {
+            stageSpoilsGold += Mathf.Max(0, reward);
             if (!isElite && id != "boss_e1_hannibal")
                 return;
 
-            string key = id == "boss_e1_hannibal" ? "hud.toast.boss_slain.cannae" : StageKey() switch
+            bool isBoss = id == "boss_e1_hannibal";
+            string key = isBoss ? "hud.toast.boss_slain.cannae" : StageKey() switch
             {
                 "alesia" => "hud.toast.elite_slain.alesia",
                 "thermopylae" => "hud.toast.elite_slain.thermopylae",
                 _ => "hud.toast.elite_slain"
             };
             ShowToast(LocalizationService.Get(key));
+
+            if (Application.isPlaying && !victoryRecorded)
+            {
+                victoryRecorded = true;
+                hero.SetVictorySafeState();
+                RunStateService run = RunStateService.HasActiveRun ? RunStateService.Active : RunStateService.EnsureActive();
+                int earned = run.RecordBattleVictory(Mathf.Max(reward, stageSpoilsGold), isBoss);
+                victoryEarnedGold = earned;
+                victoryWasBoss = isBoss;
+                victoryPendingShow = true;
+                victoryShowAt = Time.unscaledTime + 1.35f;
+            }
+        }
+
+        private void ReturnToWorldMapFromVictory()
+        {
+            if (Application.isPlaying)
+                SceneManager.LoadScene("WorldMap_Main");
+        }
+
+        private void ShowVictoryOverlay(int spoilsGold, bool isBoss)
+        {
+            if (!victoryPanel)
+                BuildHud();
+            if (!victoryPanel)
+                return;
+
+            string stageTitle = StageKey() switch
+            {
+                "alesia" => LocalizationService.Get("stage.Era1_Alesia.name"),
+                "cannae" => LocalizationService.Get("stage.Era1_Boss_Cannae.name"),
+                "thermopylae" => LocalizationService.Get("stage.Era1_Thermopylae.name"),
+                _ => string.Empty
+            };
+            string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
+            victoryTitleLabel.text = string.IsNullOrEmpty(stageTitle) || isBoss ? headline : $"{stageTitle} · {headline}";
+            GameTypography.StyleEpicTitle(victoryTitleLabel, 32, Gold);
+
+            victorySpoilsLabel.text = LocalizationService.Format("battle.victory.spoils", spoilsGold);
+            GameTypography.StyleEpicTitle(victorySpoilsLabel, 25, Cream, bold: false);
+
+            RunStateService run = RunStateService.Active;
+            if (victorySmokeLabel && run?.State != null)
+            {
+                if (isBoss)
+                    victorySmokeLabel.text = LocalizationService.Get("boss.victory.subtitle");
+                else if (run.IsWarSmokeFull)
+                    victorySmokeLabel.text = LocalizationService.Get("battle.victory.smoke_full");
+                else
+                    victorySmokeLabel.text = LocalizationService.Format("battle.victory.smoke_status", run.State.warSmoke, run.WarSmokeMax);
+                GameTypography.StyleEpicTitle(victorySmokeLabel, 21, run.IsWarSmokeFull || isBoss ? Gold : Cream, bold: false);
+            }
+
+            victoryReturnLabel.text = LocalizationService.Get("battle.victory.return");
+            GameTypography.StyleEpicTitle(victoryReturnLabel, 24, Cream);
+            if (victoryHintLabel)
+            {
+                victoryHintLabel.text = LocalizationService.Get("battle.victory.continue_hint");
+                GameTypography.StyleHudPixel(victoryHintLabel, 18, new Color32(205, 185, 152, 255));
+            }
+            victoryPanel.SetActive(true);
         }
 
         private string StageKey()
@@ -635,6 +768,29 @@ namespace EpochOfWar.Combat
                 sanctuaryOptions[i] = Label(row, "Option Label", "", Vector2.zero, new Vector2(470f, 39f), 24);
             }
             sanctuaryPanel.SetActive(false);
+
+            // Battle Victory Spoils Overlay (shown cleanly after clearing stage Elite or Boss)
+            RectTransform vRect = Mount(root, "Battle Victory Overlay", Vector2.one * 0.5f,
+                Vector2.zero, new Vector2(760f, 380f), sanctuaryTablet);
+            victoryPanel = vRect.gameObject;
+            if (!sanctuaryTablet)
+                Graphic(vRect, Obsidian);
+            victoryTitleLabel = Label(vRect, "Victory Title", "", new Vector2(0f, 118f), new Vector2(700f, 48f), 32);
+            victoryTitleLabel.color = Gold;
+            victorySpoilsLabel = Label(vRect, "Victory Spoils", "", new Vector2(0f, 52f), new Vector2(660f, 38f), 25);
+            victorySmokeLabel = Label(vRect, "Victory Smoke", "", new Vector2(0f, 4f), new Vector2(660f, 46f), 21);
+            victorySmokeLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
+            RectTransform retRow = Rect(vRect, "Return To Map Btn", Vector2.one * 0.5f, new Vector2(0f, -72f), new Vector2(380f, 56f));
+            Image retImg = Graphic(retRow, toastRibbon ? Color.white : Bronze);
+            retImg.sprite = toastRibbon;
+            retImg.raycastTarget = true;
+            var retBtn = retRow.gameObject.AddComponent<Button>();
+            retBtn.targetGraphic = retImg;
+            retBtn.onClick.AddListener(ReturnToWorldMapFromVictory);
+            victoryReturnLabel = Label(retRow, "Return Label", "", Vector2.zero, new Vector2(360f, 44f), 24);
+            victoryHintLabel = Label(vRect, "Continue Hint", "", new Vector2(0f, -124f), new Vector2(640f, 28f), 18);
+            victoryPanel.SetActive(false);
+
             RefreshStaticLabels();
 
             if (Application.isPlaying)
@@ -738,10 +894,18 @@ namespace EpochOfWar.Combat
             Graphic(Rect(ammoBadge, "Inset", Vector2.one * 0.5f, Vector2.zero, new Vector2(32f, 20f)), Obsidian);
             ammoLabel = Label(ammoBadge, "Arrow Count", "", Vector2.zero, new Vector2(32f, 22f), 18);
 
-            Mount(vitals, "Item Slot 1", Vector2.one * 0.5f, new Vector2(270f, -225f),
-                new Vector2(48f, 48f), squareItemSlot);
-            Mount(vitals, "Item Slot 2", Vector2.one * 0.5f, new Vector2(326f, -225f),
-                new Vector2(48f, 48f), squareItemSlot);
+            for (int i = 0; i < 2; i++)
+            {
+                RectTransform slotRect = Mount(vitals, $"Item Slot {i + 1}", Vector2.one * 0.5f,
+                    new Vector2(270f + i * 56f, -225f), new Vector2(48f, 48f), squareItemSlot);
+                hudItemIcons[i] = Graphic(Rect(slotRect, "Item Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(34f, 34f)), Color.white);
+                hudItemIcons[i].preserveAspect = true;
+                hudItemIcons[i].enabled = false;
+                Text keyLbl = Label(slotRect, "Key Hint", (i + 1).ToString(), new Vector2(-14f, 15f), new Vector2(18f, 18f), 14);
+                keyLbl.color = Gold;
+                hudItemCharges[i] = Label(slotRect, "Charge Count", "", new Vector2(14f, -14f), new Vector2(22f, 20f), 16);
+                hudItemCharges[i].enabled = false;
+            }
             RectTransform coin = Mount(vitals, "Gold Coin", Vector2.one * 0.5f, new Vector2(383f, -225f),
                 new Vector2(32f, 32f), iconGoldCoin);
             if (!iconGoldCoin)

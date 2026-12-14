@@ -889,7 +889,7 @@ namespace EpochOfWar.Player
                 applied = true;
                 HeroCombatTime.HitstopFrames(this, Mathf.Max(GetHitstopFrames(), heavy ? 6 : 4));
                 if (vitals)
-                    vitals.Fervor.AddPoints(payload.FervorGainOnHit);
+                    vitals.Fervor.AddPoints(Mathf.Max(1, Mathf.RoundToInt(payload.FervorGainOnHit * vitals.RelicFervorGainMultiplier)));
                 WaterShockwaveBus.RaiseHeavyImpact(heavy ? 0.38f : rules.meleeHitCameraShake, swingDirection);
             }
 

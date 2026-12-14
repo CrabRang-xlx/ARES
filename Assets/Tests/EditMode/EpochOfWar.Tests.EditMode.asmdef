@@ -7,6 +7,7 @@
     "EpochOfWar.Core",
     "EpochOfWar.Player",
     "EpochOfWar.Combat",
+    "EpochOfWar.WorldMap",
     "EpochOfWar.Editor"
   ],
   "includePlatforms": [

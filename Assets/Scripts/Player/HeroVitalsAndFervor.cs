@@ -47,6 +47,7 @@ namespace EpochOfWar.Player
         private bool healChannelActive;
         private double healCompletesAt;
         private double enchantEndsAt;
+        private double phoenixVowEndsAt;
         private bool deathMovementLock;
         private string lastCheckpointId;
         private Vector3 respawnPosition;
@@ -73,7 +74,9 @@ namespace EpochOfWar.Player
         public int MeleeUpgradeLevel { get => meleeUpgradeLevel; set => meleeUpgradeLevel = value; }
         public string EquippedRangedWeaponId { get => equippedRangedWeaponId; set => equippedRangedWeaponId = value; }
         public FervorGauge Fervor { get { EnsureInitialized(); return fervor; } }
-        public float ActiveMeleeDamageMultiplier => Fervor.IsEnchantActive ? enchant.meleeDamageMultiplier : 1f;
+        public float RelicMeleeDamageMultiplier => RunStateService.Active != null ? RunStateService.Active.ComputeRelicMeleeDamageMultiplier() : 1f;
+        public float RelicFervorGainMultiplier => RunStateService.Active != null ? RunStateService.Active.ComputeRelicFervorGainMultiplier() : 1f;
+        public float ActiveMeleeDamageMultiplier => (Fervor.IsEnchantActive ? enchant.meleeDamageMultiplier : 1f) * RelicMeleeDamageMultiplier;
         public float ActiveAttackSpeedMultiplier => Fervor.IsEnchantActive ? enchant.attackSpeedMultiplier : 1f;
         public bool IsHealChannelActive => healChannelActive;
         public string LastCheckpointId => lastCheckpointId;
@@ -88,6 +91,112 @@ namespace EpochOfWar.Player
             EnsureInitialized();
             if (Application.isPlaying)
                 CombatEventBus.RaiseHeroReady(gameObject);
+        }
+
+        private void OnEnable()
+        {
+            CombatEventBus.OnEnemyKilled += OnEnemyKilledForRelics;
+        }
+
+        private void Start()
+        {
+            SyncFromActiveRun();
+        }
+
+        public void SyncFromActiveRun()
+        {
+            RunStateService run = RunStateService.Active;
+            if (run?.State == null)
+                return;
+            EnsureInitialized();
+            Gold = Mathf.Max(0, run.State.gold);
+            if (!string.IsNullOrEmpty(run.State.equippedMeleeWeaponId))
+                EquippedMeleeWeaponId = run.State.equippedMeleeWeaponId;
+            if (!string.IsNullOrEmpty(run.State.equippedRangedWeaponId))
+                EquippedRangedWeaponId = run.State.equippedRangedWeaponId;
+            MeleeUpgradeLevel = run.GetWeaponUpgradeLevel(EquippedMeleeWeaponId);
+        }
+
+        public bool TryUseActiveItemSlot(int slotIndex)
+        {
+            EnsureInitialized();
+            if (!IsAlive)
+                return false;
+            RunStateService run = RunStateService.Active;
+            if (run?.State?.activeItems == null || slotIndex < 0 || slotIndex >= run.State.activeItems.Length)
+                return false;
+
+            ActiveItemSlotState slot = run.State.activeItems[slotIndex];
+            if (slot == null || string.IsNullOrEmpty(slot.itemId))
+                return false;
+            if (slot.charges <= 0)
+            {
+                CombatEventBus.RaiseToast(LocalizationService.Get("hud.toast.item_empty"));
+                return false;
+            }
+
+            ActiveItemData item = run.GetActiveItemData(slot.itemId);
+            if (item == null)
+                return false;
+
+            slot.charges--;
+            switch (item.effectType)
+            {
+                case "InstantHealPct":
+                    int healAmt = Mathf.Max(1, Mathf.RoundToInt(MaxHp * Mathf.Clamp01(item.effectValue)));
+                    RestoreHealth(healAmt);
+                    break;
+                case "GrantFervorSegments":
+                    Fervor.AddPoints(Mathf.RoundToInt(item.effectValue) * Fervor.PointsPerSegment, bypassEnchantBlock: true);
+                    WaterShockwaveBus.RaiseHeavyImpact(0.22f, FacingDirection);
+                    break;
+                case "BriefInvulnAndSmoke":
+                    invulnerableUntil = Math.Max(invulnerableUntil, Time.timeAsDouble + Math.Max(0.5f, item.effectValue));
+                    WaterShockwaveBus.RaiseHeavyImpact(0.28f, FacingDirection);
+                    break;
+                case "ThrowFireBomb":
+                    Vector3 origin = transform.position + new Vector3(FacingDirection.x * 2.8f, 0.8f, 0f);
+                    var bombPayload = new DamagePayload(Mathf.Max(10, Mathf.RoundToInt(item.effectValue)), 60,
+                        FacingDirection, 5.5f, true, 0, 5, gameObject, true);
+                    SweepFireBombEnemies(origin, 3.6f, bombPayload);
+                    WaterShockwaveBus.EmitShockwave(origin.x, 4.2f, 0.9f);
+                    WaterShockwaveBus.RaiseHeavyImpact(0.45f, FacingDirection);
+                    break;
+            }
+
+            string itemName = LocalizationService.Get($"item.{item.id}.name", item.nameZh);
+            CombatEventBus.RaiseToast(LocalizationService.Format("hud.toast.item_used", itemName));
+            return true;
+        }
+
+        private void SweepFireBombEnemies(Vector2 center, float radius, in DamagePayload payload)
+        {
+            if (!enemyFilterInitialized)
+            {
+                enemyFilter = new ContactFilter2D { useTriggers = true };
+                enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
+                enemyFilterInitialized = true;
+            }
+            sweptTargets.Clear();
+            int count = Physics2D.OverlapCircle(center, radius, enemyFilter, sweepHits);
+            for (int i = 0; i < count; i++)
+            {
+                if (!sweepHits[i]) continue;
+                IDamageable target = sweepHits[i].GetComponentInParent<IDamageable>();
+                if (target is not Component comp || !comp || !target.IsAlive || !sweptTargets.Add(comp.GetEntityId()))
+                    continue;
+                DamageResult res = target.ApplyDamage(payload);
+                CombatEventBus.RaisePlayerImpact(comp.transform.position, payload.Direction, res, true);
+            }
+        }
+
+        private void OnEnemyKilledForRelics(string enemyId, bool isElite, int goldReward)
+        {
+            if (!IsAlive)
+                return;
+            RunStateService run = RunStateService.Active;
+            if (run != null && run.HasRelic("relic_ash_medallion"))
+                RestoreHealth(1);
         }
 
         private void EnsureInitialized()
@@ -194,6 +303,7 @@ namespace EpochOfWar.Player
 
         private void OnDisable()
         {
+            CombatEventBus.OnEnemyKilled -= OnEnemyKilledForRelics;
             EndIgnite();
             healChannelActive = false;
             if (fervor != null)
@@ -205,6 +315,15 @@ namespace EpochOfWar.Player
         {
             if (!IsAlive || payload.Amount <= 0 || Time.timeAsDouble < invulnerableUntil)
                 return default;
+
+            if (Time.timeAsDouble < phoenixVowEndsAt)
+            {
+                phoenixVowEndsAt = 0d;
+                invulnerableUntil = Time.timeAsDouble + rules.invulnerabilitySeconds;
+                if (animator || TryGetComponent(out animator))
+                    animator.TriggerHitFlash(rules.hitFlashSeconds);
+                return default;
+            }
 
             int damage = Mathf.Min(currentHp, payload.Amount);
             currentHp -= damage;
@@ -279,6 +398,9 @@ namespace EpochOfWar.Player
             healChannelActive = false;
             int healing = Mathf.Max(1, Mathf.RoundToInt(maxHp * heal.healPercentMaxHp));
             RestoreHealth(healing);
+            RunStateService run = RunStateService.Active;
+            if (run != null && run.HasRelic("relic_phoenix_vow"))
+                phoenixVowEndsAt = Time.timeAsDouble + (run.GetRelicData("relic_phoenix_vow")?.statValue ?? 4f);
         }
 
         public bool TrySpendForRangedVolley(bool requireFervor)
@@ -410,6 +532,20 @@ namespace EpochOfWar.Player
 
         public void HealToFull() => RestoreHealth(MaxHp);
 
+        public void SetVictorySafeState()
+        {
+            EnsureInitialized();
+            invulnerableUntil = double.PositiveInfinity;
+            if (combat || TryGetComponent(out combat))
+                combat.InterruptAttack();
+            if (movement || TryGetComponent(out movement))
+            {
+                movement.MovementLocked = true;
+                if (movement.Body)
+                    movement.Body.linearVelocity = new Vector2(0f, movement.Body.linearVelocity.y);
+            }
+        }
+
         private void RestoreHealth(int amount)
         {
             if (!IsAlive)
@@ -442,6 +578,7 @@ namespace EpochOfWar.Player
                 (rules.respawnInvulnerabilitySeconds > 0f ? rules.respawnInvulnerabilitySeconds : 1f);
             if (currentArrows < Mathf.Min(3, MaxArrows))
                 RefillArrows(3 - currentArrows);
+            RunStateService.Active?.RestoreActiveItemChargesFromSnapshot();
             CombatEventBus.RaiseHeroRespawned(lastCheckpointId, respawnPosition);
         }
 

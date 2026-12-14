@@ -34,6 +34,40 @@
         { "id": "save_scout", "labelZh": "分出干粮救治斥候（硝烟 -1，获 45 金币）", "goldDelta": 45, "warSmokeDelta": -1 },
         { "id": "take_map", "labelZh": "接过暗道密图直插敌后（获赤铁战意酒，硝烟 +1）", "grantItemId": "item_ares_draught", "warSmokeDelta": 1 }
       ]
+    },
+    {
+      "id": "evt_e2_venetian_galley",
+      "eraOrder": 2,
+      "locationZh": "威尼斯外港",
+      "titleZh": "暴雨中的威尼斯战船",
+      "bodyZh": "一艘满载十字军军械的威尼斯商船避雨靠岸，船长愿以暗市行价换取通行印信。",
+      "choices": [
+        { "id": "trade_gold", "labelZh": "以 60 金币购入希腊火投掷瓶与 1 枚被动遗物", "goldDelta": -60, "grantItemId": "item_greek_fire_flask", "warSmokeDelta": 0 },
+        { "id": "levy_tithe", "labelZh": "以军税征用船舱铁锭（硝烟 +1，获 85 金币）", "goldDelta": 85, "warSmokeDelta": 1 },
+        { "id": "shelter_storm", "labelZh": "借港修整并探听英法军情（硝烟 -1）", "goldDelta": 0, "warSmokeDelta": -1 }
+      ]
+    },
+    {
+      "id": "evt_e2_templar_chapel",
+      "eraOrder": 2,
+      "locationZh": "布达雨夜旧堂",
+      "titleZh": "熄灭的骑士圣堂火盆",
+      "bodyZh": "风雨拍打着破损彩窗，战神黑铁雕像脚下仍堆着未燃尽的铁炭与精锻磨刀石。",
+      "choices": [
+        { "id": "pray_forge", "labelZh": "借余烬淬炼主手兵器（当前近战武器免费 +1 级，满级得 110 金）", "freeUpgradeMelee": true, "warSmokeDelta": 0 },
+        { "id": "take_vial", "labelZh": "带走祭坛战意圣酒并急行军（获赤铁战意酒，硝烟 +1）", "grantItemId": "item_ares_draught", "warSmokeDelta": 1 }
+      ]
+    },
+    {
+      "id": "evt_e2_calais_bowyer",
+      "eraOrder": 2,
+      "locationZh": "英吉利海峡岸",
+      "titleZh": "加莱雨夜的制弓老匠",
+      "bodyZh": "泥泞哨道旁，一名弃军的老制弓匠正在火堆边烘烤紫杉长弓与军团药膏。",
+      "choices": [
+        { "id": "aid_bowyer", "labelZh": "赠予火炭护其渡海（硝烟 -1，获 55 金币）", "goldDelta": 55, "warSmokeDelta": -1 },
+        { "id": "buy_salve", "labelZh": "以 45 金币换取军团止血膏（硝烟 0）", "goldDelta": -45, "grantItemId": "item_war_salve", "warSmokeDelta": 0 }
+      ]
     }
   ]
 }

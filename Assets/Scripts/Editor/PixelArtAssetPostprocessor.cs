@@ -31,7 +31,7 @@ namespace EpochOfWar.Editor
             bool isNormalMap = fileName.EndsWith("_NormalMap.png");
             bool isMaskTex = fileName.EndsWith("_MaskTex.png");
 
-            importer.filterMode = FilterMode.Point;
+            importer.filterMode = fileName == "UI_WorldMap_ParchmentBase.png" ? FilterMode.Bilinear : FilterMode.Point;
             importer.mipmapEnabled = false;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.anisoLevel = 0;
@@ -55,7 +55,10 @@ namespace EpochOfWar.Editor
 
             importer.textureType = TextureImporterType.Sprite;
             bool isSlicedSheet = TryGetSheetSpec(assetPath, out _, out _, out _, out _, out _, out float sheetPpu);
-            importer.spritePixelsPerUnit = isSlicedSheet ? sheetPpu : BasePpu;
+            bool isUi9Slice = fileName == "UI_Map_BronzePanel_9Slice.png" ||
+                fileName == "UI_Map_ParchmentCard_9Slice.png" ||
+                fileName == "UI_Map_WarSmokeFrame.png";
+            importer.spritePixelsPerUnit = isSlicedSheet ? sheetPpu : (isUi9Slice ? 100f : BasePpu);
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
@@ -83,6 +86,11 @@ namespace EpochOfWar.Editor
                 }
                 importer.spriteImportMode = SpriteImportMode.Single;
             }
+
+            if (fileName == "UI_Map_BronzePanel_9Slice.png" || fileName == "UI_Map_ParchmentCard_9Slice.png")
+                settings.spriteBorder = new Vector4(16f, 16f, 16f, 16f);
+            else if (fileName == "UI_Map_WarSmokeFrame.png")
+                settings.spriteBorder = new Vector4(12f, 10f, 12f, 10f);
 
             importer.SetTextureSettings(settings);
         }
@@ -568,6 +576,36 @@ namespace EpochOfWar.Editor
                 cellH = 144;
                 pivotNorm = new Vector2(86f / 232f, 8f / 144f);
                 pixelsPerUnit = HeroAnimPpu;
+                return true;
+            }
+
+            // World Map UI sprite sheets (horizontal 1-row strips, native PPU=16, center pivot)
+            if (fileName == "UI_Map_BoneDie_Sheet.png")
+            {
+                cols = 14; rows = 1; cellW = 48; cellH = 48;
+                pivotNorm = new Vector2(0.5f, 0.5f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+            if (fileName == "UI_Map_NodeMedallions_Sheet.png")
+            {
+                cols = 6; rows = 1; cellW = 48; cellH = 48;
+                pivotNorm = new Vector2(0.5f, 0.5f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+            if (fileName == "UI_Map_PrefSeals_Sheet.png")
+            {
+                cols = 4; rows = 1; cellW = 48; cellH = 48;
+                pivotNorm = new Vector2(0.5f, 0.5f);
+                pixelsPerUnit = BasePpu;
+                return true;
+            }
+            if (fileName == "UI_ItemIcons_Sheet.png")
+            {
+                cols = 10; rows = 1; cellW = 32; cellH = 32;
+                pivotNorm = new Vector2(0.5f, 0.5f);
+                pixelsPerUnit = BasePpu;
                 return true;
             }
 

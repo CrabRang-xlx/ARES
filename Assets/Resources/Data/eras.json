@@ -28,8 +28,8 @@
     {
       "id": "era1_classical",
       "order": 1,
-      "nameZh": "古典时代 · 罗马纪元",
-      "nameEn": "Classical Era — Rome",
+      "nameZh": "古典时代",
+      "nameEn": "Classical Era",
       "heroOutfitId": "hero_era1_roman",
       "bossStageId": "Era1_Boss_Cannae",
       "bossId": "boss_e1_hannibal",
@@ -44,17 +44,25 @@
         "metalMid": "#4B5566"
       },
       "mapLocations": [
-        { "id": "loc_thermopylae", "nameZh": "温泉关险道", "regionZh": "希腊海岸", "mapX": 0.56, "mapY": 0.44 },
-        { "id": "loc_alesia", "nameZh": "阿莱西亚木垒", "regionZh": "高卢腹地", "mapX": 0.47, "mapY": 0.34 },
-        { "id": "loc_alexandria", "nameZh": "亚历山大港商道", "regionZh": "埃及北岸", "mapX": 0.59, "mapY": 0.53 },
-        { "id": "loc_syria", "nameZh": "安条克军械库", "regionZh": "叙利亚行省", "mapX": 0.64, "mapY": 0.47 },
-        { "id": "loc_cannae", "nameZh": "坎尼会战（前216年）", "regionZh": "意大利普利亚", "mapX": 0.52, "mapY": 0.42 }
+        { "id": "loc_hispania", "nameZh": "萨贡托前哨", "regionZh": "伊比利亚东岸", "mapX": 0.446, "mapY": 0.428 },
+        { "id": "loc_alesia", "nameZh": "阿莱西亚木垒", "regionZh": "高卢腹地", "mapX": 0.472, "mapY": 0.376 },
+        { "id": "loc_alps", "nameZh": "阿尔卑斯北麓", "regionZh": "高卢阿尔卑斯", "mapX": 0.502, "mapY": 0.360 },
+        { "id": "loc_macedon", "nameZh": "马其顿兵驿", "regionZh": "巴尔干南麓", "mapX": 0.534, "mapY": 0.388 },
+        { "id": "loc_thermopylae", "nameZh": "温泉关险道", "regionZh": "希腊爱琴岸", "mapX": 0.542, "mapY": 0.440 },
+        { "id": "loc_ephesus", "nameZh": "以弗所旧道", "regionZh": "小亚细亚", "mapX": 0.568, "mapY": 0.424 },
+        { "id": "loc_antioch", "nameZh": "安条克军械库", "regionZh": "叙利亚行省", "mapX": 0.590, "mapY": 0.456 },
+        { "id": "loc_arabia", "nameZh": "佩特拉商队", "regionZh": "阿拉伯北道", "mapX": 0.592, "mapY": 0.514 },
+        { "id": "loc_alexandria", "nameZh": "亚历山大港商道", "regionZh": "埃及北岸", "mapX": 0.556, "mapY": 0.498 },
+        { "id": "loc_cyrene", "nameZh": "昔兰尼哨站", "regionZh": "北非利比亚", "mapX": 0.520, "mapY": 0.500 },
+        { "id": "loc_carthage", "nameZh": "迦太基外港", "regionZh": "北非突尼斯", "mapX": 0.484, "mapY": 0.474 },
+        { "id": "loc_rome", "nameZh": "罗马城", "regionZh": "拉丁姆平原", "mapX": 0.492, "mapY": 0.412 },
+        { "id": "loc_cannae", "nameZh": "坎尼会战 · 前 216 年", "regionZh": "意大利普利亚", "mapX": 0.517, "mapY": 0.425 }
       ]
     },
     {
       "id": "era2_medieval",
       "order": 2,
-      "nameZh": "中世纪 · 铁雨纪元",
+      "nameZh": "中世纪",
       "nameEn": "Medieval Era",
       "heroOutfitId": "hero_era2_knight",
       "bossStageId": "Era2_Boss_Agincourt",
@@ -70,9 +78,19 @@
         "metalMid": "#667486"
       },
       "mapLocations": [
-        { "id": "loc_orleans", "nameZh": "奥尔良石桥", "regionZh": "法兰西", "mapX": 0.46, "mapY": 0.32 },
-        { "id": "loc_acre", "nameZh": "阿卡攻城营", "regionZh": "黎凡特", "mapX": 0.62, "mapY": 0.49 },
-        { "id": "loc_agincourt", "nameZh": "阿金库尔泥战（1415年）", "regionZh": "诺曼底北岸", "mapX": 0.46, "mapY": 0.29 }
+        { "id": "loc_e2_toledo", "nameZh": "托莱多古堡", "regionZh": "卡斯蒂利亚", "mapX": 0.446, "mapY": 0.432 },
+        { "id": "loc_e2_orleans", "nameZh": "奥尔良石桥", "regionZh": "法兰西腹地", "mapX": 0.468, "mapY": 0.394 },
+        { "id": "loc_e2_venice", "nameZh": "威尼斯商港", "regionZh": "亚得里亚海", "mapX": 0.506, "mapY": 0.402 },
+        { "id": "loc_e2_cyprus", "nameZh": "塞浦路斯补给港", "regionZh": "东地中海", "mapX": 0.540, "mapY": 0.458 },
+        { "id": "loc_e2_acre", "nameZh": "阿卡攻城营", "regionZh": "黎凡特海岸", "mapX": 0.566, "mapY": 0.470 },
+        { "id": "loc_e2_damascus", "nameZh": "大马士革铁坊", "regionZh": "叙利亚内陆", "mapX": 0.590, "mapY": 0.444 },
+        { "id": "loc_e2_constantinople", "nameZh": "君士坦丁堡驿站", "regionZh": "博斯普鲁斯", "mapX": 0.560, "mapY": 0.412 },
+        { "id": "loc_e2_buda", "nameZh": "布达城关", "regionZh": "匈牙利平原", "mapX": 0.536, "mapY": 0.374 },
+        { "id": "loc_e2_vienna", "nameZh": "维也纳铁堡", "regionZh": "中欧行省", "mapX": 0.512, "mapY": 0.340 },
+        { "id": "loc_e2_lubeck", "nameZh": "吕贝克商盟", "regionZh": "波罗的海", "mapX": 0.500, "mapY": 0.296 },
+        { "id": "loc_e2_york", "nameZh": "约克军营", "regionZh": "英格兰北部", "mapX": 0.454, "mapY": 0.318 },
+        { "id": "loc_e2_london", "nameZh": "伦敦塔港", "regionZh": "英格兰泰晤士", "mapX": 0.446, "mapY": 0.358 },
+        { "id": "loc_e2_agincourt", "nameZh": "阿金库尔泥战 · 1415 年", "regionZh": "法兰西北部", "mapX": 0.478, "mapY": 0.354 }
       ]
     },
     {

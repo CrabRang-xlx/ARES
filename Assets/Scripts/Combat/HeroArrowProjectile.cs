@@ -14,6 +14,7 @@ namespace EpochOfWar.Combat
         private const float MaxTravelDistance = 20f;
         private const float ViewportMargin = 1.2f;
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(24);
+        private readonly HashSet<EntityId> piercedTargets = new HashSet<EntityId>(4);
         private static Sprite fallback;
         private ContactFilter2D filter;
         private SpriteRenderer art;
@@ -23,6 +24,7 @@ namespace EpochOfWar.Combat
         private Vector2 launchOrigin;
         private Vector2 velocity;
         private float age;
+        private int remainingPierces;
         private int enemyLayer;
         private int groundLayer;
 
@@ -63,6 +65,9 @@ namespace EpochOfWar.Combat
             velocity = direction * (bow.projectileSpeedPx / 16f);
             launchOrigin = origin;
             age = 0f;
+            piercedTargets.Clear();
+            // Era 2 Heavy Arbalest & Era 3 Arquebus pierce 1 unshielded light-armor enemy!
+            remainingPierces = bow != null && (bow.id == "wep_e2_arbalest" || bow.id == "wep_e3_arquebus" || bow.id == "wep_e3_handcannon") ? 1 : 0;
             transform.position = origin;
             UpdatePose();
             gameObject.SetActive(true);
@@ -109,11 +114,32 @@ namespace EpochOfWar.Combat
                     return;
                 }
 
+                IWeakPointTarget weakPoint = hit.collider.GetComponentInParent<IWeakPointTarget>();
+                if (weakPoint != null && weakPoint.IsWeakPointActive &&
+                    weakPoint.OnWeakPointTriggered(MechanismTriggerKind.CrossbowShot, hit.point, direction, hero.gameObject))
+                {
+                    gameObject.SetActive(false);
+                    if (hero && hero.TryGetComponent(out CombatFeedbackDirector feedback))
+                        feedback.ShowTargetSpark(new Vector3(hit.point.x, hit.point.y, transform.position.z), direction);
+                    return;
+                }
+
+                IInteractiveMechanism mech = hit.collider.GetComponentInParent<IInteractiveMechanism>();
+                if (mech != null && mech.CanTrigger(MechanismTriggerKind.CrossbowShot) &&
+                    mech.TriggerMechanism(MechanismTriggerKind.CrossbowShot, hit.point, direction, hero.gameObject))
+                {
+                    gameObject.SetActive(false);
+                    if (hero && hero.TryGetComponent(out CombatFeedbackDirector feedback))
+                        feedback.ShowTargetSpark(new Vector3(hit.point.x, hit.point.y, transform.position.z), direction);
+                    return;
+                }
+
                 int layer = hit.collider.gameObject.layer;
                 if (layer == enemyLayer)
                 {
                     IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
-                    if (target == null || !target.IsAlive)
+                    if (target is not Component targetComp || !targetComp || !target.IsAlive ||
+                        !piercedTargets.Add(targetComp.GetEntityId()))
                         continue;
 
                     int hitstop = weapon.hitstopFrames is { Length: > 0 } ? weapon.hitstopFrames[0] : 0;
@@ -122,6 +148,12 @@ namespace EpochOfWar.Combat
                     DamageResult result = target.ApplyDamage(payload);
                     hero.ResolveBowImpact(new Vector3(hit.point.x, hit.point.y, transform.position.z),
                         direction, result, weapon);
+
+                    if (!result.BlockedByShield && remainingPierces > 0)
+                    {
+                        remainingPierces--;
+                        continue;
+                    }
                 }
                 else if (layer != groundLayer || hit.collider.isTrigger)
                 {

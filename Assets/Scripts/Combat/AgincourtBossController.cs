@@ -41,8 +41,13 @@ namespace EpochOfWar.Combat
             private bool loop;
             private float fps = 12f;
 
-            public void Play(SpriteRenderer target, Sprite[] sprites, bool repeat, float framesPerSecond = 12f)
+            public void Play(SpriteRenderer target, Sprite[] sprites, bool repeat, float framesPerSecond = 12f, bool restartIfSame = false)
             {
+                if (!restartIfSame && renderer == target && ReferenceEquals(frames, sprites) && loop == repeat && frames is { Length: > 0 })
+                {
+                    fps = Mathf.Max(1f, framesPerSecond);
+                    return;
+                }
                 renderer = target;
                 frames = sprites;
                 age = 0f;
@@ -257,12 +262,31 @@ namespace EpochOfWar.Combat
                 PlayIdle();
         }
 
+        public void PlayIntroPreBeat()
+        {
+            FaceTowardHero();
+            TriggerFlankingTowerSalvo(0, aimAtPlayer: false); // Flanking English longbowmen visibly draw bows!
+            SpawnLightningStrike(Mathf.Clamp(arenaMinX + 14f, arenaMinX + 4f, arenaMaxX - 4f));
+            WaterShockwaveBus.RaiseHeavyImpact(0.35f, Vector2.down);
+        }
+
         public void PlayIntroRoar()
         {
             FaceTowardHero();
-            anim.Play(bodyRenderer, mountedRearCommandFrames, false, 12f);
-            SpawnLightningStrike(transform.position.x + facing * 3.5f);
-            TriggerFlankingTowerSalvo(0, aimAtPlayer: false); // Visual bow-draw flourish!
+            anim.Play(bodyRenderer, mountedRearCommandFrames, false, 8.5f, restartIfSame: true);
+            SpawnLightningStrike(Mathf.Clamp(transform.position.x - 5.5f, arenaMinX + 4f, arenaMaxX - 4f));
+            SpawnLightningStrike(Mathf.Clamp(transform.position.x + 5.5f, arenaMinX + 4f, arenaMaxX - 4f));
+            WaterShockwaveBus.EmitShockwave(transform.position.x, 11.0f, 0.95f);
+            WaterShockwaveBus.RaiseHeavyImpact(0.85f, Vector2.down);
+            TriggerFlankingTowerSalvo(0, aimAtPlayer: false);
+        }
+
+        public void PlayIntroHoldBeat()
+        {
+            FaceTowardHero();
+            anim.Play(bodyRenderer, mountedIdleFrames, true, 10f);
+            SpawnLightningStrike(Mathf.Clamp(transform.position.x - 10.0f, arenaMinX + 4f, arenaMaxX - 4f));
+            TriggerFlankingTowerSalvo(0, aimAtPlayer: false);
         }
 
         public void ActivateBossFight()
@@ -558,8 +582,21 @@ namespace EpochOfWar.Combat
             if (Mathf.Abs(dx) > desiredGap)
             {
                 NudgeBoss(Mathf.Sign(dx) * speed * dt);
-                if (CurrentPhase >= 2 && footWalkFrames is { Length: > 0 })
-                    anim.Play(bodyRenderer, footWalkFrames, true, 12f);
+                if (CurrentPhase >= 2)
+                {
+                    if (footWalkFrames is { Length: > 0 })
+                        anim.Play(bodyRenderer, footWalkFrames, true, 12f);
+                }
+                else
+                {
+                    Sprite[] trot = mountedChargeFrames is { Length: > 0 } ? mountedChargeFrames : mountedIdleFrames;
+                    if (trot is { Length: > 0 })
+                        anim.Play(bodyRenderer, trot, true, 9f);
+                }
+            }
+            else
+            {
+                PlayIdle();
             }
         }
 

@@ -560,11 +560,10 @@ namespace EpochOfWar.Editor
             director.autoFireSalvos = false;
             director.warShips = Array.Empty<BuoyantWarShip>();
             director.godRayShafts = Array.Empty<SpriteRenderer>();
-            director.enableCatapultSalvos = true;
-            director.catapultIntervalSec = 7.0f;
-            director.catapultAnchors = layout.MangonelAnchors();
-            director.catapultFireFrames = layout.Art("PROP_Acre_Mangonel_Fire_12f_Sheet");
-            director.catapultBoulderFrames = layout.Art("VFX_Acre_GreekFirePot_8f_Sheet");
+            director.enableCatapultSalvos = false;
+            director.catapultAnchors = Array.Empty<Transform>();
+            director.catapultFireFrames = Array.Empty<Sprite>();
+            director.catapultBoulderFrames = Array.Empty<Sprite>();
             director.flickeringBraziers = layout.Fires.ToArray();
             director.parallaxLayers = new[]
             {
@@ -730,7 +729,7 @@ namespace EpochOfWar.Editor
                 Shrine(s1, "ShrineAres_Keep_Start", 16.5f);
                 Quiver(s1, 1, 21.5f, 0f);
                 Prop(s1, "PROP_Acre_CrusaderBanners", 24.5f);
-                FireLightOnly(Prop(s1, "LM_Acre_GreekFireCauldron", 28.8f), 0f, 1.2f, 3.0f, 7.2f);
+                AnimatedBonfire(Prop(s1, "LM_Acre_GreekFireCauldron", 28.8f), 1.05f, 1.35f, 3.2f, 7.4f, 0.2f);
                 FireLightOnly(Prop(s1, "LM_Acre_BurningBarricade", 34.5f), 0.2f, 1.2f, 2.6f, 6.4f);
 
                 // Screen 2: Twin Ironclad Siege Towers + Elevated Timber Hoarding Gallery
@@ -769,7 +768,7 @@ namespace EpochOfWar.Editor
                 BastionGround(s4, Bastion, "Shrine Keep Bastion", 139.5f, 146.5f, 2.0f);
                 Shrine(s4, "ShrineAres_Keep_Mid", 141.6f, 2.0f);
                 Quiver(s4, 3, 148.5f, 0f);
-                FireLightOnly(Prop(s4, "LM_Acre_GreekFireCauldron", 154.0f), 0f, 1.2f, 3.2f, 7.2f);
+                AnimatedBonfire(Prop(s4, "LM_Acre_GreekFireCauldron", 154.0f), 1.05f, 1.35f, 3.4f, 7.4f, 1.1f);
 
                 // Screen 5: Wheeled Timber Siege Ramp + High Burning Battlement Gallery
                 Transform s5 = screens[4];
@@ -780,7 +779,7 @@ namespace EpochOfWar.Editor
                     new Vector2(162.2f - 166.5f, 0f), new Vector2(167.5f - 166.5f, DeckY),
                     new Vector2(170.0f - 166.5f, DeckY)
                 };
-                FireLightOnly(Prop(s5, "LM_Acre_GreekFireCauldron", 174.5f), 0f, 1.2f, 3.2f, 7.2f);
+                AnimatedBonfire(Prop(s5, "LM_Acre_GreekFireCauldron", 174.5f), 1.05f, 1.35f, 3.4f, 7.4f, 2.3f);
                 Transform s5b1 = Prop(s5, Hoarding, 176.0f);
                 if (s5b1.TryGetComponent(out SpriteRenderer s5b1Sr)) s5b1Sr.sortingOrder = 1;
                 Prop(s5, Hoarding, 187.5f);
@@ -803,8 +802,8 @@ namespace EpochOfWar.Editor
                 Transform eastGate = Prop(s7, "PROP_Acre_PortcullisGate", 268.0f, 2.0f);
                 FireLightOnly(eastGate, -1.6f, 2.3f, 2.8f, 6.8f);
                 FireLightOnly(eastGate, 1.6f, 2.3f, 2.8f, 6.8f);
-                FireLightOnly(Prop(s7, "LM_Acre_EmberBonfire", 249.0f, 2.0f), 0f, 1.9f, 4.0f, 9.0f);
-                FireLightOnly(Prop(s7, "LM_Acre_EmberBonfire", 274.5f, 2.0f), 0f, 1.9f, 4.0f, 9.0f);
+                AnimatedBonfire(Prop(s7, "LM_Acre_EmberBonfire", 249.0f, 2.0f), 1.45f, 1.65f, 4.2f, 9.2f, 0.6f);
+                AnimatedBonfire(Prop(s7, "LM_Acre_EmberBonfire", 274.5f, 2.0f), 1.45f, 1.65f, 4.2f, 9.2f, 1.9f);
                 Prop(s7, "PROP_Acre_CrusaderBanners", 251.5f, 2.0f);
                 Prop(s7, "PROP_Acre_CrusaderBanners", 272.0f, 2.0f);
             }
@@ -1160,6 +1159,20 @@ namespace EpochOfWar.Editor
                 sr.sortingLayerName = layer;
                 sr.sortingOrder = order;
                 return sr;
+            }
+
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f)
+            {
+                Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
+                flame.localScale = new Vector3(flameScale, flameScale, 1f);
+                if (flame.TryGetComponent(out AnimatedSpriteLoop2D loop))
+                {
+                    loop.framesPerSecond = 14f;
+                    loop.initialPhaseOffset = phaseOffset;
+                    if (loop.targetRenderer)
+                        loop.targetRenderer.sortingOrder = 3;
+                }
+                return FireLightOnly(prop, 0f, flameOffsetY + 0.45f, intensity, outerRadius);
             }
 
             private Light2D FireLightOnly(Transform prop, float offsetX, float offsetY, float intensity = 3.0f, float outerRadius = 7.0f)

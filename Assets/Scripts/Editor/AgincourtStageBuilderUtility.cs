@@ -750,7 +750,7 @@ namespace EpochOfWar.Editor
                 // Screen 3: Flooded 7.5u Ravine Chained Drawbridge + Mud Stakes + Baggage Wagon + Bonfire
                 Transform s3 = screens[2];
                 Prop(s3, "PROP_Agincourt_BaggageWagon", 86.0f);
-                FireLightOnly(Prop(s3, "PROP_Agincourt_MudBonfire", 92.8f), 0f, 1.8f, 3.2f, 7.6f);
+                AnimatedBonfire(Prop(s3, "PROP_Agincourt_MudBonfire", 92.8f), 1.45f, 1.55f, 3.4f, 7.8f, 0.3f);
                 PropFront(s3, MudStakes, 98.6f, MudStakesWaterY);
                 PropFront(s3, MudStakes, 108.9f, MudStakesWaterY);
                 ChainedDrawbridge(s3, "Agincourt Ravine Drawbridge", RavineLeft, RavineRight, 0f);
@@ -766,7 +766,7 @@ namespace EpochOfWar.Editor
                 BastionGround(s4, Bastion, "Timber Field Bastion", 139.5f, 147.5f, 2.0f);
                 Shrine(s4, "ShrineAres_Agincourt_Mid", 142.0f, 2.0f);
                 Quiver(s4, 3, 150.0f, 0f);
-                FireLightOnly(Prop(s4, "PROP_Agincourt_MudBonfire", 155.5f), 0f, 1.8f, 3.2f, 7.6f);
+                AnimatedBonfire(Prop(s4, "PROP_Agincourt_MudBonfire", 155.5f), 1.45f, 1.55f, 3.4f, 7.8f, 1.7f);
 
                 // Screen 5: Timber Assault Ramp + Long Elevated Catwalk + Quiver #4 before Boss Arena
                 Transform s5 = screens[4];
@@ -788,7 +788,7 @@ namespace EpochOfWar.Editor
                 Transform s6 = screens[5];
                 Prop(s6, "PROP_Agincourt_BaggageWagon", 206.0f);
                 Quiver(s6, 4, 210.5f, 0f);
-                FireLightOnly(Prop(s6, "PROP_Agincourt_MudBonfire", 221.5f), 0f, 1.8f, 3.4f, 8.0f);
+                AnimatedBonfire(Prop(s6, "PROP_Agincourt_MudBonfire", 221.5f), 1.45f, 1.60f, 3.6f, 8.2f, 3.1f);
                 Prop(s6, "PROP_Agincourt_Banners", 226.0f);
                 Prop(s6, "PROP_Agincourt_StakePalisade", 232.0f);
             }
@@ -802,8 +802,8 @@ namespace EpochOfWar.Editor
                 Transform pavilion = Prop(arena, "PROP_Agincourt_RoyalPavilion", 264.0f);
                 if (pavilion.TryGetComponent(out SpriteRenderer pavSr))
                     pavSr.color = new Color32(198, 204, 220, 255);
-                FireLightOnly(Prop(arena, "PROP_Agincourt_MudBonfire", 254.0f), 0f, 1.9f, 4.0f, 9.2f);
-                FireLightOnly(Prop(arena, "PROP_Agincourt_MudBonfire", 278.0f), 0f, 1.9f, 4.0f, 9.2f);
+                AnimatedBonfire(Prop(arena, "PROP_Agincourt_MudBonfire", 254.0f), 1.45f, 1.70f, 4.2f, 9.4f, 0.9f);
+                AnimatedBonfire(Prop(arena, "PROP_Agincourt_MudBonfire", 278.0f), 1.45f, 1.70f, 4.2f, 9.4f, 2.4f);
                 Prop(arena, "PROP_Agincourt_Banners", 247.5f);
                 Prop(arena, "PROP_Agincourt_Banners", 284.5f);
                 Prop(arena, "PROP_Agincourt_StakePalisade", 293.0f);
@@ -867,6 +867,8 @@ namespace EpochOfWar.Editor
                 introSo.FindProperty("agincourtBoss").objectReferenceValue = boss;
                 introSo.FindProperty("introLocPrefix").stringValue = "boss.boss_e2_agincourt.intro.";
                 introSo.FindProperty("panTargetPos").vector2Value = new Vector2(266.0f, 3.8f);
+                introSo.FindProperty("introDurationSec").floatValue = 5.8f;
+                introSo.FindProperty("extendedMultiBeatIntro").boolValue = true;
                 introSo.FindProperty("battleSubtitle").stringValue = "1415 年 10 月 25 日 · 法兰西北部 · 阿金库尔泥地";
                 introSo.FindProperty("bossTitlePrimary").stringValue = "阿金库尔铁甲统帅";
                 introSo.FindProperty("bossTitleSecondary").stringValue = "重铠铁骑 · 英格兰长弓阵列之主";
@@ -1146,6 +1148,20 @@ namespace EpochOfWar.Editor
                 sr.sortingLayerName = layer;
                 sr.sortingOrder = order;
                 return sr;
+            }
+
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.4f, float outerRadius = 8.0f, float phaseOffset = 0f)
+            {
+                Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
+                flame.localScale = new Vector3(flameScale, flameScale, 1f);
+                if (flame.TryGetComponent(out AnimatedSpriteLoop2D loop))
+                {
+                    loop.framesPerSecond = 14f;
+                    loop.initialPhaseOffset = phaseOffset;
+                    if (loop.targetRenderer)
+                        loop.targetRenderer.sortingOrder = 3;
+                }
+                return FireLightOnly(prop, 0f, flameOffsetY + 0.45f, intensity, outerRadius);
             }
 
             private Light2D FireLightOnly(Transform prop, float offsetX, float offsetY, float intensity = 3.2f, float outerRadius = 7.6f)

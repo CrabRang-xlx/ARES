@@ -65,6 +65,7 @@ namespace EpochOfWar.Player
         private Vector2 swingDirection;
         private double comboBufferedUntil = double.NegativeInfinity;
         private double dashBufferedUntil = double.NegativeInfinity;
+        private double swordFastCancelUntil = double.NegativeInfinity;
         private double dashLungeUntil;
         private bool dashLunging;
         private int comboStepCount;
@@ -90,7 +91,8 @@ namespace EpochOfWar.Player
         private bool IsCombo => CurrentState >= HeroCombatState.Combo1 && CurrentState <= HeroCombatState.Combo3;
         private int ComboIndex => (int)CurrentState - (int)HeroCombatState.Combo1;
         private bool HasNextComboStep => ComboIndex + 1 < comboStepCount;
-        private bool RecoveryCancelOpen => animator.CurrentFrameIndex >= comboCancelAtFrame;
+        private bool RecoveryCancelOpen => animator.CurrentFrameIndex >= comboCancelAtFrame ||
+            (equippedMelee?.id == LongswordId && Time.timeAsDouble <= swordFastCancelUntil);
 
         public System.Func<Vector2, bool> IsPrimaryClickOverHud { private get; set; }
 
@@ -268,7 +270,8 @@ namespace EpochOfWar.Player
             PlaySwingSound(true);
             SetAttackState(HeroCombatState.DashAttack, HeroAnimClip.DashAttack);
             Vector2 direction = movement.FacingRight ? Vector2.right : Vector2.left;
-            movement.ApplyImpulseVelocity(direction * dashSpeed);
+            float speedMult = equippedMelee?.id == HalberdId ? 1.18f : (equippedMelee?.id == LongswordId ? 1.10f : 1f);
+            movement.ApplyImpulseVelocity(direction * (dashSpeed * speedMult));
             dashLungeUntil = Time.timeAsDouble + rules.dashLungeSeconds;
             dashLunging = true;
 
@@ -648,7 +651,8 @@ namespace EpochOfWar.Player
             int clipLength = animator.GetClipLength(HeroAnimClip.Combo30);
             int firstFrame = GetComboBoundary(clipLength, step);
             int lastFrame = Mathf.Max(firstFrame, GetComboBoundary(clipLength, step + 1) - 1);
-            comboCancelAtFrame = Mathf.Min(lastFrame, firstFrame + Mathf.Max(2, (lastFrame - firstFrame) * 45 / 100));
+            int cancelPct = equippedMelee?.id == LongswordId ? 32 : (equippedMelee?.id == WarhammerId ? 58 : 45);
+            comboCancelAtFrame = Mathf.Min(lastFrame, firstFrame + Mathf.Max(2, (lastFrame - firstFrame) * cancelPct / 100));
             comboHitAtFrame = firstFrame + Mathf.Max(0, lastFrame - firstFrame) / 3;
             comboSwept = false;
             if (movement.HorizontalInput != 0f)
@@ -731,11 +735,51 @@ namespace EpochOfWar.Player
         private void LandPlunge()
         {
             movement.ApplyImpulseVelocity(Vector2.zero);
-            if (!SweepMelee())
+            bool hit = SweepMelee();
+            if (equippedMelee?.id == WarhammerId || equippedMelee?.motionFamily == "Heavy")
+                TriggerWarhammerShockwave(2.05f);
+            if (!hit)
                 HeroCombatTime.Hitstop(this, rules.plungeWhiffHitstopSeconds);
             CurrentState = HeroCombatState.PlungeRecover;
-            WaterShockwaveBus.EmitShockwave(transform.position.x, 8.5f, 1.15f);
-            WaterShockwaveBus.RaiseHeavyImpact(0.75f, Vector2.down);
+            float waveRadius = equippedMelee?.id == WarhammerId ? 11.0f : 8.5f;
+            WaterShockwaveBus.EmitShockwave(transform.position.x, waveRadius, equippedMelee?.id == WarhammerId ? 1.35f : 1.15f);
+            WaterShockwaveBus.RaiseHeavyImpact(equippedMelee?.id == WarhammerId ? 0.92f : 0.75f, Vector2.down);
+        }
+
+        private void TriggerWarhammerShockwave(float radius)
+        {
+            Vector2 center = heroCollider ? (Vector2)heroCollider.bounds.center : (Vector2)transform.position + Vector2.up * 0.8f;
+            Collider2D[] overlaps = Physics2D.OverlapCircleAll(center, radius);
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                Collider2D col = overlaps[i];
+                if (!col || col.gameObject == gameObject)
+                    continue;
+                Vector2 dir = ((Vector2)col.bounds.center - center);
+                if (dir.sqrMagnitude < 0.001f)
+                    dir = swingDirection;
+                else
+                    dir.Normalize();
+
+                IWeakPointTarget wp = col.GetComponentInParent<IWeakPointTarget>();
+                if (wp != null && wp.IsWeakPointActive)
+                    wp.OnWeakPointTriggered(MechanismTriggerKind.WarhammerSlam, col.bounds.center, dir, gameObject);
+
+                IInteractiveMechanism mech = col.GetComponentInParent<IInteractiveMechanism>();
+                if (mech != null && mech.CanTrigger(MechanismTriggerKind.WarhammerSlam))
+                    mech.TriggerMechanism(MechanismTriggerKind.WarhammerSlam, col.bounds.center, dir, gameObject);
+
+                IDamageable dmgTarget = col.GetComponentInParent<IDamageable>();
+                if (dmgTarget is Component comp && comp && comp.gameObject != gameObject && dmgTarget.IsAlive &&
+                    hitTargets.Add(comp.GetEntityId()))
+                {
+                    int shockDmg = Mathf.Max(8, Mathf.RoundToInt((equippedMelee?.baseDamage ?? 24) * 0.75f));
+                    var shockPayload = new DamagePayload(shockDmg, 95, dir, rules.meleeKnockbackImpulse * 1.45f,
+                        true, 6, 5, gameObject, true);
+                    DamageResult res = dmgTarget.ApplyDamage(shockPayload);
+                    CombatEventBus.RaisePlayerImpact(col.bounds.center, dir, res, true);
+                }
+            }
         }
 
         private void SetAttackState(HeroCombatState state, HeroAnimClip clip, int firstFrame = 0, int lastFrame = -1)
@@ -887,14 +931,43 @@ namespace EpochOfWar.Player
             }
 
             float range = weapon.rangePx / PixelsPerUnit;
+            bool isWarhammer = weapon.id == WarhammerId;
+            bool isHalberd = weapon.id == HalberdId;
+            bool isLongsword = weapon.id == LongswordId;
+            bool isFinisher = (IsCombo && !HasNextComboStep) || CurrentState == HeroCombatState.JumpAttack;
+            if (isHalberd && (isFinisher || CurrentState == HeroCombatState.DashAttack))
+                range *= 1.25f;
             Bounds bounds = heroCollider ? heroCollider.bounds : new Bounds(transform.position, Vector3.one);
             Vector2 origin = bounds.center;
             // Start the overlap at the chest so the thrust covers both point-blank and maximum reach.
             Vector2 center = origin + swingDirection * (range * 0.5f);
             Vector2 size = new Vector2(range, Mathf.Min(range, bounds.size.y));
+
+            // Allow Warhammer / Heavy swings to smash interactive wooden barriers, oil carts, and weak-point chains
+            if (isWarhammer || isFinisher)
+            {
+                MechanismTriggerKind trig = isWarhammer ? MechanismTriggerKind.WarhammerSlam : MechanismTriggerKind.HeavyMelee;
+                Collider2D[] mechHits = Physics2D.OverlapBoxAll(center, size, 0f);
+                for (int m = 0; m < mechHits.Length; m++)
+                {
+                    Collider2D mc = mechHits[m];
+                    if (!mc || mc.gameObject == gameObject) continue;
+                    IWeakPointTarget wp = mc.GetComponentInParent<IWeakPointTarget>();
+                    if (wp != null && wp.IsWeakPointActive)
+                        wp.OnWeakPointTriggered(trig, mc.bounds.center, swingDirection, gameObject);
+                    IInteractiveMechanism mech = mc.GetComponentInParent<IInteractiveMechanism>();
+                    if (mech != null && mech.CanTrigger(trig))
+                        mech.TriggerMechanism(trig, mc.bounds.center, swingDirection, gameObject);
+                }
+            }
+
             int count = Physics2D.OverlapBox(center, size, 0f, enemyFilter, meleeHits);
             if (count == 0)
+            {
+                if (isWarhammer && IsCombo && !HasNextComboStep)
+                    TriggerWarhammerShockwave(1.9f);
                 return false;
+            }
 
             float[] multipliers = weapon.comboMultipliers;
             float comboMultiplier = 1f;
@@ -912,10 +985,17 @@ namespace EpochOfWar.Player
             int damage = Mathf.Max(1, Mathf.RoundToInt(scaledDamage * comboMultiplier * enchantMultiplier));
             bool dashOrPlunge = CurrentState == HeroCombatState.DashAttack || CurrentState == HeroCombatState.JumpAttack;
             bool hasLaurel = dashOrPlunge && RunStateService.Active != null && RunStateService.Active.HasRelic("relic_iron_laurel");
-            int poiseBreak = hasLaurel ? Mathf.RoundToInt(weapon.poiseBreak * 1.25f) : weapon.poiseBreak;
+            float poiseMult = hasLaurel ? 1.25f : 1f;
+            if (isWarhammer && isFinisher)
+                poiseMult *= 1.9f;
+            else if (isHalberd && isFinisher)
+                poiseMult *= 1.45f;
+            int poiseBreak = Mathf.RoundToInt(weapon.poiseBreak * poiseMult);
+            bool breaksGuard = (isWarhammer && isFinisher) || (isHalberd && IsCombo && !HasNextComboStep);
+            float knockback = rules.meleeKnockbackImpulse * (isWarhammer && isFinisher ? 1.45f : (isHalberd && isFinisher ? 1.25f : 1f));
             int bonusLaurelFervor = hasLaurel ? Mathf.RoundToInt(RunStateService.Active.GetRelicData("relic_iron_laurel")?.statValue ?? 15f) : 0;
-            var payload = new DamagePayload(damage, poiseBreak, swingDirection, rules.meleeKnockbackImpulse,
-                false, weapon.fervorGainPerHit + bonusLaurelFervor, GetHitstopFrames(), gameObject, true);
+            var payload = new DamagePayload(damage, poiseBreak, swingDirection, knockback,
+                breaksGuard, weapon.fervorGainPerHit + bonusLaurelFervor, GetHitstopFrames(), gameObject, true);
 
             bool applied = false;
             for (int i = 0; i < count; i++)
@@ -944,11 +1024,16 @@ namespace EpochOfWar.Player
                     continue;
 
                 applied = true;
+                if (isLongsword)
+                    swordFastCancelUntil = Time.timeAsDouble + 0.15;
                 HeroCombatTime.HitstopFrames(this, Mathf.Max(GetHitstopFrames(), heavy ? 6 : 4));
                 if (vitals)
                     vitals.Fervor.AddPoints(Mathf.Max(1, Mathf.RoundToInt(payload.FervorGainOnHit * vitals.RelicFervorGainMultiplier)));
                 WaterShockwaveBus.RaiseHeavyImpact(heavy ? 0.38f : rules.meleeHitCameraShake, swingDirection);
             }
+
+            if (isWarhammer && IsCombo && !HasNextComboStep)
+                TriggerWarhammerShockwave(1.9f);
 
             return applied;
         }

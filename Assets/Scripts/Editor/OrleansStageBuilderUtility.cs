@@ -565,11 +565,10 @@ namespace EpochOfWar.Editor
             director.autoFireSalvos = false;
             director.warShips = Array.Empty<BuoyantWarShip>();
             director.godRayShafts = Array.Empty<SpriteRenderer>();
-            director.enableCatapultSalvos = true;
-            director.catapultIntervalSec = 7.5f;
-            director.catapultAnchors = layout.TrebuchetAnchors();
-            director.catapultFireFrames = layout.Art("PROP_Orleans_Trebuchet_Fire_12f_Sheet");
-            director.catapultBoulderFrames = layout.Art("VFX_Orleans_FireBoulder_8f_Sheet");
+            director.enableCatapultSalvos = false;
+            director.catapultAnchors = Array.Empty<Transform>();
+            director.catapultFireFrames = Array.Empty<Sprite>();
+            director.catapultBoulderFrames = Array.Empty<Sprite>();
             director.flickeringBraziers = layout.Fires.ToArray();
             director.parallaxLayers = new[]
             {
@@ -773,7 +772,7 @@ namespace EpochOfWar.Editor
                 BastionGround(s4, Bastion, "Shrine Raised Bastion", 139.5f, 146.5f, 2.0f);
                 Shrine(s4, "ShrineAres_Orleans_Mid", 141.6f, 2.0f);
                 Quiver(s4, 3, 148.5f, 0f);
-                FireLightOnly(Prop(s4, "LM_Orleans_PitchCauldron", 154.0f), 0f, 1.15f, 3.0f, 7.0f);
+                AnimatedBonfire(Prop(s4, "LM_Orleans_PitchCauldron", 154.0f), 1.05f, 1.35f, 3.2f, 7.2f, 0.4f);
 
                 // Screen 5: Timber Siege Assault Ramp + Long Elevated Battlement Walk
                 Transform s5 = screens[4];
@@ -784,7 +783,7 @@ namespace EpochOfWar.Editor
                     new Vector2(162.2f - 166.5f, 0f), new Vector2(167.5f - 166.5f, DeckY),
                     new Vector2(170.0f - 166.5f, DeckY)
                 };
-                FireLightOnly(Prop(s5, "LM_Orleans_PitchCauldron", 174.2f), 0f, 1.15f, 3.0f, 7.0f);
+                AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 174.2f), 1.05f, 1.35f, 3.2f, 7.2f, 1.6f);
                 Transform s5b1 = Prop(s5, TimberSpan, 176.0f);
                 if (s5b1.TryGetComponent(out SpriteRenderer s5b1Sr)) s5b1Sr.sortingOrder = 1;
                 Prop(s5, TimberSpan, 187.5f);
@@ -807,8 +806,8 @@ namespace EpochOfWar.Editor
                 Transform eastGate = Prop(s7, "PROP_Orleans_BarbicanGate", 268.0f, 2.0f);
                 FireLightOnly(eastGate, -1.6f, 2.2f, 2.6f, 6.4f);
                 FireLightOnly(eastGate, 1.6f, 2.2f, 2.6f, 6.4f);
-                FireLightOnly(Prop(s7, "LM_Orleans_WarBonfire", 249.0f, 2.0f), 0f, 1.9f, 3.8f, 8.8f);
-                FireLightOnly(Prop(s7, "LM_Orleans_WarBonfire", 274.5f, 2.0f), 0f, 1.9f, 3.8f, 8.8f);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 249.0f, 2.0f), 1.45f, 1.65f, 4.0f, 9.0f, 0.7f);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 274.5f, 2.0f), 1.45f, 1.65f, 4.0f, 9.0f, 2.1f);
                 Prop(s7, "PROP_Orleans_Banners", 254.5f, 2.0f);
                 Prop(s7, "PROP_Orleans_Banners", 272.0f, 2.0f);
             }
@@ -1172,6 +1171,20 @@ namespace EpochOfWar.Editor
                 sr.sortingLayerName = layer;
                 sr.sortingOrder = order;
                 return sr;
+            }
+
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f)
+            {
+                Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
+                flame.localScale = new Vector3(flameScale, flameScale, 1f);
+                if (flame.TryGetComponent(out AnimatedSpriteLoop2D loop))
+                {
+                    loop.framesPerSecond = 14f;
+                    loop.initialPhaseOffset = phaseOffset;
+                    if (loop.targetRenderer)
+                        loop.targetRenderer.sortingOrder = 3;
+                }
+                return FireLightOnly(prop, 0f, flameOffsetY + 0.45f, intensity, outerRadius);
             }
 
             private Light2D FireLightOnly(Transform prop, float offsetX, float offsetY, float intensity = 2.8f, float outerRadius = 6.8f)

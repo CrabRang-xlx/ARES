@@ -18,12 +18,15 @@ namespace EpochOfWar.Combat
         [SerializeField] private string introLocPrefix = "boss.boss_e1_hannibal.intro.";
         [SerializeField] private Vector2 panTargetPos = new Vector2(252f, 4.8f);
         [SerializeField, Min(0.01f)] private float introDurationSec = 3.5f;
+        [SerializeField] private bool extendedMultiBeatIntro;
         [SerializeField] private string battleSubtitle = "前 216 年 · 阿普利亚 · 坎尼平原";
         [SerializeField] private string bossTitlePrimary = "汉尼拔·巴卡 · 迦太基战略之鹰";
         [SerializeField] private string bossTitleSecondary = "重甲战象·苏鲁斯 · 坎尼之怒";
         [SerializeField] private string quoteText = "“罗马军团，今日将葬身于自己的骄傲。”";
 
+        private const float PreBeat = 0.55f;
         private const float RoarBeat = 1.5f;
+        private const float HoldBeat = 2.15f;
         private const float ReturnBeat = 2.5f;
         private const float EndBeat = 3.5f;
         private const float HandoffSeconds = 0.55f;
@@ -33,7 +36,9 @@ namespace EpochOfWar.Combat
         private HeroMovementController movement;
         private bool previousMovementLock;
         private bool followsHero;
+        private bool preBeatPlayed;
         private bool roared;
+        private bool holdBeatPlayed;
         private float elapsed;
         private float handoffRemaining;
         private Vector3 startCameraPosition;
@@ -125,7 +130,9 @@ namespace EpochOfWar.Combat
 
             ResolveReferences();
             elapsed = 0f;
+            preBeatPlayed = false;
             roared = false;
+            holdBeatPlayed = false;
             IsPlaying = true;
             if (heroTransform)
             {
@@ -161,8 +168,19 @@ namespace EpochOfWar.Combat
 
             float duration = Mathf.Max(0.01f, introDurationSec);
             elapsed = Mathf.Min(duration, elapsed + dt);
+            bool extended = extendedMultiBeatIntro || agincourtBoss != null;
             float beat = elapsed * (EndBeat / duration);
-            if (!roared && beat >= RoarBeat)
+
+            if (extended && !preBeatPlayed && beat >= PreBeat)
+            {
+                preBeatPlayed = true;
+                if (agincourtBoss)
+                    agincourtBoss.PlayIntroPreBeat();
+                CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
+            }
+
+            float roarAt = extended ? 1.15f : RoarBeat;
+            if (!roared && beat >= roarAt)
             {
                 roared = true;
                 if (boss)
@@ -174,6 +192,14 @@ namespace EpochOfWar.Combat
                 WaterShockwaveBus.RaiseHeavyImpact(0.75f, Vector2.down);
             }
 
+            if (extended && !holdBeatPlayed && beat >= HoldBeat)
+            {
+                holdBeatPlayed = true;
+                if (agincourtBoss)
+                    agincourtBoss.PlayIntroHoldBeat();
+                CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
+            }
+
             if (!IsPlaying)
                 return;
             RenderBeat(beat);
@@ -183,16 +209,20 @@ namespace EpochOfWar.Combat
 
         private void RenderBeat(float beat)
         {
+            bool extended = extendedMultiBeatIntro || agincourtBoss != null;
+            float roarAt = extended ? 1.15f : RoarBeat;
+            float returnAt = extended ? 2.75f : ReturnBeat;
+
             if (mainCamera)
             {
                 var pan = new Vector3(panTargetPos.x, panTargetPos.y, startCameraPosition.z);
-                Vector3 pose = beat < ReturnBeat
-                    ? Vector3.Lerp(startCameraPosition, pan, Ease(beat / RoarBeat))
-                    : Vector3.Lerp(pan, combatCameraPosition, Ease((beat - ReturnBeat) / (EndBeat - ReturnBeat)));
-                if (beat >= RoarBeat && beat < ReturnBeat)
+                Vector3 pose = beat < returnAt
+                    ? Vector3.Lerp(startCameraPosition, pan, Ease(beat / roarAt))
+                    : Vector3.Lerp(pan, combatCameraPosition, Ease((beat - returnAt) / (EndBeat - returnAt)));
+                if (beat >= roarAt && beat < roarAt + 0.85f)
                 {
-                    float age = beat - RoarBeat;
-                    float shakePixels = 4f * (1f - age);
+                    float age = (beat - roarAt) / 0.85f;
+                    float shakePixels = 4.5f * (1f - age);
                     pose.x += Mathf.Round(Mathf.Sin(age * 73f) * shakePixels) / 16f;
                     pose.y += Mathf.Round(Mathf.Cos(age * 91f) * shakePixels) / 16f;
                 }
@@ -201,16 +231,32 @@ namespace EpochOfWar.Combat
                 mainCamera.transform.position = pose;
             }
 
-            float open = Ease(beat / 0.65f) * (1f - Ease((beat - 2.85f) / 0.65f));
-            topBar.sizeDelta = bottomBar.sizeDelta = new Vector2(0f, 84f * open);
-            SetAlpha(subtitle, Gold, Ease((beat - 0.25f) / 0.6f) * (1f - Ease((beat - 1.65f) / 0.45f)));
-            float titleIn = Ease((beat - RoarBeat) / 0.42f);
-            float titleAlpha = titleIn * (1f - Ease((beat - ReturnBeat) / 0.45f));
-            primary.rectTransform.anchoredPosition = new Vector2(-72f * (1f - titleIn), 30f);
-            secondary.rectTransform.anchoredPosition = new Vector2(72f * (1f - titleIn), -26f);
-            SetAlpha(primary, Gold, titleAlpha);
-            SetAlpha(secondary, Ivory, titleAlpha);
-            SetAlpha(quote, Ivory, Ease((beat - 2.4f) / 0.32f) * (1f - Ease((beat - 2.95f) / 0.55f)));
+            float barHeight = extended ? 92f : 84f;
+            float open = Ease(beat / 0.55f) * (1f - Ease((beat - 2.95f) / 0.55f));
+            topBar.sizeDelta = bottomBar.sizeDelta = new Vector2(0f, barHeight * open);
+            if (extended)
+            {
+                // Deliberate, highly readable multi-beat pacing for Era 2+ cinematic Boss intros (~5.8s)
+                SetAlpha(subtitle, Gold, Ease((beat - 0.18f) / 0.35f) * (1f - Ease((beat - 2.65f) / 0.35f)));
+                float titleIn = Ease((beat - roarAt) / 0.32f);
+                float titleAlpha = titleIn * (1f - Ease((beat - 2.68f) / 0.34f));
+                primary.rectTransform.anchoredPosition = new Vector2(-64f * (1f - titleIn), 34f);
+                secondary.rectTransform.anchoredPosition = new Vector2(64f * (1f - titleIn), -24f);
+                SetAlpha(primary, Gold, titleAlpha);
+                SetAlpha(secondary, Ivory, titleAlpha);
+                SetAlpha(quote, Ivory, Ease((beat - 1.72f) / 0.30f) * (1f - Ease((beat - 2.92f) / 0.38f)));
+            }
+            else
+            {
+                SetAlpha(subtitle, Gold, Ease((beat - 0.25f) / 0.6f) * (1f - Ease((beat - 1.65f) / 0.45f)));
+                float titleIn = Ease((beat - RoarBeat) / 0.42f);
+                float titleAlpha = titleIn * (1f - Ease((beat - ReturnBeat) / 0.45f));
+                primary.rectTransform.anchoredPosition = new Vector2(-72f * (1f - titleIn), 30f);
+                secondary.rectTransform.anchoredPosition = new Vector2(72f * (1f - titleIn), -26f);
+                SetAlpha(primary, Gold, titleAlpha);
+                SetAlpha(secondary, Ivory, titleAlpha);
+                SetAlpha(quote, Ivory, Ease((beat - 2.4f) / 0.32f) * (1f - Ease((beat - 2.95f) / 0.55f)));
+            }
         }
 
         private void OnDisable()

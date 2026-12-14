@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: a741b5ae44c52c640b9a0e592e256f3d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3346316805729059426
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_0
+  - first:
+      213: -2078760172031848982
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_1
+  - first:
+      213: -5152641958095308687
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_2
+  - first:
+      213: 7070300332051626480
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_3
+  - first:
+      213: -7026750428185941125
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_4
+  - first:
+      213: 3180324699109542789
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_5
+  - first:
+      213: 3042928148760352370
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_6
+  - first:
+      213: -4487111646859320207
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_7
+  - first:
+      213: -5309794947835447555
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_8
+  - first:
+      213: 989129884477495523
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_9
+  - first:
+      213: -904930567113857665
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_10
+  - first:
+      213: 1417506937394537636
+    second: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d7990489e7f81d0800000000000000
+      internalID: -3346316805729059426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aedcfc423a2c623e0800000000000000
+      internalID: -2078760172031848982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178b4f060732e78b0800000000000000
+      internalID: -5152641958095308687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9734321b0ce1260800000000000000
+      internalID: 7070300332051626480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b27a207b7fb7e90800000000000000
+      internalID: -7026750428185941125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b43d8b678c22c20800000000000000
+      internalID: 3180324699109542789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276d5e77707aa3a20800000000000000
+      internalID: 3042928148760352370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174ae6d1bb39ab1c0800000000000000
+      internalID: -4487111646859320207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6ba10a0a1df46b0800000000000000
+      internalID: -5309794947835447555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e81109a3681abd00800000000000000
+      internalID: 989129884477495523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7529c8917a0173f0800000000000000
+      internalID: -904930567113857665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4ad0e9c0ffba310800000000000000
+      internalID: 1417506937394537636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 68d6a08db39566a4484f53c0aef43e34
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 29f884bfa6147dc489f682f25ffa26f6, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F01: -3346316805729059426
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F02: -2078760172031848982
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F03: -5152641958095308687
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F04: 7070300332051626480
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F05: -7026750428185941125
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F06: 3180324699109542789
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F07: 3042928148760352370
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F08: -4487111646859320207
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F09: -5309794947835447555
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F10: 989129884477495523
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F11: -904930567113857665
+      ENM_E2_Elite_SiegeCaptain_Guard_12f_Sheet_F12: 1417506937394537636
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

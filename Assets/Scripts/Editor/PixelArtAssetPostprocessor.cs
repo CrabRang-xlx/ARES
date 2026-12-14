@@ -94,7 +94,8 @@ namespace EpochOfWar.Editor
                     settings.spritePivot = new Vector2(0.5f, 1f / 32f);
                 }
                 if (TryGetAlesiaStagePivot(assetPath, out Vector2 stagePivot) ||
-                    TryGetCannaeStagePivot(assetPath, out stagePivot))
+                    TryGetCannaeStagePivot(assetPath, out stagePivot) ||
+                    TryGetOrleansStagePivot(assetPath, out stagePivot))
                 {
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = stagePivot;
@@ -113,6 +114,7 @@ namespace EpochOfWar.Editor
                 "UI_Map_BtnBronze_9Slice.png" => new Vector4(28f, 20f, 28f, 20f),
                 "UI_Map_TooltipFrame_9Slice.png" => new Vector4(42f, 36f, 42f, 36f),
                 "UI_Map_WarSmokeFrame.png" => new Vector4(12f, 10f, 12f, 10f),
+                "TILE_Orleans_TimberDeck.png" => new Vector4(0f, 0f, 0f, 14f),
                 _ => settings.spriteBorder
             };
 
@@ -315,6 +317,66 @@ namespace EpochOfWar.Editor
             return true;
         }
 
+        public static bool TryGetOrleansStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            string normalizedPath = path.Replace('\\', '/');
+            if (!normalizedPath.StartsWith("Assets/Art/Era2/StageOrleans/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(normalizedPath);
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            if (fileName is "TILE_Orleans_StoneBridge.png" or "TILE_Orleans_TimberDeck.png")
+                pivot = new Vector2(0.5f, 1f);
+            else if (fileName == "PROP_Orleans_Drawbridge_Leaf.png")
+                pivot = new Vector2(0.04f, 0.5f);
+            else if (fileName is "PROP_Orleans_Drawbridge_Chain.png" or "BG_Sky_OrleansStorm.png" or "BG_Orleans_StormClouds.png")
+                pivot = new Vector2(0.5f, 0.5f);
+            else if (fileName.StartsWith("PROP_Orleans_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("LM_Orleans_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG3_Orleans_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Orleans_", System.StringComparison.Ordinal))
+                pivot = new Vector2(0.5f, 0f);
+            else
+                return false;
+
+            return true;
+        }
+
+        private static (int rows, int width, int height, int pivotX, int pivotY) OrleansSheetSpec(string fileName)
+        {
+            switch (fileName)
+            {
+                case "VFX_Orleans_BodkinArrow_8f_Sheet.png": return (2, 32, 12, 16, 6);
+                case "VFX_Orleans_FireBoulder_8f_Sheet.png": return (2, 24, 24, 12, 12);
+                case "PROP_Orleans_Trebuchet_Fire_12f_Sheet.png": return (3, 96, 96, 48, 0);
+                case "VFX_Orleans_MoatBargeClash_12f_Sheet.png": return (3, 128, 48, 64, 0);
+                case "VFX_Orleans_RainCurtain_12f_Sheet.png": return (3, 128, 96, 64, 48);
+            }
+
+            bool captain = fileName.StartsWith("ENM_E2_Elite_SiegeCaptain_", System.StringComparison.Ordinal);
+            if (captain && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 96, 80, 44, 4);
+
+            if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return default;
+
+            if (captain)
+                return (3, 96, 80, 44, 4);
+            if (fileName.StartsWith("ENM_E2_Orl_Billman_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 36, 4);
+            if (fileName.StartsWith("ENM_E2_Orl_Pavise_", System.StringComparison.Ordinal))
+                return (3, 72, 64, 36, 4);
+            if (fileName.StartsWith("ENM_E2_Orl_Longbow_", System.StringComparison.Ordinal))
+                return (3, 64, 64, 32, 4);
+
+            return default;
+        }
+
         private static (int rows, int width, int height, int pivotX, int pivotY) AlesiaSheetSpec(string fileName)
         {
             switch (fileName)
@@ -440,13 +502,33 @@ namespace EpochOfWar.Editor
                 }
             }
 
-            bool heroSheet = fileName.StartsWith("CHAR_Hero_E1_") && fileName.EndsWith("_12f_Sheet.png");
-            bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
-            bool heroCombo = polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
-                fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png";
-            if (normalizedPath.StartsWith("Assets/Art/Era1/Hero/HiRes32/", System.StringComparison.Ordinal))
+            if (normalizedPath.StartsWith("Assets/Art/Era2/Enemies/Orleans/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era2/StageOrleans/", System.StringComparison.Ordinal))
             {
-                if (fileName == "HERO_E1_Bow_WalkAim_12f_Sheet.png")
+                var orleans = OrleansSheetSpec(fileName);
+                if (orleans.rows > 0)
+                {
+                    cols = 4;
+                    (rows, cellW, cellH) = (orleans.rows, orleans.width, orleans.height);
+                    pivotNorm = new Vector2((float)orleans.pivotX / cellW, (float)orleans.pivotY / cellH);
+                    pixelsPerUnit = BasePpu;
+                    return true;
+                }
+            }
+
+            bool heroSheet = (fileName.StartsWith("CHAR_Hero_E1_") || fileName.StartsWith("CHAR_Hero_E2_")) &&
+                fileName.EndsWith("_12f_Sheet.png");
+            bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png" ||
+                fileName == "CHAR_Hero_E2_Polearm_Combo30_Sheet.png";
+            bool heroCombo = polearmCombo ||
+                fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E2_OneHand_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E2_Heavy_Combo24_Sheet.png";
+            if (normalizedPath.StartsWith("Assets/Art/Era1/Hero/HiRes32/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era2/Hero/HiRes32/", System.StringComparison.Ordinal))
+            {
+                if (fileName == "HERO_E1_Bow_WalkAim_12f_Sheet.png" || fileName == "HERO_E2_Bow_WalkAim_12f_Sheet.png")
                 {
                     (cols, rows, cellW, cellH) = (4, 3, 144, 104);
                     // Match the ranged-shot sheet's pivot in pixels from each cell's lower left.

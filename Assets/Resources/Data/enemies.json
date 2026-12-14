@@ -263,10 +263,10 @@
     {
       "id": "enm_e2_elite_siege_captain",
       "eraOrder": 2,
-      "faction": "Era2_Medieval",
+      "faction": "Era2_Orleans",
       "role": "StageEndElite",
       "isElite": true,
-      "nameZh": "重盾攻城队长",
+      "nameZh": "攻城重铠骑士队长",
       "maxHp": 240,
       "attackDamage": 1,
       "poise": 95,
@@ -379,6 +379,51 @@
       "moveSpeedPx": 44,
       "goldFirstClear": 22,
       "spriteId": "ENM_E1_Cannae_ElephantWarden"
+    },
+    {
+      "id": "enm_e2_orl_billman",
+      "eraOrder": 2,
+      "faction": "Era2_Orleans",
+      "role": "Polearm",
+      "isElite": false,
+      "nameZh": "长柄钩镰步兵",
+      "maxHp": 56,
+      "attackDamage": 1,
+      "poise": 32,
+      "frontShielded": false,
+      "moveSpeedPx": 58,
+      "goldFirstClear": 15,
+      "spriteId": "ENM_E2_Orl_Billman"
+    },
+    {
+      "id": "enm_e2_orl_pavise",
+      "eraOrder": 2,
+      "faction": "Era2_Orleans",
+      "role": "HeavyShield",
+      "isElite": false,
+      "nameZh": "重盾塔盾兵",
+      "maxHp": 78,
+      "attackDamage": 1,
+      "poise": 54,
+      "frontShielded": true,
+      "moveSpeedPx": 42,
+      "goldFirstClear": 17,
+      "spriteId": "ENM_E2_Orl_Pavise"
+    },
+    {
+      "id": "enm_e2_orl_longbow",
+      "eraOrder": 2,
+      "faction": "Era2_Orleans",
+      "role": "HighGroundRanged",
+      "isElite": false,
+      "nameZh": "英格兰长弓手",
+      "maxHp": 40,
+      "attackDamage": 1,
+      "poise": 18,
+      "frontShielded": false,
+      "moveSpeedPx": 50,
+      "goldFirstClear": 14,
+      "spriteId": "ENM_E2_Orl_Longbow"
     }
   ]
 }

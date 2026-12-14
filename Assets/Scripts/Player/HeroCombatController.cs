@@ -34,6 +34,9 @@ namespace EpochOfWar.Player
 
         private const string GladiusId = "wep_e1_gladius";
         private const string BronzeAxeId = "wep_e1_bronze_axe";
+        private const string LongswordId = "wep_e2_longsword";
+        private const string HalberdId = "wep_e2_halberd";
+        private const string WarhammerId = "wep_e2_warhammer";
         private const float PixelsPerUnit = 16f;
         private const float BowRestHeight = 1.953125f;
         private const float BowRestForward = 30f / 32f;
@@ -300,8 +303,9 @@ namespace EpochOfWar.Player
             if (direction == Vector2.zero || !float.IsFinite(direction.x) || !float.IsFinite(direction.y))
                 direction = movement.FacingRight ? Vector2.right : Vector2.left;
             bowReleased = true;
+            WeaponData rangedWeapon = GetEquippedRangedWeapon();
             CombatEventBus.RaiseHeroAimedArrowReleased(gameObject, GetBowOrigin(), direction,
-                data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId), heroArrowFrames);
+                rangedWeapon, heroArrowFrames);
             CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
             return true;
         }
@@ -331,8 +335,9 @@ namespace EpochOfWar.Player
             // Preserve the old socket for callers with no authored bow release frame.
             if (animator.rangedShotFrames is not { Length: > 0 } || !animator.rangedShotFrames[BowReleaseFrame])
                 origin = new Vector3(transform.position.x + sign * 0.75f, origin.y - BowRestHeight + 1.55f, origin.z);
+            WeaponData rangedWeapon = GetEquippedRangedWeapon();
             CombatEventBus.RaiseHeroArrowReleased(gameObject, origin, sign,
-                data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId), heroArrowFrames);
+                rangedWeapon, heroArrowFrames);
             CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
         }
 
@@ -577,7 +582,10 @@ namespace EpochOfWar.Player
             }
 
             aimPreview.position = SnapAim(new Vector3(cursor.x, cursor.y, origin.z));
-            float speed = data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId).projectileSpeedPx / PixelsPerUnit;
+            WeaponData rangedWeapon = GetEquippedRangedWeapon();
+            float speed = (rangedWeapon != null && rangedWeapon.projectileSpeedPx > 0
+                ? rangedWeapon.projectileSpeedPx
+                : data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId).projectileSpeedPx) / PixelsPerUnit;
             float span = Mathf.Min(Vector2.Distance(origin, cursor), speed * 0.4f);
             for (int i = 0; i < aimDots.Length; i++)
             {
@@ -594,12 +602,25 @@ namespace EpochOfWar.Player
             if (!vitals && !TryGetComponent(out vitals))
                 return;
 
-            vitals.EquippedMeleeWeaponId = vitals.EquippedMeleeWeaponId switch
+            string current = vitals.EquippedMeleeWeaponId;
+            if (!string.IsNullOrEmpty(current) && current.StartsWith("wep_e2_", System.StringComparison.Ordinal))
             {
-                HeroVitalsAndFervor.DefaultMeleeWeaponId => GladiusId,
-                GladiusId => BronzeAxeId,
-                _ => HeroVitalsAndFervor.DefaultMeleeWeaponId
-            };
+                vitals.EquippedMeleeWeaponId = current switch
+                {
+                    LongswordId => HalberdId,
+                    HalberdId => WarhammerId,
+                    _ => LongswordId
+                };
+            }
+            else
+            {
+                vitals.EquippedMeleeWeaponId = current switch
+                {
+                    HeroVitalsAndFervor.DefaultMeleeWeaponId => GladiusId,
+                    GladiusId => BronzeAxeId,
+                    _ => HeroVitalsAndFervor.DefaultMeleeWeaponId
+                };
+            }
             RefreshWeapon();
         }
 
@@ -773,26 +794,46 @@ namespace EpochOfWar.Player
                 vitals.TryCastAresEdict();
         }
 
+        private WeaponData GetEquippedRangedWeapon()
+        {
+            data ??= GameDataLoader.LoadAll();
+            if (!vitals)
+                TryGetComponent(out vitals);
+            string rangedId = vitals ? vitals.EquippedRangedWeaponId : HeroVitalsAndFervor.DefaultRangedWeaponId;
+            return data.GetWeapon(rangedId) ?? data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId);
+        }
+
         private void RefreshWeapon()
         {
+            data ??= GameDataLoader.LoadAll();
+            if (!vitals)
+                TryGetComponent(out vitals);
+            if (!animator)
+                TryGetComponent(out animator);
+            if (!movesetLibrary)
+                TryGetComponent(out movesetLibrary);
+
             string id = vitals ? vitals.EquippedMeleeWeaponId : HeroVitalsAndFervor.DefaultMeleeWeaponId;
             string rangedId = vitals ? vitals.EquippedRangedWeaponId : HeroVitalsAndFervor.DefaultRangedWeaponId;
             // Finish a committed move with the same weapon data and frame ranges it started with.
             if ((id != loadedMeleeId || rangedId != loadedRangedId || comboStepCount == 0) &&
                 (CurrentState <= HeroCombatState.Jump ||
-                    (CurrentState == HeroCombatState.CallVolley && animator.IsFinished)))
+                    (CurrentState == HeroCombatState.CallVolley && (!animator || animator.IsFinished))))
             {
                 equippedMelee = data.GetWeapon(id);
                 loadedMeleeId = id;
                 loadedRangedId = rangedId;
                 int maxComboSteps = (int)HeroCombatState.Combo3 - (int)HeroCombatState.Combo1 + 1;
                 comboStepCount = Mathf.Clamp(equippedMelee?.comboMultipliers?.Length ?? 1, 1, maxComboSteps);
-                if (movesetLibrary)
+                if (movesetLibrary && animator)
                     movesetLibrary.ApplyForWeapon(equippedMelee, data.GetWeapon(rangedId), animator);
             }
 
-            float baseSpeed = equippedMelee != null && equippedMelee.attackSpeed > 0f ? equippedMelee.attackSpeed : 1f;
-            animator.ComboSpeedMultiplier = baseSpeed * (vitals ? vitals.ActiveAttackSpeedMultiplier : 1f);
+            if (animator)
+            {
+                float baseSpeed = equippedMelee != null && equippedMelee.attackSpeed > 0f ? equippedMelee.attackSpeed : 1f;
+                animator.ComboSpeedMultiplier = baseSpeed * (vitals ? vitals.ActiveAttackSpeedMultiplier : 1f);
+            }
         }
 
         private void BeginSwing()

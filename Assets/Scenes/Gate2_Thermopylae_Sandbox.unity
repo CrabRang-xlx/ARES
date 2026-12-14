@@ -20558,6 +20558,10 @@ MonoBehaviour:
   iconGladius: {fileID: 21300000, guid: 7e9e5e77d0cd75148bf6b905ccbed3f2, type: 3}
   iconLabrys: {fileID: 21300000, guid: 493a5d76b6169d7408fc8fd0f80c8d19, type: 3}
   iconBow: {fileID: 21300000, guid: b8d7855fbeba5af489c82d5f0d08b3d6, type: 3}
+  iconLongsword: {fileID: 0}
+  iconHalberd: {fileID: 0}
+  iconWarhammer: {fileID: 0}
+  iconArbalest: {fileID: 0}
   iconGoldCoin: {fileID: 21300000, guid: db4d2e34b0a1214449ace3a6cf64cd1e, type: 3}
   bossBarFrame: {fileID: 21300000, guid: b65a04bdd8e47784c9d102d0baf93db4, type: 3}
   bossPoiseFrame: {fileID: 21300000, guid: a6a56967c9646444cb0382ff98c79ff5, type: 3}

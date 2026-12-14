@@ -25,7 +25,8 @@ namespace EpochOfWar.Editor
         {
             "Assets/Scenes/Gate2_Thermopylae_Sandbox.unity",
             "Assets/Scenes/Era1_Alesia.unity",
-            "Assets/Scenes/Era1_Boss_Cannae.unity"
+            "Assets/Scenes/Era1_Boss_Cannae.unity",
+            "Assets/Scenes/Era2_RainSiegeBridge.unity"
         };
 
         [MenuItem("Tools/EpochOfWar/Build WorldMap_Main Scene & Wire Era 1 Loop")]

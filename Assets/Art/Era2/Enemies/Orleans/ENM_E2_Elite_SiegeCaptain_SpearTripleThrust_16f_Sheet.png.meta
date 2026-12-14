@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: f6c969e03f2888b419a6e453dd3da0bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6275180121704003325
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_0
+  - first:
+      213: -9036670248579576200
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_1
+  - first:
+      213: 7809406084282512198
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_2
+  - first:
+      213: 9122049045358711138
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_3
+  - first:
+      213: 8900104855811893730
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_4
+  - first:
+      213: -3650807037984656680
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_5
+  - first:
+      213: -8751594305815053546
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_6
+  - first:
+      213: 6372021335318552530
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_7
+  - first:
+      213: 4205494467024963423
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_8
+  - first:
+      213: -4919754104527479390
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_9
+  - first:
+      213: 1640805299999488066
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_10
+  - first:
+      213: -2390173963473078456
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_11
+  - first:
+      213: -3802653812503298181
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_12
+  - first:
+      213: -7228413310635194185
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_13
+  - first:
+      213: 5421958858342762063
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_14
+  - first:
+      213: -7938547267890054762
+    second: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3098d383de41ae8a0800000000000000
+      internalID: -6275180121704003325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ec219894c479280800000000000000
+      internalID: -9036670248579576200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643fe682575906c60800000000000000
+      internalID: 7809406084282512198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2611c4ca647089e70800000000000000
+      internalID: 9122049045358711138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9a56a2636838b70800000000000000
+      internalID: 8900104855811893730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2bd6d775ab55dc0800000000000000
+      internalID: -3650807037984656680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bff87c8571c8680800000000000000
+      internalID: -8751594305815053546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df5fd0e4a7fd6850800000000000000
+      internalID: 6372021335318552530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f57c4e3afeaec5a30800000000000000
+      internalID: 4205494467024963423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad9e5935b589bbb0800000000000000
+      internalID: -4919754104527479390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2483c0c1abf45c610800000000000000
+      internalID: 1640805299999488066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847bcc3a17564ded0800000000000000
+      internalID: -2390173963473078456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fb4fd31824a3bc0800000000000000
+      internalID: -3802653812503298181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b842e944648fab90800000000000000
+      internalID: -7228413310635194185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f468d4adadaae3b40800000000000000
+      internalID: 5421958858342762063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699f3c0f15d94d190800000000000000
+      internalID: -7938547267890054762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b00c7cc934629204bb22464229fcd783
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: fe111255edb9b23489c00f5db12a64c3, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F01: -6275180121704003325
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F02: -9036670248579576200
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F03: 7809406084282512198
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F04: 9122049045358711138
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F05: 8900104855811893730
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F06: -3650807037984656680
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F07: -8751594305815053546
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F08: 6372021335318552530
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F09: 4205494467024963423
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F10: -4919754104527479390
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F11: 1640805299999488066
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F12: -2390173963473078456
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F13: -3802653812503298181
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F14: -7228413310635194185
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F15: 5421958858342762063
+      ENM_E2_Elite_SiegeCaptain_SpearTripleThrust_16f_Sheet_F16: -7938547267890054762
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -119,7 +119,7 @@ namespace EpochOfWar.Combat
         private bool IsCavalry => data.role == "CavalryFlanker";
         private bool IsSupport => (data.role == "SupportBuffer" || IsWarden) && rules.warCryBuff != null;
         private bool IsRanged => data.role == "HighGroundRanged" || (IsCavalry && hostileArrowFrames is { Length: > 0 });
-        private bool UsesEliteRotation => data.isElite && data.eraOrder == 1 && data.role == "StageEndElite";
+        private bool UsesEliteRotation => data.isElite && data.eraOrder >= 1 && data.role == "StageEndElite";
 
         public string EnemyId => enemyId;
         public EnemyAiState CurrentState { get; private set; }

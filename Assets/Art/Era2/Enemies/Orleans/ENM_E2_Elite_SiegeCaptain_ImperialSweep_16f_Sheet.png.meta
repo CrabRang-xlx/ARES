@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: e82ecac765a9c6342bdee84a3f62134d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4053784291195665778
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_0
+  - first:
+      213: 1569547181317691783
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_1
+  - first:
+      213: 5146207942811549868
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_2
+  - first:
+      213: -2028847884022111940
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_3
+  - first:
+      213: -1633868399916608440
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_4
+  - first:
+      213: -2748702860436194661
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_5
+  - first:
+      213: -5426395777603140092
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_6
+  - first:
+      213: -6866619269555884590
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_7
+  - first:
+      213: 5419004538110694480
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_8
+  - first:
+      213: 4278893387000684927
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_9
+  - first:
+      213: 624701808980246677
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_10
+  - first:
+      213: -5612422369626391321
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_11
+  - first:
+      213: 7930554484603555424
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_12
+  - first:
+      213: -5030114953760288605
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_13
+  - first:
+      213: -6096456943857906648
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_14
+  - first:
+      213: -1164584012603609204
+    second: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82493f3aa01eb7c0800000000000000
+      internalID: -4053784291195665778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78918a878d628c510800000000000000
+      internalID: 1569547181317691783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca08393bbd00b6740800000000000000
+      internalID: 5146207942811549868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c312f89499518d3e0800000000000000
+      internalID: -2028847884022111940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8441c3dc8555359e0800000000000000
+      internalID: -1633868399916608440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ab99acf45aad9d0800000000000000
+      internalID: -2748702860436194661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40609416ac191b4b0800000000000000
+      internalID: -5426395777603140092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dde44eb72ed4b0a0800000000000000
+      internalID: -6866619269555884590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05451529aeb243b40800000000000000
+      internalID: 5419004538110694480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71a1fb6ddea16b30800000000000000
+      internalID: 4278893387000684927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 590cfc64cf26ba800800000000000000
+      internalID: 624701808980246677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec76f8379bac12b0800000000000000
+      internalID: -5612422369626391321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e0dae294dfe0e60800000000000000
+      internalID: 7930554484603555424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0dcb9a911713ab0800000000000000
+      internalID: -5030114953760288605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82cc2e0c5b8056ba0800000000000000
+      internalID: -6096456943857906648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8fa9a1c20196dfe0800000000000000
+      internalID: -1164584012603609204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 761594ee53a0b374aa8669ef399a3694
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 6a6a59a18a7db4145b3670a1fa56ed95, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F01: -4053784291195665778
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F02: 1569547181317691783
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F03: 5146207942811549868
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F04: -2028847884022111940
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F05: -1633868399916608440
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F06: -2748702860436194661
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F07: -5426395777603140092
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F08: -6866619269555884590
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F09: 5419004538110694480
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F10: 4278893387000684927
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F11: 624701808980246677
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F12: -5612422369626391321
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F13: 7930554484603555424
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F14: -5030114953760288605
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F15: -6096456943857906648
+      ENM_E2_Elite_SiegeCaptain_ImperialSweep_16f_Sheet_F16: -1164584012603609204
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: bf08650f090025741823a07965064f20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -923271225608319733
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_0
+  - first:
+      213: 2768934375220791064
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_1
+  - first:
+      213: 3045684439297020631
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_2
+  - first:
+      213: 7513856583119309046
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_3
+  - first:
+      213: 5470532701467599303
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_4
+  - first:
+      213: -3873104974296879070
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_5
+  - first:
+      213: -1162229889733099192
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_6
+  - first:
+      213: 2761508660130671544
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_7
+  - first:
+      213: -669348156574971828
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_8
+  - first:
+      213: -8901347134900244872
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_9
+  - first:
+      213: -3893900837316977790
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_10
+  - first:
+      213: 6885385024731531931
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_11
+  - first:
+      213: -8389574697166617457
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_12
+  - first:
+      213: -6142449475021253684
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_13
+  - first:
+      213: -1962047543733439734
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_14
+  - first:
+      213: -1642556365935447892
+    second: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0dc64646b1ef23f0800000000000000
+      internalID: -923271225608319733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8174761d42b3d6620800000000000000
+      internalID: 2768934375220791064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2db3e5cd1744a20800000000000000
+      internalID: 3045684439297020631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f88e0290c4964860800000000000000
+      internalID: 7513856583119309046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c16223028c3beb40800000000000000
+      internalID: 5470532701467599303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2207c35eb87ff3ac0800000000000000
+      internalID: -3873104974296879070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8410e13b21eeedfe0800000000000000
+      internalID: -1162229889733099192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bbe04bce79d25620800000000000000
+      internalID: 2761508660130671544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c484940e56ff5b6f0800000000000000
+      internalID: -669348156574971828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e64d131ff087480800000000000000
+      internalID: -8901347134900244872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b1029b1d516f9c0800000000000000
+      internalID: -3893900837316977790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9acaec133dcd8f50800000000000000
+      internalID: 6885385024731531931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8447c6434e329b80800000000000000
+      internalID: -8389574697166617457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3d29e1fb2a1caa0800000000000000
+      internalID: -6142449475021253684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a033753872865c4e0800000000000000
+      internalID: -1962047543733439734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca07cd410b77439e0800000000000000
+      internalID: -1642556365935447892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e986af32d6d90cc4aa97e8105aabc267
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 3f6fa13dd2572ea4d82025ccadadacec, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F01: -923271225608319733
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F02: 2768934375220791064
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F03: 3045684439297020631
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F04: 7513856583119309046
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F05: 5470532701467599303
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F06: -3873104974296879070
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F07: -1162229889733099192
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F08: 2761508660130671544
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F09: -669348156574971828
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F10: -8901347134900244872
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F11: -3893900837316977790
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F12: 6885385024731531931
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F13: -8389574697166617457
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F14: -6142449475021253684
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F15: -1962047543733439734
+      ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet_F16: -1642556365935447892
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

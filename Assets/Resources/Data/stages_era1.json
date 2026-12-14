@@ -76,6 +76,24 @@
       "variants": [
         { "id": "cannae_blood_dust", "nameZh": "血暮尘暴", "weather": "BloodDustStorm", "elephantWaveCooldownSec": 14.0 }
       ]
+    },
+    {
+      "id": "Era2_RainSiegeBridge",
+      "eraOrder": 2,
+      "nameZh": "奥尔良暴雨石桥与云梯垛口",
+      "lengthScreens": 7,
+      "verticalSpanScreens": 2.8,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "RainMoatReflection",
+      "waterLineWorldY": -2.90,
+      "killZoneWorldY": -4.2,
+      "checkpointCount": 2,
+      "stageEndEliteId": "enm_e2_elite_siege_captain",
+      "enemyPool": ["enm_e2_orl_billman", "enm_e2_orl_pavise", "enm_e2_orl_longbow"],
+      "variants": [
+        { "id": "orleans_storm_siege", "nameZh": "卢瓦尔暴雨攻城", "weather": "StormRain", "catapultIntervalSec": 7.5 }
+      ]
     }
   ]
 }

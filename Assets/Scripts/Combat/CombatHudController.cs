@@ -62,6 +62,10 @@ namespace EpochOfWar.Combat
         [SerializeField] private Sprite iconGladius;
         [SerializeField] private Sprite iconLabrys;
         [SerializeField] private Sprite iconBow;
+        [SerializeField] private Sprite iconLongsword;
+        [SerializeField] private Sprite iconHalberd;
+        [SerializeField] private Sprite iconWarhammer;
+        [SerializeField] private Sprite iconArbalest;
         [SerializeField] private Sprite iconGoldCoin;
         [SerializeField] private Sprite bossBarFrame;
         [SerializeField] private Sprite bossPoiseFrame;
@@ -95,6 +99,7 @@ namespace EpochOfWar.Combat
         private Text hpLabel;
         private Text ammoLabel;
         private Image meleeIcon;
+        private Image rangedIcon;
         private Text meleeFallback;
         private Text rangedFallback;
         private Text goldLabel;
@@ -374,6 +379,9 @@ namespace EpochOfWar.Combat
             {
                 "wep_e1_gladius" => iconGladius,
                 "wep_e1_bronze_axe" => iconLabrys,
+                "wep_e2_longsword" => iconLongsword ? iconLongsword : iconGladius,
+                "wep_e2_halberd" => iconHalberd ? iconHalberd : iconPilum,
+                "wep_e2_warhammer" => iconWarhammer ? iconWarhammer : iconLabrys,
                 _ => iconPilum
             };
             meleeIcon.sprite = equippedIcon;
@@ -383,10 +391,17 @@ namespace EpochOfWar.Combat
             {
                 meleeFallback.text = LocalizationService.Get(weaponId switch
                 {
-                    "wep_e1_gladius" => "hud.fallback.melee.sword",
-                    "wep_e1_bronze_axe" => "hud.fallback.melee.axe",
+                    "wep_e1_gladius" or "wep_e2_longsword" => "hud.fallback.melee.sword",
+                    "wep_e1_bronze_axe" or "wep_e2_warhammer" => "hud.fallback.melee.axe",
                     _ => "hud.fallback.melee.spear"
                 });
+            }
+
+            if (rangedIcon)
+            {
+                Sprite rIcon = hero.EquippedRangedWeaponId == "wep_e2_arbalest" && iconArbalest ? iconArbalest : iconBow;
+                rangedIcon.sprite = rIcon;
+                rangedIcon.enabled = rIcon;
             }
 
             for (int i = 0; i < fervorPips.Length; i++)
@@ -491,9 +506,13 @@ namespace EpochOfWar.Combat
                 shownElite = elite;
                 bossHpBar.ResetFill(BossHealthRatio);
             }
-            bool isChieftain = elite.EnemyId == "enm_e1_gaul_elite_chieftain";
-            bossName.text = LocalizationService.Get(isChieftain
-                ? "hud.boss.elite.chieftain.name" : "hud.boss.elite.immortal.name");
+            string eliteNameKey = elite.EnemyId switch
+            {
+                "enm_e1_gaul_elite_chieftain" => "hud.boss.elite.chieftain.name",
+                "enm_e2_elite_siege_captain" => "hud.boss.elite.siege_captain.name",
+                _ => "hud.boss.elite.immortal.name"
+            };
+            bossName.text = LocalizationService.Get(eliteNameKey);
             phaseBadge.SetActive(false);
             bossHpBar.UpdateFill(BossHealthRatio);
             poiseBar.UpdateFill((float)elite.CurrentPoise / Mathf.Max(1, elite.MaxPoise));
@@ -538,6 +557,7 @@ namespace EpochOfWar.Combat
             {
                 "alesia" => "hud.toast.elite_slain.alesia",
                 "thermopylae" => "hud.toast.elite_slain.thermopylae",
+                "orleans" => "hud.toast.elite_slain.orleans",
                 _ => "hud.toast.elite_slain"
             };
             ShowToast(LocalizationService.Get(key));
@@ -573,6 +593,7 @@ namespace EpochOfWar.Combat
                 "alesia" => LocalizationService.Get("stage.Era1_Alesia.name"),
                 "cannae" => LocalizationService.Get("stage.Era1_Boss_Cannae.name"),
                 "thermopylae" => LocalizationService.Get("stage.Era1_Thermopylae.name"),
+                "orleans" => LocalizationService.Get("stage.Era2_RainSiegeBridge.name"),
                 _ => string.Empty
             };
             string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
@@ -607,6 +628,9 @@ namespace EpochOfWar.Combat
         private string StageKey()
         {
             string scene = gameObject.scene.name ?? string.Empty;
+            if (scene.IndexOf("RainSiegeBridge", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                scene.IndexOf("Orleans", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "orleans";
             if (scene.IndexOf("Alesia", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return "alesia";
             if (scene.IndexOf("Cannae", System.StringComparison.OrdinalIgnoreCase) >= 0)
@@ -905,8 +929,8 @@ namespace EpochOfWar.Combat
             meleeFallback = Label(melee, "Weapon", "", Vector2.zero, new Vector2(46f, 46f), 23);
             RectTransform bow = Mount(vitals, "Bow Slot", Vector2.one * 0.5f, new Vector2(204f, -225f),
                 new Vector2(64f, 64f), roundSlotFrame);
-            Mount(bow, "Bow Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(46f, 46f), iconBow);
-            if (!iconBow)
+            rangedIcon = Mount(bow, "Bow Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(46f, 46f), iconBow).GetComponent<Image>();
+            if (!iconBow && !iconArbalest)
                 rangedFallback = Label(bow, "Bow", "", Vector2.zero, new Vector2(44f, 44f), 22);
             RectTransform ammoBadge = Rect(bow, "Arrow Badge", Vector2.one * 0.5f, new Vector2(20f, -20f), new Vector2(36f, 24f));
             Graphic(ammoBadge, Bronze);

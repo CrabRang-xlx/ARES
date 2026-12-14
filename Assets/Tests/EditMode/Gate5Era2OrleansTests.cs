@@ -1,0 +1,138 @@
+#nullable disable
+
+using System.Linq;
+using EpochOfWar.Combat;
+using EpochOfWar.Core;
+using EpochOfWar.Editor;
+using EpochOfWar.Player;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace EpochOfWar.Tests.EditMode
+{
+    public sealed class Gate5Era2OrleansTests
+    {
+        [Test]
+        public void Data_OrleansStageAndFourEnemiesExist_AndEnforceDec005DamageLock()
+        {
+            GameDataLoader data = GameDataLoader.LoadAll();
+            Assert.IsEmpty(data.ValidateInvariants());
+
+            StageData stage = data.GetStage("Era2_RainSiegeBridge");
+            Assert.IsNotNull(stage, "Missing Era2_RainSiegeBridge in stages_era1.json");
+            Assert.AreEqual(2, stage.eraOrder);
+            Assert.AreEqual(7, stage.lengthScreens);
+            Assert.AreEqual("RainMoatReflection", stage.bottomBandType);
+            Assert.AreEqual("enm_e2_elite_siege_captain", stage.stageEndEliteId);
+
+            string[] ids =
+            {
+                "enm_e2_orl_billman",
+                "enm_e2_orl_pavise",
+                "enm_e2_orl_longbow",
+                "enm_e2_elite_siege_captain"
+            };
+            foreach (string id in ids)
+            {
+                EnemyData e = data.GetEnemy(id);
+                Assert.IsNotNull(e, $"Missing enemy {id}");
+                Assert.AreEqual(2, e.eraOrder);
+                Assert.AreEqual(1, e.attackDamage, $"DEC-005 damage lock violated for {id}");
+            }
+
+            Assert.IsTrue(data.GetEnemy("enm_e2_orl_pavise").frontShielded);
+            Assert.IsTrue(data.GetEnemy("enm_e2_elite_siege_captain").isElite);
+        }
+
+        [Test]
+        public void RunState_RoutesEra2RainSiegeBridgeToPlayableScene()
+        {
+            var run = new RunStateService(GameDataLoader.LoadAll());
+            Assert.IsTrue(run.HasPlayableCombatScene("Era2_RainSiegeBridge"));
+            Assert.AreEqual("Era2_RainSiegeBridge", run.ResolveSceneNameForStageId("Era2_RainSiegeBridge"));
+        }
+
+        [Test]
+        public void Importer_ResolvesEra2HeroAndOrleansEnemySpecs()
+        {
+            Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
+                "Assets/Art/Era2/Hero/HiRes32/CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png",
+                out int c1, out int r1, out int w1, out int h1, out _, out float ppu1));
+            Assert.AreEqual((4, 3, 200, 120, 32f), (c1, r1, w1, h1, ppu1));
+
+            Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
+                "Assets/Art/Era2/Hero/HiRes32/CHAR_Hero_E2_Polearm_Combo30_Sheet.png",
+                out int c2, out int r2, out int w2, out int h2, out _, out float ppu2));
+            Assert.AreEqual((6, 5, 248, 136, 32f), (c2, r2, w2, h2, ppu2));
+
+            Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
+                "Assets/Art/Era2/Hero/HiRes32/HERO_E2_Bow_WalkAim_12f_Sheet.png",
+                out int c3, out int r3, out int w3, out int h3, out _, out float ppu3));
+            Assert.AreEqual((4, 3, 144, 104, 32f), (c3, r3, w3, h3, ppu3));
+
+            Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
+                "Assets/Art/Era2/Enemies/Orleans/ENM_E2_Elite_SiegeCaptain_OverheadCleave_16f_Sheet.png",
+                out int c4, out int r4, out int w4, out int h4, out _, out float ppu4));
+            Assert.AreEqual((4, 4, 96, 80, 16f), (c4, r4, w4, h4, ppu4));
+        }
+
+        [Test]
+        public void OrleansScene_HasEra2KnightRig_Drawbridges_Shrines_LivingRain_AndSiegeCaptainElite()
+        {
+            Scene scene = EditorSceneManager.OpenScene(OrleansStageBuilderUtility.Destination, OpenSceneMode.Single);
+            Assert.IsTrue(scene.IsValid());
+
+            GameObject hero = GameObject.Find("Hero_MedievalKnight");
+            Assert.IsNotNull(hero, "Hero_MedievalKnight missing from Era2_RainSiegeBridge.unity");
+
+            HeroAnimatorDriver driver = hero.GetComponent<HeroAnimatorDriver>();
+            Assert.IsNotNull(driver);
+            Assert.GreaterOrEqual(driver.idleFrames.Length, 12);
+            Assert.GreaterOrEqual(driver.runFrames.Length, 12);
+            Assert.GreaterOrEqual(driver.bowWalkAimFrames.Length, 12);
+            Assert.IsTrue(driver.idleFrames[0].name.StartsWith("CHAR_Hero_E2_"),
+                $"Expected Era 2 hero sprite, got {driver.idleFrames[0].name}");
+
+            HeroVitalsAndFervor vitals = hero.GetComponent<HeroVitalsAndFervor>();
+            Assert.AreEqual("wep_e2_longsword", vitals.EquippedMeleeWeaponId);
+            Assert.AreEqual("wep_e2_arbalest", vitals.EquippedRangedWeaponId);
+
+            // Verify Era 2 Tab weapon cycling stays within Era 2 medieval arsenal
+            HeroCombatController combat = hero.GetComponent<HeroCombatController>();
+            combat.CycleMeleeWeapon();
+            Assert.AreEqual("wep_e2_halberd", vitals.EquippedMeleeWeaponId);
+            combat.CycleMeleeWeapon();
+            Assert.AreEqual("wep_e2_warhammer", vitals.EquippedMeleeWeaponId);
+            combat.CycleMeleeWeapon();
+            Assert.AreEqual("wep_e2_longsword", vitals.EquippedMeleeWeaponId);
+
+            // Shrines, Quivers, Chained Drawbridges, Living Rain Backdrop & Enemies
+            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
+            Assert.GreaterOrEqual(shrines.Length, 2);
+            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include);
+            Assert.AreEqual(2, drawbridges.Length, "Expected 2 un-jumpable 7.5u chained drawbridges in Orléans.");
+            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
+            Assert.GreaterOrEqual(quivers.Length, 4);
+            GameObject bg3 = GameObject.Find("BG3_OrleansLayer");
+            Assert.IsNotNull(bg3, "BG3_OrleansLayer missing from Era2_RainSiegeBridge.unity");
+            Assert.IsNotNull(bg3.GetComponent("OrleansLivingBackdrop"), "OrleansLivingBackdrop missing on BG3_OrleansLayer");
+
+            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include);
+            Assert.GreaterOrEqual(enemies.Length, 16);
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_billman"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_pavise"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_longbow"));
+            EnemyUnitController captain = enemies.FirstOrDefault(e => e.EnemyId == "enm_e2_elite_siege_captain");
+            Assert.IsNotNull(captain, "Missing Stage-End Elite Siege Knight Captain.");
+            Assert.IsTrue(captain.IsElite);
+            Assert.AreEqual(1, captain.AttackDamage);
+
+            // Verify Era2_RainSiegeBridge is enabled in EditorBuildSettings
+            Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.enabled && s.path == OrleansStageBuilderUtility.Destination),
+                "Era2_RainSiegeBridge.unity must be enabled in EditorBuildSettings.");
+        }
+    }
+}

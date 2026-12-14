@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using EpochOfWar.Combat.Modular;
+using EpochOfWar.Combat.OrleansV2;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
@@ -93,6 +95,8 @@ namespace EpochOfWar.Combat
         private HeroMovementController movement;
         private EnemyUnitController[] enemies = System.Array.Empty<EnemyUnitController>();
         private EnemyUnitController elite;
+        private ModularEnemyActor modularElite;
+        private ModularEnemyActor shownModularElite;
         private CannaeBossController cannaeBoss;
         private AgincourtBossController agincourtBoss;
         private float nextScan;
@@ -160,6 +164,7 @@ namespace EpochOfWar.Combat
         public EnemyUnitController TrackedElite => elite;
         public float BossHealthRatio => cannaeBoss && cannaeBoss.IsAlive ? (float)cannaeBoss.CurrentHp / cannaeBoss.MaxHp :
             agincourtBoss && agincourtBoss.IsAlive ? (float)agincourtBoss.CurrentHp / agincourtBoss.MaxHp :
+            modularElite && modularElite.IsAlive ? (float)modularElite.CurrentHp / modularElite.MaxHp :
             elite ? (float)elite.CurrentHp / elite.MaxHp : 0f;
         public bool BossPhaseTwo => cannaeBoss && cannaeBoss.IsAlive ? cannaeBoss.CurrentPhase == 2 :
             agincourtBoss && agincourtBoss.IsAlive ? agincourtBoss.CurrentPhase == 2 :
@@ -357,6 +362,20 @@ namespace EpochOfWar.Combat
                 }
             }
 
+            modularElite = null;
+            nearest = float.PositiveInfinity;
+            foreach (ModularEnemyActor candidate in FindObjectsByType<ModularEnemyActor>())
+            {
+                if (!candidate || !candidate.IsElite || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene)
+                    continue;
+                float distance = ((Vector2)(candidate.transform.position - hero.transform.position)).sqrMagnitude;
+                if (distance < nearest)
+                {
+                    modularElite = candidate;
+                    nearest = distance;
+                }
+            }
+
             cannaeBoss = null;
             nearest = float.PositiveInfinity;
             foreach (CannaeBossController candidate in FindObjectsByType<CannaeBossController>())
@@ -538,6 +557,30 @@ namespace EpochOfWar.Combat
             shownCannaeBoss = null;
             shownAgincourtBoss = null;
             const float displayDistance = 24f;
+            if (modularElite && modularElite.IsAlive &&
+                ((Vector2)(hero.transform.position - modularElite.transform.position)).sqrMagnitude <= displayDistance * displayDistance)
+            {
+                bossPanel.SetActive(true);
+                poisePanel.SetActive(true);
+                if (shownModularElite != modularElite)
+                {
+                    shownModularElite = modularElite;
+                    shownElite = null;
+                    bossHpBar.ResetFill(BossHealthRatio);
+                }
+                string modNameKey = modularElite.EnemyId switch
+                {
+                    "enm_e2_elite_oil_gate_master" => "hud.boss.elite.oil_gate_master.name",
+                    _ => "hud.boss.elite.siege_captain.name"
+                };
+                bossName.text = LocalizationService.Get(modNameKey);
+                phaseBadge.SetActive(false);
+                bossHpBar.UpdateFill(BossHealthRatio);
+                float gauge = modularElite.TryGetComponent(out OrleansV2ArchetypeBootstrap boot) ? boot.BoilerPressureNormalized : 0f;
+                poiseBar.UpdateFill(gauge);
+                return;
+            }
+            shownModularElite = null;
             bool visible = elite && elite.IsAlive &&
                 ((Vector2)(hero.transform.position - elite.transform.position)).sqrMagnitude <= displayDistance * displayDistance;
             bossPanel.SetActive(visible);

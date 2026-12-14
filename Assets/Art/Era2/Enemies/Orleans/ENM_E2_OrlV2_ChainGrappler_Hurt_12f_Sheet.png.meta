@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 312c7f49c55dab84298973cd7a4b3713
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8559483875707600823
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_0
+  - first:
+      213: -7022254439771342229
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_1
+  - first:
+      213: 6672880670100894954
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_2
+  - first:
+      213: 1101854831415568185
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_3
+  - first:
+      213: 3172236621681098677
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_4
+  - first:
+      213: 6620026655019923025
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_5
+  - first:
+      213: -8213977966509673215
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_6
+  - first:
+      213: -8100243528385245283
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_7
+  - first:
+      213: 4386273356250593666
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_8
+  - first:
+      213: -937376900716432228
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_9
+  - first:
+      213: 549280676772405586
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_10
+  - first:
+      213: -3649123694193083411
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_11
+  - first:
+      213: 381068872213461429
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_12
+  - first:
+      213: 1191405482511033792
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_13
+  - first:
+      213: 964427685328611039
+    second: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940c3cfd3ca963980800000000000000
+      internalID: -8559483875707600823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 192
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6af403eac0fb8e90800000000000000
+      internalID: -7022254439771342229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 192
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae43fe17d95da9c50800000000000000
+      internalID: 6672880670100894954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 192
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937a29c91239a4f00800000000000000
+      internalID: 1101854831415568185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf79c2766c060c20800000000000000
+      internalID: 3172236621681098677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15674181b2f0fdb50800000000000000
+      internalID: 6620026655019923025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 96
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1053e491f86120e80800000000000000
+      internalID: -8213977966509673215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 96
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9fc0788d67269f80800000000000000
+      internalID: -8100243528385245283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289b317c06c2fdc30800000000000000
+      internalID: 4386273356250593666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94f32cdca4cdf2f0800000000000000
+      internalID: -937376900716432228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25161058ddf6f9700800000000000000
+      internalID: 549280676772405586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: debf8228555bb5dc0800000000000000
+      internalID: -3649123694193083411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d1b1d84541ae7e4419769b64040d575d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 86ba52256da153544b55c4025d7933f0, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F01: -8559483875707600823
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F02: -7022254439771342229
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F03: 6672880670100894954
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F04: 1101854831415568185
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F05: 3172236621681098677
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F06: 6620026655019923025
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F07: -8213977966509673215
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F08: -8100243528385245283
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F09: 4386273356250593666
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F10: -937376900716432228
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F11: 549280676772405586
+      ENM_E2_OrlV2_ChainGrappler_Hurt_12f_Sheet_F12: -3649123694193083411
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

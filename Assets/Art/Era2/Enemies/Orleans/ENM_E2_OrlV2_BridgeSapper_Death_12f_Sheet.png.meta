@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 71d40a8d3dcbc6c41a785fdc1cd3861d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7831978250542391305
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_0
+  - first:
+      213: 9199772081627273229
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_1
+  - first:
+      213: 1437362658671073399
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_2
+  - first:
+      213: 7497969763921027634
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_3
+  - first:
+      213: -3727932500070118701
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_4
+  - first:
+      213: 7135050504331399114
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_5
+  - first:
+      213: -486920663966248666
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_6
+  - first:
+      213: 4877558148818758713
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_7
+  - first:
+      213: -4361450930826230792
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_8
+  - first:
+      213: -3166073559630455416
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_9
+  - first:
+      213: 323051913504682131
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_10
+  - first:
+      213: 8230939397028878183
+    second: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ffd5d7d6493f4390800000000000000
+      internalID: -7831978250542391305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0813fb37f72caf70800000000000000
+      internalID: 9199772081627273229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778108bf8b982f310800000000000000
+      internalID: 1437362658671073399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232e12b36c32e0860800000000000000
+      internalID: 7497969763921027634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dacfa28429b34cc0800000000000000
+      internalID: -3727932500070118701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf052d61aac40360800000000000000
+      internalID: 7135050504331399114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6219e766c3c1e39f0800000000000000
+      internalID: -486920663966248666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c67af3b4190b340800000000000000
+      internalID: 4877558148818758713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f34ec28c730973c0800000000000000
+      internalID: -4361450930826230792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d58714fd8df04d0800000000000000
+      internalID: -3166073559630455416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 390f474f006bb7400800000000000000
+      internalID: 323051913504682131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7679cafa5cb2a3270800000000000000
+      internalID: 8230939397028878183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 566579652e7fac247860c3a6388f1008
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: e1f9859497233794096d6ae124d83ff7, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F01: -7831978250542391305
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F02: 9199772081627273229
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F03: 1437362658671073399
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F04: 7497969763921027634
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F05: -3727932500070118701
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F06: 7135050504331399114
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F07: -486920663966248666
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F08: 4877558148818758713
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F09: -4361450930826230792
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F10: -3166073559630455416
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F11: 323051913504682131
+      ENM_E2_OrlV2_BridgeSapper_Death_12f_Sheet_F12: 8230939397028878183
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

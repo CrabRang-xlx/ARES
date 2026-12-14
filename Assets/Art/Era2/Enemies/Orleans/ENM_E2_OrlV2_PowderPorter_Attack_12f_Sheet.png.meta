@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 1055fc40a54907744ae3ba1e00ce47ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5868578054306018676
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_0
+  - first:
+      213: 9190694455366727312
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_1
+  - first:
+      213: 639504584826327326
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_2
+  - first:
+      213: -5639326398444645955
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_3
+  - first:
+      213: 5570251991374164422
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_4
+  - first:
+      213: 4613447283989889288
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_5
+  - first:
+      213: 1264207025219564308
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_6
+  - first:
+      213: 6199966432460420865
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_7
+  - first:
+      213: -5207610865945991815
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_8
+  - first:
+      213: 5208413837420938319
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_9
+  - first:
+      213: 1656815049158561462
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_10
+  - first:
+      213: 8246593729140059646
+    second: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4753097b5a0617150800000000000000
+      internalID: 5868578054306018676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096394ba9e7eb8f70800000000000000
+      internalID: 9190694455366727312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e119eca180affd800800000000000000
+      internalID: 639504584826327326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db15930e4861db1b0800000000000000
+      internalID: -5639326398444645955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1f4477ca28d4d40800000000000000
+      internalID: 5570251991374164422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80145389cd1460040800000000000000
+      internalID: 4613447283989889288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413f3c4679d5b8110800000000000000
+      internalID: 1264207025219564308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107362a1f94ba0650800000000000000
+      internalID: 6199966432460420865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97523de2289dab7b0800000000000000
+      internalID: -5207610865945991815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4444be2ac0084840800000000000000
+      internalID: 5208413837420938319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be0e9f42803ef610800000000000000
+      internalID: 1656815049158561462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd6b58ed49c17270800000000000000
+      internalID: 8246593729140059646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fb7ffef18c4a33a498790b6e481eac8c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 2a6c573c5ef4c2642a590684f46ccac8, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F01: 5868578054306018676
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F02: 9190694455366727312
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F03: 639504584826327326
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F04: -5639326398444645955
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F05: 5570251991374164422
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F06: 4613447283989889288
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F07: 1264207025219564308
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F08: 6199966432460420865
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F09: -5207610865945991815
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F10: 5208413837420938319
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F11: 1656815049158561462
+      ENM_E2_OrlV2_PowderPorter_Attack_12f_Sheet_F12: 8246593729140059646
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

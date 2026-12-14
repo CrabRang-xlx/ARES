@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using EpochOfWar.Combat;
+using EpochOfWar.Combat.Modular;
+using EpochOfWar.Combat.OrleansV2;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using EpochOfWar.Rendering;
@@ -38,9 +40,9 @@ namespace EpochOfWar.Editor
         private const string PixelArt = "Assets/Art/Era1/StageGate2/FX_Pixel_Particle.png";
         private const string GeneratedRoot = "Orleans Rain Siege";
         private const float BankY = -2.89f;
-        private const float MoatBargeWaterY = -3.40f; // Barge hull bottom is +8px (+0.50u) -> kisses -2.90u Loire waterline cleanly
-        private const float MoatStakesWaterY = -3.05f; // Stake base submerged -0.15u into -2.90u river surface
-        private const float DeckY = 3.25f;
+        private const float DrownedBellWaterY = -8.45f; // Native 1.0x 16-PPU bell rising cleanly in foreground Loire mirror (-8.45..-3.45u, strictly below -3.50u piers!)
+        private const float TowerMidDeckY = 2.75f;
+        private const float TowerRoofDeckY = 5.75f;
         private const int GroundLayer = 10;
         private const int DeckLayer = 11;
 
@@ -167,16 +169,20 @@ namespace EpochOfWar.Editor
 
             (string file, float hx, float hy, float camX, string heroPreviewSheet, int heroFrame)[] shots =
             {
-                ("live_orleans_s1_barbican_shrine.png", 17.5f, 0.04f, 20.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0),
-                ("live_orleans_s2_scaffolds_longbow.png", 55.5f, 0.04f, 60.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0),
-                ("live_orleans_s3_chained_drawbridge.png", 86.2f, 0.04f, 99.5f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
-                ("live_orleans_s4_bastion_shrine_trebuchet.png", 140.5f, 2.04f, 141.0f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0),
-                ("live_orleans_s5_assault_ramp_walk.png", 172.5f, 3.30f, 178.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 2),
-                ("live_orleans_s6_chapel_breach_bridge.png", 210.2f, 0.04f, 219.5f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
-                ("live_orleans_s7_barbican_siege_captain.png", 254.0f, 2.04f, 260.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0)
+                ("live_orleans_s1_ram_bridgehead.png", 13.0f, 0.04f, 20.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0),
+                ("live_orleans_s2_grappler_oilcart.png", 55.5f, 0.04f, 60.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0),
+                ("live_orleans_s3_collapsing_chase.png", 85.0f, 0.04f, 100.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
+                ("live_orleans_s4_oil_gatehouse.png", 131.5f, 0.04f, 140.0f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0),
+                ("live_orleans_s5_crank_tower_climb.png", 178.0f, 2.79f, 180.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 2),
+                ("live_orleans_s6_chapel_gauntlet.png", 214.0f, 0.04f, 220.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
+                ("live_orleans_s7_oil_gate_master.png", 252.0f, 2.04f, 260.0f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0)
             };
 
-            SpriteRenderer heroSr = hero ? hero.GetComponent<SpriteRenderer>() : null;
+            SpriteRenderer heroSr = hero
+                ? (hero.TryGetComponent(out HeroAnimatorDriver drv) && drv.targetRenderer
+                    ? drv.targetRenderer
+                    : hero.GetComponentInChildren<SpriteRenderer>())
+                : null;
             Sprite originalHeroSprite = heroSr ? heroSr.sprite : null;
             var livingBackdrop = Object.FindAnyObjectByType<OrleansLivingBackdrop>();
 
@@ -431,7 +437,7 @@ namespace EpochOfWar.Editor
 
         private static void PrepareOrleansSkyAndClouds(Transform sky, Transform clouds, StageLayout layout)
         {
-            Sprite stormSky = layout.Art("BG_Sky_OrleansStorm").FirstOrDefault();
+            Sprite stormSky = layout.Art("BG_Sky_OrleansV5_RainDusk", "BG_Sky_OrleansStorm").FirstOrDefault();
             var allSkySrs = sky.GetComponentsInChildren<SpriteRenderer>(true);
             Material skyMat = allSkySrs.Select(s => s.sharedMaterial).FirstOrDefault(m => m != null) ?? layout.Unlit;
             int skySortLayer = allSkySrs.Length > 0 ? allSkySrs[0].sortingLayerID : SortingLayer.NameToID("Sky");
@@ -469,18 +475,18 @@ namespace EpochOfWar.Editor
                 }
             }
 
-            Sprite stormCloud = layout.Art("BG_Orleans_StormClouds").FirstOrDefault();
+            Sprite stormCloud = layout.Art("BG_Clouds_OrleansV5_StormCumulus", "BG_Orleans_StormClouds").FirstOrDefault();
             if (clouds && stormCloud)
             {
                 SpriteRenderer source = clouds.GetComponentsInChildren<SpriteRenderer>(true).FirstOrDefault(sr => sr.sprite);
                 Material cloudMat = source ? source.sharedMaterial : layout.Unlit;
                 int sortLayer = source ? source.sortingLayerID : SortingLayer.NameToID("Sky");
                 int sortOrder = source ? source.sortingOrder : -10;
-                float cloudY = 9.4f;
+                float cloudY = 10.6f;
                 float tileW = stormCloud.bounds.size.x;
                 if (!clouds.TryGetComponent(out DriftingCloudLayer drift))
                     drift = clouds.gameObject.AddComponent<DriftingCloudLayer>();
-                drift.driftSpeedUnitsPerSec = 0.72f; // Brisk storm-wind clouds!
+                drift.driftSpeedUnitsPerSec = 0.65f; // Sculpted volumetric storm cumulus drift!
                 drift.tileWidthUnits = tileW;
                 drift.pixelsPerUnit = 16;
 
@@ -494,13 +500,13 @@ namespace EpochOfWar.Editor
                     var tileGo = new GameObject("OrleansStormCloud_" + idx++);
                     tileGo.transform.SetParent(clouds, false);
                     tileGo.transform.position = new Vector3(cx - stormCloud.bounds.min.x, cloudY, 0f);
-                    tileGo.transform.localScale = new Vector3(1f, 1.15f, 1f);
+                    tileGo.transform.localScale = Vector3.one;
                     var sr = tileGo.AddComponent<SpriteRenderer>();
                     sr.sprite = stormCloud;
                     sr.sharedMaterial = cloudMat;
                     sr.sortingLayerID = sortLayer;
                     sr.sortingOrder = sortOrder;
-                    sr.color = new Color(0.92f, 0.95f, 1f, 0.92f);
+                    sr.color = Color.white;
                 }
             }
         }
@@ -515,8 +521,8 @@ namespace EpochOfWar.Editor
                         continue;
 
                     light.gameObject.name = "GlobalLight2D_OrleansStorm";
-                    light.color = new Color(0.66f, 0.74f, 0.92f, 1f);
-                    light.intensity = 0.62f;
+                    light.color = new Color(0.76f, 0.82f, 0.96f, 1f);
+                    light.intensity = 0.72f;
                     EditorUtility.SetDirty(light);
                 }
             }
@@ -570,21 +576,55 @@ namespace EpochOfWar.Editor
             director.catapultFireFrames = Array.Empty<Sprite>();
             director.catapultBoulderFrames = Array.Empty<Sprite>();
             director.flickeringBraziers = layout.Fires.ToArray();
+            Transform bg2Layer = layout.Backdrop("BG2_OrleansLayer", "BG2_OrleansV5_FarBankRamparts", "BG2");
             director.parallaxLayers = new[]
             {
                 Parallax("Sky", sky, 0f, 0f),
                 Parallax("Clouds", clouds, 0.06f, 0.45f),
                 Parallax("BG3", layout.LivingBackdrop(camera), 0.14f, 0.86f),
-                Parallax("BG2", layout.Backdrop("BG2_OrleansLayer", "BG2_Orleans_RiverBridgeTowers", "BG2"), 0.36f, 0.96f)
+                Parallax("BG2", bg2Layer, 0.34f, 0.95f)
             };
             EditorUtility.SetDirty(director);
+
+            // Wire TheaterDirector for reactive Orléans V2 world milestones (ram breach, sluice gate, gate breach)
+            if (!go.TryGetComponent(out TheaterDirector theater))
+                theater = go.AddComponent<TheaterDirector>();
+            theater.SetMilestonesForSetup(new[]
+            {
+                new TheaterDirector.MilestoneBinding
+                {
+                    milestoneId = "orleans_ram_breach",
+                    cameraShakeStrength = 0.35f
+                },
+                new TheaterDirector.MilestoneBinding
+                {
+                    milestoneId = "orleans_sluice_opened",
+                    shiftTarget = bg2Layer,
+                    shiftDelta = new Vector3(1.5f, 0f, 0f),
+                    shiftDurationSec = 2.0f,
+                    cameraShakeStrength = 0.30f
+                },
+                new TheaterDirector.MilestoneBinding
+                {
+                    milestoneId = "orleans_gate_breached",
+                    cameraShakeStrength = 0.45f
+                }
+            });
+            EditorUtility.SetDirty(theater);
+
+            // 《河下安魂》 Drowned Bell × Rain Mirror Theater (replaces all 6 copy-pasted ships!)
+            Transform[] bellTransforms = layout.BuildDrownedBellTheater(out Transform[] reliefVolleyAnchors);
+            if (!go.TryGetComponent(out OrleansDrownedBellTheater bellTheater))
+                bellTheater = go.AddComponent<OrleansDrownedBellTheater>();
+            bellTheater.ConfigureBells(bellTransforms);
+            EditorUtility.SetDirty(bellTheater);
 
             if (!go.TryGetComponent(out AlesiaRampartVolleyRelay relay))
                 relay = go.AddComponent<AlesiaRampartVolleyRelay>();
             var settings = new SerializedObject(relay);
             AssignSprites(settings.FindProperty("fireArrowFrames"), LoadSheet(PropsAnim + "VFX_FireArrow_16f_Sheet.png"));
-            AssignSprites(settings.FindProperty("trenchArcherFrames"), layout.Art("VFX_Orleans_MoatBargeClash_12f_Sheet"));
-            AssignTransforms(settings.FindProperty("trenchArcherSquads"), layout.BuildLoireMoatBarges());
+            AssignSprites(settings.FindProperty("trenchArcherFrames"), Array.Empty<Sprite>());
+            AssignTransforms(settings.FindProperty("trenchArcherSquads"), reliefVolleyAnchors);
             settings.FindProperty("arrowMaterial").objectReferenceValue = layout.Unlit;
             settings.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -627,18 +667,14 @@ namespace EpochOfWar.Editor
 
         private sealed class StageLayout
         {
-            // Exact 10.0u-aligned stone bridge spans (zero mid-arch slicing!) with two un-jumpable 7.5u flooded breaches
-            private const float WestBreachLeft = 90.0f;
-            private const float WestBreachRight = 97.5f;
-            private const float MidBreachLeft = 107.5f;
-            private const float MidBreachRight = 115.0f;
-            private const float EastBreachLeft = 225.0f;
-            private const float EastBreachRight = 232.5f;
+            // Orléans V2 anti-homogenized bridge spans (NO twin 7.5u drawbridges! Uses V5 RainStoneBridge + Ram Breach + Collapsing Planks!)
+            private const float RamBreachLeft = 86.0f;
+            private const float RamBreachRight = 90.2f;
+            private const float CollapseStart = 96.2f;
+            private const float CollapseEnd = 114.2f;
 
-            private const string Road = "TILE_Orleans_StoneBridge";
+            private const string Road = "TILE_OrleansV2_RainStoneBridge";
             private const string Bastion = "TILE_Orleans_TimberDeck";
-            private const string TimberSpan = "PROP_Orleans_TimberBridge";
-            private const string Stakes = "PROP_Orleans_MoatStakes";
 
             private readonly Transform root;
             private readonly Transform hero;
@@ -706,11 +742,11 @@ namespace EpochOfWar.Editor
             public void BuildRoutes()
             {
                 Transform terrain = Place(root, "Terrain");
-                // All 4 Road spans are exact 10.0u multiples (100u, 10u, 110u, 60u) so every breach terminates on a full stone cutwater pier!
-                Ground(terrain, Road, "West Bridgehead", -10.0f, WestBreachLeft, 0f);
-                Ground(terrain, Road, "Broken Pier Island", WestBreachRight, MidBreachLeft, 0f);
-                Ground(terrain, Road, "Central Bridge Span", MidBreachRight, EastBreachLeft, 0f);
-                Ground(terrain, Road, "East Barbican Approach", EastBreachRight, 292.5f, 0f);
+                // V5 Rain-Slicked Loire Stone Bridge spans (with Screen 3 Ram Breach & Collapsing Plank Chase!)
+                Ground(terrain, Road, "West Bridgehead & Causeway", -10.0f, RamBreachLeft, 0f);
+                Ground(terrain, Road, "Screen 3 Safe Pier", RamBreachRight, CollapseStart, 0f);
+                Ground(terrain, Road, "Gatehouse & Tower Approach", CollapseEnd, 240.0f, 0f);
+                Ground(terrain, Road, "East Barbican Approach", 240.0f, 292.5f, 0f);
                 BastionGround(terrain, Bastion, "Barbican Step 1", 240.0f, 241.0f, 0.875f);
                 BastionGround(terrain, Bastion, "Barbican Step 2", 241.0f, 242.0f, 1.4375f);
                 BastionGround(terrain, Bastion, "Barbican Courtyard", 242.0f, 292.5f, 2.0f);
@@ -718,98 +754,174 @@ namespace EpochOfWar.Editor
                 Box(Place(terrain, "Western Boundary", -8f, 5f), GroundLayer, new Vector2(0.5f, 13f));
                 Place(root, Stage.bottomBandType, 0f, Stage.waterLineWorldY);
 
-                // Seal narrow wet shoreline shadow seam right above the -2.90u Loire river mirror line
+                // Seal narrow wet shoreline shadow seam right above the -3.50u Loire river mirror line (exact 56px bridge height!)
                 Sprite px = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
                 if (px)
                 {
-                    Transform shore = Place(terrain, "LoireShoreShadowBacking", 140f, -2.805f);
+                    Transform shore = Place(terrain, "LoireShoreShadowBacking", 140f, -3.44f);
                     var sr = Renderer(shore, px, Unlit, "PlayBack", -1);
-                    sr.color = new Color32(20, 24, 34, 255);
-                    shore.localScale = new Vector3(600f / px.bounds.size.x, 0.2267f / px.bounds.size.y, 1f);
+                    sr.color = new Color32(18, 22, 32, 255);
+                    shore.localScale = new Vector3(600f / px.bounds.size.x, 0.16f / px.bounds.size.y, 1f);
                 }
 
-                // Screen 1: West Barbican Gatehouse + Start Ares Shrine + Quiver + Barricade
+                // === SCREEN 1 (0..40): West Bridgehead, Ares Shrine #1 & Pushable Battering Ram ===
                 Transform s1 = screens[0];
-                Transform westGate = Prop(s1, "PROP_Orleans_BarbicanGate", 8.5f);
-                FireLightOnly(westGate, -1.6f, 2.2f, 2.6f, 6.4f);
-                FireLightOnly(westGate, 1.6f, 2.2f, 2.6f, 6.4f);
-                Shrine(s1, "ShrineAres_Orleans_Start", 16.5f);
-                Quiver(s1, 1, 21.5f, 0f);
-                FireLightOnly(Prop(s1, "LM_Orleans_SiegeBarricade", 29.0f), 0.2f, 1.2f, 2.8f, 6.4f);
-                Prop(s1, "PROP_Orleans_Banners", 24.5f);
+                Transform westGate = Prop(s1, "PROP_OrleansV2_OilGatehouse", 7.5f);
+                FireLightOnly(westGate, -1.6f, 2.5f, 2.8f, 6.8f);
+                FireLightOnly(westGate, 1.6f, 2.5f, 2.8f, 6.8f);
+                Prop(s1, "PROP_Orleans_Banners", 12.6f);
+                Shrine(s1, "ShrineAres_Orleans_Start", 16.0f);
+                Quiver(s1, 1, 20.2f, 0f);
 
-                // Screen 2: Twin 2-Tier Siege Scaffolds + Upper Timber Assault Deck + Quiver
+                // Pushable Battering Ram (walk behind to push across S1->S2->S3 breach!)
+                Transform ramBridge = Place(screens[2], "RamBreachRampCollider", (RamBreachLeft + RamBreachRight) * 0.5f, -0.15f);
+                Box(ramBridge, GroundLayer, new Vector2(RamBreachRight - RamBreachLeft + 0.4f, 0.35f));
+                ramBridge.gameObject.SetActive(false);
+                Transform ram = Place(s1, "PROP_OrleansV2_BatteringRam", 25.5f, 0f);
+                Renderer(ram, Art("PROP_OrleansV2_BatteringRam").FirstOrDefault(), lit, "Play", 3);
+                Box(ram, LayerMask.NameToLayer("Default"), new Vector2(6.5f, 2.8f)).isTrigger = true;
+                var ramComp = ram.gameObject.AddComponent<PushableBatteringRam>();
+                ramComp.Configure(hero, 18.0f, RamBreachLeft - 1.5f, ramBridge.gameObject);
+                FireLightOnly(ram, -3.4f, 1.6f, 2.0f, 5.2f);
+
+                // === SCREEN 2 (40..80): Rain-Lashed Causeway + Overhead Chain Rail + Oil Cart Escort ===
                 Transform s2 = screens[1];
-                FireLightOnly(Prop(s2, "LM_Orleans_SiegeBarricade", 68.0f), 0.2f, 1.2f, 2.8f, 6.6f);
-                Prop(s2, "PROP_Orleans_Banners", 74.0f);
-                ScaffoldTower(s2, 50.5f);
-                ScaffoldTower(s2, 78.5f);
-                Prop(s2, TimberSpan, 59.0f);
-                Prop(s2, TimberSpan, 70.5f);
-                Platform(s2, "Screen 2 Siege Deck", 48.0f, 81.0f, DeckY);
-                Quiver(s2, 2, 61.0f, DeckY);
+                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 47.0f), 0.88f, 1.20f, 3.0f, 6.8f, 0.3f);
+                Prop(s2, "PROP_Orleans_Banners", 53.5f);
+                Prop(s2, "PROP_Orleans_Banners", 73.0f);
+                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 77.0f), 0.88f, 1.20f, 3.0f, 6.8f, 1.4f);
+                Quiver(s2, 2, 62.0f, 0f);
+                OverheadIronRail(s2, "S2_GrapplerRail", 49.0f, 64.0f, 9.05f);
 
-                // Screen 3: 7.5u Chained Drawbridge Puzzle + Pier Island Overpass (aligned cleanly to 10u stone piers!)
+                // === SCREEN 3 (80..120): Ram Breach + Pier Caps + 4 Sequential Collapsing Bridge Planks Chase! ===
                 Transform s3 = screens[2];
-                FireLightOnly(Prop(s3, "LM_Orleans_SiegeBarricade", 83.5f), 0.2f, 1.15f, 2.6f, 6.2f);
-                PropFront(s3, Stakes, 88.6f, MoatStakesWaterY);
-                PropFront(s3, Stakes, 98.9f, MoatStakesWaterY);
-                const float islandTowerX = 102.5f;
-                const float eastTowerX = 117.5f;
-                ScaffoldTower(s3, islandTowerX);
-                ScaffoldTower(s3, eastTowerX);
-                Transform span = Prop(s3, TimberSpan, (islandTowerX + eastTowerX) * 0.5f);
-                if (span.TryGetComponent(out SpriteRenderer bridgeArt) && bridgeArt.sprite)
-                    span.localScale = new Vector3((eastTowerX - islandTowerX) / bridgeArt.sprite.bounds.size.x, 1f, 1f);
-                Platform(s3, "Pier Island Overpass", 100.0f, 120.0f, DeckY);
-                ChainedDrawbridge(s3, "West Bridge Drawbridge", WestBreachLeft, WestBreachRight, 0f);
-
-                // Screen 4: Raised Stone Shrine Bastion (y=2.0u, zero arch overlap!) + Mid Ares Shrine + Quiver
-                Transform s4 = screens[3];
-                Prop(s4, "PROP_Orleans_Banners", 128.5f);
-                BastionGround(s4, Bastion, "Shrine Bastion Lower Step", 136.5f, 138.0f, 0.875f);
-                BastionGround(s4, Bastion, "Shrine Bastion Upper Step", 138.0f, 139.5f, 1.4375f);
-                BastionGround(s4, Bastion, "Shrine Raised Bastion", 139.5f, 146.5f, 2.0f);
-                Shrine(s4, "ShrineAres_Orleans_Mid", 141.6f, 2.0f);
-                Quiver(s4, 3, 148.5f, 0f);
-                AnimatedBonfire(Prop(s4, "LM_Orleans_PitchCauldron", 154.0f), 1.05f, 1.35f, 3.2f, 7.2f, 0.4f);
-
-                // Screen 5: Timber Siege Assault Ramp + Long Elevated Battlement Walk
-                Transform s5 = screens[4];
-                Transform ramp = Prop(s5, "LM_Orleans_AssaultRamp", 166.5f);
-                ramp.gameObject.layer = GroundLayer;
-                ramp.gameObject.AddComponent<EdgeCollider2D>().points = new[]
+                AnimatedBonfire(Prop(s3, "LM_Orleans_SiegeBarricade", 83.0f), 0.80f, 1.15f, 2.6f, 6.2f, 0.9f);
+                // Clean broken stone pier end-caps eliminate mid-arch scissor cuts!
+                Sprite pierCap = Art("PROP_OrleansV2_StonePierCap").FirstOrDefault();
+                foreach (float capX in new[] { RamBreachLeft - 0.55f, RamBreachRight + 0.55f, CollapseStart - 0.55f, CollapseEnd + 0.55f })
                 {
-                    new Vector2(162.2f - 166.5f, 0f), new Vector2(167.5f - 166.5f, DeckY),
-                    new Vector2(170.0f - 166.5f, DeckY)
-                };
-                AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 174.2f), 1.05f, 1.35f, 3.2f, 7.2f, 1.6f);
-                Transform s5b1 = Prop(s5, TimberSpan, 176.0f);
-                if (s5b1.TryGetComponent(out SpriteRenderer s5b1Sr)) s5b1Sr.sortingOrder = 1;
-                Prop(s5, TimberSpan, 187.5f);
-                ScaffoldTower(s5, 195.8f);
-                Platform(s5, "Screen 5 Battlement Walk", 170.0f, 198.3f, DeckY);
+                    Transform cap = Place(s3, $"BridgePierCap_{capX:0}", capX, 0f);
+                    Renderer(cap, pierCap, lit, "Play", 2);
+                }
+                Sprite plankSprite = Art("PROP_OrleansV2_CollapsePlank").FirstOrDefault();
+                for (int pIdx = 0; pIdx < 4; pIdx++)
+                {
+                    float pxCenter = CollapseStart + 2.0f + pIdx * 4.65f;
+                    Transform plank = Place(s3, $"CollapsingPlank_{pIdx + 1}", pxCenter, 0f);
+                    SpriteRenderer psr = Renderer(plank, plankSprite, lit, "Play", 2);
+                    psr.drawMode = SpriteDrawMode.Tiled;
+                    psr.size = new Vector2(3.6f, plankSprite ? plankSprite.bounds.size.y : 1.0f);
+                    BoxCollider2D pcol = Box(plank, GroundLayer, new Vector2(3.6f, 0.45f));
+                    pcol.offset = new Vector2(0f, -0.225f);
+                    plank.gameObject.AddComponent<CollapsingBridgePlank>();
+                }
+                OverheadIronRail(s3, "S3_GrapplerRail", 96.5f, 113.5f, 9.15f);
+                Prop(s3, "PROP_Orleans_Banners", 115.2f);
 
-                // Screen 6: Burning Gothic Bridge Chapel + Second 7.5u Chained Drawbridge + Quiver
+                // === SCREEN 4 (120..160): Les Tourelles Boiling-Oil Gatehouse + Animated Oil Stream + Shootable Oil Valve ===
+                Transform s4 = screens[3];
+                Transform oilGate = Prop(s4, "PROP_OrleansV2_OilGatehouse", 136.0f, 0f);
+                FireLightOnly(oilGate, 0f, 4.8f, 3.6f, 8.2f);
+                // Crisp native 16-PPU 8-frame animated molten oil column running pixel-flush from y=0.0u road up to y=5.5u spout!
+                Sprite[] oilPourFrames = Art("VFX_OrleansV2_BoilingOilPour_8f_Sheet");
+                Transform oilColumn = Place(s4, "BoilingOilColumn", 136.0f, 0f);
+                SpriteRenderer colSr = Renderer(oilColumn, oilPourFrames.FirstOrDefault(), Unlit, "PlayFront", 4);
+                var oilLoop = oilColumn.gameObject.AddComponent<AnimatedSpriteLoop2D>();
+                oilLoop.targetRenderer = colSr;
+                oilLoop.frames = oilPourFrames;
+                oilLoop.framesPerSecond = 14f;
+                var spout = oilColumn.gameObject.AddComponent<BoilingOilSpoutHazard>();
+                spout.Configure(colSr, 4.6f);
+
+                // Shootable Brass Oil Valve clearly separated from turret banner
+                Transform valve = Place(s4, "OrleansOilValve_Gatehouse", 132.55f, 3.85f);
+                SpriteRenderer valveSr = Renderer(valve, Art("PROP_OrleansV2_OilValve").FirstOrDefault(), lit, "Play", 6);
+                Box(valve, LayerMask.NameToLayer("Default"), new Vector2(1.8f, 1.8f)).isTrigger = true;
+                var valveMech = valve.gameObject.AddComponent<OrleansOilValveMechanism>();
+                valveMech.Configure(spout, valveSr);
+
+                Shrine(s4, "ShrineAres_Orleans_Mid", 150.0f, 0f);
+                Quiver(s4, 3, 155.5f, 0f);
+
+                // === SCREEN 5 (160..200): Single-Screen 3-Tier Vertical Crank Tower Ascent + Visible Catwalks & Portcullis ===
+                Transform s5 = screens[4];
+                Transform towerMain = Prop(s5, "PROP_OrleansV2_CrankTower", 177.5f, 0f);
+                Transform towerEast = Prop(s5, "PROP_OrleansV2_CrankTower", 186.5f, 0f);
+                FireLightOnly(towerMain, 0f, 6.2f, 2.8f, 7.0f);
+                FireLightOnly(towerEast, 0f, 6.2f, 2.8f, 7.0f);
+                // 3 exact timber-aligned vertical combat tiers (y=0, y=2.75u mid deck, y=5.75u roof crank deck!)
+                Platform(s5, "CrankTower_MidDeck", 173.5f, 190.5f, TowerMidDeckY);
+                Platform(s5, "CrankTower_RoofDeck", 174.0f, 190.0f, TowerRoofDeckY);
+                // Visible timber catwalk planks bridging the 3.0u gap between the twin towers!
+                foreach (float cwY in new[] { TowerMidDeckY, TowerRoofDeckY })
+                {
+                    Transform cw = Place(s5, $"TowerCatwalk_{cwY:0.0}", 182.0f, cwY);
+                    SpriteRenderer cwsr = Renderer(cw, plankSprite, lit, "Play", 1);
+                    cwsr.drawMode = SpriteDrawMode.Tiled;
+                    cwsr.size = new Vector2(3.6f, plankSprite ? plankSprite.bounds.size.y : 1.0f);
+                }
+                OverheadIronRail(s5, "S5_GrapplerRail", 175.0f, 188.0f, 10.30f);
+                AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 168.0f), 0.88f, 1.20f, 3.0f, 6.8f, 0.8f);
+
+                // Native 1.0x bottom-pivoted Iron Portcullis Gate flush on y=0.0u..5.0u (ZERO sinking through bridge!)
+                Transform portcullis = Place(s5, "InnerPortcullisGate", 196.5f, 0f);
+                Renderer(portcullis, Art("PROP_OrleansV2_PortcullisGate").FirstOrDefault(), lit, "Play", 5);
+                BoxCollider2D portCol = Box(portcullis, GroundLayer, new Vector2(1.0f, 5.0f));
+                portCol.offset = new Vector2(0f, 2.5f);
+
+                // Visible spoked iron Roof Winch Crank seated squarely on the open left y=5.75u roof deck!
+                Transform winch = Place(s5, "RoofWinchCrank", 176.8f, TowerRoofDeckY);
+                Renderer(winch, Art("PROP_OrleansV2_RoofWinchVisual").FirstOrDefault(), lit, "Play", 6);
+                BoxCollider2D winchCol = Box(winch, LayerMask.NameToLayer("Default"), new Vector2(2.4f, 2.2f));
+                winchCol.offset = new Vector2(0f, 1.1f);
+                winchCol.isTrigger = true;
+                var crank = winch.gameObject.AddComponent<RoofWinchCrankMechanism>();
+                crank.Configure(hero, portcullis, 2.2f, 4.6f);
+
+                // === SCREEN 6 (200..240): Inner Causeway + Burning Gothic Chapel + Ambush Gauntlet ===
                 Transform s6 = screens[5];
-                Transform chapel = Prop(s6, "LM_Orleans_RuinedChapel", 208.5f);
-                FireLightOnly(chapel, 0.4f, 2.8f, 3.4f, 8.0f);
-                Loop(chapel, "VFX_WatchtowerSmoke_16f_Sheet.png", "Chapel Smoke", 3.4f);
-                FireLightOnly(Prop(s6, "LM_Orleans_SiegeBarricade", 218.2f), 0.2f, 1.25f, 2.8f, 6.4f);
-                PropFront(s6, Stakes, 223.6f, MoatStakesWaterY);
-                PropFront(s6, Stakes, 233.9f, MoatStakesWaterY);
-                ChainedDrawbridge(s6, "East Breach Drawbridge", EastBreachLeft, EastBreachRight, 0f);
+                Transform chapel = Prop(s6, "LM_Orleans_RuinedChapel", 212.5f);
+                Light2D chapelLight = AnimatedBonfire(chapel, 2.00f, 1.35f, 3.6f, 8.4f, 0.5f);
+                Transform chapelFlame = chapel.Find("BonfireFlame_16f");
+                if (chapelFlame) chapelFlame.localPosition = new Vector3(-0.55f, 2.00f, 0f);
+                if (chapelLight) chapelLight.transform.localPosition = new Vector3(-0.55f, 2.55f, 0f);
+                Transform chapelSmoke = Loop(chapel, "VFX_WatchtowerSmoke_16f_Sheet.png", "Chapel Smoke", 3.05f);
+                chapelSmoke.localPosition = new Vector3(-0.55f, 3.05f, 0f);
+                AnimatedBonfire(Prop(s6, "LM_Orleans_SiegeBarricade", 226.0f), 0.80f, 1.15f, 2.8f, 6.6f, 1.8f);
+                Prop(s6, "PROP_Orleans_Banners", 232.0f);
                 Quiver(s6, 4, 236.0f, 0f);
 
-                // Screen 7: East Fortified Barbican Arena + Blazing War Bonfires + Siege Knight Captain Elite
+                // === SCREEN 7 (240..280): East Furnace Courtyard + OilGateMaster System Elite + 2 Stanchion Boiler Valves ===
                 Transform s7 = screens[6];
-                Transform eastGate = Prop(s7, "PROP_Orleans_BarbicanGate", 268.0f, 2.0f);
-                FireLightOnly(eastGate, -1.6f, 2.2f, 2.6f, 6.4f);
-                FireLightOnly(eastGate, 1.6f, 2.2f, 2.6f, 6.4f);
-                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 249.0f, 2.0f), 1.45f, 1.65f, 4.0f, 9.0f, 0.7f);
-                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 274.5f, 2.0f), 1.45f, 1.65f, 4.0f, 9.0f, 2.1f);
-                Prop(s7, "PROP_Orleans_Banners", 254.5f, 2.0f);
-                Prop(s7, "PROP_Orleans_Banners", 272.0f, 2.0f);
+                Transform eastGate = Prop(s7, "PROP_OrleansV2_OilGatehouse", 268.0f, 2.0f);
+                FireLightOnly(eastGate, -1.6f, 2.5f, 3.2f, 7.6f);
+                FireLightOnly(eastGate, 1.6f, 4.8f, 3.8f, 8.6f);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 248.0f, 2.0f), 1.25f, 1.55f, 4.0f, 9.0f, 0.7f);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 275.0f, 2.0f), 1.25f, 1.55f, 4.0f, 9.0f, 2.1f);
+                Prop(s7, "PROP_Orleans_Banners", 250.5f, 2.0f);
+                Prop(s7, "PROP_Orleans_Banners", 272.5f, 2.0f);
+
+                // Two shootable Boiler Pressure Valves mounted cleanly on riveted Iron Pipe Stanchions rising from courtyard y=2.0u!
+                Sprite pipeArt = Art("PROP_OrleansV2_IronPipeStanchion").FirstOrDefault();
+                foreach (float vx in new[] { 255.5f, 271.2f })
+                {
+                    Transform stanchion = Place(s7, $"ArenaBoilerPipe_{vx:0}", vx, 2.0f);
+                    Renderer(stanchion, pipeArt, lit, "PlayBack", 2);
+                    Transform arenaValve = Place(s7, $"ArenaBoilerValve_{vx:0}", vx, 4.85f);
+                    SpriteRenderer avSr = Renderer(arenaValve, Art("PROP_OrleansV2_OilValve").FirstOrDefault(), lit, "Play", 6);
+                    Box(arenaValve, LayerMask.NameToLayer("Default"), new Vector2(1.8f, 1.8f)).isTrigger = true;
+                    arenaValve.gameObject.AddComponent<OrleansOilValveMechanism>().Configure(null, avSr);
+                }
+            }
+
+            private void OverheadIronRail(Transform parent, string name, float leftX, float rightX, float y)
+            {
+                Sprite railArt = Art("PROP_OrleansV2_OverheadRail").FirstOrDefault();
+                if (!railArt) return;
+                Transform rail = Place(parent, name, (leftX + rightX) * 0.5f, y);
+                SpriteRenderer sr = Renderer(rail, railArt, lit, "PlayBack", 1);
+                sr.drawMode = SpriteDrawMode.Tiled;
+                sr.size = new Vector2(Mathf.Max(2f, rightX - leftX), railArt.bounds.size.y);
             }
 
             public Transform Backdrop(string label, string art, string sortingLayer)
@@ -829,7 +941,7 @@ namespace EpochOfWar.Editor
 
             public Transform LivingBackdrop(Camera camera)
             {
-                Transform layer = Backdrop("BG3_OrleansLayer", "BG3_Orleans_BurningCathedral", "BG3");
+                Transform layer = Backdrop("BG3_OrleansLayer", "BG3_OrleansV5_LoireCathedralVista", "BG3");
                 Sprite[] smokeFrames = Art("VFX_BG_OppidumSmoke_12f_Sheet");
                 Sprite pixel = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
                 var smokeAnchors = new List<Transform>();
@@ -843,22 +955,20 @@ namespace EpochOfWar.Editor
                     Vector2 AtPixel(float x, float yFromBottom) => (Vector2)tile.position +
                         (new Vector2(x, yFromBottom) - sprite.pivot) / sprite.pixelsPerUnit;
 
-                    foreach (Vector2 firePos in new[] { AtPixel(188f, 128f), AtPixel(364f, 118f), AtPixel(510f, 112f) })
+                    // Align subtle animated smoke wisps directly onto V5 Sainte-Croix Cathedral & distant Les Tourelles fire sites
+                    foreach (Vector2 firePos in new[] { AtPixel(238f, 148f), AtPixel(556f, 124f) })
                     {
                         Transform smoke = Place(tile, "Orleans Cathedral Smoke", firePos.x, firePos.y);
-                        smoke.localScale = Vector3.one * 0.38f;
-                        Renderer(smoke, smokeFrames.FirstOrDefault(), Unlit, "BG3", 2).color = new Color(0.58f, 0.62f, 0.72f, 0.62f);
+                        smoke.localScale = Vector3.one * 0.34f;
+                        Renderer(smoke, smokeFrames.FirstOrDefault(), Unlit, "BG3", 2).color = new Color(0.58f, 0.62f, 0.72f, 0.48f);
                         smokeAnchors.Add(smoke);
                     }
-
-                    launchPairs.Add(layer.InverseTransformPoint(AtPixel(440f, 92f)));
-                    launchPairs.Add(layer.InverseTransformPoint(AtPixel(210f, 134f)));
                 }
 
                 var living = layer.gameObject.AddComponent<OrleansLivingBackdrop>();
                 var settings = new SerializedObject(living);
                 AssignSprites(settings.FindProperty("smokeFrames"), smokeFrames);
-                AssignSprites(settings.FindProperty("fireBoulderFrames"), Art("VFX_Orleans_FireBoulder_8f_Sheet"));
+                AssignSprites(settings.FindProperty("fireBoulderFrames"), Array.Empty<Sprite>()); // ZERO Era 2 catapult fireballs!
                 AssignSprites(settings.FindProperty("rainCurtainFrames"), Art("VFX_Orleans_RainCurtain_12f_Sheet"));
                 settings.FindProperty("pixelSprite").objectReferenceValue = pixel;
                 settings.FindProperty("unlitMaterial").objectReferenceValue = Unlit;
@@ -866,118 +976,141 @@ namespace EpochOfWar.Editor
                 AssignTransforms(settings.FindProperty("smokeAnchors"), smokeAnchors);
                 AssignTransforms(settings.FindProperty("fireGlowAnchors"), fireAnchors);
                 SerializedProperty pairs = settings.FindProperty("distantSiegeLaunchPairs");
-                pairs.arraySize = launchPairs.Count;
-                for (int i = 0; i < launchPairs.Count; i++)
-                    pairs.GetArrayElementAtIndex(i).vector2Value = launchPairs[i];
+                pairs.arraySize = 0;
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 living.SyncRainToCamera(new Vector3(20f, 3.35f, 0f), 0f);
                 return layer;
             }
 
-            public Transform[] BuildLoireMoatBarges()
+            public Transform[] BuildDrownedBellTheater(out Transform[] reliefVolleyAnchors)
             {
-                Transform moat = Place(root, "Loire Siege Barges");
-                Sprite[] bargeFrames = Art("VFX_Orleans_MoatBargeClash_12f_Sheet");
-                // Placed flush on Loire waterline (-3.40u -> hull bottom meets -2.90u river mirror seamlessly!),
-                // including two open-river barges beneath the 7.5u flooded breaches (93.75 & 228.75) and clear of s7 boss wall!
-                float[] xs = { 26f, 66f, 93.75f, 134f, 178f, 228.75f };
-                var squads = new List<Transform>(xs.Length);
-                for (int i = 0; i < xs.Length; i++)
+                Transform theaterRoot = Place(root, "Orleans_DrownedBell_Theater");
+                Sprite[] bellFrames = Art("PROP_OrleansV2_DrownedBell_12f_Sheet");
+                // 3 monumental half-submerged Drowned Cathedral Bells along the glassy Loire mirror (ZERO ships!)
+                float[] bellXs = { 58.0f, 146.0f, 224.0f };
+                var bells = new List<Transform>(bellXs.Length);
+                for (int i = 0; i < bellXs.Length; i++)
                 {
-                    Transform barge = Place(moat, $"Loire_SiegeBarge_{i + 1}", xs[i], MoatBargeWaterY);
-                    var loop = barge.gameObject.AddComponent<AnimatedSpriteLoop2D>();
-                    loop.targetRenderer = Renderer(barge, bargeFrames.FirstOrDefault(), Unlit, "PlayFront", 2);
-                    loop.frames = bargeFrames;
-                    loop.framesPerSecond = 8f + (i % 3);
-                    loop.initialPhaseOffset = i * 2.1f;
-                    FireLightOnly(barge, 0f, 1.55f, 2.1f, 5.2f);
-                    squads.Add(barge);
+                    Transform bell = Place(theaterRoot, $"DrownedCathedralBell_{i + 1}", bellXs[i], DrownedBellWaterY);
+                    var loop = bell.gameObject.AddComponent<AnimatedSpriteLoop2D>();
+                    loop.targetRenderer = Renderer(bell, bellFrames.FirstOrDefault(), lit, "PlayFront", 2);
+                    loop.frames = bellFrames;
+                    loop.framesPerSecond = 6f;
+                    loop.initialPhaseOffset = i * 3.7f;
+                    bells.Add(bell);
                 }
-                return squads.ToArray();
-            }
 
-            public Transform[] TrebuchetAnchors()
-            {
-                Transform group = Place(root, "Orleans Trebuchets");
-                Sprite idle = Art("PROP_Orleans_Trebuchet_Fire_12f_Sheet").FirstOrDefault();
-                return new[] { 43.5f, 124.5f, 160.0f, 237.5f }.Select(x =>
-                {
-                    Transform treb = Place(group, "Orleans Trebuchet", x, 0f);
-                    Renderer(treb, idle, lit, "PlayBack", 0);
-                    return treb;
-                }).ToArray();
+                // 3 localized French relief volley launch points on the bridgehead / far bank (replaces ships!)
+                Transform volleyRoot = Place(root, "FrenchReliefVolleyAnchors");
+                float[] volleyXs = { 28.0f, 134.0f, 218.0f };
+                var anchors = new List<Transform>(volleyXs.Length);
+                for (int i = 0; i < volleyXs.Length; i++)
+                    anchors.Add(Place(volleyRoot, $"FrenchReliefPoint_{i + 1}", volleyXs[i], 2.8f));
+                reliefVolleyAnchors = anchors.ToArray();
+                return bells.ToArray();
             }
 
             public void BuildEnemies()
             {
-                // Screen 1: Opening skirmish
-                Spawn(1, "enm_e2_orl_billman", 0.04f, 27.5f, 35.0f);
-                Spawn(1, "enm_e2_orl_pavise", 0.04f, 38.5f);
+                // Screen 1: Bridgehead ambush behind Pushable Battering Ram
+                SpawnModular(1, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 32.5f);
+                SpawnModular(1, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 37.5f);
 
-                // Screen 2: Twin scaffolds — Longbowmen on upper deck, Pavise + Billman below
-                Spawn(2, "enm_e2_orl_pavise", 0.04f, 64.0f);
-                Spawn(2, "enm_e2_orl_billman", 0.04f, 71.5f);
-                Spawn(2, "enm_e2_orl_longbow", 3.30f, 55.0f, 74.0f);
+                // Screen 2: Overhead Chain Grappler + Rolling Boiling-Oil Cart
+                SpawnModular(2, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 3.85f, 56.5f, railSpan: 7.5f);
+                SpawnModular(2, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 67.0f);
+                SpawnModular(2, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 74.5f);
 
-                // Screen 3: Pier island defenders & overpass archer
-                Spawn(3, "enm_e2_orl_billman", 0.04f, 100.5f, 117.0f);
-                Spawn(3, "enm_e2_orl_longbow", 3.30f, 108.5f);
+                // Screen 3: Collapsing Plank Chase — Sappers & Overhead Grappler!
+                SpawnModular(3, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 94.0f);
+                SpawnModular(3, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 3.95f, 105.0f, railSpan: 8.5f);
+                SpawnModular(3, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 117.5f);
 
-                // Screen 4: Shrine bastion guards
-                Spawn(4, "enm_e2_orl_billman", 0.04f, 126.0f);
-                Spawn(4, "enm_e2_orl_pavise", 0.04f, 151.0f);
+                // Screen 4: Les Tourelles Boiling-Oil Gatehouse Defenders (shoot valve to scald them!)
+                SpawnModular(4, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 141.5f);
+                SpawnModular(4, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 145.5f);
 
-                // Screen 5: Heavy two-tier assault push
-                Spawn(5, "enm_e2_orl_longbow", 3.30f, 176.5f, 192.0f);
-                Spawn(5, "enm_e2_orl_billman", 3.30f, 184.0f);
-                Spawn(5, "enm_e2_orl_pavise", 0.04f, 179.0f, 189.0f);
+                // Screen 5: Single-Screen 3-Tier Vertical Crank Tower Defenders!
+                SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 173.0f);
+                SpawnModular(5, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 5.10f, 181.5f, railSpan: 6.5f);
+                SpawnModular(5, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, TowerMidDeckY + 0.04f, 185.0f);
+                SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, TowerRoofDeckY + 0.04f, 185.5f);
 
-                // Screen 6: Chapel & East Breach defense
-                Spawn(6, "enm_e2_orl_pavise", 0.04f, 215.5f);
-                Spawn(6, "enm_e2_orl_billman", 0.04f, 221.5f, 234.5f);
+                // Screen 6: Inner Causeway Oil Cart + Porter Gauntlet
+                SpawnModular(6, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 217.0f);
+                SpawnModular(6, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 223.0f);
+                SpawnModular(6, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 231.0f);
 
-                // Screen 7: Stage-End Elite — Horned Gothic Siege Knight Captain
-                Spawn(7, "enm_e2_elite_siege_captain", 2.04f, 262.0f);
+                // Screen 7: Stage-End System Elite — Boiling-Oil Gate Master (Boiler-Pressure Mechanics!)
+                SpawnModular(7, "enm_e2_elite_oil_gate_master", OrleansV2EnemyArchetype.OilGateMaster, 2.04f, 263.0f);
             }
 
-            private void Spawn(int screen, string enemyId, float y, params float[] positions)
+            private void SpawnModular(int screen, string enemyId, OrleansV2EnemyArchetype archetype, float y, float x, float railSpan = 6f)
             {
                 EnemyData enemy = data.GetEnemy(enemyId);
                 if (enemy == null)
                     throw new InvalidOperationException($"[Orleans] Missing enemy data '{enemyId}' in enemies.json.");
 
-                foreach (float x in positions)
+                string label = enemy.isElite ? "E2_Elite_OilGateMaster" : $"{enemy.spriteId}_{x:0}";
+                Transform go = Place(screens[screen - 1], label, x, y);
+                Sprite[] idle = Clip(enemy, "Idle", 12);
+                SpriteRenderer renderer = Renderer(go, idle.FirstOrDefault(), lit, "Play", enemy.isElite ? 11 : 9);
+                renderer.flipX = true;
+
+                var body = go.gameObject.AddComponent<Rigidbody2D>();
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+                body.constraints = RigidbodyConstraints2D.FreezeRotation;
+                if (archetype == OrleansV2EnemyArchetype.ChainGrappler)
+                    body.gravityScale = 0f;
+
+                Vector2 size = archetype switch
                 {
-                    string label = enemy.isElite ? "E2_Elite_SiegeCaptain" : $"{enemy.spriteId}_{x:0}";
-                    Transform go = Place(screens[screen - 1], label, x, y);
-                    // Normalize foot soldiers eye-to-eye with Hero_MedievalKnight (~2.6-2.8u) while Siege Knight Captain towers at 3.69u!
-                    if (!enemy.isElite)
-                        go.localScale = new Vector3(0.86f, 0.86f, 1f);
-                    Sprite[] idle = Clip(enemy, "Idle", 12);
-                    SpriteRenderer renderer = Renderer(go, idle.FirstOrDefault(), lit, "Play", enemy.isElite ? 11 : 9);
-                    renderer.flipX = true;
+                    OrleansV2EnemyArchetype.OilGateMaster => new Vector2(1.45f, 3.25f),
+                    OrleansV2EnemyArchetype.OilCart => new Vector2(2.40f, 2.10f),
+                    OrleansV2EnemyArchetype.BridgeSapper => new Vector2(1.35f, 1.55f),
+                    OrleansV2EnemyArchetype.ChainGrappler => new Vector2(1.15f, 2.85f),
+                    _ => new Vector2(1.05f, 2.15f)
+                };
+                Box(go, LayerMask.NameToLayer("Enemy"), size).offset = new Vector2(0f, size.y * 0.5f);
 
-                    var body = go.gameObject.AddComponent<Rigidbody2D>();
-                    body.interpolation = RigidbodyInterpolation2D.Interpolate;
-                    body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-                    body.constraints = RigidbodyConstraints2D.FreezeRotation;
-                    Vector2 size = enemy.isElite ? new Vector2(1.20f, 3.35f) : new Vector2(0.88f, 2.45f);
-                    Box(go, LayerMask.NameToLayer("Enemy"), size).offset = new Vector2(0f, size.y * 0.5f);
+                EnemyMotorKind motor = archetype switch
+                {
+                    OrleansV2EnemyArchetype.ChainGrappler => EnemyMotorKind.PendulumRail,
+                    OrleansV2EnemyArchetype.OilCart => EnemyMotorKind.RollCart,
+                    OrleansV2EnemyArchetype.BridgeSapper => EnemyMotorKind.Crawl,
+                    _ => EnemyMotorKind.Walk
+                };
+                WeakPointTag wp = archetype switch
+                {
+                    OrleansV2EnemyArchetype.PowderPorter => WeakPointTag.PowderJar,
+                    OrleansV2EnemyArchetype.ChainGrappler => WeakPointTag.ChainAnchor,
+                    OrleansV2EnemyArchetype.OilCart => WeakPointTag.OilValve,
+                    OrleansV2EnemyArchetype.OilGateMaster => WeakPointTag.FurnaceCore,
+                    _ => WeakPointTag.None
+                };
 
-                    var unit = new SerializedObject(go.gameObject.AddComponent<EnemyUnitController>());
-                    unit.FindProperty("enemyId").stringValue = enemy.id;
-                    unit.FindProperty("facingRight").boolValue = false;
-                    unit.FindProperty("playerTarget").objectReferenceValue = hero;
-                    unit.FindProperty("spriteRenderer").objectReferenceValue = renderer;
-                    if (enemy.role == "HighGroundRanged")
-                        AssignSprites(unit.FindProperty("hostileArrowFrames"), Art("VFX_Orleans_BodkinArrow_8f_Sheet"));
-                    unit.ApplyModifiedPropertiesWithoutUndo();
+                var actor = go.gameObject.AddComponent<ModularEnemyActor>();
+                actor.Configure(enemy.id, motor, enemy.maxHp, enemy.goldFirstClear, enemy.isElite, wp, false, hero);
+                var actorSo = new SerializedObject(actor);
+                actorSo.FindProperty("spriteRenderer").objectReferenceValue = renderer;
+                actorSo.ApplyModifiedPropertiesWithoutUndo();
 
-                    var anim = new SerializedObject(go.gameObject.AddComponent<EnemySpriteAnimator>());
-                    WireEnemyClips(anim, enemy, idle);
-                    anim.ApplyModifiedPropertiesWithoutUndo();
-                    EnemyCount++;
-                }
+                var anim = go.gameObject.AddComponent<ModularEnemyAnimator>();
+                var animSo = new SerializedObject(anim);
+                animSo.FindProperty("targetRenderer").objectReferenceValue = renderer;
+                AssignSprites(animSo.FindProperty("idleFrames"), idle);
+                AssignSprites(animSo.FindProperty("walkFrames"), Clip(enemy, "Walk", 12));
+                AssignSprites(animSo.FindProperty("attackFrames"), Clip(enemy, "Attack", enemy.isElite ? 16 : 12));
+                if (enemy.isElite)
+                    AssignSprites(animSo.FindProperty("ventFrames"), Clip(enemy, "Vent", 16));
+                AssignSprites(animSo.FindProperty("hurtFrames"), Clip(enemy, "Hurt", 12));
+                AssignSprites(animSo.FindProperty("deathFrames"), Clip(enemy, "Death", enemy.isElite ? 16 : 12));
+                animSo.ApplyModifiedPropertiesWithoutUndo();
+
+                var boot = go.gameObject.AddComponent<OrleansV2ArchetypeBootstrap>();
+                boot.ConfigureArchetype(archetype, x - railSpan, x + railSpan, enemy.isElite ? 22f : 16f);
+                EnemyCount++;
             }
 
             private Sprite[] Clip(EnemyData enemy, string clip, int count, params string[] aliases)
@@ -985,39 +1118,6 @@ namespace EpochOfWar.Editor
                 string[] names = new[] { clip }.Concat(aliases)
                     .Select(name => $"{enemy.spriteId}_{name}_{count}f_Sheet").ToArray();
                 return Art(names);
-            }
-
-            private void WireEnemyClips(SerializedObject anim, EnemyData enemy, Sprite[] idle)
-            {
-                AssignSprites(anim.FindProperty("idleFrames"), idle);
-                AssignSprites(anim.FindProperty("walkFrames"), Clip(enemy, "Walk", 12, "Run"));
-                if (!enemy.isElite)
-                {
-                    if (enemy.frontShielded)
-                    {
-                        Sprite[] guard = Clip(enemy, "Guard", 12);
-                        AssignSprites(anim.FindProperty("guardFrames"), guard);
-                        AssignSprites(anim.FindProperty("shieldBlockFrames"), guard);
-                    }
-                    AssignSprites(anim.FindProperty("attackFrames"), Clip(enemy, "Attack", 12));
-                    AssignSprites(anim.FindProperty("hurtFrames"), Clip(enemy, "Hurt", 12));
-                    AssignSprites(anim.FindProperty("deathFrames"), Clip(enemy, "Death", 12));
-                    return;
-                }
-
-                Sprite[] eGuard = Clip(enemy, "Guard", 12);
-                Sprite[] eBash = Clip(enemy, "ShieldBash", 12);
-                Sprite[] eStagger = Clip(enemy, "Stagger", 12, "Hurt");
-                AssignSprites(anim.FindProperty("guardFrames"), eGuard);
-                AssignSprites(anim.FindProperty("shieldBlockFrames"), eGuard);
-                AssignSprites(anim.FindProperty("shieldBashFrames"), eBash);
-                AssignSprites(anim.FindProperty("attackFrames"), eBash);
-                AssignSprites(anim.FindProperty("hurtFrames"), eStagger);
-                AssignSprites(anim.FindProperty("staggerFrames"), eStagger);
-                AssignSprites(anim.FindProperty("spearTripleThrustFrames"), Clip(enemy, "SpearTripleThrust", 16));
-                AssignSprites(anim.FindProperty("overheadCleaveFrames"), Clip(enemy, "OverheadCleave", 16));
-                AssignSprites(anim.FindProperty("imperialSweepFrames"), Clip(enemy, "ImperialSweep", 16));
-                AssignSprites(anim.FindProperty("deathFrames"), Clip(enemy, "Death", 16));
             }
 
             private void Ground(Transform parent, string art, string name, float left, float right, float y)
@@ -1070,96 +1170,11 @@ namespace EpochOfWar.Editor
                 effector.useSideBounce = false;
             }
 
-            private void ScaffoldTower(Transform parent, float x)
-            {
-                Transform tower = Prop(parent, "PROP_Orleans_SiegeScaffold_2Tier", x);
-                Transform rail = Place(tower, "PROP_Orleans_SiegeScaffold_FrontRail", x, 0f);
-                Renderer(rail, Art(rail.name).FirstOrDefault(), lit, "PlayFront", 1);
-            }
-
-            private void ChainedDrawbridge(Transform parent, string name, float hingeX, float gapRightX, float deckY)
-            {
-                Transform bridge = Place(parent, name, hingeX, deckY);
-                const float raisedAngle = 76f;
-                const float leafThickness = 0.35f;
-                const float pivotHeight = 0.04f;
-                float leafWidth = gapRightX - hingeX + 0.2f; // 7.7u un-jumpable span
-                Transform pivot = Place(bridge, "BridgeLeafPivot", hingeX - 0.24f, deckY + pivotHeight);
-                Sprite leaf = Art("PROP_Orleans_Drawbridge_Leaf").FirstOrDefault();
-                if (leaf)
-                {
-                    // Two unstretched native 1.0x (16 PPU, zero-mixel!) oak leaves bolted end-to-end across the 7.7u breach!
-                    float segLen = leaf.bounds.size.x; // 4.5u
-                    float secondStartX = Mathf.Max(0f, leafWidth - segLen); // 3.2u (clean bolted overlap)
-                    for (int seg = 0; seg < 2; seg++)
-                    {
-                        Transform art = Place(pivot, $"PROP_Orleans_Drawbridge_Leaf_{seg}", pivot.position.x, pivot.position.y);
-                        art.localScale = Vector3.one;
-                        art.localPosition = new Vector3((seg == 0 ? 0f : secondStartX) - leaf.bounds.min.x, -0.24f, 0f);
-                        Renderer(art, leaf, lit, "Play", 3 + seg);
-                    }
-                }
-
-                BoxCollider2D walkable = Box(pivot, GroundLayer, new Vector2(leafWidth, leafThickness));
-                walkable.offset = new Vector2(leafWidth * 0.5f, -pivotHeight - leafThickness * 0.5f);
-                walkable.enabled = false;
-                Transform barrier = Place(pivot, "Raised Leaf Barrier", pivot.position.x, pivot.position.y);
-                BoxCollider2D raisedLeaf = Box(barrier, GroundLayer, walkable.size);
-                raisedLeaf.offset = walkable.offset;
-                pivot.localRotation = Quaternion.Euler(0f, 0f, raisedAngle);
-
-                // Native 1.0x (16 PPU, zero-mixel!) pulley tower (32x88 => 2.0u x 5.5u)
-                Transform pulley = Place(bridge, "PROP_Orleans_Drawbridge_Pulley", hingeX - 1.05f, deckY);
-                Sprite pulleyArt = Art(pulley.name).FirstOrDefault();
-                if (pulleyArt)
-                {
-                    pulley.localScale = Vector3.one;
-                    Renderer(pulley, pulleyArt, lit, "PlayBack", 1);
-                }
-
-                // Taut native-scale tiled iron chain from upper pulley wheel top-right tangent to outer leaf tie-ring
-                Vector3 chainTop = new Vector3(pulley.position.x + 0.14f, deckY + 5.22f, 0f);
-                Vector3 chainBottom = pivot.TransformPoint(new Vector3(4.35f, 0.10f, 0f));
-                Vector3 center = (chainTop + chainBottom) * 0.5f;
-                Vector3 chainSpan = chainTop - chainBottom;
-                Transform chain = Place(bridge, "Drawbridge Chain", center.x, center.y);
-                chain.rotation = Quaternion.FromToRotation(Vector3.up, chainSpan);
-                Sprite chainArt = Art("PROP_Orleans_Drawbridge_Chain").FirstOrDefault();
-                if (chainArt)
-                {
-                    Transform visual = Place(chain, "Iron Chain", center.x, center.y);
-                    visual.localScale = Vector3.one;
-                    visual.localPosition = Vector3.zero;
-                    SpriteRenderer chainSr = Renderer(visual, chainArt, lit, "Play", 5);
-                    chainSr.drawMode = SpriteDrawMode.Tiled;
-                    chainSr.size = new Vector2(chainArt.bounds.size.x, chainSpan.magnitude);
-                }
-
-                BoxCollider2D hit = Box(chain, LayerMask.NameToLayer("Default"), new Vector2(1.1f, Mathf.Max(2.2f, chainSpan.magnitude)));
-                hit.isTrigger = true;
-                var settings = new SerializedObject(chain.gameObject.AddComponent<ShootableRopeDrawbridge>());
-                settings.FindProperty("bridgeLeafPivot").objectReferenceValue = pivot;
-                settings.FindProperty("ropeVisual").objectReferenceValue = chain.childCount > 0 ? chain.GetChild(0).gameObject : null;
-                settings.FindProperty("ropeHitCollider").objectReferenceValue = hit;
-                settings.FindProperty("walkableBridgeCollider").objectReferenceValue = walkable;
-                settings.FindProperty("raisedLeafCollider").objectReferenceValue = raisedLeaf;
-                settings.FindProperty("raisedAngleDeg").floatValue = raisedAngle;
-                settings.ApplyModifiedPropertiesWithoutUndo();
-            }
-
             private Transform Prop(Transform parent, string art, float x, float y = 0f)
             {
                 Transform prop = Place(parent, art, x, y);
                 Sprite sprite = Art(art).FirstOrDefault();
                 if (sprite) Renderer(prop, sprite, lit, "PlayBack", 0);
-                return prop;
-            }
-
-            private Transform PropFront(Transform parent, string art, float x, float y = 0f)
-            {
-                Transform prop = Place(parent, art, x, y);
-                Sprite sprite = Art(art).FirstOrDefault();
-                if (sprite) Renderer(prop, sprite, lit, "Play", 4);
                 return prop;
             }
 

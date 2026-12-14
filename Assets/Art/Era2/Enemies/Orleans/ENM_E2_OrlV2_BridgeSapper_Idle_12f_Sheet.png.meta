@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: ee7e576c33898ed44ac100e9963a6713
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9051465526096857731
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_0
+  - first:
+      213: 1039738511484456728
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_1
+  - first:
+      213: -1051968932686995225
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_2
+  - first:
+      213: -7053741591786802646
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_3
+  - first:
+      213: 5274823670310513149
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_4
+  - first:
+      213: -692190230045988247
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_5
+  - first:
+      213: -8372242983139359454
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_6
+  - first:
+      213: 9048826072323177519
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_7
+  - first:
+      213: -3654214162258871257
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_8
+  - first:
+      213: 2545515308392562021
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_9
+  - first:
+      213: -1120768221139299947
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_10
+  - first:
+      213: -2409890993169801704
+    second: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a82b370f34d9d70800000000000000
+      internalID: 9051465526096857731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f035cdaa4ed6e00800000000000000
+      internalID: 1039738511484456728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0e17c44d7a661f0800000000000000
+      internalID: -1051968932686995225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 128
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22362405631c1e90800000000000000
+      internalID: -7053741591786802646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df92ea15e20f33940800000000000000
+      internalID: 5274823670310513149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96aec1537a8d466f0800000000000000
+      internalID: -692190230045988247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225c8b86d51dfcb80800000000000000
+      internalID: -8372242983139359454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 64
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2cbd1bbe53e39d70800000000000000
+      internalID: 9048826072323177519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72cbb5d849f994dc0800000000000000
+      internalID: -3654214162258871257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56dbe0fafac735320800000000000000
+      internalID: 2545515308392562021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591127fad3b3270f0800000000000000
+      internalID: -1120768221139299947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e53bce8e85e8ed0800000000000000
+      internalID: -2409890993169801704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 61edb3c6546cc564ba8da4a9221798b7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 5d45afea59c6efe418befd7173ce4c41, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F01: 9051465526096857731
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F02: 1039738511484456728
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F03: -1051968932686995225
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F04: -7053741591786802646
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F05: 5274823670310513149
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F06: -692190230045988247
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F07: -8372242983139359454
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F08: 9048826072323177519
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F09: -3654214162258871257
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F10: 2545515308392562021
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F11: -1120768221139299947
+      ENM_E2_OrlV2_BridgeSapper_Idle_12f_Sheet_F12: -2409890993169801704
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

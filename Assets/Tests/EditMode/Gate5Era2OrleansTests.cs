@@ -2,9 +2,12 @@
 
 using System.Linq;
 using EpochOfWar.Combat;
+using EpochOfWar.Combat.Modular;
+using EpochOfWar.Combat.OrleansV2;
 using EpochOfWar.Core;
 using EpochOfWar.Editor;
 using EpochOfWar.Player;
+using EpochOfWar.Rendering;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -26,14 +29,15 @@ namespace EpochOfWar.Tests.EditMode
             Assert.AreEqual(2, stage.eraOrder);
             Assert.AreEqual(7, stage.lengthScreens);
             Assert.AreEqual("RainMoatReflection", stage.bottomBandType);
-            Assert.AreEqual("enm_e2_elite_siege_captain", stage.stageEndEliteId);
+            Assert.AreEqual("enm_e2_elite_oil_gate_master", stage.stageEndEliteId);
 
             string[] ids =
             {
-                "enm_e2_orl_billman",
-                "enm_e2_orl_pavise",
-                "enm_e2_orl_longbow",
-                "enm_e2_elite_siege_captain"
+                "enm_e2_orl_powder_porter",
+                "enm_e2_orl_chain_grappler",
+                "enm_e2_orl_oil_cart",
+                "enm_e2_orl_bridge_sapper",
+                "enm_e2_elite_oil_gate_master"
             };
             foreach (string id in ids)
             {
@@ -43,8 +47,7 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.AreEqual(1, e.attackDamage, $"DEC-005 damage lock violated for {id}");
             }
 
-            Assert.IsTrue(data.GetEnemy("enm_e2_orl_pavise").frontShielded);
-            Assert.IsTrue(data.GetEnemy("enm_e2_elite_siege_captain").isElite);
+            Assert.IsTrue(data.GetEnemy("enm_e2_elite_oil_gate_master").isElite);
         }
 
         [Test]
@@ -109,26 +112,34 @@ namespace EpochOfWar.Tests.EditMode
             combat.CycleMeleeWeapon();
             Assert.AreEqual("wep_e2_longsword", vitals.EquippedMeleeWeaponId);
 
-            // Shrines, Quivers, Chained Drawbridges, Living Rain Backdrop & Enemies
+            // Shrines, Quivers, Anti-Homogenized V2 Mechanics, Drowned Bell Theater & 5 Modular V2 Archetypes
             AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
             Assert.GreaterOrEqual(shrines.Length, 2);
-            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include);
-            Assert.AreEqual(2, drawbridges.Length, "Expected 2 un-jumpable 7.5u chained drawbridges in Orléans.");
+            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include).Length,
+                "Orléans V2 must NOT reuse the legacy twin 7.5u drawbridge template!");
+            Assert.GreaterOrEqual(Object.FindObjectsByType<PushableBatteringRam>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<CollapsingBridgePlank>(FindObjectsInactive.Include).Length, 4);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<BoilingOilSpoutHazard>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<OrleansOilValveMechanism>(FindObjectsInactive.Include).Length, 3);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<RoofWinchCrankMechanism>(FindObjectsInactive.Include).Length, 1);
+            OrleansDrownedBellTheater bellTheater = Object.FindAnyObjectByType<OrleansDrownedBellTheater>();
+            Assert.IsNotNull(bellTheater, "Missing 《河下安魂》 OrleansDrownedBellTheater.");
+            Assert.GreaterOrEqual(bellTheater.BellCount, 3);
             ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
             Assert.GreaterOrEqual(quivers.Length, 4);
             GameObject bg3 = GameObject.Find("BG3_OrleansLayer");
             Assert.IsNotNull(bg3, "BG3_OrleansLayer missing from Era2_RainSiegeBridge.unity");
             Assert.IsNotNull(bg3.GetComponent("OrleansLivingBackdrop"), "OrleansLivingBackdrop missing on BG3_OrleansLayer");
 
-            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include);
+            ModularEnemyActor[] enemies = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include);
             Assert.GreaterOrEqual(enemies.Length, 16);
-            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_billman"));
-            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_pavise"));
-            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_longbow"));
-            EnemyUnitController captain = enemies.FirstOrDefault(e => e.EnemyId == "enm_e2_elite_siege_captain");
-            Assert.IsNotNull(captain, "Missing Stage-End Elite Siege Knight Captain.");
-            Assert.IsTrue(captain.IsElite);
-            Assert.AreEqual(1, captain.AttackDamage);
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_powder_porter"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_chain_grappler"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_oil_cart"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_bridge_sapper"));
+            ModularEnemyActor gateMaster = enemies.FirstOrDefault(e => e.EnemyId == "enm_e2_elite_oil_gate_master");
+            Assert.IsNotNull(gateMaster, "Missing Stage-End System Elite OilGateMaster.");
+            Assert.IsTrue(gateMaster.IsElite);
 
             // Verify Era2_RainSiegeBridge is enabled in EditorBuildSettings
             Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.enabled && s.path == OrleansStageBuilderUtility.Destination),

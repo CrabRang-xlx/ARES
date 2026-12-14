@@ -248,13 +248,15 @@ namespace EpochOfWar.Combat.Modular
             return handled;
         }
 
-        private void HandleEncounterSignal(EncounterSignal signal)
+        public void ReceiveSignal(in EncounterSignal signal)
         {
             if (!IsAlive)
                 return;
             for (int i = 0; i < modules.Count; i++)
                 modules[i].OnSignal(this, signal);
         }
+
+        private void HandleEncounterSignal(EncounterSignal signal) => ReceiveSignal(signal);
 
         private HeroVitalsAndFervor ResolveHero()
         {

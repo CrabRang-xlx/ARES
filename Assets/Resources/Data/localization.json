@@ -24,6 +24,7 @@
     { "key": "hud.boss.elite.chieftain.name", "zh": "高卢部族战酋", "en": "GALLIC TRIBAL CHIEFTAIN" },
     { "key": "hud.boss.elite.chieftain.phase.2", "zh": "二阶段 · 部族狂怒", "en": "PHASE II · TRIBAL FURY" },
     { "key": "hud.boss.elite.siege_captain.name", "zh": "奥尔良攻城骑士队长", "en": "ORLÉANS SIEGE KNIGHT CAPTAIN" },
+    { "key": "hud.boss.elite.oil_gate_master.name", "zh": "守桥司炉重甲工官", "en": "BOILING-OIL GATE MASTER" },
     { "key": "hud.boss.elite.keep_warden.name", "zh": "阿卡烈焰守城大团长", "en": "GRAND WARDEN OF THE BURNING KEEP" },
     { "key": "hud.boss.agincourt.name", "zh": "1415 阿金库尔 · 铁甲统帅", "en": "AGINCOURT 1415 · THE IRON COMMANDER" },
     { "key": "hud.boss.elite.janissary.name", "zh": "耶尼切里重炮卫队长", "en": "JANISSARY BOMBARDIER CAPTAIN" },

@@ -1,0 +1,461 @@
+fileFormatVersion: 2
+guid: 476488c1453e1f7419fc0a9adcc6d2c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2836170812916877766
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_0
+  - first:
+      213: -2769087819709888991
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_1
+  - first:
+      213: 3386536896052648178
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_2
+  - first:
+      213: 7717669798227096971
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_3
+  - first:
+      213: -5733194231276605478
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_4
+  - first:
+      213: -8952326740709336732
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_5
+  - first:
+      213: -3825053417141684157
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_6
+  - first:
+      213: 4104466795500230251
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_7
+  - first:
+      213: 7291218898119142946
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_8
+  - first:
+      213: 7857715686284584352
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_9
+  - first:
+      213: 7505208423939887954
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_10
+  - first:
+      213: 1291241192967676674
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_11
+  - first:
+      213: 7304835159884893318
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_12
+  - first:
+      213: 2489367856713941843
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_13
+  - first:
+      213: 2419789387756755265
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_14
+  - first:
+      213: 867379809087866746
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_15
+  - first:
+      213: 9088803739390924724
+    second: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9cd32e35a1c5720800000000000000
+      internalID: 2836170812916877766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126c45a9c493299d0800000000000000
+      internalID: -2769087819709888991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8d8f34d556ffe20800000000000000
+      internalID: 3386536896052648178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b853611aacbaa1b60800000000000000
+      internalID: 7717669798227096971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf6070f83a9f60b0800000000000000
+      internalID: -5733194231276605478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4691ac2c242f2c380800000000000000
+      internalID: -8952326740709336732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3483060ee2eaaeac0800000000000000
+      internalID: -3825053417141684157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b665d2addcef5f830800000000000000
+      internalID: 4104466795500230251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ea10215fc9f2560800000000000000
+      internalID: 7291218898119142946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5e103e8c63c0d60800000000000000
+      internalID: 7857715686284584352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253d43a1c4bd72860800000000000000
+      internalID: 7505208423939887954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203a03216096be110800000000000000
+      internalID: 1291241192967676674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ec61735dac87fd848b567aeb67547982
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: c86634beb702a6244aaaaa07b0514829, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F01: 2836170812916877766
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F02: -2769087819709888991
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F03: 3386536896052648178
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F04: 7717669798227096971
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F05: -5733194231276605478
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F06: -8952326740709336732
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F07: -3825053417141684157
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F08: 4104466795500230251
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F09: 7291218898119142946
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F10: 7857715686284584352
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F11: 7505208423939887954
+      ENM_E2_Elite_OilGateMaster_Walk_12f_Sheet_F12: 1291241192967676674
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

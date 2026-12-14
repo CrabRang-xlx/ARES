@@ -86,11 +86,11 @@
       "cameraVerticalFollow": true,
       "bottomBandEnabled": true,
       "bottomBandType": "RainMoatReflection",
-      "waterLineWorldY": -2.90,
-      "killZoneWorldY": -4.2,
+      "waterLineWorldY": -3.50,
+      "killZoneWorldY": -4.8,
       "checkpointCount": 2,
-      "stageEndEliteId": "enm_e2_elite_siege_captain",
-      "enemyPool": ["enm_e2_orl_billman", "enm_e2_orl_pavise", "enm_e2_orl_longbow"],
+      "stageEndEliteId": "enm_e2_elite_oil_gate_master",
+      "enemyPool": ["enm_e2_orl_powder_porter", "enm_e2_orl_chain_grappler", "enm_e2_orl_oil_cart", "enm_e2_orl_bridge_sapper"],
       "variants": [
         { "id": "orleans_storm_siege", "nameZh": "卢瓦尔暴雨攻城", "weather": "StormRain", "catapultIntervalSec": 7.5 }
       ]

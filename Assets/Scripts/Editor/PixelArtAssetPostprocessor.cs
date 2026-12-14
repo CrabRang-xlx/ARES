@@ -338,16 +338,22 @@ namespace EpochOfWar.Editor
                 fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
                 return false;
 
-            if (fileName is "TILE_Orleans_StoneBridge.png" or "TILE_Orleans_TimberDeck.png")
+            if (fileName is "TILE_Orleans_StoneBridge.png" or "TILE_Orleans_TimberDeck.png" or "TILE_OrleansV2_RainStoneBridge.png"
+                or "PROP_OrleansV2_CollapsePlank.png" or "PROP_OrleansV2_StonePierCap.png")
                 pivot = new Vector2(0.5f, 1f);
             else if (fileName == "PROP_Orleans_Drawbridge_Leaf.png")
                 pivot = new Vector2(0.04f, 0.5f);
-            else if (fileName is "PROP_Orleans_Drawbridge_Chain.png" or "BG_Sky_OrleansStorm.png" or "BG_Orleans_StormClouds.png")
+            else if (fileName is "PROP_Orleans_Drawbridge_Chain.png" or "BG_Sky_OrleansStorm.png" or "BG_Orleans_StormClouds.png"
+                or "BG_Sky_OrleansV5_RainDusk.png" or "BG_Clouds_OrleansV5_StormCumulus.png" or "PROP_OrleansV2_OilValve.png"
+                or "PROP_OrleansV2_OverheadRail.png")
                 pivot = new Vector2(0.5f, 0.5f);
             else if (fileName.StartsWith("PROP_Orleans_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("PROP_OrleansV2_", System.StringComparison.Ordinal) ||
                 fileName.StartsWith("LM_Orleans_", System.StringComparison.Ordinal) ||
                 fileName.StartsWith("BG3_Orleans_", System.StringComparison.Ordinal) ||
-                fileName.StartsWith("BG2_Orleans_", System.StringComparison.Ordinal))
+                fileName.StartsWith("BG3_OrleansV5_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Orleans_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_OrleansV5_", System.StringComparison.Ordinal))
                 pivot = new Vector2(0.5f, 0f);
             else
                 return false;
@@ -596,7 +602,13 @@ namespace EpochOfWar.Editor
                 case "PROP_Orleans_Trebuchet_Fire_12f_Sheet.png": return (3, 96, 96, 48, 0);
                 case "VFX_Orleans_MoatBargeClash_12f_Sheet.png": return (3, 128, 48, 64, 0);
                 case "VFX_Orleans_RainCurtain_12f_Sheet.png": return (3, 128, 96, 64, 48);
+                case "PROP_OrleansV2_DrownedBell_12f_Sheet.png": return (3, 64, 80, 32, 0);
+                case "VFX_OrleansV2_BoilingOilPour_8f_Sheet.png": return (2, 24, 88, 12, 0);
             }
+
+            bool oilMaster = fileName.StartsWith("ENM_E2_Elite_OilGateMaster_", System.StringComparison.Ordinal);
+            if (oilMaster && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 96, 80, 48, 4);
 
             bool captain = fileName.StartsWith("ENM_E2_Elite_SiegeCaptain_", System.StringComparison.Ordinal);
             if (captain && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
@@ -605,6 +617,16 @@ namespace EpochOfWar.Editor
             if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
                 return default;
 
+            if (oilMaster)
+                return (3, 96, 80, 48, 4);
+            if (fileName.StartsWith("ENM_E2_OrlV2_PowderPorter_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 40, 4);
+            if (fileName.StartsWith("ENM_E2_OrlV2_ChainGrappler_", System.StringComparison.Ordinal))
+                return (3, 80, 96, 40, 8);
+            if (fileName.StartsWith("ENM_E2_OrlV2_OilCart_", System.StringComparison.Ordinal))
+                return (3, 112, 80, 56, 4);
+            if (fileName.StartsWith("ENM_E2_OrlV2_BridgeSapper_", System.StringComparison.Ordinal))
+                return (3, 96, 64, 48, 4);
             if (captain)
                 return (3, 96, 80, 44, 4);
             if (fileName.StartsWith("ENM_E2_Orl_Billman_", System.StringComparison.Ordinal))

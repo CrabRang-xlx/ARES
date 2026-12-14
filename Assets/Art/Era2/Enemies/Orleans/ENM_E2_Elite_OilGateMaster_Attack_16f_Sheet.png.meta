@@ -1,0 +1,562 @@
+fileFormatVersion: 2
+guid: 2f6746b8b3fd26d4a8c23b70e56d09e4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4203675497297516907
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_0
+  - first:
+      213: 1283806041608995093
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_1
+  - first:
+      213: 8222423108475142357
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_2
+  - first:
+      213: 1383263620260831758
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_3
+  - first:
+      213: 556318313541084398
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_4
+  - first:
+      213: 2464402813595308215
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_5
+  - first:
+      213: -1531423872744238278
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_6
+  - first:
+      213: 2318127527168007486
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_7
+  - first:
+      213: -1598571270440113288
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_8
+  - first:
+      213: -641812841906319278
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_9
+  - first:
+      213: -4290723071313692008
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_10
+  - first:
+      213: 9060724965656160384
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_11
+  - first:
+      213: -4778536677406255421
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_12
+  - first:
+      213: -8909716619115611828
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_13
+  - first:
+      213: -1761809519825245539
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_14
+  - first:
+      213: -38584808981412341
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_15
+  - first:
+      213: -6398794055192108062
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_16
+  - first:
+      213: -755566054207481984
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_17
+  - first:
+      213: -4842850040684801830
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_18
+  - first:
+      213: 208539273250910611
+    second: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5966190486b89a5c0800000000000000
+      internalID: -4203675497297516907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511ca9efacef0d110800000000000000
+      internalID: 1283806041608995093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0cf9db04aeb1270800000000000000
+      internalID: 8222423108475142357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e022e5c0fe6523310800000000000000
+      internalID: 1383263620260831758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee429a40f8078b700800000000000000
+      internalID: 556318313541084398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b052df4d41533220800000000000000
+      internalID: 2464402813595308215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a33d6800a1a4fbae0800000000000000
+      internalID: -1531423872744238278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d57e834b4ab2020800000000000000
+      internalID: 2318127527168007486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ba54d26ebb0d9e0800000000000000
+      internalID: -1598571270440113288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250d3e9ee92d717f0800000000000000
+      internalID: -641812841906319278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a36c0991a4474c0800000000000000
+      internalID: -4290723071313692008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088e279b9592ebd70800000000000000
+      internalID: 9060724965656160384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6560da53a3fadb0800000000000000
+      internalID: -4778536677406255421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49383cc0f35a5480800000000000000
+      internalID: -8909716619115611828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a2ae0839bcc87e0800000000000000
+      internalID: -1761809519825245539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06cfe6125be67ff0800000000000000
+      internalID: -38584808981412341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: be7b5ce8305357b48bf1ec20a0826a17
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: d15f06db80729c643be8f899cf03331d, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F01: -4203675497297516907
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F02: 1283806041608995093
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F03: 8222423108475142357
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F04: 1383263620260831758
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F05: 556318313541084398
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F06: 2464402813595308215
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F07: -1531423872744238278
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F08: 2318127527168007486
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F09: -1598571270440113288
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F10: -641812841906319278
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F11: -4290723071313692008
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F12: 9060724965656160384
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F13: -4778536677406255421
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F14: -8909716619115611828
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F15: -1761809519825245539
+      ENM_E2_Elite_OilGateMaster_Attack_16f_Sheet_F16: -38584808981412341
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

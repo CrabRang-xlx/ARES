@@ -1,0 +1,89 @@
+#nullable disable
+
+using EpochOfWar.Core;
+using UnityEngine;
+
+namespace EpochOfWar.Combat.OrleansV2
+{
+    [DisallowMultipleComponent]
+    public sealed class RoofWinchCrankMechanism : MonoBehaviour, IInteractiveMechanism
+    {
+        [SerializeField] private Transform heroTransform;
+        [SerializeField] private Transform portcullisGate;
+        [SerializeField] private float windDurationSec = 2.2f;
+        [SerializeField] private float gateLiftUnits = 4.6f;
+
+        private Vector3 gateClosedPos;
+        private float progress;
+        private bool opened;
+
+        public WeakPointTag MechanismTag => WeakPointTag.ChainAnchor;
+        public float Progress => progress;
+        public bool IsOpened => opened;
+
+        public void Configure(Transform hero, Transform gate, float duration = 2.2f, float lift = 4.6f)
+        {
+            heroTransform = hero;
+            portcullisGate = gate;
+            windDurationSec = Mathf.Max(0.4f, duration);
+            gateLiftUnits = Mathf.Max(2f, lift);
+            if (portcullisGate)
+                gateClosedPos = portcullisGate.position;
+        }
+
+        private void Awake()
+        {
+            if (portcullisGate)
+                gateClosedPos = portcullisGate.position;
+        }
+
+        private void Update() => StepCrank(Time.deltaTime);
+
+        public void StepCrank(float dt)
+        {
+            if (opened || dt <= 0f || !heroTransform)
+                return;
+
+            float dist = Vector2.Distance(heroTransform.position, transform.position);
+            if (dist <= 2.4f)
+            {
+                progress = Mathf.Clamp01(progress + dt / windDurationSec);
+                ApplyGatePosition();
+                if (progress >= 1f)
+                    CompleteOpen();
+            }
+        }
+
+        public bool CanTrigger(MechanismTriggerKind trigger) => !opened;
+
+        public bool TriggerMechanism(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)
+        {
+            if (opened)
+                return false;
+            progress = Mathf.Clamp01(progress + 0.55f);
+            ApplyGatePosition();
+            if (progress >= 1f)
+                CompleteOpen();
+            return true;
+        }
+
+        private void ApplyGatePosition()
+        {
+            if (portcullisGate)
+                portcullisGate.position = gateClosedPos + new Vector3(0f, progress * gateLiftUnits, 0f);
+        }
+
+        private void CompleteOpen()
+        {
+            if (opened)
+                return;
+            opened = true;
+            progress = 1f;
+            ApplyGatePosition();
+            if (portcullisGate && portcullisGate.TryGetComponent(out Collider2D col))
+                col.enabled = false;
+            WaterShockwaveBus.EmitShockwave(transform.position.x, 6.8f, 0.85f);
+            EncounterSignalBus.Publish(new EncounterSignal("theater.milestone", transform.position, 0f, gameObject, "orleans_sluice_opened"));
+        }
+    }
+}

@@ -112,6 +112,24 @@
       "variants": [
         { "id": "acre_ember_siege", "nameZh": "黎凡特烈焰围城", "weather": "EmberAsh", "catapultIntervalSec": 7.0 }
       ]
+    },
+    {
+      "id": "Era2_Boss_Agincourt",
+      "eraOrder": 2,
+      "nameZh": "1415 年 · 阿金库尔暴雨泥战",
+      "lengthScreens": 8,
+      "verticalSpanScreens": 2.8,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "RainMoatReflection",
+      "waterLineWorldY": -2.90,
+      "killZoneWorldY": -4.2,
+      "checkpointCount": 2,
+      "stageEndEliteId": "boss_e2_agincourt",
+      "enemyPool": ["enm_e2_orl_billman", "enm_e2_orl_pavise", "enm_e2_orl_longbow", "enm_e2_keep_shield_knight"],
+      "variants": [
+        { "id": "agincourt_mud_storm", "nameZh": "阿金库尔暴雨泥战", "weather": "MudLightningStorm", "catapultIntervalSec": 9.0 }
+      ]
     }
   ]
 }

@@ -14,6 +14,8 @@ namespace EpochOfWar.Combat
         [SerializeField] private Transform heroTransform;
         [SerializeField] private Camera mainCamera;
         [SerializeField] private CannaeBossController boss;
+        [SerializeField] private AgincourtBossController agincourtBoss;
+        [SerializeField] private string introLocPrefix = "boss.boss_e1_hannibal.intro.";
         [SerializeField] private Vector2 panTargetPos = new Vector2(252f, 4.8f);
         [SerializeField, Min(0.01f)] private float introDurationSec = 3.5f;
         [SerializeField] private string battleSubtitle = "前 216 年 · 阿普利亚 · 坎尼平原";
@@ -76,12 +78,24 @@ namespace EpochOfWar.Combat
                     break;
                 }
             }
+            if (!boss && !agincourtBoss)
+            {
+                foreach (var candidate in FindObjectsByType<AgincourtBossController>())
+                {
+                    if (candidate.gameObject.scene != gameObject.scene)
+                        continue;
+                    agincourtBoss = candidate;
+                    break;
+                }
+            }
         }
 
         private void LateUpdate()
         {
-            if (!HasPlayed && !IsPlaying && heroTransform && heroTransform.position.x >= triggerX &&
-                (!boss || (boss.IsAlive && !boss.IsActive)))
+            bool bossReady = (!boss && !agincourtBoss) ||
+                (boss && boss.IsAlive && !boss.IsActive) ||
+                (agincourtBoss && agincourtBoss.IsAlive && !agincourtBoss.IsActive);
+            if (!HasPlayed && !IsPlaying && heroTransform && heroTransform.position.x >= triggerX && bossReady)
             {
                 BeginIntro();
                 return;
@@ -134,6 +148,8 @@ namespace EpochOfWar.Combat
             }
             if (boss)
                 boss.SetIntroPlaying(true);
+            if (agincourtBoss)
+                agincourtBoss.SetIntroPlaying(true);
             BuildOverlay();
             RenderBeat(0f);
         }
@@ -151,6 +167,8 @@ namespace EpochOfWar.Combat
                 roared = true;
                 if (boss)
                     boss.PlayIntroRoar();
+                if (agincourtBoss)
+                    agincourtBoss.PlayIntroRoar();
                 CombatEventBus.RaiseCombatSound(CombatSound.ElephantRoar);
                 CombatEventBus.RaiseCombatSound(CombatSound.GaulWarCry);
                 WaterShockwaveBus.RaiseHeavyImpact(0.75f, Vector2.down);
@@ -232,6 +250,12 @@ namespace EpochOfWar.Combat
                 if (completed)
                     boss.ActivateBossFight();
             }
+            if (agincourtBoss)
+            {
+                agincourtBoss.SetIntroPlaying(false);
+                if (completed)
+                    agincourtBoss.ActivateBossFight();
+            }
         }
 
         private void BuildOverlay()
@@ -265,7 +289,7 @@ namespace EpochOfWar.Combat
             if (!overlay || !quote)
                 return;
 
-            const string prefix = "boss.boss_e1_hannibal.intro.";
+            string prefix = string.IsNullOrEmpty(introLocPrefix) ? "boss.boss_e1_hannibal.intro." : introLocPrefix;
             subtitle.text = LocalizationService.Get(prefix + "subtitle", battleSubtitle);
             primary.text = LocalizationService.Get(prefix + "title_primary", bossTitlePrimary);
             secondary.text = LocalizationService.Get(prefix + "title_secondary", bossTitleSecondary);

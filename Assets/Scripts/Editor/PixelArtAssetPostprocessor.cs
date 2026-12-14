@@ -96,7 +96,8 @@ namespace EpochOfWar.Editor
                 if (TryGetAlesiaStagePivot(assetPath, out Vector2 stagePivot) ||
                     TryGetCannaeStagePivot(assetPath, out stagePivot) ||
                     TryGetOrleansStagePivot(assetPath, out stagePivot) ||
-                    TryGetBurningKeepStagePivot(assetPath, out stagePivot))
+                    TryGetBurningKeepStagePivot(assetPath, out stagePivot) ||
+                    TryGetAgincourtStagePivot(assetPath, out stagePivot))
                 {
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = stagePivot;
@@ -117,6 +118,7 @@ namespace EpochOfWar.Editor
                 "UI_Map_WarSmokeFrame.png" => new Vector4(12f, 10f, 12f, 10f),
                 "TILE_Orleans_TimberDeck.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Acre_KeepCourtyard.png" => new Vector4(0f, 0f, 0f, 14f),
+                "TILE_Agincourt_TimberBastion.png" => new Vector4(0f, 0f, 0f, 14f),
                 _ => settings.spriteBorder
             };
 
@@ -347,6 +349,58 @@ namespace EpochOfWar.Editor
                 return false;
 
             return true;
+        }
+
+        public static bool TryGetAgincourtStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            string normalizedPath = path.Replace('\\', '/');
+            if (!normalizedPath.StartsWith("Assets/Art/Era2/StageAgincourt/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(normalizedPath);
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            if (fileName is "TILE_Agincourt_MudRoad.png" or "TILE_Agincourt_TimberBastion.png")
+                pivot = new Vector2(0.5f, 1f);
+            else if (fileName is "BG_Sky_AgincourtStorm.png" or "BG_Agincourt_HighStormClouds.png")
+                pivot = new Vector2(0.5f, 0.5f);
+            else if (fileName.StartsWith("PROP_Agincourt_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG3_Agincourt_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Agincourt_", System.StringComparison.Ordinal))
+                pivot = new Vector2(0.5f, 0f);
+            else
+                return false;
+
+            return true;
+        }
+
+        private static (int rows, int width, int height, int pivotX, int pivotY) AgincourtBossSheetSpec(string fileName)
+        {
+            switch (fileName)
+            {
+                case "PROP_Agincourt_LongbowTower_12f_Sheet.png": return (3, 64, 80, 32, 0);
+                case "VFX_Agincourt_MudShockwave_12f_Sheet.png": return (3, 64, 32, 32, 0);
+                case "VFX_Agincourt_MudGeyser_12f_Sheet.png": return (3, 48, 64, 24, 0);
+                case "VFX_Agincourt_LightningBolt_8f_Sheet.png": return (2, 48, 128, 24, 0);
+            }
+
+            if (fileName.StartsWith("BOSS_E2_Agincourt_Mounted_", System.StringComparison.Ordinal) &&
+                fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return (3, 144, 112, 72, 4);
+
+            if (fileName.StartsWith("BOSS_E2_Agincourt_Foot_", System.StringComparison.Ordinal))
+            {
+                if (fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                    return (4, 96, 80, 48, 4);
+                if (fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                    return (3, 96, 80, 48, 4);
+            }
+
+            return default;
         }
 
         public static bool TryGetBurningKeepStagePivot(string path, out Vector2 pivot)
@@ -587,6 +641,19 @@ namespace EpochOfWar.Editor
                     cols = 4;
                     (rows, cellW, cellH) = (keep.rows, keep.width, keep.height);
                     pivotNorm = new Vector2((float)keep.pivotX / cellW, (float)keep.pivotY / cellH);
+                    pixelsPerUnit = BasePpu;
+                    return true;
+                }
+            }
+
+            if (normalizedPath.StartsWith("Assets/Art/Era2/BossAgincourt/", System.StringComparison.Ordinal))
+            {
+                var agin = AgincourtBossSheetSpec(fileName);
+                if (agin.rows > 0)
+                {
+                    cols = 4;
+                    (rows, cellW, cellH) = (agin.rows, agin.width, agin.height);
+                    pivotNorm = new Vector2((float)agin.pivotX / cellW, (float)agin.pivotY / cellH);
                     pixelsPerUnit = BasePpu;
                     return true;
                 }

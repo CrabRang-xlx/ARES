@@ -615,7 +615,7 @@ namespace EpochOfWar.Core
         {
             return stageId == "Era1_Thermopylae" || stageId == "Era1_Alesia" ||
                 stageId == "Era1_Boss_Cannae" || stageId == "Era2_RainSiegeBridge" ||
-                stageId == "Era2_BurningKeep";
+                stageId == "Era2_BurningKeep" || stageId == "Era2_Boss_Agincourt";
         }
 
         public string ResolveSceneNameForStageId(string stageId)
@@ -626,6 +626,7 @@ namespace EpochOfWar.Core
                 "Era1_Boss_Cannae" => "Era1_Boss_Cannae",
                 "Era2_RainSiegeBridge" => "Era2_RainSiegeBridge",
                 "Era2_BurningKeep" => "Era2_BurningKeep",
+                "Era2_Boss_Agincourt" => "Era2_Boss_Agincourt",
                 _ => "Gate2_Thermopylae_Sandbox"
             };
         }

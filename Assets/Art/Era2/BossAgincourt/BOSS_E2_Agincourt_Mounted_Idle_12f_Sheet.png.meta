@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 790d04bf5383e11469af9d0838417f57
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2230990410129108379
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_0
+  - first:
+      213: -1682996212788816001
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_1
+  - first:
+      213: -7698000084474834665
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_2
+  - first:
+      213: -3330989521528850269
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_3
+  - first:
+      213: 614192572161690764
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_4
+  - first:
+      213: 5215226937872094180
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_5
+  - first:
+      213: 7815863423050918634
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_6
+  - first:
+      213: -5261972738492927262
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_7
+  - first:
+      213: 1069056398217593418
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_8
+  - first:
+      213: 362024964703092026
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_9
+  - first:
+      213: -1205573847452357871
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_10
+  - first:
+      213: -4623219953461503676
+    second: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d6c0d25f116fe10800000000000000
+      internalID: 2230990410129108379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7715628cdbc4a8e0800000000000000
+      internalID: -1682996212788816001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71153fb75b53b2590800000000000000
+      internalID: -7698000084474834665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 224
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a879b2bda2f5c1d0800000000000000
+      internalID: -3330989521528850269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c8167e3ec068800800000000000000
+      internalID: 614192572161690764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e31aeeb445306840800000000000000
+      internalID: 5215226937872094180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea2bef7f56877c60800000000000000
+      internalID: 7815863423050918634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 112
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2f6586ca7b9f6b0800000000000000
+      internalID: -5261972738492927262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a424e9c412d06de00800000000000000
+      internalID: 1069056398217593418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d73fc89cb260500800000000000000
+      internalID: 362024964703092026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11be91029f0f44fe0800000000000000
+      internalID: -1205573847452357871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449dd6b72f507dfb0800000000000000
+      internalID: -4623219953461503676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 16656d79d5301ae4ebc94cefe1a97a0f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: a5cd97c1f149dce4791ca25c26c99377, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F01: 2230990410129108379
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F02: -1682996212788816001
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F03: -7698000084474834665
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F04: -3330989521528850269
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F05: 614192572161690764
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F06: 5215226937872094180
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F07: 7815863423050918634
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F08: -5261972738492927262
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F09: 1069056398217593418
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F10: 362024964703092026
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F11: -1205573847452357871
+      BOSS_E2_Agincourt_Mounted_Idle_12f_Sheet_F12: -4623219953461503676
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -90,6 +90,7 @@ namespace EpochOfWar.Combat
         private EnemyUnitController[] enemies = System.Array.Empty<EnemyUnitController>();
         private EnemyUnitController elite;
         private CannaeBossController cannaeBoss;
+        private AgincourtBossController agincourtBoss;
         private float nextScan;
         private AresStatueSavepoint sanctuary;
         private GameObject uiRoot;
@@ -111,6 +112,7 @@ namespace EpochOfWar.Combat
         private GameObject bossPanel;
         private EnemyUnitController shownElite;
         private CannaeBossController shownCannaeBoss;
+        private AgincourtBossController shownAgincourtBoss;
         private GameObject poisePanel;
         private Image hurtOverlay;
         private Image deathOverlay;
@@ -153,8 +155,10 @@ namespace EpochOfWar.Combat
 
         public EnemyUnitController TrackedElite => elite;
         public float BossHealthRatio => cannaeBoss && cannaeBoss.IsAlive ? (float)cannaeBoss.CurrentHp / cannaeBoss.MaxHp :
+            agincourtBoss && agincourtBoss.IsAlive ? (float)agincourtBoss.CurrentHp / agincourtBoss.MaxHp :
             elite ? (float)elite.CurrentHp / elite.MaxHp : 0f;
         public bool BossPhaseTwo => cannaeBoss && cannaeBoss.IsAlive ? cannaeBoss.CurrentPhase == 2 :
+            agincourtBoss && agincourtBoss.IsAlive ? agincourtBoss.CurrentPhase == 2 :
             elite && elite.IsAlive && elite.ElitePhase == 2;
         public bool IsSanctuaryOpenFor(AresStatueSavepoint statue) => sanctuary && sanctuary == statue;
 
@@ -363,6 +367,21 @@ namespace EpochOfWar.Combat
                     nearest = distance;
                 }
             }
+
+            agincourtBoss = null;
+            nearest = float.PositiveInfinity;
+            foreach (AgincourtBossController candidate in FindObjectsByType<AgincourtBossController>())
+            {
+                if (candidate.gameObject.scene != gameObject.scene || !candidate.isActiveAndEnabled || !candidate.IsAlive ||
+                    (!candidate.IsActive && candidate.CurrentHp == candidate.MaxHp))
+                    continue;
+                float distance = ((Vector2)(candidate.transform.position - hero.transform.position)).sqrMagnitude;
+                if (distance < nearest)
+                {
+                    agincourtBoss = candidate;
+                    nearest = distance;
+                }
+            }
         }
 
         private void UpdateHero()
@@ -489,7 +508,26 @@ namespace EpochOfWar.Combat
                 return;
             }
 
+            if (agincourtBoss && agincourtBoss.IsAlive)
+            {
+                bossPanel.SetActive(true);
+                poisePanel.SetActive(false);
+                if (shownAgincourtBoss != agincourtBoss)
+                {
+                    shownAgincourtBoss = agincourtBoss;
+                    shownCannaeBoss = null;
+                    shownElite = null;
+                    bossHpBar.ResetFill(BossHealthRatio);
+                }
+
+                bossName.text = LocalizationService.Get("hud.boss.agincourt.name");
+                phaseBadge.SetActive(false);
+                bossHpBar.UpdateFill(BossHealthRatio);
+                return;
+            }
+
             shownCannaeBoss = null;
+            shownAgincourtBoss = null;
             const float displayDistance = 24f;
             bool visible = elite && elite.IsAlive &&
                 ((Vector2)(hero.transform.position - elite.transform.position)).sqrMagnitude <= displayDistance * displayDistance;
@@ -550,11 +588,12 @@ namespace EpochOfWar.Combat
         private void OnEnemyKilled(string id, bool isElite, int reward)
         {
             stageSpoilsGold += Mathf.Max(0, reward);
-            if (!isElite && id != "boss_e1_hannibal")
+            bool isBoss = id == "boss_e1_hannibal" || id == "boss_e2_agincourt";
+            if (!isElite && !isBoss)
                 return;
 
-            bool isBoss = id == "boss_e1_hannibal";
-            string key = isBoss ? "hud.toast.boss_slain.cannae" : StageKey() switch
+            string key = id == "boss_e2_agincourt" ? "hud.toast.boss_slain.agincourt" :
+                isBoss ? "hud.toast.boss_slain.cannae" : StageKey() switch
             {
                 "alesia" => "hud.toast.elite_slain.alesia",
                 "thermopylae" => "hud.toast.elite_slain.thermopylae",
@@ -597,6 +636,7 @@ namespace EpochOfWar.Combat
                 "thermopylae" => LocalizationService.Get("stage.Era1_Thermopylae.name"),
                 "orleans" => LocalizationService.Get("stage.Era2_RainSiegeBridge.name"),
                 "burning_keep" => LocalizationService.Get("stage.Era2_BurningKeep.name"),
+                "agincourt" => LocalizationService.Get("stage.Era2_Boss_Agincourt.name"),
                 _ => string.Empty
             };
             string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
@@ -631,6 +671,8 @@ namespace EpochOfWar.Combat
         private string StageKey()
         {
             string scene = gameObject.scene.name ?? string.Empty;
+            if (scene.IndexOf("Agincourt", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "agincourt";
             if (scene.IndexOf("BurningKeep", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return "burning_keep";
             if (scene.IndexOf("RainSiegeBridge", System.StringComparison.OrdinalIgnoreCase) >= 0 ||

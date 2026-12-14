@@ -1,0 +1,556 @@
+fileFormatVersion: 2
+guid: 5fd66cc59e0507d4795a59d921fbb331
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1609582314621705909
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_0
+  - first:
+      213: 1433781288655687350
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_1
+  - first:
+      213: 3232930366172256528
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_2
+  - first:
+      213: 7051595635609815314
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_3
+  - first:
+      213: -526468628193497099
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_4
+  - first:
+      213: -7315630773671090461
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_5
+  - first:
+      213: 6255322097690438876
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_6
+  - first:
+      213: 6553818547549249798
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_7
+  - first:
+      213: 2165500642438224887
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_8
+  - first:
+      213: 7816287858368166888
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_9
+  - first:
+      213: -3030030722026968356
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_10
+  - first:
+      213: 7507603902753312854
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_11
+  - first:
+      213: -1108515380813561178
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_12
+  - first:
+      213: 9157289837616542091
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_13
+  - first:
+      213: -1693271701097039098
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_14
+  - first:
+      213: 9108899239898275162
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_15
+  - first:
+      213: -7500586889986222615
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_16
+  - first:
+      213: 5587125293478269178
+    second: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41e83ca96d99a9e0800000000000000
+      internalID: -1609582314621705909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be8ceb4c70d5e310800000000000000
+      internalID: 1433781288655687350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 019554b0a0daddc20800000000000000
+      internalID: 3232930366172256528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219c730aedc4cd160800000000000000
+      internalID: 7051595635609815314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ffa32f629b91b8f0800000000000000
+      internalID: -526468628193497099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e62b6b3298a97a90800000000000000
+      internalID: -7315630773671090461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc6d744e4e5fc650800000000000000
+      internalID: 6255322097690438876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6012a01de37d3fa50800000000000000
+      internalID: 6553818547549249798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb19696c576d0e10800000000000000
+      internalID: 2165500642438224887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebbb3c0568097c60800000000000000
+      internalID: 7816287858368166888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdaef03bc1b23f5d0800000000000000
+      internalID: -3030030722026968356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65092f9f8fd503860800000000000000
+      internalID: 7507603902753312854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a20d826223cd90f0800000000000000
+      internalID: -1108515380813561178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81bd64079a351f70800000000000000
+      internalID: 9157289837616542091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60bb3e3fb5a4088e0800000000000000
+      internalID: -1693271701097039098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d56f0099f496e70800000000000000
+      internalID: 9108899239898275162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ad9b701b72eb70c4c8d33ac14e9bb844
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: ab953259e7ff2fe47815a411f4bf676d, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F01: -1609582314621705909
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F02: 1433781288655687350
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F03: 3232930366172256528
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F04: 7051595635609815314
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F05: -526468628193497099
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F06: -7315630773671090461
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F07: 6255322097690438876
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F08: 6553818547549249798
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F09: 2165500642438224887
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F10: 7816287858368166888
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F11: -3030030722026968356
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F12: 7507603902753312854
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F13: -1108515380813561178
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F14: 9157289837616542091
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F15: -1693271701097039098
+      BOSS_E2_Agincourt_Foot_Death_16f_Sheet_F16: 9108899239898275162
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

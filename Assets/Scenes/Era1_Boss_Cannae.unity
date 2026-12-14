@@ -4782,6 +4782,8 @@ MonoBehaviour:
   heroTransform: {fileID: 1195081498}
   mainCamera: {fileID: 759517401}
   boss: {fileID: 740327693}
+  agincourtBoss: {fileID: 0}
+  introLocPrefix: boss.boss_e1_hannibal.intro.
   panTargetPos: {x: 262, y: 4.6}
   introDurationSec: 3.5
   battleSubtitle: "\u524D 216 \u5E74 \xB7 \u963F\u666E\u5229\u4E9A \xB7 \u574E\u5C3C\u5E73\u539F"

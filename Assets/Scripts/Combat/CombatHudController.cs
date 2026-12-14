@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace EpochOfWar.Combat
@@ -77,7 +78,6 @@ namespace EpochOfWar.Combat
         private readonly Dictionary<EnemyUnitController, MiniBar> miniBars = new Dictionary<EnemyUnitController, MiniBar>();
         private readonly Image[] fervorPips = new Image[4];
         private static Sprite vignetteSprite;
-        private static Font bossTitleFont;
 
         private HeroVitalsAndFervor hero;
         private HeroCombatController combat;
@@ -95,7 +95,9 @@ namespace EpochOfWar.Combat
         private Text ammoLabel;
         private Image meleeIcon;
         private Text meleeFallback;
+        private Text rangedFallback;
         private Text goldLabel;
+        private Text goldFallback;
         private Text bossName;
         private Text phaseBadgeLabel;
         private GameObject phaseBadge;
@@ -109,6 +111,16 @@ namespace EpochOfWar.Combat
         private Image skyOverlay;
         private Image warmOverlay;
         private GameObject sanctuaryPanel;
+        private Text sanctuaryTitle;
+        private Text telemetryLabel;
+        private Button languageToggle;
+        private Text languageLabel;
+        private static readonly string[] SanctuaryOptionKeys =
+        {
+            "shrine.ares.option.rest", "shrine.ares.option.weapon", "shrine.ares.option.fervor", "shrine.ares.option.leave",
+            "shrine.ares.option.lang"
+        };
+        private readonly Text[] sanctuaryOptions = new Text[SanctuaryOptionKeys.Length];
         private float hurtPulse;
         private float deathFade;
         private float skyUntil;
@@ -139,6 +151,14 @@ namespace EpochOfWar.Combat
             CombatEventBus.OnHealAmount += OnHeal;
             CombatEventBus.OnFervorSkillCast += OnSkill;
             CombatEventBus.OnToast += ShowToast;
+            LocalizationService.OnLanguageChanged += OnLanguageChanged;
+            if (combat)
+                combat.IsPrimaryClickOverHud = IsPointerOverLanguageToggle;
+            if (languageToggle)
+            {
+                languageToggle.gameObject.SetActive(true);
+                RefreshStaticLabels();
+            }
         }
 
         private void OnDisable()
@@ -151,20 +171,59 @@ namespace EpochOfWar.Combat
             CombatEventBus.OnHealAmount -= OnHeal;
             CombatEventBus.OnFervorSkillCast -= OnSkill;
             CombatEventBus.OnToast -= ShowToast;
+            LocalizationService.OnLanguageChanged -= OnLanguageChanged;
+            if (combat)
+                combat.IsPrimaryClickOverHud = null;
             CloseSanctuary();
             if (uiRoot)
                 uiRoot.SetActive(false);
+            if (languageToggle)
+                languageToggle.gameObject.SetActive(false);
             foreach (MiniBar bar in miniBars.Values)
                 bar.Root.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (!languageToggle || languageToggle.transform.IsChildOf(transform))
+                return;
+            if (Application.isPlaying)
+                Destroy(languageToggle.gameObject);
+            else
+                DestroyImmediate(languageToggle.gameObject);
         }
 
         private void Start()
         {
             if (!keybindStrip)
-                keybindStrip = GameObject.Find("Gate2Badge");
+            {
+                foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+                {
+                    foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+                    {
+                        if (child.name != "Gate2Badge")
+                            continue;
+                        keybindStrip = child.gameObject;
+                        break;
+                    }
+                    if (keybindStrip)
+                        break;
+                }
+            }
             if (keybindStrip)
+            {
+                foreach (Text label in keybindStrip.GetComponentsInChildren<Text>(true))
+                {
+                    if (label.name != "TelemetryText")
+                        continue;
+                    telemetryLabel = label;
+                    GameTypography.StyleHudPixel(telemetryLabel, 18, Cream);
+                    break;
+                }
                 keybindStrip.SetActive(false);
+            }
             BuildHud();
+            RefreshStaticLabels();
         }
 
         private void Update()
@@ -185,6 +244,8 @@ namespace EpochOfWar.Combat
             UpdateBoss();
             UpdateOverlays(now);
             var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.f8Key.wasPressedThisFrame)
+                LocalizationService.ToggleLanguage();
             if (keybindStrip && keyboard != null && keyboard.hKey.wasPressedThisFrame)
                 keybindStrip.SetActive(!keybindStrip.activeSelf);
             ReadSanctuaryInput();
@@ -281,12 +342,12 @@ namespace EpochOfWar.Combat
             meleeFallback.enabled = !equippedIcon;
             if (!equippedIcon)
             {
-                meleeFallback.text = weaponId switch
+                meleeFallback.text = LocalizationService.Get(weaponId switch
                 {
-                    "wep_e1_gladius" => "剑",
-                    "wep_e1_bronze_axe" => "斧",
-                    _ => "矛"
-                };
+                    "wep_e1_gladius" => "hud.fallback.melee.sword",
+                    "wep_e1_bronze_axe" => "hud.fallback.melee.axe",
+                    _ => "hud.fallback.melee.spear"
+                });
             }
 
             for (int i = 0; i < fervorPips.Length; i++)
@@ -310,13 +371,13 @@ namespace EpochOfWar.Combat
                     bossHpBar.ResetFill(BossHealthRatio);
                 }
 
-                bossName.text = "前 216 坎尼 · 汉尼拔与重甲战象";
-                phaseBadgeLabel.text = cannaeBoss.IsFinaleTriggered ? "终局 · 坎尼之钳" : cannaeBoss.CurrentPhase switch
+                bossName.text = LocalizationService.Get("hud.boss.cannae.name");
+                phaseBadgeLabel.text = LocalizationService.Get(cannaeBoss.IsFinaleTriggered ? "hud.boss.cannae.phase.finale" : cannaeBoss.CurrentPhase switch
                 {
-                    2 => "二阶段 · 战象破阵",
-                    3 => "三阶段 · 双翼合围",
+                    2 => "hud.boss.cannae.phase.2",
+                    3 => "hud.boss.cannae.phase.3",
                     _ => string.Empty
-                };
+                });
                 phaseBadge.SetActive(phaseBadgeLabel.text.Length > 0);
                 bossHpBar.UpdateFill(BossHealthRatio);
                 return;
@@ -340,10 +401,10 @@ namespace EpochOfWar.Combat
                 bossHpBar.ResetFill(BossHealthRatio);
             }
             bool isChieftain = elite.EnemyId == "enm_e1_gaul_elite_chieftain";
-            bossName.text = isChieftain
-                ? "高卢部族战酋 · GAUL TRIBAL CHIEFTAIN"
-                : "不死军百夫长 · IMMORTAL CENTURION";
-            phaseBadgeLabel.text = isChieftain ? "二阶段 · 部族狂怒" : "二阶段 · 帝王狂怒";
+            bossName.text = LocalizationService.Get(isChieftain
+                ? "hud.boss.elite.chieftain.name" : "hud.boss.elite.immortal.name");
+            phaseBadgeLabel.text = LocalizationService.Get(isChieftain
+                ? "hud.boss.elite.chieftain.phase.2" : "hud.boss.elite.immortal.phase.2");
             phaseBadge.SetActive(BossPhaseTwo);
             bossHpBar.UpdateFill(BossHealthRatio);
             poiseBar.UpdateFill((float)elite.CurrentPoise / Mathf.Max(1, elite.MaxPoise));
@@ -379,8 +440,59 @@ namespace EpochOfWar.Combat
 
         private void OnEnemyKilled(string id, bool isElite, int reward)
         {
-            if (isElite && id != "boss_e1_hannibal")
-                ShowToast("强敌已斩 · 温泉关通道肃清");
+            if (!isElite && id != "boss_e1_hannibal")
+                return;
+
+            string key = id == "boss_e1_hannibal" ? "hud.toast.boss_slain.cannae" : StageKey() switch
+            {
+                "alesia" => "hud.toast.elite_slain.alesia",
+                "thermopylae" => "hud.toast.elite_slain.thermopylae",
+                _ => "hud.toast.elite_slain"
+            };
+            ShowToast(LocalizationService.Get(key));
+        }
+
+        private string StageKey()
+        {
+            string scene = gameObject.scene.name ?? string.Empty;
+            if (scene.IndexOf("Alesia", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "alesia";
+            if (scene.IndexOf("Cannae", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "cannae";
+            return scene.IndexOf("Thermopylae", System.StringComparison.OrdinalIgnoreCase) >= 0 ? "thermopylae" : string.Empty;
+        }
+
+        private void OnLanguageChanged(GameLanguage language)
+        {
+            BuildHud();
+            RefreshStaticLabels();
+            UpdateHero();
+            UpdateBoss();
+            ShowToast(LocalizationService.Get("hud.toast.lang_switched"));
+        }
+
+        private void RefreshStaticLabels()
+        {
+            sanctuaryTitle.text = LocalizationService.Get("shrine.ares.title");
+            GameTypography.StyleEpicTitle(sanctuaryTitle, 34, Gold);
+            for (int i = 0; i < sanctuaryOptions.Length; i++)
+            {
+                sanctuaryOptions[i].text = LocalizationService.Get(SanctuaryOptionKeys[i]);
+                GameTypography.StyleEpicTitle(sanctuaryOptions[i], 24, Cream);
+            }
+            GameTypography.StyleEpicTitle(bossName, 27, Gold);
+            GameTypography.StyleEpicTitle(phaseBadgeLabel, 21, new Color32(255, 175, 103, 255));
+            languageLabel.text = LocalizationService.Get("ui.lang.toggle");
+            if (rangedFallback)
+                rangedFallback.text = LocalizationService.Get("hud.fallback.ranged.bow");
+            if (goldFallback)
+                goldFallback.text = LocalizationService.Get("hud.label.gold");
+            if (telemetryLabel)
+            {
+                string stage = StageKey();
+                if (!string.IsNullOrEmpty(stage))
+                    telemetryLabel.text = LocalizationService.Get("hud.telemetry." + stage);
+            }
         }
 
         private void ShowToast(string message)
@@ -440,6 +552,8 @@ namespace EpochOfWar.Combat
                 SelectSanctuaryOption(2);
             else if (keyboard.digit3Key.wasPressedThisFrame)
                 SelectSanctuaryOption(3);
+            else if (keyboard.digit5Key.wasPressedThisFrame && !keyboard.f8Key.wasPressedThisFrame)
+                SelectSanctuaryOption(5);
         }
 
         private void SelectSanctuaryOption(int option)
@@ -457,10 +571,13 @@ namespace EpochOfWar.Combat
                     break;
                 case 3:
                     hero.Fervor.SetPoints(hero.Fervor.MaxPoints);
-                    ShowToast("战意试炼 · 战意已补满");
+                    ShowToast(LocalizationService.Get("hud.toast.fervor_trial"));
                     break;
                 case 4:
                     CloseSanctuary();
+                    break;
+                case 5:
+                    LocalizationService.ToggleLanguage();
                     break;
             }
         }
@@ -490,10 +607,11 @@ namespace EpochOfWar.Combat
 
             BuildHeroCluster(root);
             BuildBossCluster(root);
+            BuildLanguageToggle(root);
 
             RectTransform notification = Mount(root, "Toast", new Vector2(0.5f, 1f),
                 new Vector2(0f, -100f), new Vector2(860f, 58f), toastRibbon);
-            toast = Label(notification, "Message", "", Vector2.zero, new Vector2(790f, 48f), 27);
+            toast = Label(notification, "Message", "", Vector2.zero, new Vector2(790f, 48f), 24);
             notification.gameObject.SetActive(false);
 
             RectTransform sanctuaryRect = Mount(root, "Ares Sanctuary", Vector2.one * 0.5f,
@@ -501,9 +619,9 @@ namespace EpochOfWar.Combat
             sanctuaryPanel = sanctuaryRect.gameObject;
             if (!sanctuaryTablet)
                 Graphic(sanctuaryRect, Obsidian);
-            Label(sanctuaryRect, "Title", "阿瑞斯神龛", new Vector2(0f, 108f), new Vector2(620f, 42f), 34).color = Gold;
-            string[] options = { "1  战神休整 · 补给并存档", "2  切换武器", "3  战意试炼补满", "4  离开神龛" };
-            for (int i = 0; i < options.Length; i++)
+            sanctuaryTitle = Label(sanctuaryRect, "Title", "", new Vector2(0f, 108f), new Vector2(620f, 42f), 34);
+            sanctuaryTitle.color = Gold;
+            for (int i = 0; i < sanctuaryOptions.Length; i++)
             {
                 int option = i + 1;
                 RectTransform row = Rect(sanctuaryRect, "Sanctuary Option", Vector2.one * 0.5f,
@@ -514,15 +632,74 @@ namespace EpochOfWar.Combat
                 var button = row.gameObject.AddComponent<Button>();
                 button.targetGraphic = image;
                 button.onClick.AddListener(() => SelectSanctuaryOption(option));
-                Label(row, "Option Label", options[i], Vector2.zero, new Vector2(470f, 39f), 24);
+                sanctuaryOptions[i] = Label(row, "Option Label", "", Vector2.zero, new Vector2(470f, 39f), 24);
             }
             sanctuaryPanel.SetActive(false);
+            RefreshStaticLabels();
 
-            if (Application.isPlaying && !FindAnyObjectByType<EventSystem>())
+            if (Application.isPlaying)
+                EnsureEventSystem();
+        }
+
+        private void BuildLanguageToggle(RectTransform fallback)
+        {
+            RectTransform parent = fallback;
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
             {
-                var events = new GameObject("Combat UI Events", typeof(EventSystem), typeof(InputSystemUIInputModule));
-                events.transform.SetParent(uiRoot.transform, false);
+                if (root.name != "UI_HD_OverlayCanvas" || !root.TryGetComponent(out Canvas canvas))
+                    continue;
+                parent = (RectTransform)canvas.transform;
+                if (!root.TryGetComponent<GraphicRaycaster>(out _))
+                    root.AddComponent<GraphicRaycaster>();
+                RectTransform telemetry = parent.Find("Gate2Badge") as RectTransform;
+                if (telemetry && telemetry.anchorMin == Vector2.one)
+                    telemetry.anchoredPosition = new Vector2(telemetry.anchoredPosition.x, -62f);
+                break;
             }
+
+            RectTransform rect = Rect(parent, "Language Toggle", Vector2.one, Vector2.zero, new Vector2(120f, 40f));
+            rect.pivot = Vector2.one;
+            rect.anchoredPosition = new Vector2(-24f, -18f);
+            Image frame = Graphic(rect, toastRibbon ? Cream : Bronze);
+            frame.sprite = toastRibbon;
+            frame.raycastTarget = true;
+            if (!toastRibbon)
+                Graphic(Rect(rect, "Bronze Inset", Vector2.one * 0.5f, Vector2.zero, new Vector2(114f, 34f)), Obsidian);
+            languageLabel = Label(rect, "Language", "", Vector2.zero, new Vector2(110f, 36f), 20);
+            languageToggle = rect.gameObject.AddComponent<Button>();
+            languageToggle.targetGraphic = frame;
+            languageToggle.navigation = new Navigation { mode = Navigation.Mode.None };
+            languageToggle.onClick.AddListener(() => LocalizationService.ToggleLanguage());
+        }
+
+        private bool IsPointerOverLanguageToggle(Vector2 screenPosition)
+        {
+            if (!languageToggle || !languageToggle.isActiveAndEnabled)
+                return false;
+            Canvas canvas = languageToggle.GetComponentInParent<Canvas>();
+            Camera eventCamera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)languageToggle.transform,
+                screenPosition, eventCamera);
+        }
+
+        private void EnsureEventSystem()
+        {
+            EventSystem events = EventSystem.current ? EventSystem.current : FindAnyObjectByType<EventSystem>();
+            if (!events)
+            {
+                var root = new GameObject("Combat UI Events", typeof(EventSystem));
+                if (root.scene != gameObject.scene)
+                    SceneManager.MoveGameObjectToScene(root, gameObject.scene);
+                events = root.GetComponent<EventSystem>();
+            }
+
+            if (!events.TryGetComponent(out InputSystemUIInputModule module))
+                module = events.gameObject.AddComponent<InputSystemUIInputModule>();
+            if (events.TryGetComponent(out StandaloneInputModule legacy))
+                legacy.enabled = false;
+            if (!module.actionsAsset)
+                module.AssignDefaultActions();
+            module.enabled = true;
         }
 
         private void BuildHeroCluster(RectTransform root)
@@ -531,7 +708,7 @@ namespace EpochOfWar.Combat
             RectTransform health = Mount(vitals, "Hero HP Frame", Vector2.one * 0.5f,
                 new Vector2(390f, -119f), new Vector2(440f, 46f), hpBarFrame);
             hpBar = CreateBar(health, new Vector2(-30f, 0f), new Vector2(348f, 25f), Crimson, hpBarFill);
-            hpLabel = Label(health, "HP", "", new Vector2(-26f, 0f), new Vector2(100f, 32f), 22);
+            hpLabel = Label(health, "HP", "", new Vector2(-26f, 0f), new Vector2(100f, 32f), 20);
 
             RectTransform fervor = Mount(vitals, "Fervor Frame", Vector2.one * 0.5f,
                 new Vector2(350f, -162f), new Vector2(340f, 36f), fervorBarFrame);
@@ -555,11 +732,11 @@ namespace EpochOfWar.Combat
                 new Vector2(64f, 64f), roundSlotFrame);
             Mount(bow, "Bow Icon", Vector2.one * 0.5f, Vector2.zero, new Vector2(46f, 46f), iconBow);
             if (!iconBow)
-                Label(bow, "Bow", "弓", Vector2.zero, new Vector2(44f, 44f), 22);
+                rangedFallback = Label(bow, "Bow", "", Vector2.zero, new Vector2(44f, 44f), 22);
             RectTransform ammoBadge = Rect(bow, "Arrow Badge", Vector2.one * 0.5f, new Vector2(20f, -20f), new Vector2(36f, 24f));
             Graphic(ammoBadge, Bronze);
             Graphic(Rect(ammoBadge, "Inset", Vector2.one * 0.5f, Vector2.zero, new Vector2(32f, 20f)), Obsidian);
-            ammoLabel = Label(ammoBadge, "Arrow Count", "", Vector2.zero, new Vector2(32f, 22f), 19);
+            ammoLabel = Label(ammoBadge, "Arrow Count", "", Vector2.zero, new Vector2(32f, 22f), 18);
 
             Mount(vitals, "Item Slot 1", Vector2.one * 0.5f, new Vector2(270f, -225f),
                 new Vector2(48f, 48f), squareItemSlot);
@@ -568,8 +745,8 @@ namespace EpochOfWar.Combat
             RectTransform coin = Mount(vitals, "Gold Coin", Vector2.one * 0.5f, new Vector2(383f, -225f),
                 new Vector2(32f, 32f), iconGoldCoin);
             if (!iconGoldCoin)
-                Label(coin, "Gold", "金", Vector2.zero, new Vector2(30f, 30f), 19);
-            goldLabel = Label(coin, "Gold Count", "", new Vector2(72f, 0f), new Vector2(100f, 32f), 23);
+                goldFallback = Label(coin, "Gold", "", Vector2.zero, new Vector2(30f, 30f), 18);
+            goldLabel = Label(coin, "Gold Count", "", new Vector2(72f, 0f), new Vector2(100f, 32f), 24);
             goldLabel.alignment = TextAnchor.MiddleLeft;
         }
 
@@ -582,11 +759,6 @@ namespace EpochOfWar.Combat
                 new Vector2(0f, 40f), new Vector2(540f, 34f));
             Graphic(namePlate, new Color32(12, 8, 12, 178));
             bossName = Label(boss, "Elite Name", "", new Vector2(0f, 40f), new Vector2(760f, 34f), 27);
-            if (!bossTitleFont)
-                bossTitleFont = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "SimSun", "Noto Serif CJK SC" }, 27);
-            if (bossTitleFont)
-                bossName.font = bossTitleFont;
-            bossName.color = Gold;
             RectTransform health = Mount(boss, "Elite HP Frame", Vector2.one * 0.5f,
                 Vector2.zero, new Vector2(760f, 52f), bossBarFrame);
             bossHpBar = CreateBar(health, Vector2.zero, new Vector2(630f, 22f), Crimson, hpBarFill);
@@ -596,11 +768,9 @@ namespace EpochOfWar.Combat
             poiseBar = CreateBar(poise, Vector2.zero, new Vector2(426f, 8f), Gold, fervorSegmentFill, false);
 
             RectTransform phase = Mount(boss, "Phase Two Badge", Vector2.one * 0.5f,
-                new Vector2(0f, 72f), new Vector2(240f, 35f), toastRibbon);
+                new Vector2(0f, 72f), new Vector2(450f, 35f), toastRibbon);
             phaseBadge = phase.gameObject;
-            phaseBadgeLabel = Label(phase, "Phase", "二阶段 · 帝王狂怒", Vector2.zero,
-                new Vector2(220f, 32f), 21);
-            phaseBadgeLabel.color = new Color32(255, 175, 103, 255);
+            phaseBadgeLabel = Label(phase, "Phase", "", Vector2.zero, new Vector2(420f, 32f), 21);
             phaseBadge.SetActive(false);
             bossPanel.SetActive(false);
         }
@@ -635,17 +805,12 @@ namespace EpochOfWar.Combat
         {
             RectTransform rect = Rect(parent, name, Vector2.one * 0.5f, position, size);
             var label = rect.gameObject.AddComponent<Text>();
-            label.font = CombatFeedbackDirector.CombatFont;
-            label.fontSize = fontSize;
             label.alignment = TextAnchor.MiddleCenter;
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             label.verticalOverflow = VerticalWrapMode.Overflow;
             label.raycastTarget = false;
-            label.color = Cream;
             label.text = value;
-            var shadow = label.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = new Color32(24, 13, 15, 230);
-            shadow.effectDistance = new Vector2(1f, -2f);
+            GameTypography.StyleHudPixel(label, fontSize, Cream);
             return label;
         }
 

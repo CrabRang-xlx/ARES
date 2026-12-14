@@ -157,6 +157,8 @@ namespace EpochOfWar.Combat
 
         private void Awake() => EnsureInitialized();
 
+        private void OnEnable() => CombatEventBus.OnAlliedSiegeImpact += OnAlliedSiegeImpact;
+
         private void Start()
         {
             if (!playerTarget)
@@ -328,10 +330,20 @@ namespace EpochOfWar.Combat
 
         private void OnDisable()
         {
+            CombatEventBus.OnAlliedSiegeImpact -= OnAlliedSiegeImpact;
             ClearWarCryBuff();
             ClearWardenVolley();
             if (flashing)
                 SetHitFlash(false);
+        }
+
+        private void OnAlliedSiegeImpact(Vector3 point, float radius, DamagePayload payload)
+        {
+            if (!payload.Source || payload.Source.scene != gameObject.scene || !IsAlive)
+                return;
+
+            if (((Vector2)(transform.position - point)).sqrMagnitude <= radius * radius)
+                ApplyDamage(payload);
         }
 
         private void Patrol(double now)
@@ -886,20 +898,19 @@ namespace EpochOfWar.Combat
             float relativeDirection = payload.Direction.x * (facingRight ? 1f : -1f);
             double now = Time.timeAsDouble;
             ExpireWarCryBuff(now);
-            if (CanBlockFront() && relativeDirection < 0f && !payload.GuardBreak)
-            {
-                RecoilFromShield(now);
-                return new DamageResult(false, true, false, false, false, 0);
-            }
-
-            bool guardBroken = CanBlockFront() && (payload.GuardBreak || relativeDirection > 0f);
-            int damage = Mathf.Min(currentHp, payload.Amount);
+            bool canBlock = CanBlockFront();
+            bool blocked = canBlock && relativeDirection < 0f && !payload.GuardBreak;
+            bool guardBroken = canBlock && (payload.GuardBreak || relativeDirection > 0f);
+            int damage = Mathf.Min(currentHp, blocked ? Mathf.Max(1, Mathf.RoundToInt(payload.Amount * 0.5f)) : payload.Amount);
+            int poiseDamage = blocked ? Mathf.Max(1, payload.PoiseDamage / 2) : payload.PoiseDamage;
             currentHp -= damage;
-            currentPoise -= Mathf.Clamp(payload.PoiseDamage, 0, currentPoise);
+            currentPoise -= Mathf.Clamp(poiseDamage, 0, currentPoise);
             bool killed = currentHp == 0;
             bool staggered = !killed && currentPoise <= 0;
             flashEndsAt = now + rules.hitFlashSeconds;
             SetHitFlash(true);
+            if (blocked)
+                RecoilFromShield(now);
             if (killed)
             {
                 Die(payload);
@@ -913,14 +924,18 @@ namespace EpochOfWar.Combat
                     EnterState(EnemyAiState.Staggered, now, rules.staggerSeconds);
                 }
 
-                recoilEndsAt = now + rules.hurtRecoilSeconds;
-                SetHorizontalSpeed(0f);
-                if (body && payload.KnockbackImpulse > 0f)
-                    body.AddForce(payload.Direction.normalized * payload.KnockbackImpulse, ForceMode2D.Impulse);
-                OnReactionTriggered?.Invoke(staggered ? EnemyReactionId.Stagger : EnemyReactionId.Hurt);
+                if (!blocked)
+                {
+                    recoilEndsAt = now + rules.hurtRecoilSeconds;
+                    SetHorizontalSpeed(0f);
+                    if (body && payload.KnockbackImpulse > 0f)
+                        body.AddForce(payload.Direction.normalized * payload.KnockbackImpulse, ForceMode2D.Impulse);
+                }
+                if (staggered || !blocked)
+                    OnReactionTriggered?.Invoke(staggered ? EnemyReactionId.Stagger : EnemyReactionId.Hurt);
             }
 
-            return new DamageResult(true, false, guardBroken, staggered, killed, damage);
+            return new DamageResult(true, blocked, guardBroken, staggered, killed, damage);
         }
 
         private void RecoilFromShield(double now)

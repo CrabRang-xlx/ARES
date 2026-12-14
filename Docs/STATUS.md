@@ -1,36 +1,37 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-14 06:10 (Asia/Shanghai)
-> **当前阶段**：**Gate 3 阿莱西亚全面大修 + Gate 4 Era 1 关底·前 216 坎尼会战（8 屏多垂直立体关卡 + 巨型重甲战象与汉尼拔三阶段 Boss）全量落地，`116 / 116` EditMode 测试全绿（0 错误/0 警告）且 15 屏 1080p GPU 实机渲染质检 `15 / 15 PASS — SHIP-READY`**（主 Agent Gemini + `gpt-6.3-astra` + `gpt-6.2-sol` 协同完成）：
-> - **Gate 3 阿莱西亚围城战全面重制（`Assets/Scenes/Era1_Alesia.unity` · 7 屏 `7/7 PASS`）**：
->   - 彻底根除箭塔下与平台衔接处的隐形空气墙与角色穿模/浮空，为箭塔补齐 `PlayFront` 前栏杆遮挡层；修复天空 1:1 零拉伸（消除星空拉伸条与竖纹）、攻城槌移至 S4 开阔阵地、壕沟泥地背板精确封口至 `-2.89u`（保留水下倒影）；
->   - **主角长弓全面升级**：发射点精确校准至弓弦实际高度 `1.953125u`（告别脚部出箭），**右键（RMB）按住可自由方向瞄准射击**（像素准星 + 5 点抛物线落点预览，同时向后兼容 `U` 键快射），并落地 **`ShootableRopeDrawbridge.cs` 射断拉绳放吊桥解谜机关**（S3 西壕沟 & S6 缺口壕沟）；
->   - **活战场下层战壕 + 真实远程齐射源**：路基下方改造成实时厮杀的罗马 vs 高卢战壕搏杀小队（`VFX_Alesia_TrenchClash_12f_Sheet`）与巨盾掩护的罗马战壕弓手小队（`VFX_Alesia_TrenchArchers_12f_Sheet`），`E` 键三波战意火箭齐射改由活着的战壕弓手齐射而出；
->   - **水面波纹 Shader 重写**：重写 `WaterShockwaveBus.cs` / `WaterReflectionRendererFeature2D.cs` / `KingdomMirrorWater2D.shader`（统一时钟 `_WaterNowTime`、精确 `ViewportToWorldPoint` 视锥世界坐标、岸线锚定 `0.22u` + `3.6×` 透视压扁 + `1px` 细银波峰，彻底根除错位与橙色粗圆环）；
->   - **可见可开火罗马 Onager 投石机 + 围城活背景 + 凯尔特长号战鼓升级**：4 门动画投石机（`PROP_Alesia_OnagerCatapult_Fire_12f_Sheet`）全部实装可见并同步开火动画；新增 `AlesiaLivingBackdrop.cs` 驱动远景被围攻山城持续冒烟、屋顶火光与远距火石抛射；战鼓手补全 `12f` 战吼动画、`VFX_GaulWarCryAura_12f_Sheet` 激励光环 + `"战吼激励!"` 飘字与 CC0 凯尔特长号战鼓实录音效（`sfx_gaul_warcry.ogg`）。
-> - **Gate 4 Era 1 终局 · 前 216 坎尼会战（`Assets/Scenes/Era1_Boss_Cannae.unity` · 8 屏 `320u` · `8/8 PASS`）**：
->   - **115 张全新高规格原生 `PPU=16` 像素美术 + 100% 配对 Sobel 法线图**（`Assets/Art/Era1/Cannae/` & `Assets/Art/Era1/StageCannae/`）：无水面、纯血暮红尘阿普利亚焦土多垂直战地（双层罗马攻城塔 `3.25u/6.50u`、双拱石砌输水道、木栈道、干涸奥菲杜斯河床、射绳放吊桥、5 座可射落灼热沥青火锅机关 `ShootableHangingTrap.cs`、下层罗马 vs 迦太基血战厮杀与沃尔图努斯风沙动效 `CannaeLivingBackdrop.cs`）；
->   - **5 种全新迦太基/布匿敌兵**（`libyan_shieldwall` 利比亚重盾兵、`balearic_slinger` 巴利阿里投石兵、`iberian_falcata` 伊比利亚弯刀手、`numidian_rider` 努米底亚轻骑、`elephant_warden` 驯象重卫，全员严格执行 `DEC-005` `attackDamage = 1`）；
->   - **Boss 战前电影感开场演出（`BossIntroDirector.cs`）**：跨过 `x=228` 自动锁定操作、上下黑边滑入、镜头平滑右移扫过坎尼血暮角斗场、揭示汉尼拔与巨型重甲战象、触发 CC0 真实象吼（`sfx_elephant_roar.ogg`）+ `0.75` 强震屏 + 双语标题卡，随后镜头归位切入实战；
->   - **巨型重甲战象（`192×144px` = `12u×9u`，8 套动作表）+ 象舆汉尼拔·巴卡（`72×64px`，3 套动作表）多阶段 Boss（`CannaeBossController.cs`）**：**3 阶段 + 15% 绝境狂怒共 9 招清晰前摇招式**（象鼻重砸、獠牙冲锋、大地践踏冲击波、努米底亚骑兵波次突袭、迦太基战旗空投等），`420 HP`、`attackDamage = 1`、`hazardDamage = 1`、`150` 金币奖励，完整对接实时 Boss 血条与阶段徽章。
-> - **5 条新增人耳审核 CC0 1.0 实录音效**（`sfx_gaul_warcry.ogg`、`sfx_elephant_roar.ogg`、`sfx_rope_snap.ogg`、`sfx_drawbridge_drop.ogg`、`sfx_boulder_impact.ogg`，全部登记于 `ATTRIBUTION_CC0.txt`）。
-> - **真实验证全绿**：Unity 6.6 `EditMode` **`116 / 116` 全绿（`0` 失败、`0` CS 警告/错误）** · 全部 **15 屏（Alesia 7 屏 + Cannae 8 屏）1080p GPU 实机渲染截图经独立视觉评审 `15 / 15 PASS — SHIP-READY`**。
-> **最近健康提交**：即将提交 `Gate 3 Overhaul + Gate 4 Cannae 8-Screen Multi-Tier Finale & Colossal War Elephant Boss (116/116 tests, 15/15 GPU QA)`
+> **最后更新**：2026-12-14 11:10 (Asia/Shanghai)
+> **当前阶段**：**Era 1 全三关实玩反馈 14 项综合大精修 + 中英双语实时切换全量落地，`130 / 130` EditMode 测试全绿（0 警告/0 错误）且 15 屏 1080p GPU 实机渲染质检 `15 / 15 PASS — SHIP-READY`**（主 Agent Gemini + `gpt-6.3-astra` + `gpt-6.2-sol` + `DeepSeek V4.1 Flash` 四方协同完成）：
+> - **全局操作、战斗与 UI / 字体 / 双语体系全面升级**：
+>   - **单按 `S`（或 `↓`）快速下穿单向平台**（全关卡通用，同时兼容 `S+Space`）；
+>   - **右键（RMB）持弓瞄准慢步动画（4A）**：`gpt-6.3-astra` 按锁定 `HiRes32` 主角规范新制 `HERO_E1_Bow_WalkAim_12f_Sheet.png`（12 帧 + 法线图，精确匹配 `1.953125u` 箭台偏移），按住右键以 `55%` 战术移速自然迈步瞄准，已同步接入温泉关、阿莱西亚、坎尼三关；
+>   - **持盾敌人改为正面减伤**：正面受击由 100% 零伤格挡改为 **50% 减伤（保底扣 1 血）+ 金属火花与削韧 + `"盾挡减伤" / "GLANCING"` 飘字**，绕背或破盾重击打满 100% 伤害；
+>   - **阿瑞斯雕像地标强化 + 引导 + 上高台**：雕像放大至 `1.32×`，未点燃时自带金色上升神光微粒与靠近 `8.5u` 浮现双语 `[F] 点燃阿瑞斯雕像` 脉冲引导牌，阿莱西亚 S4（石阶高台 `y=2.0u`）与坎尼 S4（木栈高台 `y=3.25u`）中段雕像移至显眼高台；
+>   - **号角手战吼光环瘦身**：视觉直径压缩至紧凑 `3.2u`（`PlayBack` 层、`0.62` 透明度），清晰不遮视野；
+>   - **批准字体方案 C（混排）**：`GameTypography.cs` 正式接入开源 `FusionPixel12px.ttf`（HUD 血量/金币/箭矢/按键/战斗飘字）+ `Noto Serif SC Bold / Palatino Linotype Bold`（Boss 标题/阶段徽章/神龛大字与说明），全 UI 统一黑金浮雕描边与阴影；
+>   - **中英双语实时切换（DeepSeek 起草 + 主 Agent 逐条审校）**：新增 `Assets/Resources/Data/localization.json`（150+ 词条）与 `LocalizationService.cs`，HUD 右上角新增可点击古铜 **`中/EN` 切换按钮**（并支持 `F8` 与神龛选项 `5`，自动记忆偏好），实时刷新全部 HUD、Boss 标题、开场演出、神龛菜单、雕像引导、飘字、Toast 与操作提示。
+> - **Gate 3 阿莱西亚专项精修（`Era1_Alesia.unity` · `7/7 PASS`）**：
+>   - **7.5u 加宽护城河 + 精准铰链吊桥**：S3 与 S6 护城河由 `4.0u` 扩宽至 `7.5u`（无法硬跳跨越），吊桥板加长至 `7.7u` 且铰链与拉绳精准接实岸边与滑轮，下方保留松林透景与 2px 湿泥水线；
+>   - **消除 `E` 键火箭穿帮**：画面内无可见战壕弓手时，自动改为从**屏幕最左侧画外**大抛物线齐射入场；
+>   - **3A 我方罗马友军投石机**：Onager 投石机改为明确向右轰击高卢阵地与地面敌兵（对敌军造成 AOE 伤害与击退、绝不伤主角），大幅强化爆尘火星、震屏与 `8.8u` 宽幅水面冲击波纹；S4/S6 投石机移至开阔阵地零穿模。
+> - **Gate 4 坎尼会战专项精修（`Era1_Boss_Cannae.unity` · `8/8 PASS`）**：
+>   - **5 层全新原生 `640×360` 单太阳全景远景**：拆分为无太阳暮色天穹 + **单轮独立不重复落日**（全 8 屏绝不出现双太阳）+ 严格位于顶部 `7%–15%` 的高空薄云（释放 80%+ 开阔视野）+ 坎尼山顶堡垒群山 `BG3` + 压暗去饱和的奥菲杜斯河谷新月合围 `BG2`（并将沃尔图努斯风沙移出太阳光晕）；
+>   - **汉尼拔精确站入战象象舆**：修复朝向二次取反 Bug 并将高度微调至 `5.25u`，汉尼拔在左右转身、咆哮、冲锋与跪地全态下均严丝合缝站实木筐底沿；
+>   - **高对比象牙白金 + 黑曜石描边预警**：全面替换血红背景下的红色预警条，Boss 与督师预警清晰锐利；
+>   - **Boss 角斗场两侧实装 2 座迦太基背景箭塔**（`PROP_Cannae_PunicArcherTower_Fire_8f_Sheet.png`，独立开阔 bay `x=250.8` & `291.2`，零穿模），带弓手拉弓金光闪耀动画，跨场齐射箭矢实景由两侧箭塔与汉尼拔象舆射出。
+> - **真实验证全绿**：Unity 6.6 `EditMode` **`130 / 130` 全绿（`0` 失败、`0` CS 警告/错误）** · 全部 **15 屏 1080p GPU 实机渲染截图 `15 / 15 PASS — SHIP-READY`**。
+> **最近健康提交**：即将提交 `Era 1 Comprehensive Polish Pass (14 fixes) + Bilingual ZH/EN Live Toggle & Option C Typography (130/130 tests, 15/15 GPU QA)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |
 | :--- | :--- | :--- | :--- |
 | **Gate 0** | 游戏与技术设计文档 + 美术圣经 + 主控提示词 | **已批准** | `DESIGN_DOC.md` v1.0 / `ART_BIBLE_AND_ASSETS.md` v2 / `AGENTS.md` |
-| **Gate 1** | Era 1 静态/关键造型美术把关 | **全部通过** | 温泉关、阿莱西亚、古铜 HUD、坎尼 115 张高规格资产全部落地验证 |
-| **Gate 2** | Unity 6 工程 + 正式《王国》280u 温泉关活战场 | **已验收通过 (`e3dda73`)** | 15/15 门禁单测 + Zero-Mixel |
-| **Gate 3** | 温泉关 H1 + **阿莱西亚全面大修（自由瞄准弓/射绳吊桥/战壕活战场/重写水波/可见投石机/活围城背景）** | **全部完成（`7/7` GPU QA）** | 含全部 15+ 条主理人问题修复与 CC0 音效升级 |
-| **Gate 4** | **前 216 坎尼会战 8 屏多垂直终局（5 迦太基新兵 + 战前过场演出 + 巨型战象 & 汉尼拔 3 阶段 9 招 Boss）** | **场景与 Boss 战全量完成（`8/8` GPU QA）；待世界地图闭环与主理人试玩验收** | **`116/116` EditMode 全绿**，严守 `DEC-005`（全敌/Boss 伤害锁 `1`）与锁定原版 `HiRes32` 主角 |
+| **Gate 1** | Era 1 静态/关键造型美术把关 | **全部通过** | 含新版 5 层单太阳坎尼远景、迦太基箭塔、12 帧主角持弓慢步、方案 C 字体 |
+| **Gate 2** | Unity 6 工程 + 正式《王国》280u 温泉关活战场 | **已验收通过 (`e3dda73`)** | 已同步接线 `HERO_E1_Bow_WalkAim` + `S` 下穿 + 盾牌减伤 + 方案 C 双语 UI |
+| **Gate 3** | 温泉关 + 阿莱西亚（7.5u 护城河/画外齐射/3A 友军投石机/高台大雕像） | **全部完成（`7/7` GPU QA）** | `130/130` 单测覆盖 |
+| **Gate 4** | **前 216 坎尼会战 8 屏终局（单太阳宏大远景 + 象舆汉尼拔 + 两侧箭塔 + 象牙金预警 + 双语 UI）** | **战斗与场景全面精修完成（`8/8` GPU QA）；待古羊皮纸世界地图闭环** | 严守 `DEC-005`（全敌/Boss 伤害锁 `1`）与锁定原版 `HiRes32` 主角 |
 | **Gate 5** | Era 1 古羊皮纸大富翁世界地图串联 + Era 2–4 逐时代扩展 + 滑铁卢通关结局 + Windows PC 出包 | 待启动 | 需 `craft-game-floors` 6 轴 `≥ 3` + 0 报错 |
 
-## 环境与 `team` 工具状态
-- **Unity Editor**：`6000.6.7f1`（已打通 GPU batchmode 1080p 双场景 15 屏渲染审计 + 自动化 116 项 EditMode 测试）
-- **协作分工**：本轮 Gate 3 大修与 Gate 4 坎尼由主 Agent（Gemini）+ `gpt-6.3-astra`（美术/像素动画/Shader）+ `gpt-6.2-sol`（战斗系统/Boss AI/场景搭建）全量协作产出，尾段由主 Agent 完成 5 轮 GPU 实机渲染像素级质检与终验收口。
-
 ## 当前阻塞与下一步
-- **阻塞**：无（`116/116` 单测全绿，`15/15` GPU 渲染质检 `SHIP-READY`，仓库零冗余文件）。
-- **下一步**：请主理人在 Unity 中实机试玩 `Assets/Scenes/Era1_Alesia.unity` 与 `Assets/Scenes/Era1_Boss_Cannae.unity` 并验收手感与演出；确认后进入 **Era 1 古羊皮纸世界地图（投骰子 + 硝烟值 + 铁匠铺/行商/事件节点）与三关完整串联**。
+- **阻塞**：无（`130/130` 单测全绿，`15/15` GPU 渲染质检 `SHIP-READY`，仓库零冗余文件）。
+- **下一步**：请主理人重新打开 Unity 试玩精修后的 `Era1_Alesia.unity` 与 `Era1_Boss_Cannae.unity`（并实测右上角 `中/EN` 实时双语切换、`S` 下穿、`RMB` 持弓慢步与 7.5u 射绳放桥）；确认验收后立即启动 **Era 1 古羊皮纸大富翁世界地图（投骰子 + 硝烟值 + 铁匠铺/行商/随机事件节点）**！

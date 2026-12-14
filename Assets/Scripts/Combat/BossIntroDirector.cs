@@ -50,6 +50,8 @@ namespace EpochOfWar.Combat
 
         private void Start() => ResolveReferences();
 
+        private void OnEnable() => LocalizationService.OnLanguageChanged += OnLanguageChanged;
+
         private void ResolveReferences()
         {
             if (!heroTransform)
@@ -193,7 +195,11 @@ namespace EpochOfWar.Combat
             SetAlpha(quote, Ivory, Ease((beat - 2.4f) / 0.32f) * (1f - Ease((beat - 2.95f) / 0.55f)));
         }
 
-        private void OnDisable() => FinishIntro(completed: false);
+        private void OnDisable()
+        {
+            LocalizationService.OnLanguageChanged -= OnLanguageChanged;
+            FinishIntro(completed: false);
+        }
 
         private void OnDestroy() => FinishIntro(completed: false);
 
@@ -243,14 +249,31 @@ namespace EpochOfWar.Combat
             scaler.matchWidthOrHeight = 1f;
             topBar = CreateBar("Top Letterbox", 1f);
             bottomBar = CreateBar("Bottom Letterbox", 0f);
-            subtitle = CreateTitle("Battle Subtitle", battleSubtitle, new Vector2(0f, 1f),
+            subtitle = CreateTitle("Battle Subtitle", new Vector2(0f, 1f),
                 new Vector2(96f, -40f), 29, TextAnchor.MiddleLeft);
-            primary = CreateTitle("Hannibal Title", bossTitlePrimary, new Vector2(0f, 0.5f),
+            primary = CreateTitle("Hannibal Title", new Vector2(0f, 0.5f),
                 new Vector2(0f, 30f), 55, TextAnchor.MiddleCenter);
-            secondary = CreateTitle("Surus Title", bossTitleSecondary, new Vector2(0f, 0.5f),
+            secondary = CreateTitle("Surus Title", new Vector2(0f, 0.5f),
                 new Vector2(0f, -26f), 37, TextAnchor.MiddleCenter);
-            quote = CreateTitle("Hannibal Quote", quoteText, new Vector2(0f, 0f),
+            quote = CreateTitle("Hannibal Quote", new Vector2(0f, 0f),
                 new Vector2(0f, 54f), 32, TextAnchor.MiddleCenter);
+            OnLanguageChanged(LocalizationService.CurrentLanguage);
+        }
+
+        private void OnLanguageChanged(GameLanguage language)
+        {
+            if (!overlay || !quote)
+                return;
+
+            const string prefix = "boss.boss_e1_hannibal.intro.";
+            subtitle.text = LocalizationService.Get(prefix + "subtitle", battleSubtitle);
+            primary.text = LocalizationService.Get(prefix + "title_primary", bossTitlePrimary);
+            secondary.text = LocalizationService.Get(prefix + "title_secondary", bossTitleSecondary);
+            quote.text = LocalizationService.Get(prefix + "quote", quoteText);
+            GameTypography.StyleEpicTitle(subtitle, subtitle.fontSize, subtitle.color);
+            GameTypography.StyleEpicTitle(primary, primary.fontSize, primary.color);
+            GameTypography.StyleEpicTitle(secondary, secondary.fontSize, secondary.color);
+            GameTypography.StyleEpicTitle(quote, quote.fontSize, quote.color);
         }
 
         private RectTransform CreateBar(string name, float edge)
@@ -268,9 +291,9 @@ namespace EpochOfWar.Combat
             return rect;
         }
 
-        private Text CreateTitle(string name, string content, Vector2 anchor, Vector2 offset, int size, TextAnchor alignment)
+        private Text CreateTitle(string name, Vector2 anchor, Vector2 offset, int size, TextAnchor alignment)
         {
-            var item = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Shadow));
+            var item = new GameObject(name, typeof(RectTransform), typeof(Text));
             var rect = (RectTransform)item.transform;
             rect.SetParent(overlay.transform, false);
             rect.anchorMin = anchor;
@@ -278,13 +301,9 @@ namespace EpochOfWar.Combat
             rect.sizeDelta = new Vector2(-offset.x, 80f);
             rect.anchoredPosition = offset;
             var label = item.GetComponent<Text>();
-            label.font = CombatFeedbackDirector.CombatFont;
             label.fontSize = size;
-            label.fontStyle = FontStyle.Bold;
             label.alignment = alignment;
-            label.text = content;
             label.raycastTarget = false;
-            item.GetComponent<Shadow>().effectDistance = new Vector2(2f, -3f);
             return label;
         }
 

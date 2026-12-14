@@ -122,6 +122,8 @@ namespace EpochOfWar.Tests.EditMode
         [TestCase("TILE_Cannae_AqueductStone.png", 1f)]
         [TestCase("PROP_Cannae_HangingCauldron.png", 0.5f)]
         [TestCase("BG_Sky_CannaeBloodDusk.png", 0.5f)]
+        [TestCase("BG_Cannae_SingleSun.png", 0.5f)]
+        [TestCase("BG_Cannae_HighClouds.png", 0.5f)]
         [TestCase("BG3_Cannae_EncirclementHills.png", 0f)]
         [TestCase("BG2_Cannae_CavalryDustEncirclement.png", 0f)]
         [TestCase("PROP_Cannae_RomanSiegeTower_FrontRail.png", 0f)]
@@ -144,6 +146,171 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That((columns, rows, width, height), Is.EqualTo((4, 3, 128, 48)));
             Assert.That(pivot, Is.EqualTo(new Vector2(0.5f, pivotY)));
             Assert.That(ppu, Is.EqualTo(16f));
+        }
+
+        [Test]
+        public void PunicTowerSheetImport_UsesEightBottomAlignedFrames()
+        {
+            Assert.That(PixelArtAssetPostprocessor.TryGetSheetSpec(StageArt + "PROP_Cannae_PunicArcherTower_Fire_8f_Sheet.png",
+                out int columns, out int rows, out int width, out int height, out Vector2 pivot, out float ppu), Is.True);
+            Assert.That((columns, rows, width, height), Is.EqualTo((4, 2, 96, 144)));
+            Assert.That(pivot, Is.EqualTo(new Vector2(0.5f, 0f)));
+            Assert.That(ppu, Is.EqualTo(16f));
+        }
+
+        [Test]
+        public void BowWalkAimSheetImport_MatchesRangedShotPivotInPixels()
+        {
+            const string heroArt = "Assets/Art/Era1/Hero/HiRes32/";
+            Assert.That(PixelArtAssetPostprocessor.TryGetSheetSpec(heroArt + "HERO_E1_Bow_WalkAim_12f_Sheet.png",
+                out int columns, out int rows, out int width, out int height, out Vector2 pivot, out float ppu), Is.True);
+            Assert.That(PixelArtAssetPostprocessor.TryGetSheetSpec(heroArt + "CHAR_Hero_E1_Bow_RangedShot_12f_Sheet.png",
+                out _, out _, out int rangedWidth, out int rangedHeight, out Vector2 rangedPivot, out _), Is.True);
+            Assert.That((columns, rows, width, height), Is.EqualTo((4, 3, 144, 104)));
+            Assert.That(pivot.x * width, Is.EqualTo(rangedPivot.x * rangedWidth).Within(0.001f));
+            Assert.That(pivot.y * height, Is.EqualTo(rangedPivot.y * rangedHeight).Within(0.001f));
+            Assert.That(ppu, Is.EqualTo(32f));
+        }
+
+        [Test]
+        public void CannaeBoss_HowdahMirrorsAroundTheElephantAndFollowsItsKneeDrop()
+        {
+            var boss = Boss(Hero(230f, 0f), 266f, Frames(3));
+            var anchor = (Transform)Field(boss, "howdahAnchor");
+            Assert.That(anchor.localPosition, Is.EqualTo(new Vector3(1.625f, 5.25f, 0f)));
+            Invoke(boss, "SetFacing", 1f);
+            Assert.That(anchor.localPosition.x, Is.EqualTo(-1.625f));
+            Invoke(boss, "SetKneeDrop", 0.5f);
+            Invoke(boss, "SetFacing", -1f);
+            Assert.That(anchor.localPosition, Is.EqualTo(new Vector3(1.625f, 4.75f, 0f)));
+            var rider = (SpriteRenderer)Field(boss, "hannibalRenderer");
+            Assert.That(rider.transform.position, Is.EqualTo(anchor.position));
+            Assert.That(rider.sortingOrder, Is.EqualTo(boss.GetComponent<SpriteRenderer>().sortingOrder + 1));
+        }
+
+        [Test]
+        public void CannaeBuilder_CreatesFiveVistaLayersWithOnlyOneSunRenderer()
+        {
+            Transform environment = Create("Cannae Vista").transform;
+            Type layoutType = typeof(CannaeStageBuilderUtility).GetNestedType("StageLayout", BindingFlags.NonPublic);
+            object layout = Activator.CreateInstance(layoutType, new object[] { null, null });
+            var bindings = (Array)layoutType.GetMethod("BuildVista").Invoke(layout, new object[] { environment, null });
+            Assert.That(bindings, Has.Length.EqualTo(5));
+
+            var sun = environment.GetComponentsInChildren<SpriteRenderer>()
+                .Where(renderer => renderer.sprite && renderer.sprite.name == "BG_Cannae_SingleSun").ToArray();
+            Assert.That(sun, Has.Length.EqualTo(1));
+            Assert.That(sun[0].drawMode, Is.EqualTo(SpriteDrawMode.Simple));
+            Assert.That(sun[0].sortingOrder, Is.EqualTo(-15));
+            Assert.That(sun[0].transform.position.x, Is.GreaterThan(20f));
+            Assert.That(environment.Find("BG_Sky_CannaeBloodDusk").childCount, Is.EqualTo(3));
+            Assert.That(environment.Find("BG_Cannae_HighClouds").GetComponent("DriftingCloudLayer"), Is.Not.Null);
+
+            float[] expectedFactors = { 0f, 0.02f, 0.06f, 0.12f, 0.30f };
+            for (int i = 0; i < bindings.Length; i++)
+            {
+                object binding = bindings.GetValue(i);
+                Assert.That(binding.GetType().GetField("parallaxFactorX").GetValue(binding), Is.EqualTo(expectedFactors[i]));
+            }
+        }
+
+        [Test]
+        public void CannaeBuilder_WiresBothOpposingPunicTowersAndElevatesTheMidShrine()
+        {
+            var hero = Hero(249f, 0f);
+            var camera = Create("Stage Camera").AddComponent<Camera>();
+            Type layoutType = typeof(CannaeStageBuilderUtility).GetNestedType("StageLayout", BindingFlags.NonPublic);
+            object layout = Activator.CreateInstance(layoutType, new object[] { null, null });
+            Scene active = SceneManager.GetActiveScene();
+            SceneManager.SetActiveScene(testScene);
+            try
+            {
+                layoutType.GetMethod("BuildRoutes").Invoke(layout, null);
+                layoutType.GetMethod("BuildBoss").Invoke(layout, new object[] { hero.transform, camera });
+                var boss = testScene.GetRootGameObjects().Select(root => root.GetComponent<CannaeBossController>()).Single(item => item);
+                var towers = (SpriteRenderer[])Field(boss, "flankingArcherTowers");
+                Assert.That(towers, Has.Length.EqualTo(2));
+                Assert.That(towers[0].transform.position, Is.EqualTo(new Vector3(250.8f, 0f, 0f)));
+                Assert.That(towers[1].transform.position, Is.EqualTo(new Vector3(291.2f, 0f, 0f)));
+                Assert.That(towers[0].flipX, Is.False);
+                Assert.That(towers[1].flipX, Is.True);
+                Assert.That(towers.All(tower => tower.sortingLayerName == "PlayBack" && tower.sortingOrder == 0), Is.True);
+                var frames = (Sprite[])Field(boss, "punicArcherTowerFrames");
+                Assert.That(frames, Has.Length.EqualTo(8));
+                Assert.That(towers.All(tower => tower.sprite == frames[0]), Is.True);
+
+                var shrine = testScene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<AresStatueSavepoint>())
+                    .Single(item => item.name == "ShrineAres_Cannae_Mid");
+                Assert.That(shrine.transform.position.y, Is.EqualTo(3.25f));
+                Assert.That(shrine.transform.localScale, Is.EqualTo(Vector3.one * 1.32f));
+
+                Invoke(boss, "Awake");
+                boss.ActivateBossFight();
+                Type move = typeof(CannaeBossController).GetNestedType("Move", BindingFlags.NonPublic);
+                Invoke(boss, "BeginMove", Enum.Parse(move, "HowdahCrossfireVolley"));
+                float windup = GameDataLoader.LoadAll().GetBoss(BossId).cannae.moves
+                    .Single(rules => rules.id == "HowdahCrossfireVolley").windupSeconds;
+                SetField(boss, "moveAge", windup - Time.fixedDeltaTime * 0.5f);
+                Invoke(boss, "FixedUpdate");
+                Assert.That(towers.All(tower => tower.sprite == frames[5]), Is.True);
+                var effects = (Transform)Field(boss, "effectRoot");
+                Vector3[] origins = effects.Cast<Transform>().Where(shot => shot.name == "Crossfire Javelin")
+                    .Select(shot => shot.position).ToArray();
+                Assert.That(origins, Is.EquivalentTo(new[]
+                {
+                    new Vector3(250.8f, 4.5f), new Vector3(291.2f, 4.5f),
+                    new Vector3(250.8f, 6.8f), new Vector3(291.2f, 6.8f)
+                }));
+                Assert.That(effects.Find("Aimed Punic Javelin").position, Is.EqualTo(((Transform)Field(boss, "howdahAnchor")).position));
+            }
+            finally
+            {
+                SceneManager.SetActiveScene(active);
+            }
+        }
+
+        [Test]
+        public void CombatHud_LanguageButtonBelongsToTheOverlayCanvasAndSwitchesItsLabel()
+        {
+            var overlayCanvas = new GameObject("UI_HD_OverlayCanvas", typeof(RectTransform), typeof(Canvas));
+            if (overlayCanvas.scene != testScene)
+                SceneManager.MoveGameObjectToScene(overlayCanvas, testScene);
+            createdAssets.Add(overlayCanvas);
+            var hud = Hero(0f, 0f).gameObject.AddComponent<CombatHudController>();
+            Invoke(hud, "Awake");
+            Invoke(hud, "OnDisable");
+            const string preference = "EpochOfWar.Language";
+            GameLanguage previous = LocalizationService.CurrentLanguage;
+            bool hadPreference = PlayerPrefs.HasKey(preference);
+            int previousPreference = PlayerPrefs.GetInt(preference);
+            LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
+            Invoke(hud, "OnEnable");
+            try
+            {
+                Invoke(hud, "BuildHud");
+                var button = (RectTransform)overlayCanvas.transform.Find("Language Toggle");
+                Assert.That(button, Is.Not.Null);
+                Assert.That(button.anchorMax, Is.EqualTo(Vector2.one));
+                object label = Field(hud, "languageLabel");
+                var text = label.GetType().GetProperty("text");
+                Assert.That(text.GetValue(label), Is.EqualTo("中/EN"));
+                Component control = button.GetComponent("Button");
+                Assert.That(control, Is.Not.Null);
+                var onClick = (UnityEngine.Events.UnityEvent)control.GetType().GetProperty("onClick").GetValue(control);
+                onClick.Invoke();
+                Assert.That(LocalizationService.CurrentLanguage, Is.EqualTo(GameLanguage.En));
+                Assert.That(text.GetValue(label), Is.EqualTo("EN/中"));
+            }
+            finally
+            {
+                Invoke(hud, "OnDisable");
+                LocalizationService.SetLanguage(previous, persist: false);
+                if (hadPreference)
+                    PlayerPrefs.SetInt(preference, previousPreference);
+                else
+                    PlayerPrefs.DeleteKey(preference);
+                PlayerPrefs.Save();
+            }
         }
 
         [Test]
@@ -306,6 +473,11 @@ namespace EpochOfWar.Tests.EditMode
             float delay = GameDataLoader.LoadAll().Enemies.combatRules.cannae.wardenVolleyDelaySeconds;
             const double start = 100d;
             Invoke(warden, "BeginWardenVolley", start);
+            var warning = ((Transform)Field(warden, "wardenVolley")).GetComponentInChildren<SpriteRenderer>();
+            Assert.That((Color32)warning.color, Is.EqualTo(new Color32(255, 246, 208, 245)));
+            var border = warning.transform.Find("Obsidian Border").GetComponent<SpriteRenderer>();
+            Assert.That((Color32)border.color, Is.EqualTo(new Color32(20, 12, 18, 230)));
+            Assert.That(border.sortingOrder, Is.LessThan(warning.sortingOrder));
             Invoke(warden, "TickWardenVolley", start + delay * 0.9);
             Assert.That(hero.CurrentHp, Is.EqualTo(hp));
             Invoke(warden, "TickWardenVolley", start + delay + 0.02);
@@ -519,6 +691,8 @@ namespace EpochOfWar.Tests.EditMode
 
         private static void SetField(object target, string name, object value) =>
             target.GetType().GetField(name, PrivateInstance).SetValue(target, value);
+
+        private static object Field(object target, string name) => target.GetType().GetField(name, PrivateInstance).GetValue(target);
 
         private static void Invoke(object target, string name, params object[] args) =>
             target.GetType().GetMethod(name, PrivateInstance).Invoke(target, args);

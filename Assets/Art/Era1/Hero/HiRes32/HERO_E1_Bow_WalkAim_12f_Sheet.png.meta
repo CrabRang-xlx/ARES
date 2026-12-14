@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: d2eab3e50d38d284ebf394d2cb72f8f1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4076371849799960294
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_0
+  - first:
+      213: -3459192119466980730
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_1
+  - first:
+      213: -8707655231811321213
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_2
+  - first:
+      213: -7280812084983013444
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_3
+  - first:
+      213: -8419912446587293940
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_4
+  - first:
+      213: 7054715147447918215
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_5
+  - first:
+      213: 5617404091096972370
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_6
+  - first:
+      213: -3602887804515035115
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_7
+  - first:
+      213: -2541434936892842227
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_8
+  - first:
+      213: 3806809835241580728
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_9
+  - first:
+      213: 45583374595887823
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_10
+  - first:
+      213: 3823228500650490162
+    second: HERO_E1_Bow_WalkAim_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e68abf899e229830800000000000000
+      internalID: 4076371849799960294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 208
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a075d481b7effc0800000000000000
+      internalID: -3459192119466980730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 208
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3828059a3b1382780800000000000000
+      internalID: -8707655231811321213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 208
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf573eebfb55fa90800000000000000
+      internalID: -7280812084983013444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f264d8d36762b80800000000000000
+      internalID: -8419912446587293940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 104
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e53339c0267e160800000000000000
+      internalID: 7054715147447918215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 104
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c39a1324705fd40800000000000000
+      internalID: 5617404091096972370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 104
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5185b4671a8fffdc0800000000000000
+      internalID: -3602887804515035115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f1cb6d3620bbcd0800000000000000
+      internalID: -2541434936892842227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8a905306184d430800000000000000
+      internalID: 3806809835241580728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc2937276d1f1a000800000000000000
+      internalID: 45583374595887823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HERO_E1_Bow_WalkAim_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239fb64a016de0530800000000000000
+      internalID: 3823228500650490162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 65fb95e0f307a44468aab72a6a36acc4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 33735c83464bf1246a798a14fcb54872, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HERO_E1_Bow_WalkAim_12f_Sheet_F01: 4076371849799960294
+      HERO_E1_Bow_WalkAim_12f_Sheet_F02: -3459192119466980730
+      HERO_E1_Bow_WalkAim_12f_Sheet_F03: -8707655231811321213
+      HERO_E1_Bow_WalkAim_12f_Sheet_F04: -7280812084983013444
+      HERO_E1_Bow_WalkAim_12f_Sheet_F05: -8419912446587293940
+      HERO_E1_Bow_WalkAim_12f_Sheet_F06: 7054715147447918215
+      HERO_E1_Bow_WalkAim_12f_Sheet_F07: 5617404091096972370
+      HERO_E1_Bow_WalkAim_12f_Sheet_F08: -3602887804515035115
+      HERO_E1_Bow_WalkAim_12f_Sheet_F09: -2541434936892842227
+      HERO_E1_Bow_WalkAim_12f_Sheet_F10: 3806809835241580728
+      HERO_E1_Bow_WalkAim_12f_Sheet_F11: 45583374595887823
+      HERO_E1_Bow_WalkAim_12f_Sheet_F12: 3823228500650490162
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -248,7 +248,10 @@ namespace EpochOfWar.Player
         {
             CombatEventBus.RaisePlayerImpact(point, direction, result, false);
             if (result.BlockedByShield)
+            {
                 HeroCombatTime.HitstopFrames(this, 2);
+                return;
+            }
             if (!result.Applied)
                 return;
 

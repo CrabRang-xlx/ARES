@@ -124,7 +124,7 @@ namespace EpochOfWar.Editor
                 return;
 
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
-            if (tex == null)
+            if (tex == null || tex.width < cols * cellW || tex.height < rows * cellH)
                 return;
 
             var factory = new SpriteDataProviderFactories();
@@ -270,7 +270,8 @@ namespace EpochOfWar.Editor
 
             if (fileName is "TILE_Cannae_ScorchedEarth.png" or "TILE_Cannae_AqueductStone.png")
                 pivot = new Vector2(0.5f, 1f);
-            else if (fileName is "PROP_Cannae_HangingCauldron.png" or "BG_Sky_CannaeBloodDusk.png")
+            else if (fileName is "PROP_Cannae_HangingCauldron.png" or "BG_Sky_CannaeBloodDusk.png" or
+                "BG_Cannae_SingleSun.png" or "BG_Cannae_HighClouds.png")
                 pivot = new Vector2(0.5f, 0.5f);
             else if (fileName.StartsWith("BG3_Cannae_", System.StringComparison.Ordinal) ||
                 fileName.StartsWith("BG2_Cannae_", System.StringComparison.Ordinal) ||
@@ -323,6 +324,7 @@ namespace EpochOfWar.Editor
                 {
                     "VFX_Cannae_LowerBattleClash_12f_Sheet.png" => (3, 128, 48, 0),
                     "VFX_Cannae_VolturnusDust_12f_Sheet.png" => (3, 128, 48, 24),
+                    "PROP_Cannae_PunicArcherTower_Fire_8f_Sheet.png" => (2, 96, 144, 0),
                     _ => default
                 };
             }
@@ -410,15 +412,26 @@ namespace EpochOfWar.Editor
             bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png";
             bool heroCombo = polearmCombo || fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
                 fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png";
-            if (normalizedPath.StartsWith("Assets/Art/Era1/Hero/HiRes32/", System.StringComparison.Ordinal) && (heroCombo || heroSheet))
+            if (normalizedPath.StartsWith("Assets/Art/Era1/Hero/HiRes32/", System.StringComparison.Ordinal))
             {
-                cols = heroCombo ? 6 : 4;
-                rows = heroCombo ? (polearmCombo ? 5 : 4) : 3;
-                cellW = heroCombo ? 248 : 200;
-                cellH = heroCombo ? 136 : 120;
-                pivotNorm = new Vector2(72f / cellW, 8f / cellH);
-                pixelsPerUnit = 32f;
-                return true;
+                if (fileName == "HERO_E1_Bow_WalkAim_12f_Sheet.png")
+                {
+                    (cols, rows, cellW, cellH) = (4, 3, 144, 104);
+                    // Match the ranged-shot sheet's pivot in pixels from each cell's lower left.
+                    pivotNorm = new Vector2(72f / cellW, 8f / cellH);
+                    pixelsPerUnit = 32f;
+                    return true;
+                }
+                if (heroCombo || heroSheet)
+                {
+                    cols = heroCombo ? 6 : 4;
+                    rows = heroCombo ? (polearmCombo ? 5 : 4) : 3;
+                    cellW = heroCombo ? 248 : 200;
+                    cellH = heroCombo ? 136 : 120;
+                    pivotNorm = new Vector2(72f / cellW, 8f / cellH);
+                    pixelsPerUnit = 32f;
+                    return true;
+                }
             }
 
             if (normalizedPath.Contains("/Hero/Native16/") && (heroCombo || heroSheet))

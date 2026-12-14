@@ -62,6 +62,145 @@ namespace EpochOfWar.Tests.EditMode
             WaterShockwaveBus.Reset();
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void HeroMovement_TriggerDropThroughOnlyDropsFromOneWayPlatforms(bool oneWay)
+        {
+            const float x = -40f;
+            GameObject platform = Create("Drop-through platform", x);
+            platform.transform.position += Vector3.down * 0.25f;
+            platform.layer = LayerMask.NameToLayer(oneWay ? "OneWayPlatform" : "Ground");
+            var deck = platform.AddComponent<BoxCollider2D>();
+            deck.size = new Vector2(4f, 0.5f);
+            if (oneWay)
+            {
+                platform.AddComponent<PlatformEffector2D>().useOneWay = true;
+                deck.usedByEffector = true;
+            }
+
+            GameObject hero = Create("Drop-through hero", x);
+            hero.transform.position += Vector3.up * 0.5f;
+            var heroCollider = hero.AddComponent<BoxCollider2D>();
+            var movement = hero.AddComponent<HeroMovementController>();
+            Invoke(movement, "Awake");
+            Physics2D.SyncTransforms();
+            Invoke(movement, "Start");
+            Assert.That(movement.IsGrounded, Is.True);
+
+            movement.TriggerDropThrough();
+            Invoke(movement, "FixedUpdate");
+
+            Assert.That(movement.IsGrounded, Is.EqualTo(!oneWay));
+            Assert.That(Physics2D.GetIgnoreCollision(heroCollider, deck), Is.EqualTo(oneWay));
+            Assert.That(movement.Body.linearVelocity.y, Is.EqualTo(oneWay ? -3f : 0f));
+            Invoke(movement, "OnDisable");
+            Assert.That(Physics2D.GetIgnoreCollision(heroCollider, deck), Is.False);
+        }
+
+        [Test]
+        public void Localization_LoadsResourcesAndNotifiesBothLanguageChanges()
+        {
+            GameLanguage previous = LocalizationService.CurrentLanguage;
+            var changes = new List<GameLanguage>();
+            LocalizationService.ReloadForTests();
+            LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
+            LocalizationService.OnLanguageChanged += changes.Add;
+            try
+            {
+                Assert.That(LocalizationService.EntryCount, Is.GreaterThanOrEqualTo(80));
+                Assert.That(LocalizationService.Get("ui.lang.toggle"), Is.EqualTo("中/EN"));
+                Assert.That(LocalizationService.ToggleLanguage(persist: false), Is.EqualTo(GameLanguage.En));
+                Assert.That(LocalizationService.Get("ui.lang.toggle"), Is.EqualTo("EN/中"));
+                Assert.That(LocalizationService.ToggleLanguage(persist: false), Is.EqualTo(GameLanguage.Zh));
+                Assert.That(changes, Is.EqualTo(new[] { GameLanguage.En, GameLanguage.Zh }));
+            }
+            finally
+            {
+                LocalizationService.OnLanguageChanged -= changes.Add;
+                LocalizationService.SetLanguage(previous, persist: false);
+            }
+        }
+
+        [Test]
+        public void AlesiaBuilder_LeavesWideMoatsAndSupportsBothBridgeRoutes()
+        {
+            Transform root = Create("Alesia layout", 0f).transform;
+            root.position = Vector3.zero;
+            Type layoutType = typeof(AlesiaStageBuilderUtility).GetNestedType("StageLayout", BindingFlags.NonPublic);
+            object layout = Activator.CreateInstance(layoutType, root, root, null, null);
+            layoutType.GetMethod("BuildRoutes").Invoke(layout, null);
+            BoxCollider2D FindBox(string name) => Array.Find(root.GetComponentsInChildren<BoxCollider2D>(true),
+                box => box.name == name);
+            float Left(BoxCollider2D box) => box.transform.position.x + box.offset.x - box.size.x * 0.5f;
+            float Right(BoxCollider2D box) => box.transform.position.x + box.offset.x + box.size.x * 0.5f;
+
+            var road = FindBox("Western Road");
+            var island = FindBox("Trench Island");
+            var siegeRoad = FindBox("Siege Road");
+            var bastion = FindBox("Bastion Approach");
+            Assert.That(Left(island) - Right(road), Is.EqualTo(7.5f).Within(0.001f));
+            Assert.That(Left(siegeRoad) - Right(island), Is.EqualTo(7.5f).Within(0.001f));
+            Assert.That(Left(bastion) - Right(siegeRoad), Is.EqualTo(7.5f).Within(0.001f));
+            var overpass = FindBox("Trench Overpass");
+            Assert.That(Left(overpass), Is.LessThan(Right(island)));
+            Assert.That(Right(overpass), Is.GreaterThan(Left(siegeRoad)));
+            Assert.That(overpass.transform.position.y, Is.EqualTo(3.25f));
+            var leaves = Array.FindAll(root.GetComponentsInChildren<BoxCollider2D>(true), box => box.name == "BridgeLeafPivot");
+            Assert.That(leaves, Has.Length.EqualTo(2));
+            foreach (BoxCollider2D leaf in leaves)
+            {
+                Assert.That(leaf.size.x, Is.EqualTo(7.7f).Within(0.001f));
+                Assert.That(leaf.enabled, Is.False);
+                var raised = leaf.transform.Find("Raised Leaf Barrier").GetComponent<BoxCollider2D>();
+                Assert.That(raised.enabled, Is.True);
+                var rope = leaf.transform.parent.GetComponentInChildren<ShootableRopeDrawbridge>();
+                Assert.That(rope.OnShotByHeroArrow(rope.transform.position, Vector2.right, null), Is.True);
+                Assert.That(raised.enabled, Is.False);
+                Invoke(rope, "AdvanceDrop", 1f);
+                Assert.That(leaf.enabled, Is.True);
+            }
+            var shrine = Array.Find(root.GetComponentsInChildren<AresStatueSavepoint>(), item => item.name == "ShrineAres_Alesia_Mid");
+            Assert.That(shrine.transform.position.y, Is.EqualTo(2f));
+            Assert.That(shrine.transform.localScale, Is.EqualTo(Vector3.one * 1.32f));
+        }
+
+        [Test]
+        public void AresPrompt_UpdatesInRangeAndClearsGuidanceWhenLit()
+        {
+            var shrine = Create("Shrine", 0f).AddComponent<AresStatueSavepoint>();
+            var hero = Hero(8f);
+            SetField(shrine, "hero", hero);
+            GameLanguage previous = LocalizationService.CurrentLanguage;
+            LocalizationService.SetLanguage(GameLanguage.Zh, persist: false);
+            Invoke(shrine, "OnDisable");
+            Invoke(shrine, "OnEnable");
+            try
+            {
+                Invoke(shrine, "BuildPresentation");
+                var prompt = (GameObject)Field(shrine, "prompt");
+                var guidance = (GameObject)Field(shrine, "guidance");
+                var label = prompt.GetComponentInChildren<TextMesh>();
+                Assert.That(prompt.activeSelf && guidance.activeSelf, Is.True);
+                Assert.That(guidance.transform.childCount, Is.EqualTo(6));
+                Assert.That(label.text, Is.EqualTo("[F] 点燃阿瑞斯雕像"));
+
+                LocalizationService.SetLanguage(GameLanguage.En, persist: false);
+                Assert.That(label.text, Is.EqualTo("[F] Ignite Ares Shrine"));
+                Invoke(shrine, "SetLit", true);
+                Assert.That(guidance.activeSelf, Is.False);
+                Assert.That(label.text, Is.EqualTo("[F] Ares Shrine"));
+
+                hero.transform.position += Vector3.right;
+                Invoke(shrine, "UpdatePresentation");
+                Assert.That(prompt.activeSelf, Is.False);
+            }
+            finally
+            {
+                Invoke(shrine, "OnDisable");
+                LocalizationService.SetLanguage(previous, persist: false);
+            }
+        }
+
         [Test]
         public void GaulEnemies_AllFiveExistInJsonWithDevDamageLockedToOne()
         {
@@ -196,21 +335,21 @@ namespace EpochOfWar.Tests.EditMode
             hud.TrackEnemies();
             Invoke(hud, "UpdateBoss");
 
-            Assert.That(LabelText(hud, "bossName"), Is.EqualTo("高卢部族战酋 · GAUL TRIBAL CHIEFTAIN"));
+            Assert.That(LabelText(hud, "bossName"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.chieftain.name")));
             var badge = (GameObject)Field(hud, "phaseBadge");
             Assert.That(badge.activeSelf, Is.False);
             chieftain.ApplyDamage(Hit((chieftain.MaxHp + 1) / 2));
             Invoke(hud, "UpdateBoss");
             Assert.That(badge.activeSelf, Is.True);
-            Assert.That(LabelText(hud, "phaseBadgeLabel"), Is.EqualTo("二阶段 · 部族狂怒"));
+            Assert.That(LabelText(hud, "phaseBadgeLabel"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.chieftain.phase.2")));
 
             chieftain.ApplyDamage(Hit(chieftain.CurrentHp));
             immortal.ApplyDamage(Hit((immortal.MaxHp + 1) / 2));
             hud.TrackEnemies();
             Invoke(hud, "UpdateBoss");
             Assert.That(badge.activeSelf, Is.True);
-            Assert.That(LabelText(hud, "bossName"), Is.EqualTo("不死军百夫长 · IMMORTAL CENTURION"));
-            Assert.That(LabelText(hud, "phaseBadgeLabel"), Is.EqualTo("二阶段 · 帝王狂怒"));
+            Assert.That(LabelText(hud, "bossName"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.immortal.name")));
+            Assert.That(LabelText(hud, "phaseBadgeLabel"), Is.EqualTo(LocalizationService.Get("hud.boss.elite.immortal.phase.2")));
         }
 
         [Test]
@@ -268,8 +407,16 @@ namespace EpochOfWar.Tests.EditMode
             objects.Add(second);
             Vector3 origin = new Vector3(TestOriginX, 3.6f);
             Vector3 impact = origin + new Vector3(10f, -5.4f);
+            EnemyUnitController inside = Enemy(HeavyId, 10f);
+            EnemyUnitController outside = Enemy(HeavyId, 19f);
+            HeroVitalsAndFervor hero = Hero(10f);
+            Invoke(inside, "OnDisable");
+            Invoke(inside, "OnEnable");
+            Invoke(outside, "OnDisable");
+            Invoke(outside, "OnEnable");
+            Physics2D.SyncTransforms();
             type.GetMethod("Initialize").Invoke(salvo,
-                new object[] { origin, impact, first, "PlayFront", 1f, 0.58f, new[] { first, second }, 6.2f, true });
+                new object[] { origin, impact, first, "PlayFront", 1f, 0.1f, new[] { first, second }, 6.2f, true });
             SpriteRenderer shot = salvo.transform.Find("FireShot").GetComponent<SpriteRenderer>();
 
             Assert.That(shot.sprite, Is.SameAs(first));
@@ -280,12 +427,15 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That(WaterShockwaveBus.ActiveSlotCount, Is.Zero);
 
             int impactSounds = 0;
+            float impactTrauma = 0f;
             void ObserveSound(CombatSound sound)
             {
                 if (sound == CombatSound.BoulderImpact)
                     impactSounds++;
             }
+            void ObserveImpact(float trauma, Vector2 _) => impactTrauma = trauma;
             CombatEventBus.OnCombatSound += ObserveSound;
+            WaterShockwaveBus.OnHeavyImpact += ObserveImpact;
             try
             {
                 Invoke(salvo, "Advance", 0.51f);
@@ -294,14 +444,22 @@ namespace EpochOfWar.Tests.EditMode
             finally
             {
                 CombatEventBus.OnCombatSound -= ObserveSound;
+                WaterShockwaveBus.OnHeavyImpact -= ObserveImpact;
+                Invoke(inside, "OnDisable");
+                Invoke(outside, "OnDisable");
             }
             Assert.That(impactSounds, Is.EqualTo(1));
+            Assert.That(impactTrauma, Is.EqualTo(0.45f));
+            Assert.That(salvo.transform.Find("Onager Dust and Embers").childCount, Is.GreaterThan(4));
+            Assert.That(inside.CurrentHp, Is.EqualTo(inside.MaxHp - 18));
+            Assert.That(outside.CurrentHp, Is.EqualTo(outside.MaxHp));
+            Assert.That(hero.CurrentHp, Is.EqualTo(hero.MaxHp));
             Assert.That(shot.enabled, Is.False);
             Assert.That(WaterShockwaveBus.ActiveSlotCount, Is.EqualTo(1));
             Vector4 shockwave = WaterShockwaveBus.GetShockwavesSnapshot()[0];
             Assert.That(shockwave.x, Is.EqualTo(impact.x));
-            Assert.That(shockwave.z, Is.EqualTo(4.4f));
-            Assert.That(shockwave.w, Is.EqualTo(0.58f));
+            Assert.That(shockwave.z, Is.EqualTo(8.8f));
+            Assert.That(shockwave.w, Is.EqualTo(0.95f));
         }
 
         [Test]
@@ -312,6 +470,7 @@ namespace EpochOfWar.Tests.EditMode
             var camera = Create("Salvo camera", 0f).AddComponent<Camera>();
             camera.enabled = false;
             camera.orthographic = true;
+            camera.aspect = 2.5f;
             var onager = Create("Onager", 5f).AddComponent<SpriteRenderer>();
             Sprite[] frames = TestFrames(12);
             type.GetField("trackedCamera").SetValue(director, camera);
@@ -329,6 +488,8 @@ namespace EpochOfWar.Tests.EditMode
             objects.Add(salvo);
             Assert.That(onager.sprite, Is.SameAs(frames[5]));
             Assert.That(salvo.transform.position, Is.EqualTo(onager.transform.position + new Vector3(0.2f, 2.6f)));
+            var salvoFx = salvo.GetComponent("DistantSalvoFx");
+            Assert.That(((Vector3)Field(salvoFx, "m_ImpactPoint")).x, Is.GreaterThan(salvo.transform.position.x));
             Invoke(director, "AdvanceOnager", 0.5f);
             Assert.That(onager.sprite, Is.SameAs(frames[0]));
         }
@@ -426,6 +587,13 @@ namespace EpochOfWar.Tests.EditMode
             GameObject source = Create("Volley source", 20f);
             var origin = (Vector2)source.transform.position + Vector2.up;
             var target = origin + new Vector2(10f, 2f);
+            var camera = Create("Volley camera", 20f).AddComponent<Camera>();
+            camera.gameObject.tag = "MainCamera";
+            camera.orthographic = true;
+            camera.orthographicSize = 6f;
+            camera.aspect = 2f;
+            var offscreenSquad = Create("Offscreen squad", 6f);
+            SetField(relay, "trenchArcherSquads", new[] { offscreenSquad.transform });
             Invoke(relay, "OnDisable");
             Invoke(relay, "OnEnable");
             try
@@ -440,7 +608,9 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.That(pool, Is.Not.Null);
                 var arrows = pool.GetComponentsInChildren<FireArrowProjectile>();
                 Assert.That(arrows.Length, Is.EqualTo(9));
-                Assert.That(arrows[0].transform.position, Is.EqualTo((Vector3)(origin + new Vector2(-7.5f, 6.5f))));
+                Assert.That(arrows[0].transform.position.x, Is.LessThan(origin.x - 12f));
+                Assert.That(arrows[0].transform.position.y, Is.EqualTo(origin.y + 4.8f).Within(0.001f));
+                Assert.That(((Vector2)Field(arrows[0], "initialVelocity")).x, Is.Positive);
                 Assert.That(Field(arrows[0], "attackSource"), Is.SameAs(source));
 
                 var crew = Create("Active trireme crew", 0f).AddComponent<TriremeArcherCrew>();

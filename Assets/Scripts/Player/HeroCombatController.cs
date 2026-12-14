@@ -86,6 +86,8 @@ namespace EpochOfWar.Player
         private bool HasNextComboStep => ComboIndex + 1 < comboStepCount;
         private bool RecoveryCancelOpen => animator.CurrentFrameIndex >= comboCancelAtFrame;
 
+        public System.Func<Vector2, bool> IsPrimaryClickOverHud { private get; set; }
+
         private void Awake()
         {
             movement = GetComponent<HeroMovementController>();
@@ -179,7 +181,11 @@ namespace EpochOfWar.Player
 
         private void OnDisable()
         {
-            movement.Jumped -= OnJumped;
+            if (movement)
+            {
+                movement.Jumped -= OnJumped;
+                movement.MoveSpeedMultiplier = 1f;
+            }
             ResetCombatState();
         }
 
@@ -427,7 +433,8 @@ namespace EpochOfWar.Player
                 dashPressed = keyboard != null &&
                     (keyboard.leftShiftKey.wasPressedThisFrame || keyboard.kKey.wasPressedThisFrame);
                 attackPressed = (keyboard != null && keyboard.jKey.wasPressedThisFrame) ||
-                    (mouse != null && mouse.leftButton.wasPressedThisFrame);
+                    (mouse != null && mouse.leftButton.wasPressedThisFrame &&
+                     IsPrimaryClickOverHud?.Invoke(mouse.position.ReadValue()) != true);
                 volleyPressed = keyboard != null && keyboard.eKey.wasPressedThisFrame;
                 bowPressed = keyboard != null && keyboard.uKey.wasPressedThisFrame;
                 if (!bowPressed && !volleyPressed && ReadBowAim(mouse))
@@ -456,12 +463,10 @@ namespace EpochOfWar.Player
                 return false;
 
             bool released = mouse == null || mouse.rightButton.wasReleasedThisFrame || !mouse.rightButton.isPressed;
-            if (!released && animator.CurrentClip != HeroAnimClip.RangedShot && animator.HasClip(HeroAnimClip.RangedShot))
-            {
-                int pose = Mathf.Max(0, BowReleaseFrame - 1);
-                animator.PlayClip(HeroAnimClip.RangedShot, false, pose, pose);
-            }
             aiming = true;
+            movement.MoveSpeedMultiplier = 0.55f;
+            if (!released)
+                UpdateAimPose();
 
             Camera camera = Camera.main;
             bool hasCursor = mouse != null && camera && !Application.isBatchMode;
@@ -496,15 +501,34 @@ namespace EpochOfWar.Player
             return true;
         }
 
+        private void UpdateAimPose()
+        {
+            bool aimWalking = movement.IsGrounded && Mathf.Abs(movement.HorizontalInput) > 0.05f &&
+                animator.bowWalkAimFrames is { Length: > 0 } && animator.bowWalkAimFrames[0];
+            if (aimWalking)
+            {
+                if (animator.CurrentClip != HeroAnimClip.BowWalkAim)
+                    animator.PlayClip(HeroAnimClip.BowWalkAim, true);
+            }
+            else if (animator.CurrentClip != HeroAnimClip.RangedShot && animator.HasClip(HeroAnimClip.RangedShot))
+            {
+                int pose = Mathf.Max(0, BowReleaseFrame - 1);
+                animator.PlayClip(HeroAnimClip.RangedShot, false, pose, pose);
+            }
+        }
+
         private void EndAim()
         {
             if (!aiming)
                 return;
 
             aiming = false;
+            if (movement)
+                movement.MoveSpeedMultiplier = 1f;
             if (aimPreview)
                 aimPreview.gameObject.SetActive(false);
-            if (CurrentState != HeroCombatState.BowShot && animator && animator.CurrentClip == HeroAnimClip.RangedShot)
+            if (CurrentState != HeroCombatState.BowShot && animator &&
+                (animator.CurrentClip == HeroAnimClip.RangedShot || animator.CurrentClip == HeroAnimClip.BowWalkAim))
                 SyncLocomotion(force: true);
         }
 

@@ -26,7 +26,7 @@ namespace EpochOfWar.Editor
         private const string PropsAnim = "Assets/Art/Era1/PropsAnim/";
         private const string PixelArt = "Assets/Art/Era1/StageGate2/FX_Pixel_Particle.png";
         private const string GeneratedRoot = "Alesia Siege";
-        private const float BankY = -2.85f;
+        private const float BankY = -2.89f;
         private const float TrenchBankY = -2.72f;
         private const float DeckY = 3.25f;
         private const int GroundLayer = 10;
@@ -93,6 +93,7 @@ namespace EpochOfWar.Editor
             var layout = new StageLayout(new GameObject(GeneratedRoot).transform, hero.transform, lit, unlit);
             layout.BuildRoutes();
             layout.BuildEnemies();
+            EpochStageWireUtility.WireBowWalkAim(hero);
             if (!hero.TryGetComponent(out CombatFeedbackDirector feedback))
                 feedback = hero.AddComponent<CombatFeedbackDirector>();
             feedback.warCryAuraFrames = layout.Art("VFX_GaulWarCryAura_12f_Sheet");
@@ -145,10 +146,10 @@ namespace EpochOfWar.Editor
 
             (string file, float hx, float hy, float camX)[] shots =
             {
-                ("live_alesia_s1_gatehouse_shrine.png", 16.5f, 0.04f, 20.0f),
+                ("live_alesia_s1_gatehouse_shrine.png", 17.5f, 0.04f, 20.0f),
                 ("live_alesia_s2_testudo_bridge_drummer.png", 54.5f, 0.04f, 60.0f),
-                ("live_alesia_s3_trench_parkour.png", 96.8f, 0.04f, 100.0f),
-                ("live_alesia_s4_camp_catapult.png", 137.5f, 0.04f, 141.0f),
+                ("live_alesia_s3_trench_parkour.png", 98.2f, 0.04f, 100.0f),
+                ("live_alesia_s4_camp_catapult.png", 140.5f, 2.04f, 141.0f),
                 ("live_alesia_s5_ramp_wallwalk.png", 171.8f, 3.30f, 178.0f),
                 ("live_alesia_s6_longhouse_oak.png", 210.0f, 0.04f, 217.0f),
                 ("live_alesia_s7_murus_chieftain_boss.png", 256.5f, 2.04f, 260.0f)
@@ -394,6 +395,12 @@ namespace EpochOfWar.Editor
         }
         private sealed class StageLayout
         {
+            private const float WesternMoatLeft = 89.5f;
+            private const float WesternMoatRight = 97f;
+            private const float EasternMoatLeft = 104.5f;
+            private const float EasternMoatRight = 112f;
+            private const float BreachMoatLeft = 224f;
+            private const float BreachMoatRight = 231.5f;
             private const string Road = "TILE_Alesia_RoadStrip";
             private const string Stone = "TILE_Alesia_StoneRampart";
             private const string Bridge = "PROP_Alesia_AssaultBridge";
@@ -464,10 +471,10 @@ namespace EpochOfWar.Editor
             public void BuildRoutes()
             {
                 Transform terrain = Place(root, "Terrain");
-                Ground(terrain, Road, "Western Road", -12f, 92f, 0f);
-                Ground(terrain, Road, "Trench Island", 96f, 104.5f, 0f);
-                Ground(terrain, Road, "Siege Road", 108.5f, 226.5f, 0f);
-                Ground(terrain, Road, "Bastion Approach", 230.5f, 294f, 0f);
+                Ground(terrain, Road, "Western Road", -12f, WesternMoatLeft, 0f);
+                Ground(terrain, Road, "Trench Island", WesternMoatRight, EasternMoatLeft, 0f);
+                Ground(terrain, Road, "Siege Road", EasternMoatRight, BreachMoatLeft, 0f);
+                Ground(terrain, Road, "Bastion Approach", BreachMoatRight, 294f, 0f);
                 Ground(terrain, Stone, "Bastion Step 1", 240f, 241f, 0.67f);
                 Ground(terrain, Stone, "Bastion Step 2", 241f, 242f, 1.34f);
                 Ground(terrain, Stone, "Murus Gallicus Bastion", 242f, 294f, 2f);
@@ -475,14 +482,14 @@ namespace EpochOfWar.Editor
                 Box(Place(terrain, "Western Boundary", -8f, 5f), GroundLayer, new Vector2(0.5f, 13f));
                 Place(root, Stage.bottomBandType, 0f, Stage.waterLineWorldY);
 
-                // Opaque mud backing spanning y = -1.50u .. -2.89u (compensating for FX_Pixel_Particle's 1px transparent border so y_px=278..279 are 100% solid while waterline -2.90u stays alpha==0).
+                // Thin 3px dark wet shoreline shadow seam strictly along y = -2.72u .. -2.89u so open moats reveal BG2 pines & far banks above while sealing the 2px gap above waterline -2.90u.
                 Sprite px = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
                 if (px)
                 {
-                    Transform trenchBack = Place(terrain, "TrenchMudShadowBacking", 140f, -2.195f);
+                    Transform trenchBack = Place(terrain, "TrenchMudShadowBacking", 140f, -2.805f);
                     var tbSr = Renderer(trenchBack, px, Unlit, "PlayBack", -1);
-                    tbSr.color = new Color32(49, 36, 34, 255);
-                    trenchBack.localScale = new Vector3(600f / px.bounds.size.x, 1.8533f / px.bounds.size.y, 1f);
+                    tbSr.color = new Color32(36, 26, 26, 255);
+                    trenchBack.localScale = new Vector3(600f / px.bounds.size.x, 0.2267f / px.bounds.size.y, 1f);
                 }
 
                 Transform s1 = screens[0];
@@ -504,20 +511,23 @@ namespace EpochOfWar.Editor
                 Quiver(s2, 2, 60.5f, DeckY);
 
                 Transform s3 = screens[2];
-                Prop(s3, "LM_Alesia_S3_CollapsedTrestle", 94.0f, TrenchBankY);
-                Prop(s3, "LM_Alesia_S3_CollapsedTrestle", 106.5f, TrenchBankY);
-                Prop(s3, "LM_Alesia_S3_WreckedCart", 97.2f);
-                foreach (float x in new[] { 91.2f, 96.8f, 103.8f, 109.2f })
-                    PropFront(s3, Stakes, x, TrenchBankY);
-                Tower(s3, 101.0f);
-                Tower(s3, 115.5f);
-                Prop(s3, Bridge, 108.25f);
-                Platform(s3, "Trench Overpass", 98.5f, 118.0f, DeckY);
-                Drawbridge(s3, "Western Moat Drawbridge", 92.0f, 96.0f, 0f);
+                Prop(s3, "LM_Alesia_S3_WreckedCart", 84.75f);
+                const float islandTowerX = 101.625f;
+                const float eastTowerX = 115.25f;
+                Tower(s3, islandTowerX);
+                Tower(s3, eastTowerX);
+                Transform span = Prop(s3, Bridge, (islandTowerX + eastTowerX) * 0.5f);
+                if (span.TryGetComponent(out SpriteRenderer bridgeArt) && bridgeArt.sprite)
+                    span.localScale = new Vector3((eastTowerX - islandTowerX) / bridgeArt.sprite.bounds.size.x, 1f, 1f);
+                Platform(s3, "Trench Overpass", 99.75f, 117.75f, DeckY);
+                Drawbridge(s3, "Western Moat Drawbridge", WesternMoatLeft, WesternMoatRight, 0f);
 
                 Transform s4 = screens[3];
                 FireLightOnly(Prop(s4, "LM_Alesia_S4_CampTentForge", 129f), 1.4f, 1.0f, 2.2f);
-                Shrine(s4, "ShrineAres_Alesia_Mid", 142f);
+                Ground(s4, Stone, "Shrine Bastion Lower Step", 136.5f, 138f, 0.67f);
+                Ground(s4, Stone, "Shrine Bastion Upper Step", 138f, 139.5f, 1.34f);
+                Ground(s4, Stone, "Shrine Raised Bastion", 139.5f, 146f, 2f);
+                Shrine(s4, "ShrineAres_Alesia_Mid", 142f, 2f);
                 Quiver(s4, 3, 148f, 0f);
                 Prop(s4, "LM_Alesia_S2_TestudoRam", 153.8f);
 
@@ -542,10 +552,9 @@ namespace EpochOfWar.Editor
                 Loop(longhouse, "VFX_WatchtowerSmoke_16f_Sheet.png", "Longhouse Smoke", 3.3f);
                 Prop(s6, "LM_Alesia_S6_OakAndMenhir", 218.5f);
                 FireLightOnly(Prop(s6, "PROP_Alesia_BurningBarricade", 213.8f, 0f), 0.2f, 1.35f, 2.0f);
-                Prop(s6, "LM_Alesia_S3_CollapsedTrestle", 228.5f, TrenchBankY);
-                PropFront(s6, Stakes, 225.8f, TrenchBankY);
-                PropFront(s6, Stakes, 231.2f, TrenchBankY);
-                Drawbridge(s6, "Breach Moat Drawbridge", 226.5f, 230.5f, 0f);
+                PropFront(s6, Stakes, 222.25f, TrenchBankY);
+                PropFront(s6, Stakes, 233.25f, TrenchBankY);
+                Drawbridge(s6, "Breach Moat Drawbridge", BreachMoatLeft, BreachMoatRight, 0f);
                 Quiver(s6, 4, 235f, 0f);
 
                 Transform s7 = screens[6];
@@ -647,7 +656,7 @@ namespace EpochOfWar.Editor
             {
                 Transform onagers = Place(root, "Roman Onagers");
                 Sprite idle = Art("PROP_Alesia_OnagerCatapult_Fire_12f_Sheet").FirstOrDefault();
-                return new[] { 44.5f, 138f, 160.8f, 232f }.Select(x =>
+                return new[] { 44.5f, 123.5f, 160.8f, 237.0f }.Select(x =>
                 {
                     Transform onager = Place(onagers, "Roman Onager", x, 0f);
                     Renderer(onager, idle, lit, "PlayBack", 0);
@@ -702,30 +711,59 @@ namespace EpochOfWar.Editor
             private void Drawbridge(Transform parent, string name, float hingeX, float gapRightX, float deckY)
             {
                 Transform bridge = Place(parent, name, hingeX, deckY);
-                Transform pulley = Place(bridge, "PROP_Alesia_Drawbridge_Pulley", hingeX - 0.6f, deckY);
-                Renderer(pulley, Art(pulley.name).FirstOrDefault(), lit, "PlayBack", 1);
-
                 const float raisedAngle = 78f;
                 const float leafThickness = 0.35f;
+                const float pivotHeight = 0.04f;
                 float leafWidth = gapRightX - hingeX + 0.2f;
-                Transform pivot = Place(bridge, "BridgeLeafPivot", hingeX + 0.12f, deckY + 0.28f);
-                Renderer(pivot, Art("PROP_Alesia_Drawbridge_Leaf").FirstOrDefault(), lit, "Play", 3);
+                Transform pivot = Place(bridge, "BridgeLeafPivot", hingeX - 0.26f, deckY + pivotHeight);
+                Sprite leaf = Art("PROP_Alesia_Drawbridge_Leaf").FirstOrDefault();
+                if (leaf)
+                {
+                    Transform art = Place(pivot, "PROP_Alesia_Drawbridge_Leaf", pivot.position.x, pivot.position.y);
+                    float stretch = leafWidth / leaf.bounds.size.x;
+                    art.localScale = new Vector3(stretch, 1f, 1f);
+                    art.localPosition = new Vector3(-leaf.bounds.min.x * stretch, -0.24f, 0f);
+                    Renderer(art, leaf, lit, "Play", 3);
+                }
                 BoxCollider2D walkable = Box(pivot, GroundLayer, new Vector2(leafWidth, leafThickness));
-                walkable.offset = new Vector2(leafWidth * 0.5f, -0.28f - leafThickness * 0.5f);
+                walkable.offset = new Vector2(leafWidth * 0.5f, -pivotHeight - leafThickness * 0.5f);
                 walkable.enabled = false;
+                Transform barrier = Place(pivot, "Raised Leaf Barrier", pivot.position.x, pivot.position.y);
+                BoxCollider2D raisedLeaf = Box(barrier, GroundLayer, walkable.size);
+                raisedLeaf.offset = walkable.offset;
                 pivot.localRotation = Quaternion.Euler(0f, 0f, raisedAngle);
 
-                Transform rope = Place(bridge, "Drawbridge Rope", hingeX + 0.20f, deckY + 3.05f);
-                rope.localScale = new Vector3(1f, 0.72f, 1f);
-                rope.localRotation = Quaternion.Euler(0f, 0f, -15f);
-                Renderer(rope, Art("PROP_Alesia_Drawbridge_Rope").FirstOrDefault(), lit, "Play", 4);
-                BoxCollider2D hit = Box(rope, LayerMask.NameToLayer("Default"), new Vector2(1.35f, 1.85f));
+                float supportHeight = pivot.TransformPoint(Vector3.right * leafWidth).y - deckY + 0.35f;
+                Transform pulley = Place(bridge, "PROP_Alesia_Drawbridge_Pulley", hingeX - 0.92f, deckY);
+                Sprite pulleyArt = Art(pulley.name).FirstOrDefault();
+                if (pulleyArt)
+                {
+                    pulley.localScale = new Vector3(1f, supportHeight / pulleyArt.bounds.size.y, 1f);
+                    Renderer(pulley, pulleyArt, lit, "PlayBack", 1);
+                }
+                Vector3 ropeTop = new Vector3(pulley.position.x + 0.42f, deckY + supportHeight - 0.36f);
+                Vector3 ropeBottom = pivot.TransformPoint(new Vector3(leafWidth * 0.52f, -0.24f));
+                Vector3 center = (ropeTop + ropeBottom) * 0.5f;
+                Vector3 ropeSpan = ropeTop - ropeBottom;
+                Transform rope = Place(bridge, "Drawbridge Rope", center.x, center.y);
+                rope.rotation = Quaternion.FromToRotation(Vector3.up, ropeSpan);
+                Sprite ropeArt = Art("PROP_Alesia_Drawbridge_Rope").FirstOrDefault();
+                if (ropeArt)
+                {
+                    Transform visual = Place(rope, "Braided Rope", center.x, center.y);
+                    float ropeScaleY = ropeSpan.magnitude / ropeArt.bounds.size.y;
+                    visual.localScale = new Vector3(1f, ropeScaleY, 1f);
+                    visual.localPosition = new Vector3(0f, -ropeArt.bounds.center.y * ropeScaleY, 0f);
+                    Renderer(visual, ropeArt, lit, "Play", 4);
+                }
+                BoxCollider2D hit = Box(rope, LayerMask.NameToLayer("Default"), new Vector2(1.1f, ropeSpan.magnitude));
                 hit.isTrigger = true;
                 var settings = new SerializedObject(rope.gameObject.AddComponent<ShootableRopeDrawbridge>());
                 settings.FindProperty("bridgeLeafPivot").objectReferenceValue = pivot;
-                settings.FindProperty("ropeVisual").objectReferenceValue = rope.gameObject;
+                settings.FindProperty("ropeVisual").objectReferenceValue = rope.childCount > 0 ? rope.GetChild(0).gameObject : null;
                 settings.FindProperty("ropeHitCollider").objectReferenceValue = hit;
                 settings.FindProperty("walkableBridgeCollider").objectReferenceValue = walkable;
+                settings.FindProperty("raisedLeafCollider").objectReferenceValue = raisedLeaf;
                 settings.FindProperty("raisedAngleDeg").floatValue = raisedAngle;
                 settings.ApplyModifiedPropertiesWithoutUndo();
             }
@@ -821,11 +859,12 @@ namespace EpochOfWar.Editor
                 return go;
             }
 
-            private void Shrine(Transform parent, string name, float x)
+            private void Shrine(Transform parent, string name, float x, float y = 0f)
             {
-                Transform shrine = Prop(parent, "PROP_Alesia_AresShrine", x);
+                Transform shrine = Prop(parent, "PROP_Alesia_AresShrine", x, y);
                 shrine.name = name;
-                Transform brazier = Prop(shrine, "PROP_Alesia_IronBrazier", x + 1.8f);
+                shrine.localScale = Vector3.one * 1.32f;
+                Transform brazier = Prop(shrine, "PROP_Alesia_IronBrazier", x + 1.8f, y);
                 var (flame, light) = Fire(brazier, 0.85f);
                 flame.gameObject.SetActive(false);
                 light.enabled = false;
@@ -875,7 +914,7 @@ namespace EpochOfWar.Editor
                 Spawn(5, "heavy_axe", 0.04f, 185f);
 
                 Spawn(6, "heavy_axe", 0.04f, 215.5f);
-                Spawn(6, "horn_drummer", 0.04f, 224.2f);
+                Spawn(6, "horn_drummer", 0.04f, 221.75f);
                 Spawn(6, "berserker", 0.04f, 233f);
 
                 Spawn(7, "elite_chieftain", 2.04f, 263f);

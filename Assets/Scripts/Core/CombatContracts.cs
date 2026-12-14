@@ -188,6 +188,7 @@ namespace EpochOfWar.Core
         public static event Action<string, int> OnFervorSkillCast;
         public static event Action<string, bool, int> OnEnemyKilled;
         public static event Action<string, Vector3> OnCheckpointLit;
+        public static event Action<Vector3, float, DamagePayload> OnAlliedSiegeImpact;
 
         public static void RaiseHeroReady(GameObject hero) => OnHeroReady?.Invoke(hero);
         public static void RaiseHeroArrowReleased(GameObject hero, Vector3 origin, float sign, WeaponData weapon,
@@ -220,6 +221,8 @@ namespace EpochOfWar.Core
             OnEnemyKilled?.Invoke(enemyId, isElite, goldReward);
         public static void RaiseCheckpointLit(string checkpointId, Vector3 position) =>
             OnCheckpointLit?.Invoke(checkpointId, position);
+        public static void RaiseAlliedSiegeImpact(Vector3 position, float radius, in DamagePayload payload) =>
+            OnAlliedSiegeImpact?.Invoke(position, radius, payload);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset()
@@ -242,6 +245,7 @@ namespace EpochOfWar.Core
             OnFervorSkillCast = null;
             OnEnemyKilled = null;
             OnCheckpointLit = null;
+            OnAlliedSiegeImpact = null;
         }
     }
 }

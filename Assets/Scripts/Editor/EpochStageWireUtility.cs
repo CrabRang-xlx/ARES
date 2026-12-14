@@ -326,6 +326,7 @@ namespace EpochOfWar.Editor
                 AssignSprites(elem.FindPropertyRelative("jumpAttackFrames"), s.jumpAttackFrames);
                 AssignSprites(elem.FindPropertyRelative("comboFrames"), s.comboFrames);
                 AssignSprites(elem.FindPropertyRelative("rangedShotFrames"), s.rangedShotFrames);
+                AssignSprites(elem.FindPropertyRelative("bowWalkAimFrames"), s.bowWalkAimFrames);
                 if (s.motionFamily != "BowCrossbow")
                 {
                     AssignSprites(elem.FindPropertyRelative("hurtFrames"), hurt);
@@ -336,7 +337,58 @@ namespace EpochOfWar.Editor
                 elem.FindPropertyRelative("comboFps").floatValue = s.comboFps;
             }
             libSo.ApplyModifiedPropertiesWithoutUndo();
+            WireBowWalkAim(heroGo);
             return sets.Count;
+        }
+
+        internal static void WireBowWalkAim(GameObject hero)
+        {
+            if (!hero.TryGetComponent(out HeroAnimatorDriver driver))
+                return;
+
+            if (driver.bowWalkAimFrames is not { Length: > 0 } || !driver.bowWalkAimFrames[0])
+            {
+                const string path = HeroHiResDir + "/HERO_E1_Bow_WalkAim_12f_Sheet.png";
+                if (!File.Exists(path))
+                    return;
+                Sprite[] frames = LoadSheet(path);
+                if (!MatchesBowWalkAimSheet(path, frames))
+                {
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                    frames = LoadSheet(path);
+                }
+                if (!MatchesBowWalkAimSheet(path, frames))
+                    return;
+                driver.bowWalkAimFrames = frames;
+                EditorUtility.SetDirty(driver);
+            }
+
+            if (!hero.TryGetComponent(out HeroWeaponMovesetLibrary library))
+                return;
+            var settings = new SerializedObject(library);
+            SerializedProperty sets = settings.FindProperty("animationSets");
+            for (int i = 0; i < sets.arraySize; i++)
+            {
+                SerializedProperty set = sets.GetArrayElementAtIndex(i);
+                if (set.FindPropertyRelative("motionFamily").stringValue != "BowCrossbow")
+                    continue;
+                SerializedProperty aimFrames = set.FindPropertyRelative("bowWalkAimFrames");
+                if (aimFrames.arraySize == 0 || !aimFrames.GetArrayElementAtIndex(0).objectReferenceValue)
+                    AssignSprites(aimFrames, driver.bowWalkAimFrames);
+            }
+            settings.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static bool MatchesBowWalkAimSheet(string path, Sprite[] frames)
+        {
+            if (!PixelArtAssetPostprocessor.TryGetSheetSpec(path, out int columns, out int rows, out int width,
+                    out int height, out Vector2 pivot, out float ppu) || frames.Length != columns * rows)
+                return false;
+
+            var size = new Vector2(width, height);
+            Vector2 pivotPixels = Vector2.Scale(size, pivot);
+            return frames.All(frame => frame && frame.rect.size == size &&
+                Vector2.SqrMagnitude(frame.pivot - pivotPixels) < 0.0001f && Mathf.Approximately(frame.pixelsPerUnit, ppu));
         }
 
         private static int DeployThermopylaeEnemies(Transform heroTarget, Material litMat)

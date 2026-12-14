@@ -48,6 +48,7 @@ namespace EpochOfWar.Player
         public bool MovementLocked { get; set; }
 
         internal bool UsesSimulatedInput => usesSimulatedInput;
+        internal float MoveSpeedMultiplier { get; set; } = 1f;
         internal bool AttackMovementLocked { get; set; }
         internal bool JumpAllowedDuringAttack { get; set; }
         internal event Action Jumped;
@@ -93,9 +94,11 @@ namespace EpochOfWar.Player
 
             jumpHeld = keyboard.spaceKey.isPressed || keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed;
             if (keyboard.spaceKey.wasPressedThisFrame)
-                BufferJump(keyboard.sKey.isPressed);
+                BufferJump(keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed);
             else if (keyboard.wKey.wasPressedThisFrame || keyboard.upArrowKey.wasPressedThisFrame)
                 BufferJump(false);
+            else if (keyboard.sKey.wasPressedThisFrame || keyboard.downArrowKey.wasPressedThisFrame)
+                TriggerDropThrough();
         }
 
         private void FixedUpdate()
@@ -114,7 +117,7 @@ namespace EpochOfWar.Player
             }
             else if (!AttackMovementLocked)
             {
-                float targetSpeed = HorizontalInput * moveSpeed;
+                float targetSpeed = HorizontalInput * moveSpeed * MoveSpeedMultiplier;
                 float rate = HorizontalInput == 0f ? deceleration : acceleration;
                 velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, rate * Time.fixedDeltaTime);
             }
@@ -156,6 +159,7 @@ namespace EpochOfWar.Player
 
         private void OnDisable()
         {
+            MoveSpeedMultiplier = 1f;
             RestorePlatformCollision();
             ClearGrounding();
             ClearSimulatedInput();
@@ -173,6 +177,12 @@ namespace EpochOfWar.Player
                 BufferJump(false);
             simulatedDashPressed |= dashPressed;
             simulatedAttackPressed |= attackPressed;
+        }
+
+        public void TriggerDropThrough()
+        {
+            if (groundCollider && IsOneWayPlatform(groundCollider))
+                BufferJump(true);
         }
 
         public void ClearSimulatedInput()

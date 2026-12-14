@@ -38,7 +38,6 @@ namespace EpochOfWar.Combat
         private HeroVitalsAndFervor hero;
         private FervorSkillVfxBridge vfx;
         private static Sprite pixel;
-        private static Font font;
         private static Sprite[] radialAuraFallback;
         private static Sprite[] pitchBurstFallback;
         private Sprite[] loadedWarCryAura;
@@ -47,19 +46,7 @@ namespace EpochOfWar.Combat
         public Sprite[] warCryAuraFrames;
         [SerializeField] private Sprite[] pitchFireFrames;
 
-        internal static Font CombatFont
-        {
-            get
-            {
-                if (!font)
-                {
-                    font = Font.CreateDynamicFontFromOSFont(new[] { "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Arial" }, 28);
-                    if (!font)
-                        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-                }
-                return font;
-            }
-        }
+        internal static Font CombatFont => GameTypography.PixelFont;
 
         internal static Sprite Pixel
         {
@@ -227,8 +214,14 @@ namespace EpochOfWar.Combat
                 heavy ? new Color(1f, 0.72f, 0.26f) : new Color(1f, 0.91f, 0.76f);
             SpawnBurst(block ? vfx?.ShieldClangFrames : vfx?.HitSparkFrames, position, 0.25f,
                 heavy ? 1.25f : 0.9f, tint, direction.x < 0f);
-            ShowPopup(block ? "格挡!" : "-" + result.DamageDealt, position + Vector3.up * 0.5f,
-                tint, heavy ? 0.92f : 0.67f);
+            string message = "-" + result.DamageDealt;
+            if (block)
+                message = result.Applied
+                    ? LocalizationService.Get("combat.popup.shield_mitigation") + " " + message
+                    : LocalizationService.Get("combat.popup.block");
+            else if (result.GuardBroken)
+                message = LocalizationService.Get("combat.popup.guard_break") + " " + message;
+            ShowPopup(message, position + Vector3.up * 0.5f, tint, heavy ? 0.92f : 0.67f);
             Play(block ? CombatSound.ShieldClang : heavy ? CombatSound.HitHeavy : CombatSound.HitFlesh);
         }
 
@@ -256,8 +249,10 @@ namespace EpochOfWar.Combat
             if (frames.Length == 0)
                 frames = radialAuraFallback ??= CreateGroundRing(
                     new Color32(247, 207, 126, 230), new Color32(97, 201, 147, 178), false);
-            SpawnGroundBurst(frames, origin, 0.75f, radius, fade: frames == radialAuraFallback);
-            ShowPopup("战吼激励!", origin + Vector3.up * 3.7f, new Color32(255, 205, 98, 255), 0.85f);
+            SpawnGroundBurst(frames, origin, 0.75f, Mathf.Min(radius, 1.6f), fade: true,
+                tint: new Color(1f, 0.96f, 0.82f, 0.62f), sortingLayer: "PlayBack");
+            ShowPopup(LocalizationService.Get("combat.popup.war_cry"), origin + Vector3.up * 3.7f,
+                new Color32(255, 205, 98, 255), 0.85f);
         }
 
         internal void ShowPitchFire(Vector3 position, float radius)
@@ -273,10 +268,12 @@ namespace EpochOfWar.Combat
             SpawnGroundBurst(frames, position, 0.65f, radius, fade: frames == pitchBurstFallback);
         }
 
-        private void SpawnGroundBurst(Sprite[] frames, Vector3 position, float duration, float radius, bool fade)
+        private void SpawnGroundBurst(Sprite[] frames, Vector3 position, float duration, float radius, bool fade,
+            Color? tint = null, string sortingLayer = "PlayFront")
         {
             float scale = 2f * radius / frames[0].bounds.size.x;
-            SpawnBurst(frames, position, duration, scale, Color.white, expand: true, fade: fade);
+            SpawnBurst(frames, position, duration, scale, tint ?? Color.white, expand: true, fade: fade,
+                sortingLayer: sortingLayer);
         }
 
         private static Sprite[] LoadFrames(string folder, string sheet)
@@ -331,13 +328,14 @@ namespace EpochOfWar.Combat
         private void HeroDied() => Play(CombatSound.HeroDeath);
         private void ShowHeal(int amount, Vector3 position) => ShowPopup("+" + amount, position,
             new Color(0.72f, 1f, 0.49f), 0.85f);
-        private void OutOfArrows() => CombatEventBus.RaiseToast("箭矢已耗尽 · 寻找关卡箭篓补给");
+        private void OutOfArrows() => CombatEventBus.RaiseToast(LocalizationService.Get("hud.toast.out_of_arrows"));
         private void BrazierIgnited(Vector3 position) => Play(CombatSound.BrazierIgnite);
 
         private void QuiverPickedUp(Vector3 position, int amount)
         {
             Play(CombatSound.QuiverPickup);
-            ShowPopup("+" + amount + " 箭", position, new Color(1f, 0.76f, 0.33f), 0.75f);
+            ShowPopup(LocalizationService.Format("combat.popup.arrows_gain", amount), position,
+                new Color(1f, 0.76f, 0.33f), 0.75f);
         }
 
         private void SkillCast(string id, int spent)
@@ -393,12 +391,10 @@ namespace EpochOfWar.Combat
                 var go = new GameObject("Combat Popup");
                 go.transform.SetParent(transform, false);
                 var label = go.AddComponent<TextMesh>();
-                label.font = CombatFont;
-                label.fontSize = 32;
+                GameTypography.StyleHudPixel(label, 24, Color.white);
                 label.anchor = TextAnchor.MiddleCenter;
                 label.alignment = TextAlignment.Center;
                 var renderer = go.GetComponent<MeshRenderer>();
-                renderer.sharedMaterial = label.font.material;
                 renderer.sortingLayerName = "PlayFront";
                 renderer.sortingOrder = 32;
                 popup = new Popup { Text = label };
@@ -410,13 +406,14 @@ namespace EpochOfWar.Combat
             popup.Color = color;
             popup.Text.text = message;
             popup.Text.color = color;
-            popup.Text.characterSize = size / 6f;
+            popup.Text.characterSize = size / 4.5f;
             popup.Text.transform.position = Snap(position);
             popup.Text.gameObject.SetActive(true);
         }
 
         internal SpriteRenderer SpawnBurst(Sprite[] frames, Vector3 position, float duration, float scale, Color tint,
-            bool flip = false, Transform follow = null, bool loop = false, bool expand = false, bool fade = false)
+            bool flip = false, Transform follow = null, bool loop = false, bool expand = false, bool fade = false,
+            string sortingLayer = "PlayFront")
         {
             Burst burst = bursts.Find(item => !item.Renderer.gameObject.activeSelf);
             if (burst == null)
@@ -424,7 +421,6 @@ namespace EpochOfWar.Combat
                 var go = new GameObject("Combat Burst");
                 go.transform.SetParent(transform, false);
                 SpriteRenderer renderer = go.AddComponent<SpriteRenderer>();
-                renderer.sortingLayerName = "PlayFront";
                 renderer.sortingOrder = 25;
                 burst = new Burst { Renderer = renderer };
                 bursts.Add(burst);
@@ -439,6 +435,7 @@ namespace EpochOfWar.Combat
             burst.EndScale = expand ? scale : 0f;
             burst.Fade = fade;
             burst.Tint = tint;
+            burst.Renderer.sortingLayerName = sortingLayer;
             burst.Renderer.color = tint;
             burst.Renderer.flipX = flip;
             burst.Renderer.transform.position = Snap(position);
@@ -474,7 +471,7 @@ namespace EpochOfWar.Combat
                 Color tint = burst.Tint;
                 tint.a *= 1f - progress;
                 burst.Tint = tint;
-            burst.Renderer.color = tint;
+                burst.Renderer.color = tint;
             }
         }
     }

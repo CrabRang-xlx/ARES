@@ -335,18 +335,40 @@ namespace EpochOfWar.Tests.EditMode
         }
 
         [Test]
-        public void EnemyUnitController_FrontalHitIsBlockedByFrontShield()
+        public void EnemyUnitController_FrontalShieldMitigatesDamageAndChipsPoise()
         {
             var enemy = CreateEnemy(TowerShieldId, new Vector2(60f, 0f));
+            int startingPoise = enemy.CurrentPoise;
 
-            DamageResult result = enemy.ApplyDamage(CreatePayload(10, Vector2.left));
+            DamageResult result = enemy.ApplyDamage(CreatePayload(10, Vector2.left, poiseDamage: 4));
 
-            Assert.That(result.Applied, Is.False);
+            Assert.That(result.Applied, Is.True);
             Assert.That(result.BlockedByShield, Is.True);
             Assert.That(result.GuardBroken, Is.False);
-            Assert.That(result.DamageDealt, Is.EqualTo(0));
-            Assert.That(enemy.CurrentHp, Is.EqualTo(60), "A shielded frontal hit must not change HP.");
+            Assert.That(result.DamageDealt, Is.EqualTo(5));
+            Assert.That(enemy.CurrentHp, Is.EqualTo(55));
+            Assert.That(enemy.CurrentPoise, Is.EqualTo(startingPoise - 2));
             Assert.That(enemy.IsAlive, Is.True);
+        }
+
+        [Test]
+        public void EnemyUnitController_FrontalShieldCanStaggerAndCannotPreventLethalChip()
+        {
+            var enemy = CreateEnemy(TowerShieldId, new Vector2(65f, 0f));
+            DamageResult stagger = enemy.ApplyDamage(CreatePayload(1, Vector2.left, enemy.CurrentPoise * 2));
+
+            Assert.That(stagger.BlockedByShield, Is.True);
+            Assert.That(stagger.DamageDealt, Is.EqualTo(1));
+            Assert.That(stagger.Staggered, Is.True);
+            Assert.That(enemy.CurrentState, Is.EqualTo(EnemyAiState.Staggered));
+
+            var lethalTarget = CreateEnemy(TowerShieldId, new Vector2(66f, 0f));
+            lethalTarget.ApplyDamage(CreatePayload(lethalTarget.MaxHp - 1, Vector2.right));
+            DamageResult lethal = lethalTarget.ApplyDamage(CreatePayload(1, Vector2.left));
+            Assert.That(lethal.BlockedByShield, Is.True);
+            Assert.That(lethal.DamageDealt, Is.EqualTo(1));
+            Assert.That(lethal.Killed, Is.True);
+            Assert.That(lethalTarget.IsAlive, Is.False);
         }
 
         [Test]

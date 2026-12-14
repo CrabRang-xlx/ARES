@@ -10,6 +10,7 @@ namespace EpochOfWar.Combat
         [SerializeField] private GameObject ropeVisual;
         [SerializeField] private Collider2D ropeHitCollider;
         [SerializeField] private Collider2D walkableBridgeCollider;
+        [SerializeField] private Collider2D raisedLeafCollider;
         [SerializeField] private float raisedAngleDeg = 78f;
         [SerializeField] private float loweredAngleDeg;
         [SerializeField, Min(0f)] private float dropDurationSec = 0.55f;
@@ -37,6 +38,8 @@ namespace EpochOfWar.Combat
                 TryGetComponent(out ropeHitCollider);
             if (walkableBridgeCollider)
                 walkableBridgeCollider.enabled = false;
+            if (raisedLeafCollider)
+                raisedLeafCollider.enabled = true;
             SetLeafAngle(raisedAngleDeg);
         }
 
@@ -48,6 +51,8 @@ namespace EpochOfWar.Combat
             ropeCut = true;
             if (ropeHitCollider)
                 ropeHitCollider.enabled = false;
+            if (raisedLeafCollider)
+                raisedLeafCollider.enabled = false;
             if (ropeVisual)
             {
                 if (transform.IsChildOf(ropeVisual.transform) || bridgeLeafPivot.IsChildOf(ropeVisual.transform))

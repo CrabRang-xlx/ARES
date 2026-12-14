@@ -18,7 +18,7 @@ namespace EpochOfWar.Rendering
         private const int DustCount = 4;
         private const int EmberCount = 18;
         private const float DustAlpha = 0.38f;
-        private static readonly float[] DustLanes = { 0.12f, 0.23f, 0.71f, 0.86f };
+        private static readonly float[] DustLanes = { 0.12f, 0.24f, 0.40f, 0.52f };
 
         private GameObject pool;
         private SpriteRenderer[] plumes;

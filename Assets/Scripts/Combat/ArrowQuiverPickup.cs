@@ -63,7 +63,7 @@ namespace EpochOfWar.Combat
             target.RefillArrows();
             RenderState();
             CombatEventBus.RaiseQuiverPickedUp(transform.position + Vector3.up, deficit);
-            CombatEventBus.RaiseToast("+箭矢补满");
+            CombatEventBus.RaiseToast(LocalizationService.Format("combat.popup.arrows_gain", deficit));
             return true;
         }
 

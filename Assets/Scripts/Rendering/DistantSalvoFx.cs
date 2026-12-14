@@ -11,6 +11,16 @@ namespace EpochOfWar.Rendering
     /// </summary>
     public sealed class DistantSalvoFx : MonoBehaviour
     {
+        private struct ImpactParticle
+        {
+            public SpriteRenderer Renderer;
+            public Vector2 Velocity;
+            public Color Tint;
+            public float Duration;
+            public float Scale;
+            public bool Ember;
+        }
+
         private Vector3 m_Origin;
         private Vector3 m_ImpactPoint;
         private float m_FlightDuration;
@@ -25,6 +35,8 @@ namespace EpochOfWar.Rendering
         private SpriteRenderer[] m_SmokePuffs;
         private Vector3[] m_SmokeVelocities;
         private float m_TraumaAmount;
+        private Sprite m_PixelSprite;
+        private ImpactParticle[] m_ImpactParticles;
 
         public void Initialize(
             Vector3 origin,
@@ -46,6 +58,7 @@ namespace EpochOfWar.Rendering
             m_AnimatedFrames = animatedFrames;
             m_ArcHeight = arcHeight;
             m_EmitImpactShockwave = emitImpactShockwave;
+            m_PixelSprite = pixelSprite;
             bool animated = m_AnimatedFrames is { Length: > 0 };
 
             transform.position = origin;
@@ -120,9 +133,16 @@ namespace EpochOfWar.Rendering
                     m_ImpactTriggered = true;
                     m_ProjectileRenderer.enabled = false;
                     if (m_EmitImpactShockwave)
-                        WaterShockwaveBus.EmitShockwave(m_ImpactPoint.x, 4.4f, 0.58f);
+                    {
+                        // Scripted Roman fire support, independent of enemy and player weapon stats.
+                        var payload = new DamagePayload(18, 25, Vector2.right, 5f, false, 0, 0, gameObject, true);
+                        CombatEventBus.RaiseAlliedSiegeImpact(m_ImpactPoint, 2.8f, payload);
+                        WaterShockwaveBus.EmitShockwave(m_ImpactPoint.x, 8.8f, 0.95f);
+                        SpawnImpactBlast();
+                    }
                     CombatEventBus.RaiseCombatSound(CombatSound.BoulderImpact);
-                    WaterShockwaveBus.RaiseHeavyImpact(m_TraumaAmount, new Vector2(0.25f, -1f));
+                    float trauma = m_EmitImpactShockwave ? Mathf.Max(m_TraumaAmount, 0.45f) : m_TraumaAmount;
+                    WaterShockwaveBus.RaiseHeavyImpact(trauma, new Vector2(0.25f, -1f));
 
                     // Brief impact splash glow
                     if (m_MuzzleLight != null)
@@ -133,12 +153,16 @@ namespace EpochOfWar.Rendering
                     }
                 }
             }
+
             else if (m_ImpactTriggered && m_MuzzleLight != null)
             {
                 float afterImpact = m_Elapsed - m_FlightDuration;
                 float splashFade = 1f - Mathf.Clamp01(afterImpact / 0.25f);
                 m_MuzzleLight.intensity = 5.2f * splashFade;
             }
+
+            if (m_ImpactParticles != null)
+                AdvanceImpactBlast(m_Elapsed - m_FlightDuration);
 
             // Drift and dissolve smoke puffs
             if (m_SmokePuffs != null)
@@ -162,6 +186,62 @@ namespace EpochOfWar.Rendering
                     Destroy(gameObject);
                 else
                     DestroyImmediate(gameObject);
+            }
+        }
+
+        private void SpawnImpactBlast()
+        {
+            if (!m_PixelSprite)
+                return;
+
+            var blast = new GameObject("Onager Dust and Embers");
+            blast.transform.SetParent(transform, false);
+            blast.transform.position = m_ImpactPoint;
+            const int dustCount = 8;
+            m_ImpactParticles = new ImpactParticle[dustCount + 12];
+            float spriteWidth = m_PixelSprite.bounds.size.x;
+            for (int i = 0; i < m_ImpactParticles.Length; i++)
+            {
+                bool ember = i >= dustCount;
+                var item = new GameObject(ember ? "Ember" : "Dust");
+                item.transform.SetParent(blast.transform, false);
+                var renderer = item.AddComponent<SpriteRenderer>();
+                renderer.sprite = m_PixelSprite;
+                renderer.sortingLayerID = m_ProjectileRenderer.sortingLayerID;
+                renderer.sortingOrder = ember ? 23 : 22;
+                float angle = Mathf.Lerp(0.25f, Mathf.PI - 0.25f, (i * 7 % 19) / 18f);
+                float speed = (ember ? 6.5f : 3.4f) + i % 4 * 0.55f;
+                m_ImpactParticles[i] = new ImpactParticle
+                {
+                    Renderer = renderer,
+                    Velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * speed,
+                    Tint = ember ? new Color(1f, 0.83f - (i % 4) * 0.09f, 0.35f, 1f)
+                        : new Color(0.87f, 0.57f, 0.33f, 0.68f),
+                    Duration = (ember ? 0.32f : 0.58f) + i % 4 * 0.055f,
+                    Scale = (ember ? 0.125f : 0.44f) / spriteWidth,
+                    Ember = ember
+                };
+            }
+        }
+
+        private void AdvanceImpactBlast(float age)
+        {
+            foreach (ImpactParticle particle in m_ImpactParticles)
+            {
+                float progress = Mathf.Clamp01(age / particle.Duration);
+                particle.Renderer.enabled = progress < 1f;
+                if (progress >= 1f)
+                    continue;
+
+                Vector2 offset = particle.Velocity * (particle.Ember ? age : age * (1f - progress * 0.35f));
+                if (particle.Ember)
+                    offset.y -= 9f * age * age;
+                Transform visual = particle.Renderer.transform;
+                visual.localPosition = new Vector3(Mathf.Round(offset.x * 16f), Mathf.Round(offset.y * 16f), 0f) / 16f;
+                visual.localScale = Vector3.one * (particle.Scale * (particle.Ember ? 1f : 0.6f + progress * 1.7f));
+                Color tint = particle.Tint;
+                tint.a *= 1f - progress * progress;
+                particle.Renderer.color = tint;
             }
         }
     }

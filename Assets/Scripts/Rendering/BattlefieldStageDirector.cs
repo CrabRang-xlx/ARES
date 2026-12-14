@@ -248,12 +248,14 @@ namespace EpochOfWar.Rendering
 
             float camX = trackedCamera.transform.position.x;
             float halfWidth = trackedCamera.orthographicSize * trackedCamera.aspect;
+            const float minimumThrowX = 4f;
+            float rightImpactLimit = camX + halfWidth - 1.5f;
             // Allow offscreen launch points while keeping the trench impact inside the frame.
             Transform nearest = null;
             float nearestDistance = halfWidth + 28f;
             foreach (Transform anchor in catapultAnchors)
             {
-                if (!anchor || !anchor.gameObject.activeInHierarchy)
+                if (!anchor || !anchor.gameObject.activeInHierarchy || anchor.position.x + minimumThrowX > rightImpactLimit)
                     continue;
 
                 float distance = Mathf.Abs(anchor.position.x - camX);
@@ -266,11 +268,14 @@ namespace EpochOfWar.Rendering
             if (!nearest)
                 return false;
 
-            float impactX = camX + Mathf.Min(halfWidth * 0.45f, 7f) * (++m_CatapultCounter % 2 == 0 ? 1f : -1f);
-            Vector3 impact = new Vector3(impactX, waterLineWorldY, 0f);
+            float spread = Mathf.Min(halfWidth * 0.45f, 7f);
+            float impactX = Mathf.Clamp(camX + spread * (++m_CatapultCounter % 2 == 0 ? 1f : -1f),
+                nearest.position.x + minimumThrowX, rightImpactLimit);
+            Vector3 impact = new Vector3(impactX, nearest.position.y, 0f);
             if (catapultFireFrames is { Length: > OnagerReleaseFrame } && nearest.TryGetComponent(out SpriteRenderer onager))
             {
                 m_FiringOnager = onager;
+                onager.flipX = false;
                 m_FiringOnager.sprite = catapultFireFrames[0];
                 m_OnagerFireAge = 0f;
                 m_OnagerImpactPoint = impact;

@@ -69,6 +69,8 @@ namespace EpochOfWar.Combat
             public int Damage;
             public float Age;
             public bool Contacted;
+            public Vector2 LaneEntry;
+            public float LaneEntryFraction;
         }
 
         [SerializeField] private string bossId = "boss_e1_hannibal";
@@ -94,6 +96,8 @@ namespace EpochOfWar.Combat
         [SerializeField] private Sprite[] hannibalIdleFrames;
         [SerializeField] private Sprite[] hannibalAttackFrames;
         [SerializeField] private Sprite[] hannibalCommandFrames;
+        [SerializeField] private SpriteRenderer[] flankingArcherTowers;
+        [SerializeField] private Sprite[] punicArcherTowerFrames;
 
         [Header("Attack Effects")]
         [SerializeField] private Sprite[] numidianCavalryFrames;
@@ -105,7 +109,10 @@ namespace EpochOfWar.Combat
         private const float FramesPerSecond = 12f;
         private const float PixelSize = 1f / 16f;
         private const float ElephantHalfWidth = 6f;
-        private static readonly Color WarningRed = new Color32(240, 45, 43, 220);
+        private static readonly Color WarningIvory = new Color32(255, 246, 208, 245);
+        private static readonly Color WarningObsidian = new Color32(20, 12, 18, 230);
+        private static readonly Vector3 CanonicalHowdahOffsetRight = new Vector3(-1.625f, 5.25f, 0f);
+        private const int TowerLooseFrame = 5;
 
         private readonly Clip elephantClip = new Clip();
         private readonly Clip hannibalClip = new Clip();
@@ -119,8 +126,10 @@ namespace EpochOfWar.Combat
         private Collider2D heroCollider;
         private Collider2D bodyCollider;
         private Transform effectRoot;
-        private Vector3 riderOffset;
         private Vector3 elephantRestPosition;
+        private float currentKneeDrop;
+        private float towerVolleyStarted = float.NegativeInfinity;
+        private float towerVolleyFps;
         private bool introPlaying;
         private bool introRoaring;
         private bool phaseRoaring;
@@ -215,18 +224,16 @@ namespace EpochOfWar.Combat
             }
             elephantRestPosition = elephantRenderer.transform.localPosition;
             if (!howdahAnchor)
-            {
                 howdahAnchor = new GameObject("Howdah").transform;
+            if (howdahAnchor.parent != transform)
                 howdahAnchor.SetParent(transform, false);
-                howdahAnchor.localPosition = new Vector3(-1.55f, 5.45f, 0f);
-            }
-            riderOffset = transform.InverseTransformPoint(howdahAnchor.position);
             if (!hannibalRenderer)
                 hannibalRenderer = howdahAnchor.GetComponentInChildren<SpriteRenderer>();
             if (!hannibalRenderer)
                 hannibalRenderer = howdahAnchor.gameObject.AddComponent<SpriteRenderer>();
             hannibalRenderer.sortingLayerID = elephantRenderer.sortingLayerID;
             hannibalRenderer.sortingOrder = elephantRenderer.sortingOrder + 1;
+            PositionHowdah();
         }
 
         private void ResolveHero()
@@ -348,6 +355,7 @@ namespace EpochOfWar.Combat
                 if (currentMove == Move.None)
                     return;
             }
+            TickTowerVolley();
 
             if (advancing)
                 MoveTowardsX(chargeDestination, rules.speed * dt);
@@ -567,23 +575,78 @@ namespace EpochOfWar.Combat
             float right = Mathf.Min(arenaMaxX, HeroPosition.x + settings.javelin.range * 0.5f);
             foreach (float y in lanes)
                 WarnStrip(new Vector2((left + right) * 0.5f, y), new Vector2(right - left, rules.hitHeight));
+            Vector2 aimedSpearTarget = HeroPosition;
+            WarnLine(howdahAnchor.position, aimedSpearTarget, 3f * PixelSize);
             hannibalClip.Play(hannibalRenderer, hannibalCommandFrames, false);
 
-            ScheduleRepeats(rules, (wave, at) => At(at, () =>
+            ScheduleRepeats(rules, (wave, at) =>
             {
-                if (wave == rules.repeatCount - 1)
-                    ClearWarnings();
-                hannibalClip.Play(hannibalRenderer, hannibalAttackFrames, false);
-                PlaySound(CombatSound.BowRelease);
-                for (int lane = 0; lane < lanes.Length; lane++)
+                if (flankingArcherTowers is { Length: > 0 } && punicArcherTowerFrames is { Length: > TowerLooseFrame })
                 {
-                    bool fromLeft = (lane + wave) % 2 == 0;
-                    var origin = new Vector2(fromLeft ? left : right, lanes[lane]);
-                    var destination = new Vector2(fromLeft ? right : left, lanes[lane]);
-                    LaunchHazard("Crossfire Javelin", javelinFrames, settings.javelin, origin, destination,
-                        bossData.attackDamage, angleAlongPath: true);
+                    float duration = rules.repeatIntervalSeconds > 0f ? Mathf.Min(0.48f, rules.repeatIntervalSeconds) : 0.48f;
+                    towerVolleyFps = punicArcherTowerFrames.Length / duration;
+                    float start = Mathf.Max(0f, at - TowerLooseFrame / towerVolleyFps);
+                    At(start, () => towerVolleyStarted = start);
                 }
-            }));
+                At(at, () =>
+                {
+                    if (wave == rules.repeatCount - 1)
+                        ClearWarnings();
+                    if (wave == 0)
+                        ThrowJavelin(howdahAnchor.position, aimedSpearTarget, 0f);
+                    else
+                    {
+                        hannibalClip.Play(hannibalRenderer, hannibalAttackFrames, false);
+                        PlaySound(CombatSound.BowRelease);
+                    }
+                    for (int lane = 0; lane < lanes.Length; lane++)
+                    {
+                        bool fromLeft = (lane + wave) % 2 == 0;
+                        int towerIndex = fromLeft ? 0 : 1;
+                        SpriteRenderer tower = flankingArcherTowers != null && towerIndex < flankingArcherTowers.Length
+                            ? flankingArcherTowers[towerIndex] : null;
+                        float laneY = lanes[lane];
+                        Vector2 origin = tower && tower.enabled && tower.gameObject.activeInHierarchy
+                            ? tower.transform.position + Vector3.up * (lane >= 2 ? 6.8f : 4.5f)
+                            : new Vector2(fromLeft ? arenaMinX : arenaMaxX, laneY);
+                        var destination = new Vector2(fromLeft ? right : left, laneY);
+                        float entryX = fromLeft ? Mathf.Clamp(origin.x, left, Mathf.Lerp(left, right, 0.25f))
+                            : Mathf.Clamp(origin.x, Mathf.Lerp(left, right, 0.75f), right);
+                        LaunchHazard("Crossfire Javelin", javelinFrames, settings.javelin, origin, destination,
+                            bossData.attackDamage, angleAlongPath: true, laneEntry: new Vector2(entryX, laneY));
+                    }
+                });
+            });
+        }
+
+        private void TickTowerVolley()
+        {
+            if (float.IsNegativeInfinity(towerVolleyStarted))
+                return;
+            int frame = Mathf.FloorToInt((moveAge - towerVolleyStarted) * towerVolleyFps);
+            if (frame >= punicArcherTowerFrames.Length)
+                ResetTowerVolley();
+            else
+                SetTowerFrame(Mathf.Max(0, frame));
+        }
+
+        private void ResetTowerVolley()
+        {
+            if (!float.IsNegativeInfinity(towerVolleyStarted))
+                SetTowerFrame(0);
+            towerVolleyStarted = float.NegativeInfinity;
+        }
+
+        private void SetTowerFrame(int index)
+        {
+            Sprite sprite = punicArcherTowerFrames[index];
+            if (!sprite)
+                return;
+            foreach (SpriteRenderer tower in flankingArcherTowers)
+            {
+                if (tower)
+                    tower.sprite = sprite;
+            }
         }
 
         private void ScheduleStomps(CannaeBossMoveRules rules)
@@ -732,7 +795,7 @@ namespace EpochOfWar.Combat
 
         private void LaunchHazard(string name, Sprite[] frames, CannaeHazardRules rules, Vector2 start, Vector2 end,
             int damage, Vector2? hitSize = null, float arc = 0f, bool angleAlongPath = false,
-            bool groundEffect = false, bool playOnce = false)
+            bool groundEffect = false, bool playOnce = false, Vector2? laneEntry = null)
         {
             if (!IsActive || !isActiveAndEnabled)
                 return;
@@ -748,6 +811,8 @@ namespace EpochOfWar.Combat
                     visual.transform.position += Vector3.up * size.y * 0.5f;
             }
             visual.flipX = !angleAlongPath && end.x < start.x;
+            float entryLength = laneEntry.HasValue ? Vector2.Distance(start, laneEntry.Value) : 0f;
+            float distance = entryLength + Vector2.Distance(laneEntry ?? start, end);
             hazards.Add(new Hazard
             {
                 Visual = visual,
@@ -756,7 +821,9 @@ namespace EpochOfWar.Combat
                 End = end,
                 HitSize = size,
                 HitOffset = groundEffect ? Vector2.up * size.y * 0.5f : Vector2.zero,
-                Duration = Mathf.Max(Time.fixedDeltaTime, Vector2.Distance(start, end) / rules.speed),
+                Duration = Mathf.Max(Time.fixedDeltaTime, distance / rules.speed),
+                LaneEntry = laneEntry ?? start,
+                LaneEntryFraction = distance > 0f ? entryLength / distance : 0f,
                 Arc = arc,
                 AngleAlongPath = angleAlongPath,
                 PlayOnce = playOnce,
@@ -805,6 +872,12 @@ namespace EpochOfWar.Combat
         private static Vector2 HazardPosition(Hazard hazard)
         {
             float t = hazard.Age / hazard.Duration;
+            if (hazard.LaneEntryFraction > 0f)
+            {
+                if (t <= hazard.LaneEntryFraction)
+                    return Vector2.Lerp(hazard.Start, hazard.LaneEntry, t / hazard.LaneEntryFraction);
+                return Vector2.Lerp(hazard.LaneEntry, hazard.End, (t - hazard.LaneEntryFraction) / (1f - hazard.LaneEntryFraction));
+            }
             return Vector2.Lerp(hazard.Start, hazard.End, t) + Vector2.up * (4f * hazard.Arc * t * (1f - t));
         }
 
@@ -847,14 +920,17 @@ namespace EpochOfWar.Combat
                 elephantRenderer.flipX = facing < 0f;
             if (hannibalRenderer)
                 hannibalRenderer.flipX = facing < 0f;
-            if (howdahAnchor)
-            {
-                Vector3 offset = riderOffset;
-                offset.x *= facing;
-                howdahAnchor.position = transform.TransformPoint(offset);
-                if (hannibalRenderer && !hannibalRenderer.transform.IsChildOf(howdahAnchor))
-                    hannibalRenderer.transform.position = howdahAnchor.position;
-            }
+            PositionHowdah();
+        }
+
+        private void PositionHowdah()
+        {
+            if (!howdahAnchor)
+                return;
+            howdahAnchor.localPosition = new Vector3(CanonicalHowdahOffsetRight.x * facing,
+                CanonicalHowdahOffsetRight.y - currentKneeDrop, 0f);
+            if (hannibalRenderer && hannibalRenderer.transform != howdahAnchor)
+                hannibalRenderer.transform.position = howdahAnchor.position;
         }
 
         private void PlayIdle()
@@ -865,18 +941,10 @@ namespace EpochOfWar.Combat
 
         private void SetKneeDrop(float drop)
         {
-            if (!elephantRenderer || elephantRenderer.transform == transform)
-                return;
-            drop = Mathf.Round(drop / PixelSize) * PixelSize;
-            elephantRenderer.transform.localPosition = elephantRestPosition - Vector3.up * drop;
-            if (howdahAnchor)
-            {
-                Vector3 offset = riderOffset;
-                offset.x *= facing;
-                howdahAnchor.position = transform.TransformPoint(offset - Vector3.up * drop);
-                if (hannibalRenderer && !hannibalRenderer.transform.IsChildOf(howdahAnchor))
-                    hannibalRenderer.transform.position = howdahAnchor.position;
-            }
+            currentKneeDrop = Mathf.Round(drop / PixelSize) * PixelSize;
+            if (elephantRenderer && elephantRenderer.transform != transform)
+                elephantRenderer.transform.localPosition = elephantRestPosition - Vector3.up * currentKneeDrop;
+            PositionHowdah();
         }
 
         private bool FinaleReady() => !IsFinaleTriggered && CurrentPhase == 3 &&
@@ -962,7 +1030,6 @@ namespace EpochOfWar.Combat
             if (recipient)
                 recipient.Gold += bossData.goldReward;
             CombatEventBus.RaiseEnemyKilled(bossId, true, bossData.goldReward);
-            CombatEventBus.RaiseToast("坎尼会战突破 · 古典时代终战胜利！");
         }
 
         private void FinishMove()
@@ -982,6 +1049,7 @@ namespace EpochOfWar.Combat
             finaleStaggered = false;
             cues.Clear();
             ClearWarnings();
+            ResetTowerVolley();
             if (!clearHazards)
                 return;
             foreach (Hazard hazard in hazards)
@@ -1062,7 +1130,7 @@ namespace EpochOfWar.Combat
 
         private void PulseWarnings()
         {
-            Color color = WarningRed;
+            Color color = WarningIvory;
             color.a *= 0.7f + 0.3f * Mathf.Sin(moveAge * 20f);
             foreach (SpriteRenderer warning in warnings)
                 warning.color = color;
@@ -1079,10 +1147,16 @@ namespace EpochOfWar.Combat
         {
             SpriteRenderer renderer = CreateEffectRenderer(parent, reference, "Punic Attack Warning");
             renderer.sprite = CombatFeedbackDirector.Pixel;
-            renderer.color = WarningRed;
+            renderer.color = WarningIvory;
             renderer.sortingLayerName = "PlayFront";
             renderer.transform.position = center;
+            size = Vector2.Max(size, Vector2.one * PixelSize);
             renderer.transform.localScale = new Vector3(size.x / PixelSize, size.y / PixelSize, 1f);
+            SpriteRenderer outline = CreateEffectRenderer(renderer.transform, renderer, "Obsidian Border");
+            outline.sprite = renderer.sprite;
+            outline.color = WarningObsidian;
+            outline.sortingOrder = renderer.sortingOrder - 1;
+            outline.transform.localScale = new Vector3(1f + 2f * PixelSize / size.x, 1f + 2f * PixelSize / size.y, 1f);
             return renderer;
         }
 

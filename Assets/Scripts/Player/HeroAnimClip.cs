@@ -14,6 +14,7 @@ namespace EpochOfWar.Player
         RangedShot,
         Hurt,
         Death,
-        Ignite
+        Ignite,
+        BowWalkAim
     }
 }

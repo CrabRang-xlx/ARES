@@ -152,11 +152,15 @@ namespace EpochOfWar.Combat
             float sourceX = request.Source ? request.Source.transform.position.x : request.Origin.x;
             float sign = request.FacingRight ? 1f : -1f;
             const float maxLead = 4f;
-            float bestDistance = 26f;
+            Camera camera = StageCamera(sourceX);
+            float visibleHalfWidth = camera ? camera.orthographicSize * camera.aspect - 1.5f : 0f;
+            float bestDistance = camera ? float.PositiveInfinity : 16f;
             Transform nearest = null;
             foreach (Transform squad in trenchArcherSquads)
             {
                 if (!squad || !squad.gameObject.activeInHierarchy)
+                    continue;
+                if (camera && Mathf.Abs(squad.position.x - camera.transform.position.x) > visibleHalfWidth)
                     continue;
 
                 float delta = squad.position.x - sourceX;
@@ -193,9 +197,13 @@ namespace EpochOfWar.Combat
         private void FireArrow(int index)
         {
             float sign = volley.FacingRight ? 1f : -1f;
+            float focusX = volley.Source ? volley.Source.transform.position.x : volley.Origin.x;
+            Camera camera = StageCamera(focusX);
+            float leftX = camera ? camera.transform.position.x - camera.orthographicSize * camera.aspect - 2.2f
+                : volley.Origin.x - 18f;
             Vector3 origin = firingSquad && firingSquad.gameObject.activeInHierarchy
                 ? firingSquad.position + new Vector3(sign * 0.35f, 1.45f, 0f)
-                : new Vector3(volley.Origin.x - sign * 7.5f, volley.Origin.y + 6.5f);
+                : new Vector3(leftX, volley.Origin.y + 4.8f + (index % 3) * 0.45f);
             Vector2 target = volley.TargetGroundPos;
             if (volley.ArrowsPerShip > 1)
             {
@@ -212,6 +220,27 @@ namespace EpochOfWar.Combat
             Vector2 velocity = new Vector2((target.x - origin.x) / flightTime, launchY);
             GetArrow().Launch(origin, velocity, target.y, fireArrowFrames, shockwaveStrength,
                 weapon, volley.Source, volley.HasExplicitTargetElevation);
+        }
+
+        private Camera StageCamera(float focusX)
+        {
+            static bool Matches(Camera candidate, Scene scene, float targetX)
+            {
+                if (!candidate || !candidate.isActiveAndEnabled || candidate.gameObject.scene != scene || !candidate.orthographic)
+                    return false;
+                float halfW = candidate.orthographicSize * Mathf.Max(1f, candidate.aspect);
+                return Mathf.Abs(candidate.transform.position.x - targetX) <= halfW + 6f;
+            }
+
+            Camera mainCam = Camera.main;
+            if (Matches(mainCam, gameObject.scene, focusX))
+                return mainCam;
+            foreach (Camera candidate in Camera.allCameras)
+            {
+                if (candidate.CompareTag("MainCamera") && Matches(candidate, gameObject.scene, focusX))
+                    return candidate;
+            }
+            return null;
         }
 
         private float ResolveTargetY(Vector2 target)

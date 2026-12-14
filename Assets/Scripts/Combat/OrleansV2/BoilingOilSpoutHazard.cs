@@ -35,10 +35,10 @@ namespace EpochOfWar.Combat.OrleansV2
                 return;
             diverted = true;
             if (oilColumnRenderer)
-                oilColumnRenderer.color = new Color(1f, 0.56f, 0.16f, 0.45f);
+                oilColumnRenderer.enabled = false; // Completely shut off front boiling-oil stream!
 
-            Vector2 splashCenter = (Vector2)transform.position + new Vector2(2.6f, 1.4f);
-            Collider2D[] hits = Physics2D.OverlapCircleAll(splashCenter, 3.6f);
+            Vector2 splashCenter = (Vector2)transform.position + new Vector2(2.6f, 0.25f);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(splashCenter + new Vector2(0f, 1.15f), 3.6f);
             for (int i = 0; i < hits.Length; i++)
             {
                 ModularEnemyActor enemy = hits[i].GetComponentInParent<ModularEnemyActor>();
@@ -46,6 +46,7 @@ namespace EpochOfWar.Combat.OrleansV2
                     enemy.ApplyDamage(new DamagePayload(34, 24, Vector2.right, 5f, true, 0, 2, instigator, false));
             }
             WaterShockwaveBus.EmitShockwave(splashCenter.x, 4.5f, 0.6f);
+            EncounterSignalBus.Publish(new EncounterSignal("orleans.oil_valve_divert", splashCenter, 3.6f, instigator, "gatehouse"));
         }
 
         private void Update() => StepHazard(Time.deltaTime);
@@ -64,13 +65,13 @@ namespace EpochOfWar.Combat.OrleansV2
                 if (cycleTime >= pourStart)
                 {
                     oilColumnRenderer.enabled = true;
-                    oilColumnRenderer.color = new Color(1f, 0.68f, 0.16f, 0.92f);
+                    oilColumnRenderer.color = Color.white;
                 }
                 else if (cycleTime >= warnStart)
                 {
                     oilColumnRenderer.enabled = true;
-                    float blink = 0.25f + 0.25f * Mathf.Sin(Time.time * 28f);
-                    oilColumnRenderer.color = new Color(1f, 0.86f, 0.45f, blink);
+                    float blink = 0.24f + 0.20f * Mathf.Sin(Time.time * 24f);
+                    oilColumnRenderer.color = new Color(1f, 0.84f, 0.52f, blink);
                 }
                 else
                 {

@@ -603,7 +603,8 @@ namespace EpochOfWar.Editor
                 case "VFX_Orleans_MoatBargeClash_12f_Sheet.png": return (3, 128, 48, 64, 0);
                 case "VFX_Orleans_RainCurtain_12f_Sheet.png": return (3, 128, 96, 64, 48);
                 case "PROP_OrleansV2_DrownedBell_12f_Sheet.png": return (3, 64, 80, 32, 0);
-                case "VFX_OrleansV2_BoilingOilPour_8f_Sheet.png": return (2, 24, 88, 12, 0);
+                case "VFX_OrleansV2_BoilingOilPour_8f_Sheet.png": return (2, 40, 96, 20, 0);
+                case "VFX_OrleansV2_PowderBlast_12f_Sheet.png": return (3, 96, 96, 48, 12);
             }
 
             bool oilMaster = fileName.StartsWith("ENM_E2_Elite_OilGateMaster_", System.StringComparison.Ordinal);

@@ -42,6 +42,16 @@ namespace EpochOfWar.Tests.EditMode
                 "Assets/Art/Era2/Enemies/Orleans/ENM_E2_OrlV2_OilCart_Walk_12f_Sheet.png",
                 out int oc, out int orows, out int ow, out int oh, out _, out float oppu));
             Assert.AreEqual((4, 3, 128, 80, 16f), (oc, orows, ow, oh, oppu));
+
+            Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
+                "Assets/Art/Era2/StageOrleans/VFX_OrleansV2_BoilingOilPour_8f_Sheet.png",
+                out int pc, out int pr, out int pw, out int ph, out _, out float pppu));
+            Assert.AreEqual((4, 2, 40, 96, 16f), (pc, pr, pw, ph, pppu));
+
+            Assert.IsTrue(PixelArtAssetPostprocessor.TryGetSheetSpec(
+                "Assets/Art/Era2/StageOrleans/VFX_OrleansV2_PowderBlast_12f_Sheet.png",
+                out int xc, out int xr, out int xw, out int xh, out _, out float xppu));
+            Assert.AreEqual((4, 3, 96, 96, 16f), (xc, xr, xw, xh, xppu));
         }
 
         [Test]
@@ -321,6 +331,50 @@ namespace EpochOfWar.Tests.EditMode
             {
                 Object.DestroyImmediate(heroGo);
                 Object.DestroyImmediate(grapplerGo);
+            }
+        }
+
+        [Test]
+        public void PowderBlastDirector_OilDivertCutoff_AndDrownedBellPendulumTollWorkTogether()
+        {
+            var directorGo = new GameObject("OrleansFxAndBellTest");
+            var bellGo = new GameObject("DrownedBellTest");
+            var spoutGo = new GameObject("SpoutTest");
+            try
+            {
+                var fx = directorGo.AddComponent<OrleansV2EffectDirector>();
+                var theater = directorGo.AddComponent<EpochOfWar.Rendering.OrleansDrownedBellTheater>();
+                bellGo.AddComponent<SpriteRenderer>();
+                bellGo.transform.position = new Vector3(146f, -8.45f, 0f);
+                theater.ConfigureBells(new[] { bellGo.transform });
+
+                // Powder explosion signal triggers native 1.0x blast burst AND tolls nearest Drowned Bell!
+                var blastSig = new EncounterSignal("orleans.explosion", new Vector2(142f, 0f), 2.85f, directorGo);
+                fx.ReceiveSignal(blastSig);
+                theater.ReceiveSignal(blastSig);
+                Assert.AreEqual(1, fx.SpawnedEffectCount);
+                Assert.AreEqual(1, theater.TollCount);
+                Assert.IsTrue(theater.IsTolling);
+                theater.StepTheater(0.15f);
+                Assert.Greater(Mathf.Abs(Mathf.DeltaAngle(0f, bellGo.transform.localEulerAngles.z)), 1.0f,
+                    "Tolling Drowned Bell must visibly swing in the water.");
+
+                // Gatehouse oil valve diversion completely disables the front boiling oil column (no ghost beam!)
+                EncounterSignalBus.OnSignalPublished += s => fx.ReceiveSignal(s);
+                var spoutSr = spoutGo.AddComponent<SpriteRenderer>();
+                spoutSr.enabled = true;
+                var spout = spoutGo.AddComponent<BoilingOilSpoutHazard>();
+                spout.Configure(spoutSr, 4.6f);
+                spout.DivertOntoDefenders(directorGo);
+                Assert.IsTrue(spout.IsDiverted);
+                Assert.IsFalse(spoutSr.enabled, "Front boiling oil column must turn completely off once diverted.");
+                Assert.AreEqual(2, fx.SpawnedEffectCount, "Gatehouse valve diversion should also spawn a scald splash burst.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(directorGo);
+                Object.DestroyImmediate(bellGo);
+                Object.DestroyImmediate(spoutGo);
             }
         }
     }

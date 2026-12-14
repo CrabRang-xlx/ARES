@@ -619,6 +619,12 @@ namespace EpochOfWar.Editor
             bellTheater.ConfigureBells(bellTransforms);
             EditorUtility.SetDirty(bellTheater);
 
+            // Orléans V2 PowderBlast 12f VFX + Verified CC0 Explosion / Oil Valve SFX Director
+            if (!go.TryGetComponent(out OrleansV2EffectDirector fxDirector))
+                fxDirector = go.AddComponent<OrleansV2EffectDirector>();
+            fxDirector.Configure(layout.Art("VFX_OrleansV2_PowderBlast_12f_Sheet"), layout.Unlit);
+            EditorUtility.SetDirty(fxDirector);
+
             if (!go.TryGetComponent(out AlesiaRampartVolleyRelay relay))
                 relay = go.AddComponent<AlesiaRampartVolleyRelay>();
             var settings = new SerializedObject(relay);
@@ -818,11 +824,14 @@ namespace EpochOfWar.Editor
                 OverheadIronRail(s3, "S3_GrapplerRail", 96.5f, 113.5f, 6.375f);
                 Prop(s3, "PROP_Orleans_Banners", 115.2f);
 
-                // === SCREEN 4 (120..160): Les Tourelles Boiling-Oil Gatehouse + Animated Oil Stream + Shootable Oil Valve ===
+                // === SCREEN 4 (120..160): Les Tourelles Boiling-Oil Gatehouse + Riveted Pipe Chute + Shootable Oil Valve ===
                 Transform s4 = screens[3];
                 Transform oilGate = Prop(s4, "PROP_OrleansV2_OilGatehouse", 136.0f, 0f);
                 FireLightOnly(oilGate, 0f, 4.8f, 3.6f, 8.2f);
-                // Crisp native 16-PPU 8-frame animated molten oil column running pixel-flush from y=0.0u road up to y=5.5u spout!
+                // Riveted iron conduit pipe physically linking left turret valve (132.55, 3.85) -> center murder-hole cauldron chute (136.0, 5.15)!
+                Transform pipeChute = Place(s4, "OrleansOilPipeChute", 134.30f, 3.55f);
+                Renderer(pipeChute, Art("PROP_OrleansV2_OilPipeChute").FirstOrDefault(), lit, "PlayBack", 4);
+                // Crisp native 16-PPU 8-frame viscous dark-pitch & molten-amber boiling oil stream pouring straight from chute mouth!
                 Sprite[] oilPourFrames = Art("VFX_OrleansV2_BoilingOilPour_8f_Sheet");
                 Transform oilColumn = Place(s4, "BoilingOilColumn", 136.0f, 0f);
                 SpriteRenderer colSr = Renderer(oilColumn, oilPourFrames.FirstOrDefault(), Unlit, "PlayFront", 4);
@@ -833,7 +842,7 @@ namespace EpochOfWar.Editor
                 var spout = oilColumn.gameObject.AddComponent<BoilingOilSpoutHazard>();
                 spout.Configure(colSr, 4.6f);
 
-                // Shootable Brass Oil Valve clearly separated from turret banner
+                // Shootable weathered bronze Oil Valve bolted cleanly onto the left flange bracket of OrleansOilPipeChute!
                 Transform valve = Place(s4, "OrleansOilValve_Gatehouse", 132.55f, 3.85f);
                 SpriteRenderer valveSr = Renderer(valve, Art("PROP_OrleansV2_OilValve").FirstOrDefault(), lit, "Play", 6);
                 Box(valve, LayerMask.NameToLayer("Default"), new Vector2(1.8f, 1.8f)).isTrigger = true;

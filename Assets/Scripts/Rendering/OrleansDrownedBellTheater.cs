@@ -20,10 +20,19 @@ namespace EpochOfWar.Rendering
         [SerializeField] private float ambientRippleIntervalSec = 2.8f;
 
         private float nextAmbientRippleAt;
-        private float tollFlashUntil;
+        private float tollElapsed = 99f;
+        private const float TollDurationSec = 2.4f;
         private Transform tollingBell;
+        private Vector3 tollBasePos;
+        private AudioSource bellAudio;
+        private AudioClip clangClip;
+        private AudioClip hornClip;
+        private SpriteRenderer ringRenderer;
+        private static Sprite cachedRingSprite;
 
         public int BellCount => drownedBells != null ? drownedBells.Length : 0;
+        public bool IsTolling => tollingBell != null && tollElapsed < TollDurationSec;
+        public int TollCount { get; private set; }
 
         public void ConfigureBells(Transform[] bells)
         {
@@ -44,7 +53,12 @@ namespace EpochOfWar.Rendering
 
         private void Update()
         {
-            if (drownedBells == null || drownedBells.Length == 0)
+            StepTheater(Time.deltaTime);
+        }
+
+        public void StepTheater(float dt)
+        {
+            if (drownedBells == null || drownedBells.Length == 0 || dt <= 0f)
                 return;
 
             if (Application.isPlaying && Time.time >= nextAmbientRippleAt)
@@ -55,12 +69,50 @@ namespace EpochOfWar.Rendering
                     WaterShockwaveBus.EmitShockwave(drownedBells[idx].position.x, 3.0f, 0.28f);
             }
 
-            if (tollingBell && tollingBell.TryGetComponent(out SpriteRenderer sr))
+            if (tollingBell)
             {
-                bool active = Time.time < tollFlashUntil;
-                sr.color = active
-                    ? Color.Lerp(Color.white, new Color(1f, 0.88f, 0.56f, 1f), 0.5f + 0.5f * Mathf.Sin(Time.time * 22f))
-                    : Color.white;
+                tollElapsed += dt;
+                bool active = tollElapsed < TollDurationSec;
+                float norm = Mathf.Clamp01(tollElapsed / TollDurationSec);
+                float decay = (1f - norm) * (1f - norm);
+
+                if (active)
+                {
+                    // Visible bronze pendulum rocking + buoyant water heave in the Loire mirror
+                    float angleDeg = Mathf.Sin(tollElapsed * 10.5f) * 14f * decay;
+                    float heaveY = Mathf.Sin(tollElapsed * 5.6f) * 0.22f * decay;
+                    tollingBell.localRotation = Quaternion.Euler(0f, 0f, angleDeg);
+                    tollingBell.position = tollBasePos + new Vector3(0f, heaveY, 0f);
+                }
+                else
+                {
+                    tollingBell.localRotation = Quaternion.identity;
+                    tollingBell.position = tollBasePos;
+                }
+
+                if (tollingBell.TryGetComponent(out SpriteRenderer sr))
+                {
+                    sr.color = active
+                        ? Color.Lerp(Color.white, new Color(1f, 0.88f, 0.54f, 1f), (0.5f + 0.5f * Mathf.Sin(tollElapsed * 22f)) * decay)
+                        : Color.white;
+                }
+
+                if (ringRenderer)
+                {
+                    float ringT = Mathf.Clamp01(tollElapsed / 1.35f);
+                    if (ringT < 1f)
+                    {
+                        ringRenderer.enabled = true;
+                        float s = 1.0f + ringT * 3.4f;
+                        ringRenderer.transform.localScale = new Vector3(s, s * 0.42f, 1f);
+                        ringRenderer.color = new Color(1f, 0.84f, 0.46f, (1f - ringT) * 0.78f);
+                    }
+                    else
+                    {
+                        ringRenderer.enabled = false;
+                    }
+                }
+
                 if (!active)
                     tollingBell = null;
             }
@@ -86,14 +138,90 @@ namespace EpochOfWar.Rendering
             if (!best)
                 return;
 
+            if (tollingBell && tollingBell != best)
+            {
+                tollingBell.localRotation = Quaternion.identity;
+                tollingBell.position = tollBasePos;
+            }
             tollingBell = best;
-            tollFlashUntil = Time.time + 1.35f;
+            tollBasePos = best.position;
+            tollElapsed = 0f;
+            TollCount++;
+
             WaterShockwaveBus.EmitShockwave(best.position.x, shockRadius, strength);
+            SpawnOrResetAcousticRing(best.position + new Vector3(0f, 3.6f, 0f));
+            PlayCathedralBellToll();
         }
+
+        private void SpawnOrResetAcousticRing(Vector3 pos)
+        {
+            if (!ringRenderer)
+            {
+                var ringGo = new GameObject("DrownedBell_AcousticRing");
+                ringGo.transform.SetParent(transform, false);
+                ringRenderer = ringGo.AddComponent<SpriteRenderer>();
+                ringRenderer.sprite = GetOrCreateRingSprite();
+                ringRenderer.sortingLayerName = "PlayFront";
+                ringRenderer.sortingOrder = 3;
+            }
+            ringRenderer.transform.position = pos;
+            ringRenderer.transform.localScale = new Vector3(1f, 0.42f, 1f);
+            ringRenderer.color = new Color(1f, 0.84f, 0.46f, 0.82f);
+            ringRenderer.enabled = true;
+        }
+
+        private void PlayCathedralBellToll()
+        {
+            if (!Application.isPlaying)
+                return;
+            if (!bellAudio)
+            {
+                bellAudio = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
+                bellAudio.playOnAwake = false;
+                bellAudio.spatialBlend = 0f;
+            }
+            if (!clangClip) clangClip = Resources.Load<AudioClip>("Audio/SFX/sfx_shield_clang");
+            if (!hornClip) hornClip = Resources.Load<AudioClip>("Audio/SFX/sfx_naval_horn");
+            if (clangClip)
+            {
+                bellAudio.pitch = 0.34f; // Deep cathedral bronze bell strike resonance!
+                bellAudio.PlayOneShot(clangClip, 0.62f);
+            }
+            if (hornClip)
+            {
+                bellAudio.pitch = 0.56f;
+                bellAudio.PlayOneShot(hornClip, 0.24f);
+            }
+        }
+
+        private static Sprite GetOrCreateRingSprite()
+        {
+            if (cachedRingSprite)
+                return cachedRingSprite;
+            const int size = 32;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            var pixels = new Color32[size * size];
+            float c = (size - 1) * 0.5f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(c, c));
+                    if (d >= 11.5f && d <= 14.2f)
+                        pixels[y * size + x] = new Color32(255, 224, 134, 255);
+                }
+            }
+            tex.SetPixels32(pixels);
+            tex.Apply();
+            cachedRingSprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 16f);
+            return cachedRingSprite;
+        }
+
+        public void ReceiveSignal(in EncounterSignal signal) => HandleSignal(signal);
 
         private void HandleSignal(EncounterSignal signal)
         {
-            if (signal.Kind is "theater.splashdown" or "theater.milestone")
+            if (signal.Kind is "theater.splashdown" or "theater.milestone" or "orleans.explosion")
                 TollNearestBell(signal.Position.x, 6.8f, 0.88f);
         }
 

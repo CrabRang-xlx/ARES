@@ -55,6 +55,7 @@ namespace EpochOfWar.Combat.OrleansV2
                     primeTimer = 1.40f;
                     actor.BeginTelegraph(1.40f);
                     anim?.PlayAttack();
+                    EncounterSignalBus.Publish(new EncounterSignal("orleans.fuse_ignite", actor.transform.position, 2.5f, actor.gameObject));
                 }
                 else if (actor.MoveGroundedHorizontal(2.65f, dx, dt))
                 {
@@ -135,7 +136,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 other.ApplyDamage(new DamagePayload(38, 24, dir, 6f, true, 0, 2, instigator ? instigator : actor.gameObject, false));
             }
 
-            EncounterSignalBus.Publish(new EncounterSignal("orleans.explosion", center, radius, instigator));
+            Vector2 groundCenter = new Vector2(actor.transform.position.x, actor.transform.position.y);
+            EncounterSignalBus.Publish(new EncounterSignal("orleans.explosion", groundCenter, radius, instigator));
             anim?.PlayDeath();
             if (actor.IsAlive)
                 actor.ApplyDamage(new DamagePayload(actor.MaxHp + 99, 99, Vector2.up, 0f, true, 0, 1, instigator, false));

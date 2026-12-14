@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: f9e28461e0351d1499d8959128bb6006
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4704907472667755111
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_0
+  - first:
+      213: -8973526907970732941
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_1
+  - first:
+      213: 4026745502463280123
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_2
+  - first:
+      213: 3075379134348263544
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_3
+  - first:
+      213: 6352062707322330944
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_4
+  - first:
+      213: -556199680355571692
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_5
+  - first:
+      213: 4169059670839063150
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_6
+  - first:
+      213: 2963658920598434135
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_7
+  - first:
+      213: -6909149187910456672
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_8
+  - first:
+      213: 4637248064150653840
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_9
+  - first:
+      213: -3534837836698828051
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_10
+  - first:
+      213: -4278864371872919316
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_11
+  - first:
+      213: 6684127707442684990
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_12
+  - first:
+      213: 3991935597633194873
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_13
+  - first:
+      213: -2725280496005463809
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_14
+  - first:
+      213: -2270751954312880945
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_15
+  - first:
+      213: -4312658497480229349
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_16
+  - first:
+      213: 5498028027064476001
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_17
+  - first:
+      213: -1221038635204877091
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_18
+  - first:
+      213: 6872563885565526240
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_19
+  - first:
+      213: -7408719943287913180
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_20
+  - first:
+      213: 7821843824016326615
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_21
+  - first:
+      213: -3492745812397783289
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_22
+  - first:
+      213: -4020049365408373963
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_23
+  - first:
+      213: -2394798365159213877
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_24
+  - first:
+      213: 1529194211041022021
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_25
+  - first:
+      213: -1751438134429261338
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_26
+  - first:
+      213: 2743027750545616879
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_27
+  - first:
+      213: -8561136147519040003
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_28
+  - first:
+      213: -1293464443781645496
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_29
+  - first:
+      213: 5481452681017182162
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_30
+  - first:
+      213: -8987514173420047007
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_31
+  - first:
+      213: -4179766048283662887
+    second: VFX_OrleansV2_PowderBlast_12f_Sheet_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99dbe8ec49fc4beb0800000000000000
+      internalID: -4704907472667755111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cbefb22d0a77380800000000000000
+      internalID: -8973526907970732941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3c93b23bfd1e730800000000000000
+      internalID: 4026745502463280123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8700a745701fdaa20800000000000000
+      internalID: 3075379134348263544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f14fca06f072850800000000000000
+      internalID: 6352062707322330944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418683c665bf748f0800000000000000
+      internalID: -556199680355571692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62f4c79ea97bd930800000000000000
+      internalID: 4169059670839063150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751ffad0618012920800000000000000
+      internalID: 2963658920598434135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa2b6a7b65cd10a0800000000000000
+      internalID: -6909149187910456672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b411f8b80da5040800000000000000
+      internalID: 4637248064150653840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2c4f447bbb1fec0800000000000000
+      internalID: -3534837836698828051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_OrleansV2_PowderBlast_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce09070368b6e94c0800000000000000
+      internalID: -4278864371872919316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 74f852632edca364f88460451ba41d01
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 552988433dda7e143af1280a32e0a672, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F01: -4704907472667755111
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F02: -8973526907970732941
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F03: 4026745502463280123
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F04: 3075379134348263544
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F05: 6352062707322330944
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F06: -556199680355571692
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F07: 4169059670839063150
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F08: 2963658920598434135
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F09: -6909149187910456672
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F10: 4637248064150653840
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F11: -3534837836698828051
+      VFX_OrleansV2_PowderBlast_12f_Sheet_F12: -4278864371872919316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

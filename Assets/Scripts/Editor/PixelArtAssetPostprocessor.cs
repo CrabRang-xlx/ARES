@@ -98,7 +98,8 @@ namespace EpochOfWar.Editor
                     TryGetOrleansStagePivot(assetPath, out stagePivot) ||
                     TryGetBurningKeepStagePivot(assetPath, out stagePivot) ||
                     TryGetAgincourtStagePivot(assetPath, out stagePivot) ||
-                    TryGetTheodosianStagePivot(assetPath, out stagePivot))
+                    TryGetTheodosianStagePivot(assetPath, out stagePivot) ||
+                    TryGetGoldenHornStagePivot(assetPath, out stagePivot))
                 {
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = stagePivot;
@@ -121,6 +122,7 @@ namespace EpochOfWar.Editor
                 "TILE_Acre_KeepCourtyard.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Agincourt_TimberBastion.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Const_InnerBastion.png" => new Vector4(0f, 0f, 0f, 14f),
+                "TILE_Horn_WharfDeck.png" => new Vector4(0f, 0f, 0f, 14f),
                 _ => settings.spriteBorder
             };
 
@@ -408,6 +410,66 @@ namespace EpochOfWar.Editor
             if (fileName.StartsWith("ENM_E3_Ott_KalkanShield_", System.StringComparison.Ordinal))
                 return (3, 72, 64, 34, 4);
             if (fileName.StartsWith("ENM_E3_Ott_Arquebusier_", System.StringComparison.Ordinal))
+                return (3, 64, 64, 32, 4);
+
+            return default;
+        }
+
+        public static bool TryGetGoldenHornStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            string normalizedPath = path.Replace('\\', '/');
+            if (!normalizedPath.StartsWith("Assets/Art/Era3/StageGoldenHorn/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(normalizedPath);
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            if (fileName is "TILE_Horn_SeaWallQuay.png" or "TILE_Horn_WharfDeck.png")
+                pivot = new Vector2(0.5f, 1f);
+            else if (fileName == "PROP_Horn_Drawbridge_Leaf.png")
+                pivot = new Vector2(0.04f, 0.5f);
+            else if (fileName is "PROP_Horn_Drawbridge_Chain.png" or "BG_Sky_GoldenHornNight.png" or "BG_Horn_StormClouds.png")
+                pivot = new Vector2(0.5f, 0.5f);
+            else if (fileName.StartsWith("PROP_Horn_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("LM_Horn_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG3_Horn_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Horn_", System.StringComparison.Ordinal))
+                pivot = new Vector2(0.5f, 0f);
+            else
+                return false;
+
+            return true;
+        }
+
+        private static (int rows, int width, int height, int pivotX, int pivotY) GoldenHornSheetSpec(string fileName)
+        {
+            switch (fileName)
+            {
+                case "VFX_Horn_Grapeshot_8f_Sheet.png": return (2, 32, 12, 16, 6);
+                case "VFX_Horn_Firebomb_8f_Sheet.png": return (2, 24, 24, 12, 12);
+                case "PROP_Horn_SwivelCannon_Fire_12f_Sheet.png": return (3, 96, 96, 48, 0);
+                case "VFX_Horn_WarGalley_12f_Sheet.png": return (3, 128, 48, 64, 0);
+                case "VFX_Horn_SeaSprayAsh_12f_Sheet.png": return (3, 128, 96, 64, 48);
+            }
+
+            bool admiral = fileName.StartsWith("ENM_E3_Elite_AdmiralCorsair_", System.StringComparison.Ordinal);
+            if (admiral && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 96, 80, 44, 4);
+
+            if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return default;
+
+            if (admiral)
+                return (3, 96, 80, 44, 4);
+            if (fileName.StartsWith("ENM_E3_Horn_CorsairPike_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 36, 4);
+            if (fileName.StartsWith("ENM_E3_Horn_ShieldMarine_", System.StringComparison.Ordinal))
+                return (3, 72, 64, 34, 4);
+            if (fileName.StartsWith("ENM_E3_Horn_Bombardier_", System.StringComparison.Ordinal))
                 return (3, 64, 64, 32, 4);
 
             return default;
@@ -730,6 +792,20 @@ namespace EpochOfWar.Editor
                     cols = 4;
                     (rows, cellW, cellH) = (constSpec.rows, constSpec.width, constSpec.height);
                     pivotNorm = new Vector2((float)constSpec.pivotX / cellW, (float)constSpec.pivotY / cellH);
+                    pixelsPerUnit = BasePpu;
+                    return true;
+                }
+            }
+
+            if (normalizedPath.StartsWith("Assets/Art/Era3/Enemies/GoldenHorn/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era3/StageGoldenHorn/", System.StringComparison.Ordinal))
+            {
+                var hornSpec = GoldenHornSheetSpec(fileName);
+                if (hornSpec.rows > 0)
+                {
+                    cols = 4;
+                    (rows, cellW, cellH) = (hornSpec.rows, hornSpec.width, hornSpec.height);
+                    pivotNorm = new Vector2((float)hornSpec.pivotX / cellW, (float)hornSpec.pivotY / cellH);
                     pixelsPerUnit = BasePpu;
                     return true;
                 }

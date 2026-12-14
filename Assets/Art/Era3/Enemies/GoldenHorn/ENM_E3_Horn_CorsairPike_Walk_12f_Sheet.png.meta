@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 534b51fe5138cba43ad42d869e1b06b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4749542757470935244
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_0
+  - first:
+      213: -554575248864686072
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_1
+  - first:
+      213: 4118216903884927089
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_2
+  - first:
+      213: 4268483223920017273
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_3
+  - first:
+      213: -5782098259389769689
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_4
+  - first:
+      213: -2174763494648108369
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_5
+  - first:
+      213: 2759182493903839848
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_6
+  - first:
+      213: -4643398445690757977
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_7
+  - first:
+      213: -7740857982080153046
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_8
+  - first:
+      213: -4006003821561351726
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_9
+  - first:
+      213: 3918214308295703577
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_10
+  - first:
+      213: 2905554007600557830
+    second: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8959849f3c9e140800000000000000
+      internalID: 4749542757470935244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800523adfb0cd48f0800000000000000
+      internalID: -554575248864686072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170f1107478d62930800000000000000
+      internalID: 4118216903884927089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f777370e2bc3b30800000000000000
+      internalID: 4268483223920017273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7281ba8944cd1cfa0800000000000000
+      internalID: -5782098259389769689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa230fbf10b1d1e0800000000000000
+      internalID: -2174763494648108369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8626d930cd59a4620800000000000000
+      internalID: 2759182493903839848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac500627b55f8fb0800000000000000
+      internalID: -4643398445690757977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a8d599da2f29490800000000000000
+      internalID: -7740857982080153046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d17afebfb0d768c0800000000000000
+      internalID: -4006003821561351726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91c71df572b406630800000000000000
+      internalID: 3918214308295703577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f6eb2c9f9925820800000000000000
+      internalID: 2905554007600557830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1eb0520bbdd157541816cfc1d26d5a13
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 7110735952d58e7438594e54af3e55d0, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F01: 4749542757470935244
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F02: -554575248864686072
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F03: 4118216903884927089
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F04: 4268483223920017273
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F05: -5782098259389769689
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F06: -2174763494648108369
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F07: 2759182493903839848
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F08: -4643398445690757977
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F09: -7740857982080153046
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F10: -4006003821561351726
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F11: 3918214308295703577
+      ENM_E3_Horn_CorsairPike_Walk_12f_Sheet_F12: 2905554007600557830
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

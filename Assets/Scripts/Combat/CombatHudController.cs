@@ -559,6 +559,7 @@ namespace EpochOfWar.Combat
                 "enm_e2_elite_siege_captain" => "hud.boss.elite.siege_captain.name",
                 "enm_e2_elite_keep_warden" => "hud.boss.elite.keep_warden.name",
                 "enm_e3_elite_janissary_gunner" => "hud.boss.elite.janissary.name",
+                "enm_e3_elite_admiral_corsair" => "hud.boss.elite.admiral_corsair.name",
                 _ => "hud.boss.elite.immortal.name"
             };
             bossName.text = LocalizationService.Get(eliteNameKey);
@@ -610,6 +611,7 @@ namespace EpochOfWar.Combat
                 "orleans" => "hud.toast.elite_slain.orleans",
                 "burning_keep" => "hud.toast.elite_slain.burning_keep",
                 "theodosian" => "hud.toast.elite_slain.theodosian",
+                "golden_horn" => "hud.toast.elite_slain.golden_horn",
                 _ => "hud.toast.elite_slain"
             };
             ShowToast(LocalizationService.Get(key));
@@ -649,6 +651,7 @@ namespace EpochOfWar.Combat
                 "burning_keep" => LocalizationService.Get("stage.Era2_BurningKeep.name"),
                 "agincourt" => LocalizationService.Get("stage.Era2_Boss_Agincourt.name"),
                 "theodosian" => LocalizationService.Get("stage.Era3_TheodosianWalls.name"),
+                "golden_horn" => LocalizationService.Get("stage.Era3_GoldenHorn.name"),
                 _ => string.Empty
             };
             string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
@@ -683,6 +686,8 @@ namespace EpochOfWar.Combat
         private string StageKey()
         {
             string scene = gameObject.scene.name ?? string.Empty;
+            if (scene.IndexOf("GoldenHorn", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "golden_horn";
             if (scene.IndexOf("Theodosian", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return "theodosian";
             if (scene.IndexOf("Agincourt", System.StringComparison.OrdinalIgnoreCase) >= 0)

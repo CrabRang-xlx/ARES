@@ -1,0 +1,485 @@
+fileFormatVersion: 2
+guid: cad877075e09af9449c90c147ed3799e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8433703463419815698
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_0
+  - first:
+      213: 310468651515983457
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_1
+  - first:
+      213: 3764961680527831752
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_2
+  - first:
+      213: 952060954692214499
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_3
+  - first:
+      213: -3478309244395188986
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_4
+  - first:
+      213: 7500138519246693836
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_5
+  - first:
+      213: -8329114507732433951
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_6
+  - first:
+      213: -1636918155870106071
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_7
+  - first:
+      213: 5232026620644160360
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_8
+  - first:
+      213: 6217808237803315891
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_9
+  - first:
+      213: 1191052574845265110
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_10
+  - first:
+      213: 6404233503986932653
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_11
+  - first:
+      213: -4931702963056769724
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_12
+  - first:
+      213: -5933435266916605838
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_13
+  - first:
+      213: 4233389618594371020
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_14
+  - first:
+      213: 280455675496052172
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_15
+  - first:
+      213: -7166024345312111347
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_16
+  - first:
+      213: -9055885769952852398
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_17
+  - first:
+      213: -5959404792254656661
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_18
+  - first:
+      213: 1297547760353159891
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_19
+  - first:
+      213: -3456856587833319389
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_20
+  - first:
+      213: -5142444497413742817
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_21
+  - first:
+      213: 7732783644838268577
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_22
+  - first:
+      213: -8132206018883433225
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_23
+  - first:
+      213: -4433446432097043692
+    second: PROP_Horn_SwivelCannon_Fire_12f_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee851e9326775fa80800000000000000
+      internalID: -8433703463419815698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1663187f7910f4400800000000000000
+      internalID: 310468651515983457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2b1d863b4df3430800000000000000
+      internalID: 3764961680527831752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eed2f0e466663d00800000000000000
+      internalID: 952060954692214499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60d0edccb209abfc0800000000000000
+      internalID: -3478309244395188986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc56cedee38d51860800000000000000
+      internalID: 7500138519246693836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e34e091c7a096c80800000000000000
+      internalID: -8329114507732433951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e89f82c9f7849e0800000000000000
+      internalID: -1636918155870106071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863f1e2bd74eb9840800000000000000
+      internalID: 5232026620644160360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b2a3cf16a71a4650800000000000000
+      internalID: 6217808237803315891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d46770a108778010800000000000000
+      internalID: 1191052574845265110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_Horn_SwivelCannon_Fire_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dabdbc7d07860e850800000000000000
+      internalID: 6404233503986932653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a35903be4f810dd4bbbd0a9da18473b0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 199779d6ba229fd4991bb1ca3102a069, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F01: -8433703463419815698
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F02: 310468651515983457
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F03: 3764961680527831752
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F04: 952060954692214499
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F05: -3478309244395188986
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F06: 7500138519246693836
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F07: -8329114507732433951
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F08: -1636918155870106071
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F09: 5232026620644160360
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F10: 6217808237803315891
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F11: 1191052574845265110
+      PROP_Horn_SwivelCannon_Fire_12f_Sheet_F12: 6404233503986932653
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

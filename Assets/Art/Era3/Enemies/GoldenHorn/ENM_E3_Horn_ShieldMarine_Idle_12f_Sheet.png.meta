@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: a452726ad072b3f47a3c0170aa27fd0c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2196636626897048586
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_0
+  - first:
+      213: 7849803645001668185
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_1
+  - first:
+      213: -6529740478008962565
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_2
+  - first:
+      213: -1491618552363482391
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_3
+  - first:
+      213: -8172028362200593760
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_4
+  - first:
+      213: -3199910634850938846
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_5
+  - first:
+      213: 5246652342470252698
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_6
+  - first:
+      213: 1118054530281824335
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_7
+  - first:
+      213: 8162479063203785917
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_8
+  - first:
+      213: 4422478648083148825
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_9
+  - first:
+      213: -4009153602334164972
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_10
+  - first:
+      213: -5218040482012782626
+    second: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb603940aaf381e0800000000000000
+      internalID: -2196636626897048586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95614e833da10fc60800000000000000
+      internalID: 7849803645001668185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf159cc91a3b165a0800000000000000
+      internalID: -6529740478008962565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e20efd54d4bc4be0800000000000000
+      internalID: -1491618552363482391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aacd98708f179e80800000000000000
+      internalID: -8172028362200593760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22017b04b32a793d0800000000000000
+      internalID: -3199910634850938846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9819ece18adfc840800000000000000
+      internalID: 5246652342470252698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40e6fceba0248f00800000000000000
+      internalID: 1118054530281824335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc23d81673f64170800000000000000
+      internalID: 8162479063203785917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910febd26eccf5d30800000000000000
+      internalID: 4422478648083148825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418f4e24a00ac58c0800000000000000
+      internalID: -4009153602334164972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf1506f3dbc597b0800000000000000
+      internalID: -5218040482012782626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9449f078b7a0724408d223f4db21cdb3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 4d3896468d94c7f4c933303c6a20b928, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F01: -2196636626897048586
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F02: 7849803645001668185
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F03: -6529740478008962565
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F04: -1491618552363482391
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F05: -8172028362200593760
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F06: -3199910634850938846
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F07: 5246652342470252698
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F08: 1118054530281824335
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F09: 8162479063203785917
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F10: 4422478648083148825
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F11: -4009153602334164972
+      ENM_E3_Horn_ShieldMarine_Idle_12f_Sheet_F12: -5218040482012782626
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

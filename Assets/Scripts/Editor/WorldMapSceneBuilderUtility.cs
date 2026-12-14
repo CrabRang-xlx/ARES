@@ -29,7 +29,8 @@ namespace EpochOfWar.Editor
             "Assets/Scenes/Era2_RainSiegeBridge.unity",
             "Assets/Scenes/Era2_BurningKeep.unity",
             "Assets/Scenes/Era2_Boss_Agincourt.unity",
-            "Assets/Scenes/Era3_TheodosianWalls.unity"
+            "Assets/Scenes/Era3_TheodosianWalls.unity",
+            "Assets/Scenes/Era3_GoldenHorn.unity"
         };
 
         [MenuItem("Tools/EpochOfWar/Build WorldMap_Main Scene & Wire Era 1 Loop")]

@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: a221328895639924e9836c4e6b30e2f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1340434130462986817
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_0
+  - first:
+      213: -3675450272612476011
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_1
+  - first:
+      213: -3156591632518480898
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_2
+  - first:
+      213: -823453832266449854
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_3
+  - first:
+      213: -4588746125644301348
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_4
+  - first:
+      213: 848679608456990922
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_5
+  - first:
+      213: 1245713554563261505
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_6
+  - first:
+      213: -8784685237237088010
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_7
+  - first:
+      213: -3469509109524528649
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_8
+  - first:
+      213: -2583478088142386851
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_9
+  - first:
+      213: 2272711622622123423
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_10
+  - first:
+      213: -1764087583963408048
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_11
+  - first:
+      213: 2302338808599044842
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_12
+  - first:
+      213: -3296324211292018984
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_13
+  - first:
+      213: 537570418769418888
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_14
+  - first:
+      213: -6791556238825164204
+    second: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbda1f0a242d56de0800000000000000
+      internalID: -1340434130462986817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b125f437d2efcc0800000000000000
+      internalID: -3675450272612476011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbf3c272a88134d0800000000000000
+      internalID: -3156591632518480898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24cf2d63a118294f0800000000000000
+      internalID: -823453832266449854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb758006bf7150c0800000000000000
+      internalID: -4588746125644301348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0523e7b9d17cb00800000000000000
+      internalID: 848679608456990922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144e1a7b0e9a94110800000000000000
+      internalID: 1245713554563261505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f08ddae157861680800000000000000
+      internalID: -8784685237237088010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f10fcdd8d3d9dfc0800000000000000
+      internalID: -3469509109524528649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d59844fdd54a52cd0800000000000000
+      internalID: -2583478088142386851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f951b4fed2b4a8f10800000000000000
+      internalID: 2272711622622123423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0591f2d50b3b487e0800000000000000
+      internalID: -1764087583963408048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae26427b2fc83ff10800000000000000
+      internalID: 2302338808599044842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d66b61389a1142d0800000000000000
+      internalID: -3296324211292018984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a528c9275d57700800000000000000
+      internalID: 537570418769418888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 452fcb0859b8fb1a0800000000000000
+      internalID: -6791556238825164204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 063a1ddc35fab3546913382c3e5c7895
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: c6405b40ef2879f44aa9bc25095e1d4d, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F01: -1340434130462986817
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F02: -3675450272612476011
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F03: -3156591632518480898
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F04: -823453832266449854
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F05: -4588746125644301348
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F06: 848679608456990922
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F07: 1245713554563261505
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F08: -8784685237237088010
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F09: -3469509109524528649
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F10: -2583478088142386851
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F11: 2272711622622123423
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F12: -1764087583963408048
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F13: 2302338808599044842
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F14: -3296324211292018984
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F15: 537570418769418888
+      ENM_E3_Elite_AdmiralCorsair_SpearTripleThrust_16f_Sheet_F16: -6791556238825164204
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

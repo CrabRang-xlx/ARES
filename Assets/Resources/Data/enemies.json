@@ -529,6 +529,66 @@
       "moveSpeedPx": 48,
       "goldFirstClear": 17,
       "spriteId": "ENM_E3_Ott_Arquebusier"
+    },
+    {
+      "id": "enm_e3_horn_corsair_pike",
+      "eraOrder": 3,
+      "faction": "Era3_GoldenHorn",
+      "role": "Polearm",
+      "isElite": false,
+      "nameZh": "海盗登船长枪兵",
+      "maxHp": 76,
+      "attackDamage": 1,
+      "poise": 42,
+      "frontShielded": false,
+      "moveSpeedPx": 60,
+      "goldFirstClear": 19,
+      "spriteId": "ENM_E3_Horn_CorsairPike"
+    },
+    {
+      "id": "enm_e3_horn_shield_marine",
+      "eraOrder": 3,
+      "faction": "Era3_GoldenHorn",
+      "role": "HeavyShield",
+      "isElite": false,
+      "nameZh": "战船重盾水兵",
+      "maxHp": 100,
+      "attackDamage": 1,
+      "poise": 68,
+      "frontShielded": true,
+      "moveSpeedPx": 45,
+      "goldFirstClear": 21,
+      "spriteId": "ENM_E3_Horn_ShieldMarine"
+    },
+    {
+      "id": "enm_e3_horn_bombardier",
+      "eraOrder": 3,
+      "faction": "Era3_GoldenHorn",
+      "role": "HighGroundRanged",
+      "isElite": false,
+      "nameZh": "舰载手炮炮手",
+      "maxHp": 56,
+      "attackDamage": 1,
+      "poise": 26,
+      "frontShielded": false,
+      "moveSpeedPx": 48,
+      "goldFirstClear": 18,
+      "spriteId": "ENM_E3_Horn_Bombardier"
+    },
+    {
+      "id": "enm_e3_elite_admiral_corsair",
+      "eraOrder": 3,
+      "faction": "Era3_GoldenHorn",
+      "role": "StageEndElite",
+      "isElite": true,
+      "nameZh": "金角湾铁链提督",
+      "maxHp": 325,
+      "attackDamage": 1,
+      "poise": 145,
+      "frontShielded": true,
+      "moveSpeedPx": 52,
+      "goldFirstClear": 105,
+      "spriteId": "ENM_E3_Elite_AdmiralCorsair"
     }
   ]
 }

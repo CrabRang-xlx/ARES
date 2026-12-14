@@ -148,6 +148,24 @@
       "variants": [
         { "id": "theodosian_gunpowder_dusk", "nameZh": "乌尔班巨炮暮烟", "weather": "GunpowderAsh", "catapultIntervalSec": 6.8 }
       ]
+    },
+    {
+      "id": "Era3_GoldenHorn",
+      "eraOrder": 3,
+      "nameZh": "1453 金角湾铁链港",
+      "lengthScreens": 7,
+      "verticalSpanScreens": 2.8,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "GoldenHornNightWater",
+      "waterLineWorldY": -2.90,
+      "killZoneWorldY": -4.2,
+      "checkpointCount": 2,
+      "stageEndEliteId": "enm_e3_elite_admiral_corsair",
+      "enemyPool": ["enm_e3_horn_corsair_pike", "enm_e3_horn_shield_marine", "enm_e3_horn_bombardier"],
+      "variants": [
+        { "id": "golden_horn_night_storm", "nameZh": "金角湾铁链夜浪", "weather": "SeaSprayAsh", "catapultIntervalSec": 6.6 }
+      ]
     }
   ]
 }

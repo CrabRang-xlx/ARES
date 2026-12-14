@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 11cc161f3a652e64b863f8a4a3377083
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1171986504803080259
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_0
+  - first:
+      213: 3153293445550205117
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_1
+  - first:
+      213: -3618553819435628553
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_2
+  - first:
+      213: 2426874382015943370
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_3
+  - first:
+      213: -1678727502090549238
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_4
+  - first:
+      213: 8707708837398558629
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_5
+  - first:
+      213: 763529905058685760
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_6
+  - first:
+      213: 4597906161837220983
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_7
+  - first:
+      213: -300274892783028319
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_8
+  - first:
+      213: -9081071340074646588
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_9
+  - first:
+      213: -5605385432094967404
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_10
+  - first:
+      213: -405284653650066660
+    second: ENM_E2_Keep_Crossbow_Death_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 348d654448bb34010800000000000000
+      internalID: 1171986504803080259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8669e8eafb2cb20800000000000000
+      internalID: 3153293445550205117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f708ef197058cdc0800000000000000
+      internalID: -3618553819435628553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac25e8e646dfda120800000000000000
+      internalID: 2426874382015943370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08c63b2b36f3b8e0800000000000000
+      internalID: -1678727502090549238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7bbac5d0ff7d870800000000000000
+      internalID: 8707708837398558629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 043296e376a989a00800000000000000
+      internalID: 763529905058685760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77423ee1b4b0fcf30800000000000000
+      internalID: 4597906161837220983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7f2b0739535dbf0800000000000000
+      internalID: -300274892783028319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3ced2dabd89f180800000000000000
+      internalID: -9081071340074646588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49974dae5aba532b0800000000000000
+      internalID: -5605385432094967404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_Crossbow_Death_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13454a31c3206af0800000000000000
+      internalID: -405284653650066660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 749e54307cf8f104e9d3152b61628123
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 98995ab983deb984b8812516c5ee928b, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F01: 1171986504803080259
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F02: 3153293445550205117
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F03: -3618553819435628553
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F04: 2426874382015943370
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F05: -1678727502090549238
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F06: 8707708837398558629
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F07: 763529905058685760
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F08: 4597906161837220983
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F09: -300274892783028319
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F10: -9081071340074646588
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F11: -5605385432094967404
+      ENM_E2_Keep_Crossbow_Death_12f_Sheet_F12: -405284653650066660
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

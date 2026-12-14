@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Era2_RainSiegeBridge.unity
     guid: bfca9e9f3cb0458438fb9cfbe53f10f8
+  - enabled: 1
+    path: Assets/Scenes/Era2_BurningKeep.unity
+    guid: 6639796813d8a6749a8e5f5787bf7cc1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

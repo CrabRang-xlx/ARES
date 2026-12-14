@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 1fba9198def21a645ae7a8126cf33cf6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3461515244212381522
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_0
+  - first:
+      213: -3638422581443159290
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_1
+  - first:
+      213: 8522701121342904387
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_2
+  - first:
+      213: -7978699691202313277
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_3
+  - first:
+      213: -1467542590960393266
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_4
+  - first:
+      213: 1492031699652332873
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_5
+  - first:
+      213: -3371058387422140910
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_6
+  - first:
+      213: -4712537726841415367
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_7
+  - first:
+      213: -5324754544579802009
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_8
+  - first:
+      213: 5869520923405197793
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_9
+  - first:
+      213: 5409485378557159375
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_10
+  - first:
+      213: -5770396955291773880
+    second: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 257e0e356c5c90030800000000000000
+      internalID: 3461515244212381522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b125a70f9b18dc0800000000000000
+      internalID: -3638422581443159290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3489770c387b64670800000000000000
+      internalID: 8522701121342904387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c30e5067e6f54190800000000000000
+      internalID: -7978699691202313277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3ac05f9cd32abe0800000000000000
+      internalID: -1467542590960393266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94d466bfce2c4b410800000000000000
+      internalID: 1492031699652332873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2162a9cd1489731d0800000000000000
+      internalID: -3371058387422140910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9399df0d7e3b99eb0800000000000000
+      internalID: -4712537726841415367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c8c2614fbaa16b0800000000000000
+      internalID: -5324754544579802009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e12a498e2ab47150800000000000000
+      internalID: 5869520923405197793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc7a1968a4a521b40800000000000000
+      internalID: 5409485378557159375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84496d2ca8e6befa0800000000000000
+      internalID: -5770396955291773880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a89daaaf86229b142856215f1a30350a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 845ea14a3a290f54fa2a01c2b94fdcac, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F01: 3461515244212381522
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F02: -3638422581443159290
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F03: 8522701121342904387
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F04: -7978699691202313277
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F05: -1467542590960393266
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F06: 1492031699652332873
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F07: -3371058387422140910
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F08: -4712537726841415367
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F09: -5324754544579802009
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F10: 5869520923405197793
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F11: 5409485378557159375
+      ENM_E2_Elite_KeepWarden_Walk_12f_Sheet_F12: -5770396955291773880
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

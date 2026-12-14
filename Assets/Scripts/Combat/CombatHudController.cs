@@ -510,6 +510,7 @@ namespace EpochOfWar.Combat
             {
                 "enm_e1_gaul_elite_chieftain" => "hud.boss.elite.chieftain.name",
                 "enm_e2_elite_siege_captain" => "hud.boss.elite.siege_captain.name",
+                "enm_e2_elite_keep_warden" => "hud.boss.elite.keep_warden.name",
                 _ => "hud.boss.elite.immortal.name"
             };
             bossName.text = LocalizationService.Get(eliteNameKey);
@@ -558,6 +559,7 @@ namespace EpochOfWar.Combat
                 "alesia" => "hud.toast.elite_slain.alesia",
                 "thermopylae" => "hud.toast.elite_slain.thermopylae",
                 "orleans" => "hud.toast.elite_slain.orleans",
+                "burning_keep" => "hud.toast.elite_slain.burning_keep",
                 _ => "hud.toast.elite_slain"
             };
             ShowToast(LocalizationService.Get(key));
@@ -594,6 +596,7 @@ namespace EpochOfWar.Combat
                 "cannae" => LocalizationService.Get("stage.Era1_Boss_Cannae.name"),
                 "thermopylae" => LocalizationService.Get("stage.Era1_Thermopylae.name"),
                 "orleans" => LocalizationService.Get("stage.Era2_RainSiegeBridge.name"),
+                "burning_keep" => LocalizationService.Get("stage.Era2_BurningKeep.name"),
                 _ => string.Empty
             };
             string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
@@ -628,6 +631,8 @@ namespace EpochOfWar.Combat
         private string StageKey()
         {
             string scene = gameObject.scene.name ?? string.Empty;
+            if (scene.IndexOf("BurningKeep", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "burning_keep";
             if (scene.IndexOf("RainSiegeBridge", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
                 scene.IndexOf("Orleans", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return "orleans";

@@ -1,13 +1,12 @@
 # 项目全局状态看板（STATUS.md）
 
-> **最后更新**：2026-12-14 15:12 (Asia/Shanghai)
-> **当前阶段**：**Gate 5C：Era 2 中世纪第一大关「1429 奥尔良暴雨石桥与云梯垛口」（`Era2_RainSiegeBridge.unity`）正式封版全绿：`155 / 155` EditMode 单测全绿（`0` 警告 / `0` 错误）+ `7 / 7 PASS — SHIP-READY` 1080p GPU 实机视觉终审**：
-> - **145 张 Codex (`gpt-6.3-astra`) 纯手绘零混像素中世纪资产（零 AI 磨皮）**：
->   - **中世纪重铠骑士主角 4 武器全动作库**（`Assets/Art/Era2/Hero/HiRes32/`，48 张 = 24 漫反射 + 24 Sobel 法线，330 帧）：手半长剑（12f+24f 连击）、破甲长戟（12f+30f 连击）、碎甲长柄战锤（12f+24f 连击）、绞盘重钢弩（12f 射击 + 12f 持弩慢步瞄准）及通用受击/死亡/点火/齐射；
->   - **奥尔良英军 4 类敌兵**（`Assets/Art/Era2/Enemies/Orleans/`，50 张含法线，严格执行 `DEC-005` 伤害锁 `1`）：英军钩镰枪手、大盾塔盾兵（正面减伤格挡）、英格兰长弓手（胸口弓心出箭）、关底双阶段 5 招式精英「奥尔良攻城骑士队长」（96×80 含 16f 三连刺/重劈/横扫）；
->   - **暴雨围城 7 屏 280u 活战场场景**（`Assets/Art/Era2/StageOrleans/`，47 张含法线）：燃烧哥特大教堂远景、卢瓦尔双塔河桥中景、10u 整跨无半拱切割石桥、双层攻城脚手架与木栈道、两座 7.5u 不可直接跳越的零混像素双段铁链吊桥谜题、卢瓦尔河吃水线攻城驳船与水桩、投石机火球齐射、以及挂在 `FG` 层的 12 帧斜飞暴雨幕与雨滴河面波纹；
-> - **世界地图 ↔ 奥尔良完整闭环打通**：从 `WorldMap_Main.unity` 跨入 Era 2 中世纪踩中奥尔良战役格可直接进战，通关斩杀「奥尔良攻城骑士队长」后播报凯旋并结算金币与硝烟值自动返图；同时修复 Era 2 绞盘重钢弩弹道/伤害读取、`Tab` 切武器与精英血条中英双语本地化。
-> **最近健康提交**：`Gate 5C: Era 2 Stage 1 Orléans Rain Siege Bridge (145 Codex zero-mixel assets, 7-screen playable scene, 155/155 tests, 0 CS warnings, 7/7 GPU QA)`
+> **最后更新**：2026-12-14 15:46 (Asia/Shanghai)
+> **当前阶段**：**Gate 5D：Era 2 中世纪第二大关「1191 阿卡烈焰城堡」（`Era2_BurningKeep.unity`）正式封版全绿：`159 / 159` EditMode 单测全绿（`0` 警告 / `0` 错误）+ `7 / 7 PASS — SHIP-READY` 1080p GPU 实机视觉终审**：
+> - **97 张 Codex (`gpt-6.3-astra`) 纯手绘零混像素阿卡围城资产（零 AI 磨皮）**：
+>   - **黎凡特烈焰围城环境与动态特效**（`Assets/Art/Era2/StageBurningKeep/`，47 张含法线）：炽烈紫红暮空、燃烧阿卡城堡远景、10u 整跨无半拱切割石灰岩港墙、双层攻城高塔与悬廊、两座 7.5u 零混像素双段铁链吊桥、希腊火投石机、吃水线无缝接轨的港湾战船与木桩、以及前景 `FG` 层 12 帧金色火星余烬幕；
+>   - **4 类全新城堡敌兵与关底精英**（`Assets/Art/Era2/Enemies/BurningKeep/`，50 张含法线，严守 `DEC-005` 伤害锁 `1`）：城堡长戟卫士、圣殿塔盾骑士、垛口重弩手（胸口出箭 `Y=28`）、以及双阶段 5 招式关底精英「阿卡烈焰守城大团长」（54–57px 巍峨体型）；
+> - **Era 2 两大通用长关已全部打通世界地图闭环**（`Era2_RainSiegeBridge` + `Era2_BurningKeep`）；下一步立即实装 **Gate 5E：1415 阿金库尔暴雨泥战 Boss 终局关（`Era2_Boss_Agincourt`）**！
+> **最近健康提交**：`Gate 5D: Era 2 Stage 2 Acre Burning Keep (97 Codex zero-mixel assets, 7-screen playable scene, 159/159 tests, 0 CS warnings, 7/7 GPU QA)`
 
 ## 门禁进度总览（Human Gates 1–5）
 | 门禁 | 内容 | 状态 | 备注 |

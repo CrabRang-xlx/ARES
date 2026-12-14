@@ -16321,6 +16321,8 @@ MonoBehaviour:
   - {x: 307.5, y: 5.75}
   - {x: 293.125, y: 8.375}
   rainRippleIntervalSec: 1.65
+  weatherTint: {r: 0.84, g: 0.91, b: 1, a: 0.38}
+  weatherFps: 18
 --- !u!1 &1376915469
 GameObject:
   m_ObjectHideFlags: 0

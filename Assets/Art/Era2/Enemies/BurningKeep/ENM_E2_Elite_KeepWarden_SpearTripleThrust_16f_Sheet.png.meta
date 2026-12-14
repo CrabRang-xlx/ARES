@@ -1,0 +1,550 @@
+fileFormatVersion: 2
+guid: 96c63ac983f038c43b1b7794bd7f69c2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3806065423688133112
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_0
+  - first:
+      213: -4652330857624462303
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_1
+  - first:
+      213: 8513482127969374658
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_2
+  - first:
+      213: 2425918110076572745
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_3
+  - first:
+      213: 6603991547704321236
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_4
+  - first:
+      213: -3323608659720649563
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_5
+  - first:
+      213: 5129455670440839223
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_6
+  - first:
+      213: -5861789583382993366
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_7
+  - first:
+      213: -5263146186018515241
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_8
+  - first:
+      213: 8113913343067821059
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_9
+  - first:
+      213: -1651984124234858927
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_10
+  - first:
+      213: 7348890068215177969
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_11
+  - first:
+      213: 5437216742893087129
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_12
+  - first:
+      213: 2671879886998721954
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_13
+  - first:
+      213: 8242638227419970244
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_14
+  - first:
+      213: -7715923227686040430
+    second: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8061c2d99a32e2bc0800000000000000
+      internalID: -3806065423688133112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c94bdebb99f6fb0800000000000000
+      internalID: -4652330857624462303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1504793e6f52670800000000000000
+      internalID: 8513482127969374658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9441d450ba79aa120800000000000000
+      internalID: 2425918110076572745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d4299cb25716ab50800000000000000
+      internalID: 6603991547704321236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a440f0888b20e1d0800000000000000
+      internalID: -3323608659720649563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7384db751cc7f2740800000000000000
+      internalID: 5129455670440839223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a262f565e6db6aea0800000000000000
+      internalID: -5861789583382993366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d61a6ddd6c85f6b0800000000000000
+      internalID: -5263146186018515241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3041cd732396a9070800000000000000
+      internalID: 8113913343067821059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e756c0139f219e0800000000000000
+      internalID: -1651984124234858927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2ac59b4908cf560800000000000000
+      internalID: 7348890068215177969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999e2fee1dfd47b40800000000000000
+      internalID: 5437216742893087129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5d11bd99c641520800000000000000
+      internalID: 2671879886998721954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca3c65ebcbb36270800000000000000
+      internalID: 8242638227419970244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c869384b88be490800000000000000
+      internalID: -7715923227686040430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ff49d7bef79cb45449ef84d90c0a6dac
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 09b875866375d194ea605a4fff8431d1, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F01: -3806065423688133112
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F02: -4652330857624462303
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F03: 8513482127969374658
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F04: 2425918110076572745
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F05: 6603991547704321236
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F06: -3323608659720649563
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F07: 5129455670440839223
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F08: -5861789583382993366
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F09: -5263146186018515241
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F10: 8113913343067821059
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F11: -1651984124234858927
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F12: 7348890068215177969
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F13: 5437216742893087129
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F14: 2671879886998721954
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F15: 8242638227419970244
+      ENM_E2_Elite_KeepWarden_SpearTripleThrust_16f_Sheet_F16: -7715923227686040430
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

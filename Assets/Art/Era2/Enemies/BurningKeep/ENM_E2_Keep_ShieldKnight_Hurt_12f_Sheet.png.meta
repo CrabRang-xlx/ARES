@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 7abff7fe3ef5f454f87e05c7ffc1df34
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2935919360802927561
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_0
+  - first:
+      213: -1849827441706913585
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_1
+  - first:
+      213: -5547767065925661185
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_2
+  - first:
+      213: -663372469570862555
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_3
+  - first:
+      213: -6576058904783107192
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_4
+  - first:
+      213: 4834338683229001425
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_5
+  - first:
+      213: -5638006426586456972
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_6
+  - first:
+      213: 8396224079562356602
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_7
+  - first:
+      213: 1135766413946063020
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_8
+  - first:
+      213: -5541856141036537000
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_9
+  - first:
+      213: 8185879157813107535
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_10
+  - first:
+      213: 3327411969132618893
+    second: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c462285e48147d0800000000000000
+      internalID: -2935919360802927561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc03a491eb71456e0800000000000000
+      internalID: -1849827441706913585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffdc3e23f3f5203b0800000000000000
+      internalID: -5547767065925661185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522847de04a3bc6f0800000000000000
+      internalID: -663372469570862555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bcb5e74452db4a0800000000000000
+      internalID: -6576058904783107192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d65bc14b65071340800000000000000
+      internalID: 4834338683229001425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47cd1f5c607c1c1b0800000000000000
+      internalID: -5638006426586456972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7735e4b051658470800000000000000
+      internalID: 8396224079562356602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca80313398d03cf00800000000000000
+      internalID: 1135766413946063020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b3335a33f5713b0800000000000000
+      internalID: -5541856141036537000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b59bf29b51a9170800000000000000
+      internalID: 8185879157813107535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8468897e875d2e20800000000000000
+      internalID: 3327411969132618893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4692db00313dc2f4aa491883a19d5b4b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: ee489b6ab6e56914da8d687e4b2e393e, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F01: -2935919360802927561
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F02: -1849827441706913585
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F03: -5547767065925661185
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F04: -663372469570862555
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F05: -6576058904783107192
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F06: 4834338683229001425
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F07: -5638006426586456972
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F08: 8396224079562356602
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F09: 1135766413946063020
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F10: -5541856141036537000
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F11: 8185879157813107535
+      ENM_E2_Keep_ShieldKnight_Hurt_12f_Sheet_F12: 3327411969132618893
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

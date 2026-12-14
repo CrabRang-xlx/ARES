@@ -95,7 +95,8 @@ namespace EpochOfWar.Editor
                 }
                 if (TryGetAlesiaStagePivot(assetPath, out Vector2 stagePivot) ||
                     TryGetCannaeStagePivot(assetPath, out stagePivot) ||
-                    TryGetOrleansStagePivot(assetPath, out stagePivot))
+                    TryGetOrleansStagePivot(assetPath, out stagePivot) ||
+                    TryGetBurningKeepStagePivot(assetPath, out stagePivot))
                 {
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = stagePivot;
@@ -115,6 +116,7 @@ namespace EpochOfWar.Editor
                 "UI_Map_TooltipFrame_9Slice.png" => new Vector4(42f, 36f, 42f, 36f),
                 "UI_Map_WarSmokeFrame.png" => new Vector4(12f, 10f, 12f, 10f),
                 "TILE_Orleans_TimberDeck.png" => new Vector4(0f, 0f, 0f, 14f),
+                "TILE_Acre_KeepCourtyard.png" => new Vector4(0f, 0f, 0f, 14f),
                 _ => settings.spriteBorder
             };
 
@@ -347,6 +349,66 @@ namespace EpochOfWar.Editor
             return true;
         }
 
+        public static bool TryGetBurningKeepStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            string normalizedPath = path.Replace('\\', '/');
+            if (!normalizedPath.StartsWith("Assets/Art/Era2/StageBurningKeep/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(normalizedPath);
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            if (fileName is "TILE_Acre_LimestoneWall.png" or "TILE_Acre_KeepCourtyard.png")
+                pivot = new Vector2(0.5f, 1f);
+            else if (fileName == "PROP_Acre_Drawbridge_Leaf.png")
+                pivot = new Vector2(0.04f, 0.5f);
+            else if (fileName is "PROP_Acre_Drawbridge_Chain.png" or "BG_Sky_AcreInferno.png" or "BG_Acre_EmberClouds.png")
+                pivot = new Vector2(0.5f, 0.5f);
+            else if (fileName.StartsWith("PROP_Acre_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("LM_Acre_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG3_Acre_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Acre_", System.StringComparison.Ordinal))
+                pivot = new Vector2(0.5f, 0f);
+            else
+                return false;
+
+            return true;
+        }
+
+        private static (int rows, int width, int height, int pivotX, int pivotY) BurningKeepSheetSpec(string fileName)
+        {
+            switch (fileName)
+            {
+                case "VFX_Acre_CrossbowBolt_8f_Sheet.png": return (2, 32, 12, 16, 6);
+                case "VFX_Acre_GreekFirePot_8f_Sheet.png": return (2, 24, 24, 12, 12);
+                case "PROP_Acre_Mangonel_Fire_12f_Sheet.png": return (3, 96, 96, 48, 0);
+                case "VFX_Acre_HarborGalley_12f_Sheet.png": return (3, 128, 48, 64, 0);
+                case "VFX_Acre_EmberAsh_12f_Sheet.png": return (3, 128, 96, 64, 48);
+            }
+
+            bool warden = fileName.StartsWith("ENM_E2_Elite_KeepWarden_", System.StringComparison.Ordinal);
+            if (warden && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 96, 80, 44, 4);
+
+            if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return default;
+
+            if (warden)
+                return (3, 96, 80, 44, 4);
+            if (fileName.StartsWith("ENM_E2_Keep_Halberdier_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 36, 4);
+            if (fileName.StartsWith("ENM_E2_Keep_ShieldKnight_", System.StringComparison.Ordinal))
+                return (3, 72, 64, 34, 4);
+            if (fileName.StartsWith("ENM_E2_Keep_Crossbow_", System.StringComparison.Ordinal))
+                return (3, 64, 64, 32, 4);
+
+            return default;
+        }
+
         private static (int rows, int width, int height, int pivotX, int pivotY) OrleansSheetSpec(string fileName)
         {
             switch (fileName)
@@ -511,6 +573,20 @@ namespace EpochOfWar.Editor
                     cols = 4;
                     (rows, cellW, cellH) = (orleans.rows, orleans.width, orleans.height);
                     pivotNorm = new Vector2((float)orleans.pivotX / cellW, (float)orleans.pivotY / cellH);
+                    pixelsPerUnit = BasePpu;
+                    return true;
+                }
+            }
+
+            if (normalizedPath.StartsWith("Assets/Art/Era2/Enemies/BurningKeep/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era2/StageBurningKeep/", System.StringComparison.Ordinal))
+            {
+                var keep = BurningKeepSheetSpec(fileName);
+                if (keep.rows > 0)
+                {
+                    cols = 4;
+                    (rows, cellW, cellH) = (keep.rows, keep.width, keep.height);
+                    pivotNorm = new Vector2((float)keep.pivotX / cellW, (float)keep.pivotY / cellH);
                     pixelsPerUnit = BasePpu;
                     return true;
                 }

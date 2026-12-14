@@ -94,6 +94,24 @@
       "variants": [
         { "id": "orleans_storm_siege", "nameZh": "卢瓦尔暴雨攻城", "weather": "StormRain", "catapultIntervalSec": 7.5 }
       ]
+    },
+    {
+      "id": "Era2_BurningKeep",
+      "eraOrder": 2,
+      "nameZh": "阿卡烈焰城堡与港墙垛口",
+      "lengthScreens": 7,
+      "verticalSpanScreens": 2.8,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "AcreEmberHarborReflection",
+      "waterLineWorldY": -2.90,
+      "killZoneWorldY": -4.2,
+      "checkpointCount": 2,
+      "stageEndEliteId": "enm_e2_elite_keep_warden",
+      "enemyPool": ["enm_e2_keep_halberdier", "enm_e2_keep_shield_knight", "enm_e2_keep_crossbow"],
+      "variants": [
+        { "id": "acre_ember_siege", "nameZh": "黎凡特烈焰围城", "weather": "EmberAsh", "catapultIntervalSec": 7.0 }
+      ]
     }
   ]
 }

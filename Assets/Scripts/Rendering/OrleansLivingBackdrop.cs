@@ -25,6 +25,8 @@ namespace EpochOfWar.Rendering
         [SerializeField] private Transform[] fireGlowAnchors = Array.Empty<Transform>();
         [SerializeField] private Vector2[] distantSiegeLaunchPairs = Array.Empty<Vector2>();
         [SerializeField] private float rainRippleIntervalSec = 1.65f;
+        [SerializeField] private Color weatherTint = new Color(0.84f, 0.91f, 1f, 0.38f);
+        [SerializeField] private float weatherFps = 18f;
 
         private const float FlightSeconds = 1.45f;
         private const float FlightArc = 4.2f;
@@ -114,7 +116,7 @@ namespace EpochOfWar.Rendering
             if (rainPanels == null)
                 return;
 
-            Sprite rainFrame = LoopFrame(rainCurtainFrames, Mathf.Max(0f, timeSec) * 18f);
+            Sprite rainFrame = LoopFrame(rainCurtainFrames, Mathf.Max(0f, timeSec) * Mathf.Max(1f, weatherFps));
             float cellW = rainFrame ? rainFrame.bounds.size.x : 8f;
             float cellH = rainFrame ? rainFrame.bounds.size.y : 6f;
             float snapX = Mathf.Round(camPos.x * 16f) / 16f;
@@ -131,7 +133,7 @@ namespace EpochOfWar.Rendering
                     sr.sprite = rainFrame;
                     sr.sortingLayerName = "FG";
                     sr.sortingOrder = 18;
-                    sr.color = new Color(0.84f, 0.91f, 1f, 0.38f);
+                    sr.color = weatherTint.a > 0.01f ? weatherTint : new Color(0.84f, 0.91f, 1f, 0.38f);
                     sr.transform.position = new Vector3(snapX + rx * cellW, snapY + ry * cellH, 0f);
                 }
             }

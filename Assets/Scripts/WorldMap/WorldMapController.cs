@@ -42,11 +42,14 @@ namespace EpochOfWar.WorldMap
         [SerializeField] private Sprite[] boneDieFrames;      // 0..5 resting 1..6, 6..13 parabolic tumble
         [SerializeField] private Sprite heroPawnSprite;
         [SerializeField] private Sprite heroPawnEra2Sprite;
+        [SerializeField] private Sprite heroPawnEra3Sprite;
         [SerializeField] private Sprite romanStandardSprite;
         [SerializeField] private Sprite medievalStandardSprite;
+        [SerializeField] private Sprite byzantineStandardSprite;
         [SerializeField] private Sprite[] nodeMedallions;     // 0:Start, 1:Battle, 2:Smith, 3:Merch, 4:Event, 5:Cleared
         [SerializeField] private Sprite bossWaxSealSprite;
         [SerializeField] private Sprite bossWaxSealEra2Sprite;
+        [SerializeField] private Sprite bossWaxSealEra3Sprite;
         [SerializeField] private Sprite[] prefWaxSeals;       // 0:Anvil, 1:Scales, 2:Scroll, 3:AresHelmet
         [SerializeField] private Sprite[] itemAndRelicIcons;  // 0..3 Active Items, 4..9 Passive Relics
         [SerializeField] private Sprite warSmokeFrameSprite;
@@ -69,6 +72,10 @@ namespace EpochOfWar.WorldMap
         [SerializeField] private Sprite iconHalberd;
         [SerializeField] private Sprite iconWarhammer;
         [SerializeField] private Sprite iconArbalest;
+        [SerializeField] private Sprite iconKilij;
+        [SerializeField] private Sprite iconPartisan;
+        [SerializeField] private Sprite iconZweihander;
+        [SerializeField] private Sprite iconArquebus;
         [SerializeField] private Sprite iconGoldCoin;
 
         private static readonly Color32 Obsidian = new Color32(22, 16, 14, 245);
@@ -533,7 +540,12 @@ namespace EpochOfWar.WorldMap
             CloseActiveModal(checkSmokeTrigger: false);
             activeModal = WorldMapModalKind.Preference;
             RectTransform frame = CreateModalFrame("Preference Modal", new Vector2(1140f, 620f));
-            string prefTitleKey = runService?.State?.eraOrder == 2 ? "worldmap.pref.era2.title" : "worldmap.pref.title";
+            string prefTitleKey = runService?.State?.eraOrder switch
+            {
+                3 => "worldmap.pref.era3.title",
+                2 => "worldmap.pref.era2.title",
+                _ => "worldmap.pref.title"
+            };
             AddHeaderRibbon(frame, LocalizationService.Get(prefTitleKey), 248f, 34);
             Text sub = CreateLabel(frame, "Sub", LocalizationService.Get("worldmap.pref.subtitle"),
                 new Vector2(0f, 184f), new Vector2(980f, 36f), 22, MutedText);
@@ -601,8 +613,8 @@ namespace EpochOfWar.WorldMap
             postBossShopActive = isPostBossVisit;
 
             RectTransform frame = CreateModalFrame("Blacksmith Modal", new Vector2(1180f, 740f));
-            string smithTitleKey = IsEra2 ? "worldmap.blacksmith.era2.title" : "worldmap.blacksmith.title";
-            string smithSubKey = IsEra2 ? "worldmap.blacksmith.era2.subtitle" : "worldmap.blacksmith.subtitle";
+            string smithTitleKey = IsEra3 ? "worldmap.blacksmith.era3.title" : (IsEra2 ? "worldmap.blacksmith.era2.title" : "worldmap.blacksmith.title");
+            string smithSubKey = IsEra3 ? "worldmap.blacksmith.era3.subtitle" : (IsEra2 ? "worldmap.blacksmith.era2.subtitle" : "worldmap.blacksmith.subtitle");
             AddHeaderRibbon(frame, LocalizationService.Get(smithTitleKey), 300f, 30, width: 620f);
             Text sub = CreateLabel(frame, "Sub", LocalizationService.Get(smithSubKey),
                 new Vector2(0f, 236f), new Vector2(1020f, 30f), 19, MutedText);
@@ -1107,10 +1119,11 @@ namespace EpochOfWar.WorldMap
         {
             CloseActiveModal(checkSmokeTrigger: false);
             activeModal = WorldMapModalKind.EraComplete;
-            bool canAdvanceEra2 = runService?.State != null && runService.State.eraOrder == 1;
+            int eraOrd = runService?.State?.eraOrder ?? 1;
+            bool canAdvanceNext = eraOrd == 1 || eraOrd == 2;
             RectTransform frame = CreateModalFrame("Era Complete Modal", new Vector2(920f, 470f));
-            string titleKey = canAdvanceEra2 ? "era1.complete.title" : "era2.complete.title";
-            string bodyKey = canAdvanceEra2 ? "era1.complete.body" : "era2.complete.body";
+            string titleKey = eraOrd == 1 ? "era1.complete.title" : (eraOrd == 2 ? "era2.complete.title" : "era3.complete.title");
+            string bodyKey = eraOrd == 1 ? "era1.complete.body" : (eraOrd == 2 ? "era2.complete.body" : "era3.complete.body");
             AddHeaderRibbon(frame, LocalizationService.Get(titleKey), 168f, 34);
 
             Text body = CreateLabel(frame, "Body", LocalizationService.Get(bodyKey),
@@ -1118,10 +1131,11 @@ namespace EpochOfWar.WorldMap
             body.horizontalOverflow = HorizontalWrapMode.Wrap;
             GameTypography.StyleEpicTitle(body, 23, CreamText, bold: false);
 
-            if (canAdvanceEra2)
+            if (canAdvanceNext)
             {
-                CreateButton(frame, "AdvanceEra2Btn", LocalizationService.Get("worldmap.btn.advance_era2"),
-                    new Vector2(-180f, -138f), new Vector2(340f, 56f), CrimsonBtn, () =>
+                string advBtnKey = eraOrd == 1 ? "worldmap.btn.advance_era2" : "worldmap.btn.advance_era3";
+                CreateButton(frame, "AdvanceEra2Btn", LocalizationService.Get(advBtnKey),
+                    new Vector2(-180f, -138f), new Vector2(360f, 56f), CrimsonBtn, () =>
                     {
                         PlayClip(forgeClangClip, 0.75f);
                         AdvanceIntoEra2();
@@ -1512,7 +1526,8 @@ namespace EpochOfWar.WorldMap
                 Vector2 flagSize = IsEra2 ? new Vector2(36f, 54f) : new Vector2(26f, 39f);
                 RectTransform flagRect = CreateRect(rect, "RomanStandardFlag", Vector2.one * 0.5f, flagOffset, flagSize);
                 Image flagImg = AddGraphic(flagRect, Color.white);
-                flagImg.sprite = IsEra2 ? (medievalStandardSprite ? medievalStandardSprite : romanStandardSprite) : romanStandardSprite;
+                flagImg.sprite = IsEra3 ? (byzantineStandardSprite ? byzantineStandardSprite : medievalStandardSprite) :
+                    (IsEra2 ? (medievalStandardSprite ? medievalStandardSprite : romanStandardSprite) : romanStandardSprite);
                 flagImg.preserveAspect = true;
                 flagRect.gameObject.SetActive(false);
                 nodeFlags.Add(flagRect.gameObject);
@@ -1522,11 +1537,13 @@ namespace EpochOfWar.WorldMap
             pawnRect = CreateRect(trackLayer, "HeroPawn", Vector2.zero,
                 GetTileCanvasPosition(runService.State.currentTileIndex) + new Vector2(0f, 26f), new Vector2(54f, 72f));
             Image pawnImg = AddGraphic(pawnRect, Color.white);
-            pawnImg.sprite = IsEra2 ? (heroPawnEra2Sprite ? heroPawnEra2Sprite : heroPawnSprite) : heroPawnSprite;
+            pawnImg.sprite = IsEra3 ? (heroPawnEra3Sprite ? heroPawnEra3Sprite : heroPawnEra2Sprite) :
+                (IsEra2 ? (heroPawnEra2Sprite ? heroPawnEra2Sprite : heroPawnSprite) : heroPawnSprite);
             pawnImg.preserveAspect = true;
         }
 
         private bool IsEra2 => runService?.State != null && runService.State.eraOrder >= 2;
+        private bool IsEra3 => runService?.State != null && runService.State.eraOrder >= 3;
 
         private Vector2 GetTileCanvasPosition(int tileIndex)
         {
@@ -1597,7 +1614,7 @@ namespace EpochOfWar.WorldMap
         private void RefreshTrackVisuals()
         {
             if (baseMapImage)
-                baseMapImage.color = IsEra2 ? new Color32(218, 224, 236, 255) : Color.white;
+                baseMapImage.color = IsEra3 ? new Color32(232, 212, 210, 255) : (IsEra2 ? new Color32(218, 224, 236, 255) : Color.white);
 
             WorldMapNodeState[] nodes = runService.State.nodes;
             if (nodes == null || nodeImages.Count != nodes.Length)
@@ -1608,7 +1625,8 @@ namespace EpochOfWar.WorldMap
                 WorldMapNodeState node = nodes[i];
                 if (node.nodeType == WorldMapNodeType.Boss)
                 {
-                    nodeImages[i].sprite = IsEra2 && bossWaxSealEra2Sprite ? bossWaxSealEra2Sprite : bossWaxSealSprite;
+                    nodeImages[i].sprite = IsEra3 && bossWaxSealEra3Sprite ? bossWaxSealEra3Sprite :
+                        (IsEra2 && bossWaxSealEra2Sprite ? bossWaxSealEra2Sprite : bossWaxSealSprite);
                     nodeImages[i].color = Color.white;
                 }
                 else
@@ -1654,7 +1672,7 @@ namespace EpochOfWar.WorldMap
                 WorldMapNodeType.Blacksmith => "worldmap.node.blacksmith",
                 WorldMapNodeType.Merchant => "worldmap.node.merchant",
                 WorldMapNodeType.Event => "worldmap.node.event",
-                WorldMapNodeType.Boss => IsEra2 ? "worldmap.node.boss.era2" : "worldmap.node.boss",
+                WorldMapNodeType.Boss => IsEra3 ? "worldmap.node.boss.era3" : (IsEra2 ? "worldmap.node.boss.era2" : "worldmap.node.boss"),
                 _ => "worldmap.node.start"
             };
             string roleStr = LocalizationService.Get(roleKey);
@@ -1908,6 +1926,10 @@ namespace EpochOfWar.WorldMap
                 "wep_e2_halberd" => iconHalberd ? iconHalberd : iconPilum,
                 "wep_e2_warhammer" => iconWarhammer ? iconWarhammer : iconLabrys,
                 "wep_e2_arbalest" => iconArbalest ? iconArbalest : iconBow,
+                "wep_e3_kilij" => iconKilij ? iconKilij : (iconLongsword ? iconLongsword : iconGladius),
+                "wep_e3_partisan" => iconPartisan ? iconPartisan : (iconHalberd ? iconHalberd : iconPilum),
+                "wep_e3_zweihander" => iconZweihander ? iconZweihander : (iconWarhammer ? iconWarhammer : iconLabrys),
+                "wep_e3_arquebus" or "wep_e3_handcannon" => iconArquebus ? iconArquebus : (iconArbalest ? iconArbalest : iconBow),
                 _ => iconPilum
             };
         }

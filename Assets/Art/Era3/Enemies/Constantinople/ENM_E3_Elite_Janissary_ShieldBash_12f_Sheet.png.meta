@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: fd8966b6d6c2fdd489c6a7eab0dbb8f9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 239186145497388820
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_0
+  - first:
+      213: 9086850583814156833
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_1
+  - first:
+      213: 6182077192881543444
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_2
+  - first:
+      213: -5975507943027879660
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_3
+  - first:
+      213: 5603826475336259818
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_4
+  - first:
+      213: 2166925516371545961
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_5
+  - first:
+      213: -5024355749338097124
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_6
+  - first:
+      213: -5552098633409997023
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_7
+  - first:
+      213: -2864069600182442743
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_8
+  - first:
+      213: -3867507319231706763
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_9
+  - first:
+      213: -201804317416996114
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_10
+  - first:
+      213: 4219304086535717663
+    second: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41711953882c15300800000000000000
+      internalID: 239186145497388820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1223b47367afa1e70800000000000000
+      internalID: 9086850583814156833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4199fbfe3762bc550800000000000000
+      internalID: 6182077192881543444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4115c477f2bb21da0800000000000000
+      internalID: -5975507943027879660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8d85d2d7ac4cd40800000000000000
+      internalID: 5603826475336259818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f4e0ab647721e10800000000000000
+      internalID: 2166925516371545961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ad28fe017e54ab0800000000000000
+      internalID: -5024355749338097124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1275aad85bbf2f2b0800000000000000
+      internalID: -5552098633409997023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90561258fd7c048d0800000000000000
+      internalID: -2864069600182442743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57988f6859ad35ac0800000000000000
+      internalID: -3867507319231706763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee24832ea0c033df0800000000000000
+      internalID: -201804317416996114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13c05d36bafd8a30800000000000000
+      internalID: 4219304086535717663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 72734881a7bfbbd458e3f7e2c3107d7a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 3d93d47d05a6e6044a61a6045a2f392b, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F01: 239186145497388820
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F02: 9086850583814156833
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F03: 6182077192881543444
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F04: -5975507943027879660
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F05: 5603826475336259818
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F06: 2166925516371545961
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F07: -5024355749338097124
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F08: -5552098633409997023
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F09: -2864069600182442743
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F10: -3867507319231706763
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F11: -201804317416996114
+      ENM_E3_Elite_Janissary_ShieldBash_12f_Sheet_F12: 4219304086535717663
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

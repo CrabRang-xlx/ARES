@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Era2_Boss_Agincourt.unity
     guid: ebf6057e4736af640b50c21d88ba9a46
+  - enabled: 1
+    path: Assets/Scenes/Era3_TheodosianWalls.unity
+    guid: e8e67b4c5ce86eb49b38cdd93048aee0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

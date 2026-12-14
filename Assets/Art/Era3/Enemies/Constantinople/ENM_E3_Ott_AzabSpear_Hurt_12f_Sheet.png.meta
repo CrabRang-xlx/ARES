@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: ca9d739a72eab6a41835a5cb019b7941
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8539908447764943266
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_0
+  - first:
+      213: 3501988640849398684
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_1
+  - first:
+      213: -7288738715459355362
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_2
+  - first:
+      213: 3862624359149781908
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_3
+  - first:
+      213: 5011930504131584612
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_4
+  - first:
+      213: 5484529549175817951
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_5
+  - first:
+      213: -2716657166579488958
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_6
+  - first:
+      213: -519724042262509778
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_7
+  - first:
+      213: -2121735638798929521
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_8
+  - first:
+      213: -3956169074296720182
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_9
+  - first:
+      213: -5157348320710781829
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_10
+  - first:
+      213: -2610830912207846074
+    second: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5eec9c53862c7980800000000000000
+      internalID: -8539908447764943266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b08415d10999030800000000000000
+      internalID: 3501988640849398684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d786471c239da90800000000000000
+      internalID: -7288738715459355362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 128
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493c4ebb36cca9530800000000000000
+      internalID: 3862624359149781908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46225b93d34fd8540800000000000000
+      internalID: 5011930504131584612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd602c21196fc1c40800000000000000
+      internalID: 5484529549175817951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247a28153be7c4ad0800000000000000
+      internalID: -2716657166579488958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 64
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2786b7bcb199c8f0800000000000000
+      internalID: -519724042262509778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f817a1e8da41e82e0800000000000000
+      internalID: -2121735638798929521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac47827003dd819c0800000000000000
+      internalID: -3956169074296720182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b749311f60b6d68b0800000000000000
+      internalID: -5157348320710781829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 64
+      alignment: 9
+      pivot: {x: 0.45, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6450e3d3e1774cbd0800000000000000
+      internalID: -2610830912207846074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 937c3c43bc8b3c543bc6f3d263aa2650
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 22aa7fbcb24842f4ea6b745824687e42, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F01: -8539908447764943266
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F02: 3501988640849398684
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F03: -7288738715459355362
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F04: 3862624359149781908
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F05: 5011930504131584612
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F06: 5484529549175817951
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F07: -2716657166579488958
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F08: -519724042262509778
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F09: -2121735638798929521
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F10: -3956169074296720182
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F11: -5157348320710781829
+      ENM_E3_Ott_AzabSpear_Hurt_12f_Sheet_F12: -2610830912207846074
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

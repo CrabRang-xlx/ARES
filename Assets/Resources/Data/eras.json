@@ -101,7 +101,7 @@
       "heroOutfitId": "hero_era3_halfplate",
       "bossStageId": "Era3_Boss_StRomanus",
       "bossId": "boss_e3_constantine_xi",
-      "commonStageIds": ["Era3_TheodosianWalls", "Era3_GoldenHorn", "Era3_BreachedRoofs"],
+      "commonStageIds": ["Era3_TheodosianWalls", "Era3_GoldenHorn"],
       "bottomBandType": "GunpowderHarborWater",
       "palette": {
         "skyTop": "#2A2F38",
@@ -112,9 +112,19 @@
         "metalMid": "#596068"
       },
       "mapLocations": [
-        { "id": "loc_theodosian", "nameZh": "狄奥多西三重断墙", "regionZh": "君士坦丁堡西陆墙", "mapX": 0.58, "mapY": 0.40 },
-        { "id": "loc_goldenhorn", "nameZh": "金角湾铁链港", "regionZh": "博斯普鲁斯海峡", "mapX": 0.59, "mapY": 0.39 },
-        { "id": "loc_stromanus", "nameZh": "圣罗曼努斯门终战（1453年）", "regionZh": "君士坦丁堡主缺口", "mapX": 0.58, "mapY": 0.41 }
+        { "id": "loc_e3_florence", "nameZh": "佛罗伦萨佣兵营", "regionZh": "托斯卡纳", "mapX": 0.495, "mapY": 0.398 },
+        { "id": "loc_e3_genoa", "nameZh": "热那亚商港", "regionZh": "利古里亚海", "mapX": 0.478, "mapY": 0.386 },
+        { "id": "loc_e3_venice", "nameZh": "威尼斯兵工厂", "regionZh": "亚得里亚海", "mapX": 0.508, "mapY": 0.382 },
+        { "id": "loc_e3_ragusa", "nameZh": "拉古萨炮垒", "regionZh": "达尔马提亚", "mapX": 0.528, "mapY": 0.404 },
+        { "id": "loc_e3_corfu", "nameZh": "科孚要塞", "regionZh": "爱奥尼亚海", "mapX": 0.534, "mapY": 0.432 },
+        { "id": "loc_e3_crete", "nameZh": "克里特补给港", "regionZh": "爱琴海南岸", "mapX": 0.556, "mapY": 0.464 },
+        { "id": "loc_e3_rhodes", "nameZh": "罗德岛圣城", "regionZh": "东地中海", "mapX": 0.578, "mapY": 0.456 },
+        { "id": "loc_e3_chios", "nameZh": "希俄斯火药港", "regionZh": "爱琴海东岸", "mapX": 0.566, "mapY": 0.430 },
+        { "id": "loc_e3_thessalonica", "nameZh": "塞萨洛尼基", "regionZh": "马其顿", "mapX": 0.546, "mapY": 0.402 },
+        { "id": "loc_e3_gallipoli", "nameZh": "加里波利海峡", "regionZh": "达达尼尔", "mapX": 0.562, "mapY": 0.404 },
+        { "id": "loc_e3_theodosian", "nameZh": "狄奥多西三重断墙", "regionZh": "君士坦丁堡西陆墙", "mapX": 0.572, "mapY": 0.390 },
+        { "id": "loc_e3_goldenhorn", "nameZh": "金角湾铁链港", "regionZh": "博斯普鲁斯海峡", "mapX": 0.594, "mapY": 0.412 },
+        { "id": "loc_e3_stromanus", "nameZh": "圣罗曼努斯门 · 1453 年", "regionZh": "君士坦丁堡主缺口", "mapX": 0.584, "mapY": 0.398 }
       ]
     },
     {

@@ -484,6 +484,51 @@
       "moveSpeedPx": 46,
       "goldFirstClear": 95,
       "spriteId": "ENM_E2_Elite_KeepWarden"
+    },
+    {
+      "id": "enm_e3_ott_azab_spear",
+      "eraOrder": 3,
+      "faction": "Era3_Constantinople",
+      "role": "Polearm",
+      "isElite": false,
+      "nameZh": "阿扎布长枪兵",
+      "maxHp": 72,
+      "attackDamage": 1,
+      "poise": 40,
+      "frontShielded": false,
+      "moveSpeedPx": 58,
+      "goldFirstClear": 18,
+      "spriteId": "ENM_E3_Ott_AzabSpear"
+    },
+    {
+      "id": "enm_e3_ott_kalkan_shield",
+      "eraOrder": 3,
+      "faction": "Era3_Constantinople",
+      "role": "HeavyShield",
+      "isElite": false,
+      "nameZh": "西帕希圆盾卫兵",
+      "maxHp": 96,
+      "attackDamage": 1,
+      "poise": 66,
+      "frontShielded": true,
+      "moveSpeedPx": 44,
+      "goldFirstClear": 20,
+      "spriteId": "ENM_E3_Ott_KalkanShield"
+    },
+    {
+      "id": "enm_e3_ott_arquebusier",
+      "eraOrder": 3,
+      "faction": "Era3_Constantinople",
+      "role": "HighGroundRanged",
+      "isElite": false,
+      "nameZh": "耶尼切里火绳枪手",
+      "maxHp": 52,
+      "attackDamage": 1,
+      "poise": 24,
+      "frontShielded": false,
+      "moveSpeedPx": 48,
+      "goldFirstClear": 17,
+      "spriteId": "ENM_E3_Ott_Arquebusier"
     }
   ]
 }

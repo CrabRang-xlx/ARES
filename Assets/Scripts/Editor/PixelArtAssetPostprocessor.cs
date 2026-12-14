@@ -97,7 +97,8 @@ namespace EpochOfWar.Editor
                     TryGetCannaeStagePivot(assetPath, out stagePivot) ||
                     TryGetOrleansStagePivot(assetPath, out stagePivot) ||
                     TryGetBurningKeepStagePivot(assetPath, out stagePivot) ||
-                    TryGetAgincourtStagePivot(assetPath, out stagePivot))
+                    TryGetAgincourtStagePivot(assetPath, out stagePivot) ||
+                    TryGetTheodosianStagePivot(assetPath, out stagePivot))
                 {
                     settings.spriteAlignment = (int)SpriteAlignment.Custom;
                     settings.spritePivot = stagePivot;
@@ -119,6 +120,7 @@ namespace EpochOfWar.Editor
                 "TILE_Orleans_TimberDeck.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Acre_KeepCourtyard.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Agincourt_TimberBastion.png" => new Vector4(0f, 0f, 0f, 14f),
+                "TILE_Const_InnerBastion.png" => new Vector4(0f, 0f, 0f, 14f),
                 _ => settings.spriteBorder
             };
 
@@ -349,6 +351,66 @@ namespace EpochOfWar.Editor
                 return false;
 
             return true;
+        }
+
+        public static bool TryGetTheodosianStagePivot(string path, out Vector2 pivot)
+        {
+            pivot = default;
+            string normalizedPath = path.Replace('\\', '/');
+            if (!normalizedPath.StartsWith("Assets/Art/Era3/StageTheodosian/", System.StringComparison.Ordinal))
+                return false;
+
+            string fileName = Path.GetFileName(normalizedPath);
+            if (!fileName.EndsWith(".png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_NormalMap.png", System.StringComparison.Ordinal) ||
+                fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
+                return false;
+
+            if (fileName is "TILE_Const_TheodosianWall.png" or "TILE_Const_InnerBastion.png")
+                pivot = new Vector2(0.5f, 1f);
+            else if (fileName == "PROP_Const_Drawbridge_Leaf.png")
+                pivot = new Vector2(0.04f, 0.5f);
+            else if (fileName is "PROP_Const_Drawbridge_Chain.png" or "BG_Sky_ConstDusk.png" or "BG_Const_SmokeClouds.png")
+                pivot = new Vector2(0.5f, 0.5f);
+            else if (fileName.StartsWith("PROP_Const_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("LM_Const_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG3_Const_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Const_", System.StringComparison.Ordinal))
+                pivot = new Vector2(0.5f, 0f);
+            else
+                return false;
+
+            return true;
+        }
+
+        private static (int rows, int width, int height, int pivotX, int pivotY) TheodosianSheetSpec(string fileName)
+        {
+            switch (fileName)
+            {
+                case "VFX_Const_MusketBall_8f_Sheet.png": return (2, 32, 12, 16, 6);
+                case "VFX_Const_Cannonball_8f_Sheet.png": return (2, 24, 24, 12, 12);
+                case "PROP_Const_UrbanCannon_Fire_12f_Sheet.png": return (3, 96, 96, 48, 0);
+                case "VFX_Const_HarborBarge_12f_Sheet.png": return (3, 128, 48, 64, 0);
+                case "VFX_Const_GunpowderSmoke_12f_Sheet.png": return (3, 128, 96, 64, 48);
+            }
+
+            bool janissary = fileName.StartsWith("ENM_E3_Elite_Janissary_", System.StringComparison.Ordinal);
+            if (janissary && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 96, 80, 44, 4);
+
+            if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return default;
+
+            if (janissary)
+                return (3, 96, 80, 44, 4);
+            if (fileName.StartsWith("ENM_E3_Ott_AzabSpear_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 36, 4);
+            if (fileName.StartsWith("ENM_E3_Ott_KalkanShield_", System.StringComparison.Ordinal))
+                return (3, 72, 64, 34, 4);
+            if (fileName.StartsWith("ENM_E3_Ott_Arquebusier_", System.StringComparison.Ordinal))
+                return (3, 64, 64, 32, 4);
+
+            return default;
         }
 
         public static bool TryGetAgincourtStagePivot(string path, out Vector2 pivot)
@@ -659,19 +721,39 @@ namespace EpochOfWar.Editor
                 }
             }
 
-            bool heroSheet = (fileName.StartsWith("CHAR_Hero_E1_") || fileName.StartsWith("CHAR_Hero_E2_")) &&
+            if (normalizedPath.StartsWith("Assets/Art/Era3/Enemies/Constantinople/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era3/StageTheodosian/", System.StringComparison.Ordinal))
+            {
+                var constSpec = TheodosianSheetSpec(fileName);
+                if (constSpec.rows > 0)
+                {
+                    cols = 4;
+                    (rows, cellW, cellH) = (constSpec.rows, constSpec.width, constSpec.height);
+                    pivotNorm = new Vector2((float)constSpec.pivotX / cellW, (float)constSpec.pivotY / cellH);
+                    pixelsPerUnit = BasePpu;
+                    return true;
+                }
+            }
+
+            bool heroSheet = (fileName.StartsWith("CHAR_Hero_E1_") || fileName.StartsWith("CHAR_Hero_E2_") || fileName.StartsWith("CHAR_Hero_E3_")) &&
                 fileName.EndsWith("_12f_Sheet.png");
             bool polearmCombo = fileName == "CHAR_Hero_E1_Polearm_Combo30_Sheet.png" ||
-                fileName == "CHAR_Hero_E2_Polearm_Combo30_Sheet.png";
+                fileName == "CHAR_Hero_E2_Polearm_Combo30_Sheet.png" ||
+                fileName == "CHAR_Hero_E3_Polearm_Combo30_Sheet.png";
             bool heroCombo = polearmCombo ||
                 fileName == "CHAR_Hero_E1_OneHand_Combo24_Sheet.png" ||
                 fileName == "CHAR_Hero_E1_Heavy_Combo24_Sheet.png" ||
                 fileName == "CHAR_Hero_E2_OneHand_Combo24_Sheet.png" ||
-                fileName == "CHAR_Hero_E2_Heavy_Combo24_Sheet.png";
+                fileName == "CHAR_Hero_E2_Heavy_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E3_OneHand_Combo24_Sheet.png" ||
+                fileName == "CHAR_Hero_E3_Heavy_Combo24_Sheet.png";
             if (normalizedPath.StartsWith("Assets/Art/Era1/Hero/HiRes32/", System.StringComparison.Ordinal) ||
-                normalizedPath.StartsWith("Assets/Art/Era2/Hero/HiRes32/", System.StringComparison.Ordinal))
+                normalizedPath.StartsWith("Assets/Art/Era2/Hero/HiRes32/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era3/Hero/HiRes32/", System.StringComparison.Ordinal))
             {
-                if (fileName == "HERO_E1_Bow_WalkAim_12f_Sheet.png" || fileName == "HERO_E2_Bow_WalkAim_12f_Sheet.png")
+                if (fileName == "HERO_E1_Bow_WalkAim_12f_Sheet.png" ||
+                    fileName == "HERO_E2_Bow_WalkAim_12f_Sheet.png" ||
+                    fileName == "HERO_E3_Firearm_WalkAim_12f_Sheet.png")
                 {
                     (cols, rows, cellW, cellH) = (4, 3, 144, 104);
                     // Match the ranged-shot sheet's pivot in pixels from each cell's lower left.

@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 4bc58c1068f878d4ebc0e236c038f1c5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7059168967472638298
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_0
+  - first:
+      213: 343746224192068920
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_1
+  - first:
+      213: 3948383143615154146
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_2
+  - first:
+      213: -3368106942432472009
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_3
+  - first:
+      213: 6148104768857634165
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_4
+  - first:
+      213: -7600001624836954374
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_5
+  - first:
+      213: 4851158741022450462
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_6
+  - first:
+      213: 7989690487628293555
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_7
+  - first:
+      213: -4881441796616102707
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_8
+  - first:
+      213: 7576165544894458858
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_9
+  - first:
+      213: -7900719738912816629
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_10
+  - first:
+      213: 5669541726629121637
+    second: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59eaab56c437f160800000000000000
+      internalID: 7059168967472638298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83d99d1ae5b35c400800000000000000
+      internalID: 343746224192068920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e74258bc897bc630800000000000000
+      internalID: 3948383143615154146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 128
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73419c2b4941241d0800000000000000
+      internalID: -3368106942432472009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575f4a596b4725550800000000000000
+      internalID: 6148104768857634165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6a33be9ce578690800000000000000
+      internalID: -7600001624836954374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13aca32c27c25340800000000000000
+      internalID: 4851158741022450462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 64
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5e664da2511ee60800000000000000
+      internalID: 7989690487628293555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dccd3f88c82a14cb0800000000000000
+      internalID: -4881441796616102707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aebecfe3c62f32960800000000000000
+      internalID: 7576165544894458858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b024f2cd1410b5290800000000000000
+      internalID: -7900719738912816629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 0
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ecbfe69224eae40800000000000000
+      internalID: 5669541726629121637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 49514b438c88d53478b4862487c7c338
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 672e7087566331d4e97ce66edbde1bb8, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F01: 7059168967472638298
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F02: 343746224192068920
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F03: 3948383143615154146
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F04: -3368106942432472009
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F05: 6148104768857634165
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F06: -7600001624836954374
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F07: 4851158741022450462
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F08: 7989690487628293555
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F09: -4881441796616102707
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F10: 7576165544894458858
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F11: -7900719738912816629
+      ENM_E3_Ott_KalkanShield_Idle_12f_Sheet_F12: 5669541726629121637
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

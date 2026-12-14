@@ -17574,6 +17574,10 @@ MonoBehaviour:
   iconHalberd: {fileID: 21300000, guid: b8414deedb44a08479e2471740fb64aa, type: 3}
   iconWarhammer: {fileID: 21300000, guid: d10e5c964b766d544a66da5116ec1d61, type: 3}
   iconArbalest: {fileID: 21300000, guid: b1d4297a3fd976a46b869b202e4ac8de, type: 3}
+  iconKilij: {fileID: 0}
+  iconPartisan: {fileID: 0}
+  iconZweihander: {fileID: 0}
+  iconArquebus: {fileID: 0}
   iconGoldCoin: {fileID: 21300000, guid: db4d2e34b0a1214449ace3a6cf64cd1e, type: 3}
   bossBarFrame: {fileID: 21300000, guid: b65a04bdd8e47784c9d102d0baf93db4, type: 3}
   bossPoiseFrame: {fileID: 21300000, guid: a6a56967c9646444cb0382ff98c79ff5, type: 3}

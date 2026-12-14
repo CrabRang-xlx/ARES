@@ -37,6 +37,9 @@ namespace EpochOfWar.Player
         private const string LongswordId = "wep_e2_longsword";
         private const string HalberdId = "wep_e2_halberd";
         private const string WarhammerId = "wep_e2_warhammer";
+        private const string KilijId = "wep_e3_kilij";
+        private const string PartisanId = "wep_e3_partisan";
+        private const string ZweihanderId = "wep_e3_zweihander";
         private const float PixelsPerUnit = 16f;
         private const float BowRestHeight = 1.953125f;
         private const float BowRestForward = 30f / 32f;
@@ -603,7 +606,16 @@ namespace EpochOfWar.Player
                 return;
 
             string current = vitals.EquippedMeleeWeaponId;
-            if (!string.IsNullOrEmpty(current) && current.StartsWith("wep_e2_", System.StringComparison.Ordinal))
+            if (!string.IsNullOrEmpty(current) && current.StartsWith("wep_e3_", System.StringComparison.Ordinal))
+            {
+                vitals.EquippedMeleeWeaponId = current switch
+                {
+                    KilijId => PartisanId,
+                    PartisanId => ZweihanderId,
+                    _ => KilijId
+                };
+            }
+            else if (!string.IsNullOrEmpty(current) && current.StartsWith("wep_e2_", System.StringComparison.Ordinal))
             {
                 vitals.EquippedMeleeWeaponId = current switch
                 {

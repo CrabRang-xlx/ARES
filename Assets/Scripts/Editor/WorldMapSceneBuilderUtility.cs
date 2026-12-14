@@ -28,7 +28,8 @@ namespace EpochOfWar.Editor
             "Assets/Scenes/Era1_Boss_Cannae.unity",
             "Assets/Scenes/Era2_RainSiegeBridge.unity",
             "Assets/Scenes/Era2_BurningKeep.unity",
-            "Assets/Scenes/Era2_Boss_Agincourt.unity"
+            "Assets/Scenes/Era2_Boss_Agincourt.unity",
+            "Assets/Scenes/Era3_TheodosianWalls.unity"
         };
 
         [MenuItem("Tools/EpochOfWar/Build WorldMap_Main Scene & Wire Era 1 Loop")]
@@ -128,11 +129,14 @@ namespace EpochOfWar.Editor
             AssignArray(so.FindProperty("boneDieFrames"), LoadSheet($"{WorldMapArtDir}/UI_Map_BoneDie_Sheet.png"));
             so.FindProperty("heroPawnSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_HeroPawn.png");
             so.FindProperty("heroPawnEra2Sprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_HeroPawn_Era2.png");
+            so.FindProperty("heroPawnEra3Sprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_HeroPawn_Era3.png");
             so.FindProperty("romanStandardSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_RomanStandard.png");
             so.FindProperty("medievalStandardSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_MedievalStandard.png");
+            so.FindProperty("byzantineStandardSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_ByzantineStandard.png");
             AssignArray(so.FindProperty("nodeMedallions"), LoadSheet($"{WorldMapArtDir}/UI_Map_NodeMedallions_Sheet.png"));
             so.FindProperty("bossWaxSealSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_BossWaxSeal.png");
             so.FindProperty("bossWaxSealEra2Sprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_BossWaxSeal_Era2.png");
+            so.FindProperty("bossWaxSealEra3Sprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_BossWaxSeal_Era3.png");
             AssignArray(so.FindProperty("prefWaxSeals"), LoadSheet($"{WorldMapArtDir}/UI_Map_PrefSeals_Sheet.png"));
             AssignArray(so.FindProperty("itemAndRelicIcons"), LoadSheet($"{WorldMapArtDir}/UI_ItemIcons_Sheet.png"));
             so.FindProperty("warSmokeFrameSprite").objectReferenceValue = LoadSingle($"{WorldMapArtDir}/UI_Map_WarSmokeFrame.png");
@@ -155,6 +159,10 @@ namespace EpochOfWar.Editor
             so.FindProperty("iconHalberd").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Halberd");
             so.FindProperty("iconWarhammer").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Warhammer");
             so.FindProperty("iconArbalest").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Arbalest");
+            so.FindProperty("iconKilij").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Kilij");
+            so.FindProperty("iconPartisan").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Partisan");
+            so.FindProperty("iconZweihander").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Zweihander");
+            so.FindProperty("iconArquebus").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_Arquebus");
             so.FindProperty("iconGoldCoin").objectReferenceValue = LoadHudIcon("UI_HUD_Icon_GoldCoin");
 
             so.ApplyModifiedPropertiesWithoutUndo();

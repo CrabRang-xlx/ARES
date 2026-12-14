@@ -130,6 +130,24 @@
       "variants": [
         { "id": "agincourt_mud_storm", "nameZh": "阿金库尔暴雨泥战", "weather": "MudLightningStorm", "catapultIntervalSec": 9.0 }
       ]
+    },
+    {
+      "id": "Era3_TheodosianWalls",
+      "eraOrder": 3,
+      "nameZh": "1453 狄奥多西三重断墙",
+      "lengthScreens": 7,
+      "verticalSpanScreens": 2.8,
+      "cameraVerticalFollow": true,
+      "bottomBandEnabled": true,
+      "bottomBandType": "GunpowderHarborWater",
+      "waterLineWorldY": -2.90,
+      "killZoneWorldY": -4.2,
+      "checkpointCount": 2,
+      "stageEndEliteId": "enm_e3_elite_janissary_gunner",
+      "enemyPool": ["enm_e3_ott_azab_spear", "enm_e3_ott_kalkan_shield", "enm_e3_ott_arquebusier"],
+      "variants": [
+        { "id": "theodosian_gunpowder_dusk", "nameZh": "乌尔班巨炮暮烟", "weather": "GunpowderAsh", "catapultIntervalSec": 6.8 }
+      ]
     }
   ]
 }

@@ -1,0 +1,761 @@
+fileFormatVersion: 2
+guid: 02b24d568988d9e4bab91a678e8a1f3d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5125571446470324543
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_0
+  - first:
+      213: 8416860151919707516
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_1
+  - first:
+      213: -8948067461696305214
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_2
+  - first:
+      213: -3947619521463995374
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_3
+  - first:
+      213: -4196549233641510762
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_4
+  - first:
+      213: -4500550642845947211
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_5
+  - first:
+      213: 5802055748245789651
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_6
+  - first:
+      213: -4826090529876072098
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_7
+  - first:
+      213: -2499853753698902632
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_8
+  - first:
+      213: -8613643943093509346
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_9
+  - first:
+      213: -6498343312696199088
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_10
+  - first:
+      213: -7891547168622032900
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_11
+  - first:
+      213: 7315831818891656359
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_12
+  - first:
+      213: 2054408308659451210
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_13
+  - first:
+      213: -2159344874538240444
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_14
+  - first:
+      213: 3457145989967921002
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_15
+  - first:
+      213: -7330690179977897310
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_16
+  - first:
+      213: 5049668656887417655
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_17
+  - first:
+      213: 2120503852923459987
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_18
+  - first:
+      213: 3360240523485186630
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_19
+  - first:
+      213: 938260277528124042
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_20
+  - first:
+      213: 9140763968036187208
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_21
+  - first:
+      213: 6138600026951453065
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_22
+  - first:
+      213: -3257415191618207014
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_23
+  - first:
+      213: 34680802871684081
+    second: CHAR_Hero_E3_OneHand_Combo24_Sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 408
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce40460def4ed8b0800000000000000
+      internalID: -5125571446470324543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 408
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c758057b6b1bec470800000000000000
+      internalID: 8416860151919707516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 408
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c74c5f6d0412d380800000000000000
+      internalID: -8948067461696305214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 408
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214bdbae5fc3739c0800000000000000
+      internalID: -3947619521463995374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 408
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6982c5ec4bcd2c5c0800000000000000
+      internalID: -4196549233641510762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 408
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bae2870905da81c0800000000000000
+      internalID: -4500550642845947211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db143166fa058050800000000000000
+      internalID: 5802055748245789651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 272
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e592cd89b38460db0800000000000000
+      internalID: -4826090529876072098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 272
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d995c714cbe4dd0800000000000000
+      internalID: -2499853753698902632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 272
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1367368870367880800000000000000
+      internalID: -8613643943093509346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 272
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0583532df2f31d5a0800000000000000
+      internalID: -6498343312696199088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 272
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf74b0e49a79b7290800000000000000
+      internalID: -7891547168622032900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 136
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ac7981474e078560800000000000000
+      internalID: 7315831818891656359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 136
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a45f145d879b28c10800000000000000
+      internalID: 2054408308659451210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 136
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446769df6477802e0800000000000000
+      internalID: -2159344874538240444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 136
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f34bc06ff3aff20800000000000000
+      internalID: 3457145989967921002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F17
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 136
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa19f7fe18244a90800000000000000
+      internalID: -7330690179977897310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F18
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 136
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73bc23f93e6041640800000000000000
+      internalID: 5049668656887417655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3999952f40b8d6d10800000000000000
+      internalID: 2120503852923459987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F20
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a053ae3f8f1ae20800000000000000
+      internalID: 3360240523485186630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F21
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 0
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a5ce450ce550d00800000000000000
+      internalID: 938260277528124042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F22
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 0
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84cac7a26648ade70800000000000000
+      internalID: 9140763968036187208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F23
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 0
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98905a86330b03550800000000000000
+      internalID: 6138600026951453065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CHAR_Hero_E3_OneHand_Combo24_Sheet_F24
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 0
+        width: 248
+        height: 136
+      alignment: 9
+      pivot: {x: 0.29032257, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad2c2a944265bc2d0800000000000000
+      internalID: -3257415191618207014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d1558a409a2608846b64a5546a5e9ec5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: c5fad4f054dc8d74a812d08a2ebde81c, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F01: -5125571446470324543
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F02: 8416860151919707516
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F03: -8948067461696305214
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F04: -3947619521463995374
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F05: -4196549233641510762
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F06: -4500550642845947211
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F07: 5802055748245789651
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F08: -4826090529876072098
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F09: -2499853753698902632
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F10: -8613643943093509346
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F11: -6498343312696199088
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F12: -7891547168622032900
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F13: 7315831818891656359
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F14: 2054408308659451210
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F15: -2159344874538240444
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F16: 3457145989967921002
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F17: -7330690179977897310
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F18: 5049668656887417655
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F19: 2120503852923459987
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F20: 3360240523485186630
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F21: 938260277528124042
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F22: 9140763968036187208
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F23: 6138600026951453065
+      CHAR_Hero_E3_OneHand_Combo24_Sheet_F24: -3257415191618207014
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -169,6 +169,23 @@
       "priceGold": 210
     },
     {
+      "id": "wep_e3_partisan",
+      "eraOrder": 3,
+      "slot": "Melee",
+      "motionFamily": "Polearm",
+      "nameZh": "热那亚长镋枪",
+      "nameEn": "Genoese Winged Partisan",
+      "spriteId": "WEP_E3_Partisan",
+      "baseDamage": 29,
+      "comboMultipliers": [1.0, 1.15, 1.5],
+      "poiseBreak": 36,
+      "fervorGainPerHit": 18,
+      "hitstopFrames": [4, 4, 7],
+      "rangePx": 48,
+      "attackSpeed": 0.98,
+      "priceGold": 220
+    },
+    {
       "id": "wep_e3_zweihander",
       "eraOrder": 3,
       "slot": "Melee",

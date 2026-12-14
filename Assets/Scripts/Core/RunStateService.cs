@@ -615,7 +615,8 @@ namespace EpochOfWar.Core
         {
             return stageId == "Era1_Thermopylae" || stageId == "Era1_Alesia" ||
                 stageId == "Era1_Boss_Cannae" || stageId == "Era2_RainSiegeBridge" ||
-                stageId == "Era2_BurningKeep" || stageId == "Era2_Boss_Agincourt";
+                stageId == "Era2_BurningKeep" || stageId == "Era2_Boss_Agincourt" ||
+                stageId == "Era3_TheodosianWalls";
         }
 
         public string ResolveSceneNameForStageId(string stageId)
@@ -627,13 +628,14 @@ namespace EpochOfWar.Core
                 "Era2_RainSiegeBridge" => "Era2_RainSiegeBridge",
                 "Era2_BurningKeep" => "Era2_BurningKeep",
                 "Era2_Boss_Agincourt" => "Era2_Boss_Agincourt",
+                "Era3_TheodosianWalls" => "Era3_TheodosianWalls",
                 _ => "Gate2_Thermopylae_Sandbox"
             };
         }
 
         public bool AdvanceToNextEra()
         {
-            if (State == null || State.eraOrder >= 2)
+            if (State == null || State.eraOrder >= 3)
                 return false;
 
             State.eraOrder++;
@@ -664,6 +666,15 @@ namespace EpochOfWar.Core
                 if (inherited > 0)
                     SetWeaponUpgradeLevel("wep_e2_longsword", inherited);
                 State.equippedMeleeWeaponId = "wep_e2_longsword";
+            }
+            else if (State.eraOrder == 3 && !OwnsWeapon("wep_e3_kilij"))
+            {
+                int inherited = GetInheritedFamilyUpgradeLevel("wep_e3_kilij");
+                var owned = new List<string>(State.ownedWeaponIds ?? Array.Empty<string>()) { "wep_e3_kilij" };
+                State.ownedWeaponIds = owned.ToArray();
+                if (inherited > 0)
+                    SetWeaponUpgradeLevel("wep_e3_kilij", inherited);
+                State.equippedMeleeWeaponId = "wep_e3_kilij";
             }
 
             EraData nextEra = GetCurrentEra();

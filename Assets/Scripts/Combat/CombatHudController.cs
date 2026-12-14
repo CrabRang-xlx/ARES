@@ -66,6 +66,10 @@ namespace EpochOfWar.Combat
         [SerializeField] private Sprite iconHalberd;
         [SerializeField] private Sprite iconWarhammer;
         [SerializeField] private Sprite iconArbalest;
+        [SerializeField] private Sprite iconKilij;
+        [SerializeField] private Sprite iconPartisan;
+        [SerializeField] private Sprite iconZweihander;
+        [SerializeField] private Sprite iconArquebus;
         [SerializeField] private Sprite iconGoldCoin;
         [SerializeField] private Sprite bossBarFrame;
         [SerializeField] private Sprite bossPoiseFrame;
@@ -401,6 +405,9 @@ namespace EpochOfWar.Combat
                 "wep_e2_longsword" => iconLongsword ? iconLongsword : iconGladius,
                 "wep_e2_halberd" => iconHalberd ? iconHalberd : iconPilum,
                 "wep_e2_warhammer" => iconWarhammer ? iconWarhammer : iconLabrys,
+                "wep_e3_kilij" => iconKilij ? iconKilij : (iconLongsword ? iconLongsword : iconGladius),
+                "wep_e3_partisan" => iconPartisan ? iconPartisan : (iconHalberd ? iconHalberd : iconPilum),
+                "wep_e3_zweihander" => iconZweihander ? iconZweihander : (iconWarhammer ? iconWarhammer : iconLabrys),
                 _ => iconPilum
             };
             meleeIcon.sprite = equippedIcon;
@@ -418,7 +425,9 @@ namespace EpochOfWar.Combat
 
             if (rangedIcon)
             {
-                Sprite rIcon = hero.EquippedRangedWeaponId == "wep_e2_arbalest" && iconArbalest ? iconArbalest : iconBow;
+                string rId = hero.EquippedRangedWeaponId;
+                Sprite rIcon = (rId == "wep_e3_arquebus" || rId == "wep_e3_handcannon") && iconArquebus ? iconArquebus :
+                    rId == "wep_e2_arbalest" && iconArbalest ? iconArbalest : iconBow;
                 rangedIcon.sprite = rIcon;
                 rangedIcon.enabled = rIcon;
             }
@@ -549,6 +558,7 @@ namespace EpochOfWar.Combat
                 "enm_e1_gaul_elite_chieftain" => "hud.boss.elite.chieftain.name",
                 "enm_e2_elite_siege_captain" => "hud.boss.elite.siege_captain.name",
                 "enm_e2_elite_keep_warden" => "hud.boss.elite.keep_warden.name",
+                "enm_e3_elite_janissary_gunner" => "hud.boss.elite.janissary.name",
                 _ => "hud.boss.elite.immortal.name"
             };
             bossName.text = LocalizationService.Get(eliteNameKey);
@@ -599,6 +609,7 @@ namespace EpochOfWar.Combat
                 "thermopylae" => "hud.toast.elite_slain.thermopylae",
                 "orleans" => "hud.toast.elite_slain.orleans",
                 "burning_keep" => "hud.toast.elite_slain.burning_keep",
+                "theodosian" => "hud.toast.elite_slain.theodosian",
                 _ => "hud.toast.elite_slain"
             };
             ShowToast(LocalizationService.Get(key));
@@ -637,6 +648,7 @@ namespace EpochOfWar.Combat
                 "orleans" => LocalizationService.Get("stage.Era2_RainSiegeBridge.name"),
                 "burning_keep" => LocalizationService.Get("stage.Era2_BurningKeep.name"),
                 "agincourt" => LocalizationService.Get("stage.Era2_Boss_Agincourt.name"),
+                "theodosian" => LocalizationService.Get("stage.Era3_TheodosianWalls.name"),
                 _ => string.Empty
             };
             string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
@@ -671,6 +683,8 @@ namespace EpochOfWar.Combat
         private string StageKey()
         {
             string scene = gameObject.scene.name ?? string.Empty;
+            if (scene.IndexOf("Theodosian", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "theodosian";
             if (scene.IndexOf("Agincourt", System.StringComparison.OrdinalIgnoreCase) >= 0)
                 return "agincourt";
             if (scene.IndexOf("BurningKeep", System.StringComparison.OrdinalIgnoreCase) >= 0)

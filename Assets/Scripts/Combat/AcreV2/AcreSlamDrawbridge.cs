@@ -41,7 +41,8 @@ namespace EpochOfWar.Combat.AcreV2
 
         public bool CanTrigger(MechanismTriggerKind trigger)
         {
-            return state == 0 && trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.ExplosionBlast;
+            return state == 0 && trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam
+                or MechanismTriggerKind.HeavyMelee or MechanismTriggerKind.PlayerProximity or MechanismTriggerKind.ExplosionBlast;
         }
 
         public bool TriggerMechanism(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)

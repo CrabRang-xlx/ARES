@@ -144,7 +144,9 @@ namespace EpochOfWar.Combat.OrleansV2
 
         private void Update()
         {
-            StepAnimator(Time.deltaTime);
+            if (!deathLocked && actor && !actor.IsAlive)
+                PlayDeath();
+            StepAnimator(deathLocked ? Time.unscaledDeltaTime : Time.deltaTime);
         }
 
         public void StepAnimator(float dt)

@@ -6,14 +6,16 @@ using UnityEngine;
 namespace EpochOfWar.Combat.AgincourtV2
 {
     /// <summary>
-    /// S6 Exit Gate at x=230.4: blocks the player from prematurely crossing BossIntroDirector.triggerX (232.0)
-    /// until the S6 Rain Commander is slain (`agincourt.s6_cleared`), then opens cleanly for Boss handoff!
+    /// S6 Exit Gate at x=230.4 (L17): Non-blocking visual passage marker that smoothly opens on Hero approach
+    /// or Rain Commander defeat so the player NEVER hits an invisible wall on an open-looking gate!
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class AgincourtStageGate : MonoBehaviour
     {
         [SerializeField] private BoxCollider2D gateCollider;
         [SerializeField] private SpriteRenderer gateRenderer;
+        [SerializeField] private Transform heroTransform;
+        [SerializeField] private float autoOpenDistance = 6.0f;
 
         private bool opened;
         private bool subscribed;
@@ -25,6 +27,14 @@ namespace EpochOfWar.Combat.AgincourtV2
         {
             if (!gateCollider) gateCollider = GetComponent<BoxCollider2D>();
             if (!gateRenderer) gateRenderer = GetComponent<SpriteRenderer>();
+            if (gateCollider) gateCollider.enabled = false;
+        }
+
+        private void Update()
+        {
+            if (opened || !heroTransform) return;
+            if (Mathf.Abs(heroTransform.position.x - transform.position.x) <= autoOpenDistance)
+                OpenGate();
         }
 
         private void OnEnable() => EnsureSubscribed();
@@ -45,12 +55,13 @@ namespace EpochOfWar.Combat.AgincourtV2
             EncounterSignalBus.OnSignalPublished -= OnSignal;
         }
 
-        public void Configure(BoxCollider2D col, SpriteRenderer sr)
+        public void Configure(BoxCollider2D col, SpriteRenderer sr, Transform hero = null)
         {
             gateCollider = col;
             gateRenderer = sr;
+            heroTransform = hero;
             opened = false;
-            if (gateCollider) gateCollider.enabled = true;
+            if (gateCollider) gateCollider.enabled = false;
             if (gateRenderer) gateRenderer.enabled = true;
             EnsureSubscribed();
         }

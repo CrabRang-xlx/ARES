@@ -44,8 +44,20 @@ namespace EpochOfWar.Combat.OrleansV2
             if (opened || dt <= 0f || !heroTransform)
                 return;
 
-            float dist = Vector2.Distance(heroTransform.position, transform.position);
-            if (dist <= 2.4f)
+            float winchDist = Vector2.Distance(heroTransform.position, transform.position);
+            float gateDist = portcullisGate ? Mathf.Abs(heroTransform.position.x - portcullisGate.position.x) : float.MaxValue;
+            // L17: Smooth auto-open as hero approaches the open-looking archway OR winds the roof winch (zero invisible wall!)
+            if (gateDist <= 6.5f)
+            {
+                if (portcullisGate && portcullisGate.TryGetComponent(out Collider2D col))
+                    col.enabled = false;
+                progress = Mathf.Clamp01(progress + dt / 0.55f);
+                ApplyGatePosition();
+                if (progress >= 1f)
+                    CompleteOpen();
+                return;
+            }
+            if (winchDist <= 2.4f)
             {
                 progress = Mathf.Clamp01(progress + dt / windDurationSec);
                 ApplyGatePosition();

@@ -80,7 +80,7 @@ namespace EpochOfWar.Tests.EditMode
             AgincourtStageGate s6Gate = Object.FindAnyObjectByType<AgincourtStageGate>();
             Assert.IsNotNull(s6Gate);
             Assert.AreEqual(230.4f, s6Gate.transform.position.x, 0.2f);
-            Assert.IsTrue(s6Gate.IsBlocking);
+            Assert.IsFalse(s6Gate.IsBlocking, "L17: S6 passage marker must never trap Hero with an invisible wall.");
 
             AgincourtV2ArchetypeBootstrap[] boots = Object.FindObjectsByType<AgincourtV2ArchetypeBootstrap>(FindObjectsInactive.Include);
             Assert.IsTrue(boots.Any(b => b.Archetype == AgincourtV2EnemyArchetype.MudHound));
@@ -229,13 +229,12 @@ namespace EpochOfWar.Tests.EditMode
 
             try
             {
-                Assert.IsTrue(gate.IsBlocking);
+                Assert.IsFalse(gate.IsBlocking, "L17: S6 gate must never block Hero with an invisible wall.");
                 actor.StepTick(2.1f); // starts 1.4s Horn
                 Assert.IsTrue(mod.IsBlowingHorn);
                 actor.ApplyDamage(new DamagePayload(15, 10, Vector2.right, 1f, false, 0, 1, heroGo, false));
                 Assert.IsTrue(mod.IsInterrupted);
                 Assert.IsTrue(broken);
-                Assert.IsTrue(gate.IsBlocking);
 
                 actor.ApplyDamage(new DamagePayload(250, 50, Vector2.right, 1f, true, 0, 1, heroGo, false));
                 Assert.IsFalse(actor.IsAlive);

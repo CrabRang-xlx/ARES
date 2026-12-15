@@ -778,6 +778,7 @@ namespace EpochOfWar.Editor
                 Prop(s1, "PROP_Orleans_Banners", 12.6f);
                 Shrine(s1, "ShrineAres_Orleans_Start", 16.0f);
                 Quiver(s1, 1, 20.2f, 0f);
+                Prop(s1, "PROP_OrleansV2_StoneShrineArch", 34.0f, 0f);
 
                 // Pushable Battering Ram (walk behind to push across S1->S2->S3 breach!)
                 Transform ramBridge = Place(screens[2], "RamBreachRampCollider", (RamBreachLeft + RamBreachRight) * 0.5f, -0.15f);
@@ -794,6 +795,7 @@ namespace EpochOfWar.Editor
                 Transform s2 = screens[1];
                 AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 47.0f), 0.88f, 1.0f, 3.0f, 6.8f, 0.3f);
                 Prop(s2, "PROP_Orleans_Banners", 53.5f);
+                Prop(s2, "PROP_OrleansV2_SiegeMantlet", 58.0f, 0f);
                 Prop(s2, "PROP_Orleans_Banners", 72.5f);
                 AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 77.5f), 0.88f, 1.0f, 3.0f, 6.8f, 1.4f);
                 Quiver(s2, 2, 62.0f, 0f);
@@ -801,7 +803,8 @@ namespace EpochOfWar.Editor
 
                 // === SCREEN 3 (80..120): Ram Breach + Pier Caps + 4 Sequential Collapsing Bridge Planks Chase! ===
                 Transform s3 = screens[2];
-                AnimatedBonfire(Prop(s3, "LM_Orleans_SiegeBarricade", 83.0f), 0.80f, 1.0f, 2.6f, 6.2f, 0.9f);
+                Transform s3Barricade = Prop(s3, "LM_Orleans_SiegeBarricade", 83.0f);
+                AnimatedBonfire(s3Barricade, 0.55f, 0.90f, 2.6f, 6.2f, 0.9f, -1);
                 // Clean broken stone pier end-caps eliminate mid-arch scissor cuts!
                 Sprite pierCap = Art("PROP_OrleansV2_StonePierCap").FirstOrDefault();
                 foreach (float capX in new[] { RamBreachLeft - 0.55f, RamBreachRight + 0.55f, CollapseStart - 0.55f, CollapseEnd + 0.55f })
@@ -823,6 +826,7 @@ namespace EpochOfWar.Editor
                 }
                 OverheadIronRail(s3, "S3_GrapplerRail", 96.5f, 113.5f, 6.375f);
                 Prop(s3, "PROP_Orleans_Banners", 115.2f);
+                Prop(s3, "PROP_OrleansV2_StoneShrineArch", 118.2f, 0f);
 
                 // === SCREEN 4 (120..160): Les Tourelles Boiling-Oil Gatehouse + Riveted Pipe Chute + Shootable Oil Valve ===
                 Transform s4 = screens[3];
@@ -850,6 +854,7 @@ namespace EpochOfWar.Editor
                 valveMech.Configure(spout, valveSr);
 
                 Shrine(s4, "ShrineAres_Orleans_Mid", 150.0f, 0f);
+                Prop(s4, "PROP_OrleansV2_SiegeMantlet", 144.0f, 0f);
                 Quiver(s4, 3, 155.5f, 0f);
 
                 // === SCREEN 5 (160..200): Single-Screen 3-Tier Vertical Crank Tower Ascent + Visible Catwalks & Portcullis ===
@@ -869,22 +874,23 @@ namespace EpochOfWar.Editor
                     cwsr.drawMode = SpriteDrawMode.Tiled;
                     cwsr.size = new Vector2(3.6f, plankSprite ? plankSprite.bounds.size.y : 1.0f);
                 }
-                OverheadIronRail(s5, "S5_GrapplerRail", 175.0f, 188.0f, 9.225f);
+                OverheadIronRail(s5, "S5_GrapplerRail", 175.0f, 188.0f, 10.975f);
                 AnimatedBonfire(Prop(s5, "LM_Orleans_PitchCauldron", 168.0f), 0.88f, 1.0f, 3.0f, 6.8f, 0.8f);
 
-                // Inner gate: the iron portcullis lives INSIDE a stone gatehouse arch and is clipped by a SpriteMask to the
-                // arch opening, so when the roof winch hoists it, it slides up into the masonry instead of floating in the sky.
+                // Inner gate: iron portcullis seated flush down to bridge deck inside the stone gatehouse arch & clipped by SpriteMask.
                 const float innerGateX = 196.5f;
                 const float archHeight = 3.35f;
                 Transform innerGatehouse = Prop(s5, "PROP_OrleansV2_OilGatehouse", innerGateX, 0f);
                 innerGatehouse.name = "InnerGatehouse_Frame";
                 if (innerGatehouse.TryGetComponent(out SpriteRenderer igSr)) igSr.sortingOrder = 3;
                 FireLightOnly(innerGatehouse, 0f, 4.6f, 2.6f, 6.4f);
-                Transform portcullis = Place(s5, "InnerPortcullisGate", innerGateX, 0f);
+                Transform portcullis = Place(s5, "InnerPortcullisGate", innerGateX, -1.05f);
                 SpriteRenderer portSr = Renderer(portcullis, Art("PROP_OrleansV2_PortcullisGate").FirstOrDefault(), lit, "PlayBack", 2);
                 portSr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                // L17: Never place a permanent invisible blocking wall across an open-looking archway; portcullis auto-hoists smoothly as Hero approaches!
                 BoxCollider2D portCol = Box(portcullis, GroundLayer, new Vector2(1.0f, 7.0f));
                 portCol.offset = new Vector2(0f, 3.5f);
+                portCol.enabled = false;
                 if (px)
                 {
                     Transform archMask = Place(s5, "InnerGate_ArchMask", innerGateX, archHeight * 0.5f);
@@ -911,14 +917,16 @@ namespace EpochOfWar.Editor
                 // === SCREEN 6 (200..240): Inner Causeway + Burning Gothic Chapel + Ambush Gauntlet ===
                 Transform s6 = screens[5];
                 Transform chapel = Prop(s6, "LM_Orleans_RuinedChapel", 212.5f);
-                Light2D chapelLight = AnimatedBonfire(chapel, 2.00f, 1.0f, 3.6f, 8.4f, 0.5f);
+                Light2D chapelLight = AnimatedBonfire(chapel, 1.75f, 0.92f, 3.6f, 8.4f, 0.5f, -1);
                 Transform chapelFlame = chapel.Find("BonfireFlame_16f");
-                if (chapelFlame) chapelFlame.localPosition = new Vector3(-0.55f, 2.00f, 0f);
-                if (chapelLight) chapelLight.transform.localPosition = new Vector3(-0.55f, 2.55f, 0f);
-                Transform chapelSmoke = Loop(chapel, "VFX_WatchtowerSmoke_16f_Sheet.png", "Chapel Smoke", 3.05f);
-                chapelSmoke.localPosition = new Vector3(-0.55f, 3.05f, 0f);
-                AnimatedBonfire(Prop(s6, "LM_Orleans_SiegeBarricade", 226.0f), 0.80f, 1.0f, 2.8f, 6.6f, 1.8f);
+                if (chapelFlame) chapelFlame.localPosition = new Vector3(-0.55f, 1.75f, 0f);
+                if (chapelLight) chapelLight.transform.localPosition = new Vector3(-0.55f, 2.35f, 0f);
+                Transform chapelSmoke = Loop(chapel, "VFX_WatchtowerSmoke_16f_Sheet.png", "Chapel Smoke", 2.95f);
+                chapelSmoke.localPosition = new Vector3(-0.55f, 2.95f, 0f);
+                AnimatedBonfire(Prop(s6, "LM_Orleans_SiegeBarricade", 226.0f), 0.55f, 0.90f, 2.8f, 6.6f, 1.8f, -1);
+                Prop(s6, "PROP_OrleansV2_SiegeMantlet", 220.5f, 0f);
                 Prop(s6, "PROP_Orleans_Banners", 232.0f);
+                Prop(s6, "PROP_OrleansV2_StoneShrineArch", 235.5f, 0f);
                 Quiver(s6, 4, 236.0f, 0f);
 
                 // === SCREEN 7 (240..280): East Furnace Courtyard + OilGateMaster System Elite + 2 Stanchion Boiler Valves ===
@@ -1063,7 +1071,7 @@ namespace EpochOfWar.Editor
 
                 // Screen 5: Single-Screen 3-Tier Vertical Crank Tower Defenders!
                 SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 173.0f);
-                SpawnModular(5, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 4.10f, 181.5f, railSpan: 6.5f);
+                SpawnModular(5, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 5.85f, 181.5f, railSpan: 6.5f);
                 SpawnModular(5, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, TowerMidDeckY + 0.04f, 185.0f);
                 SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, TowerRoofDeckY + 0.04f, 185.5f);
 
@@ -1219,7 +1227,7 @@ namespace EpochOfWar.Editor
                 return sr;
             }
 
-            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f)
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f, int sortingOrder = 4)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
                 flame.localScale = new Vector3(flameScale, flameScale, 1f);
@@ -1228,7 +1236,10 @@ namespace EpochOfWar.Editor
                     loop.framesPerSecond = 14f;
                     loop.initialPhaseOffset = phaseOffset;
                     if (loop.targetRenderer)
-                        loop.targetRenderer.sortingOrder = 3;
+                    {
+                        loop.targetRenderer.sortingLayerName = "PlayBack";
+                        loop.targetRenderer.sortingOrder = sortingOrder;
+                    }
                 }
                 return FireLightOnly(prop, 0f, flameOffsetY + 0.45f, intensity, outerRadius);
             }
@@ -1288,7 +1299,8 @@ namespace EpochOfWar.Editor
                 Sprite[] frames = LoadSheet(PropsAnim + file);
                 if (frames.Length == 0) return go;
                 var loop = go.gameObject.AddComponent<AnimatedSpriteLoop2D>();
-                loop.targetRenderer = Renderer(go, frames[0], Unlit, "PlayFront", 1);
+                // L14: Environmental flames & smoke strictly stay on PlayBack behind Hero (Play:10) and Enemies (Play:9..11)!
+                loop.targetRenderer = Renderer(go, frames[0], Unlit, "PlayBack", 3);
                 loop.frames = frames;
                 return go;
             }

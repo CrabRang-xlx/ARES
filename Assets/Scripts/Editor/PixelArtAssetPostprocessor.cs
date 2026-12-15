@@ -120,7 +120,10 @@ namespace EpochOfWar.Editor
                 "UI_Map_WarSmokeFrame.png" => new Vector4(12f, 10f, 12f, 10f),
                 "TILE_Orleans_TimberDeck.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Acre_KeepCourtyard.png" => new Vector4(0f, 0f, 0f, 14f),
+                "TILE_AcreV2_CorbelLedge.png" => new Vector4(20f, 0f, 20f, 0f),
+                "TILE_AcreV2_CharredScaffold.png" => new Vector4(16f, 0f, 16f, 0f),
                 "TILE_Agincourt_TimberBastion.png" => new Vector4(0f, 0f, 0f, 14f),
+                "TILE_AgincourtV2_DuckboardPlank.png" => new Vector4(16f, 0f, 16f, 0f),
                 "TILE_Const_InnerBastion.png" => new Vector4(0f, 0f, 0f, 14f),
                 "TILE_Horn_WharfDeck.png" => new Vector4(0f, 0f, 0f, 14f),
                 _ => settings.spriteBorder
@@ -494,7 +497,8 @@ namespace EpochOfWar.Editor
                 fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
                 return false;
 
-            if (fileName is "TILE_Agincourt_MudRoad.png" or "TILE_Agincourt_TimberBastion.png" or "TILE_AgincourtV2_MudTrenchRoad.png")
+            if (fileName is "TILE_Agincourt_MudRoad.png" or "TILE_Agincourt_TimberBastion.png" or "TILE_AgincourtV2_MudTrenchRoad.png"
+                or "TILE_AgincourtV2_DuckboardPlank.png" or "PROP_AgincourtV2_TrenchEndCap.png")
                 pivot = new Vector2(0.5f, 1f);
             else if (fileName is "BG_Sky_AgincourtStorm.png" or "BG_Agincourt_HighStormClouds.png" or "BG_Sky_AgincourtV5_StormOvercast.png" or "BG_Clouds_AgincourtV5_StormBanks.png")
                 pivot = new Vector2(0.5f, 0.5f);
@@ -567,7 +571,8 @@ namespace EpochOfWar.Editor
                 fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
                 return false;
 
-            if (fileName is "TILE_Acre_LimestoneWall.png" or "TILE_Acre_KeepCourtyard.png" or "TILE_AcreV2_LimestoneCliff.png")
+            if (fileName is "TILE_Acre_LimestoneWall.png" or "TILE_Acre_KeepCourtyard.png" or "TILE_AcreV2_LimestoneCliff.png"
+                or "TILE_AcreV2_CorbelLedge.png" or "TILE_AcreV2_CharredScaffold.png" or "PROP_AcreV2_BridgePierCap.png")
                 pivot = new Vector2(0.5f, 1f);
             else if (fileName == "PROP_Acre_Drawbridge_Leaf.png")
                 pivot = new Vector2(0.04f, 0.5f);
@@ -597,6 +602,7 @@ namespace EpochOfWar.Editor
                 case "PROP_Acre_Mangonel_Fire_12f_Sheet.png": return (3, 96, 96, 48, 0);
                 case "VFX_Acre_HarborGalley_12f_Sheet.png": return (3, 128, 48, 64, 0);
                 case "VFX_Acre_EmberAsh_12f_Sheet.png": return (3, 128, 96, 64, 48);
+                case "VFX_AcreV2_HeatPlume_12f_Sheet.png": return (3, 32, 64, 16, 0);
             }
 
             bool chainWarden = fileName.StartsWith("ENM_E2_Elite_ChainWarden_", System.StringComparison.Ordinal);

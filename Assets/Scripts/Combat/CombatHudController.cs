@@ -668,7 +668,7 @@ namespace EpochOfWar.Combat
                 victoryEarnedGold = earned;
                 victoryWasBoss = isBoss;
                 victoryPendingShow = true;
-                victoryShowAt = Time.unscaledTime + 1.35f;
+                victoryShowAt = Time.unscaledTime + 1.85f;
             }
         }
 

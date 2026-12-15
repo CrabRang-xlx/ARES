@@ -182,14 +182,21 @@ namespace EpochOfWar.Combat.AgincourtV2
             switch (state)
             {
                 case 0:
-                    if (followThrough <= 0f) anim?.PlayIdle();
-                    if (Mathf.Abs(dx) > 0.2f) actor.Face(dx >= 0f);
-                    if (Mathf.Abs(dx) <= 2.4f && dy <= 1.6f)
+                    if (Mathf.Abs(dx) > 0.25f) actor.Face(dx >= 0f);
+                    if (Mathf.Abs(dx) <= 2.65f && dy <= 1.8f)
                     {
                         state = 1;
                         stateTimer = rules.stakeAmbusherTelegraphSec;
                         struckThisSpring = false;
                         actor.BeginTelegraph(rules.stakeAmbusherTelegraphSec);
+                    }
+                    else if (Mathf.Abs(dx) <= 9.5f && dy <= 2.5f && followThrough <= 0f && actor.MoveGroundedHorizontal(3.4f, dx, dt))
+                    {
+                        anim?.PlayWalk();
+                    }
+                    else if (followThrough <= 0f)
+                    {
+                        anim?.PlayIdle();
                     }
                     break;
                 case 1:
@@ -197,16 +204,17 @@ namespace EpochOfWar.Combat.AgincourtV2
                     if (stateTimer <= 0f && actor.IsTelegraphReady)
                     {
                         state = 2;
-                        stateTimer = 0.16f;
-                        followThrough = Mathf.Max(0.45f, anim ? anim.PlayAttack() : 0.45f);
+                        stateTimer = 0.22f;
+                        followThrough = Mathf.Max(0.50f, anim ? anim.PlayAttack() : 0.50f);
                     }
                     break;
                 case 2:
                     if (!struckThisSpring)
                     {
                         float dirSign = actor.FacingRight ? 1f : -1f;
-                        Vector2 center = (Vector2)actor.transform.position + new Vector2(dirSign * 1.25f, 0.85f);
-                        if (actor.TryStrikeHero(center, new Vector2(2.4f, 1.5f), new Vector2(dirSign, 0.25f), 6.5f))
+                        actor.MoveGroundedHorizontal(4.2f, dirSign, dt);
+                        Vector2 center = (Vector2)actor.transform.position + new Vector2(dirSign * 1.45f, 0.90f);
+                        if (actor.TryStrikeHero(center, new Vector2(2.6f, 1.6f), new Vector2(dirSign, 0.25f), 6.5f))
                             struckThisSpring = true;
                     }
                     stateTimer -= dt;
@@ -214,7 +222,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                     {
                         actor.ClearTelegraph();
                         state = 3;
-                        stateTimer = rules.stakeAmbusherRearmSec;
+                        stateTimer = Mathf.Min(1.35f, rules.stakeAmbusherRearmSec);
                     }
                     break;
                 case 3:
@@ -366,110 +374,165 @@ namespace EpochOfWar.Combat.AgincourtV2
     }
 
     /// <summary>
-    /// 4) Tramecourt Canopy Scout: perched on oak bough (gravityScale=0), 0.65s leaf warning -> continuous dt dive (2.8x3.4 hitbox, damage == 1),
-    /// Mired 1.80s in mud or Recover 0.90s on dry ground -> smooth climb back to bough.
+    /// 4) Tramecourt Canopy Scout (L20): Stays solidly perched on its oak bough (gravityScale=0, NEVER flies!),
+    /// draws bow for 0.65s clear telegraph -> fires real ballistic HostileArrowProjectile from bow center (damage == 1)
+    /// -> cools down 1.65s. When killed, ModularEnemyActor.StepCorpsePhysics drops the corpse naturally to the ground!
     /// </summary>
     public sealed class CanopyScoutModule : IEnemyBehaviorModule
     {
+        private static readonly HostileProjectileRules ScoutArrowRules = new HostileProjectileRules
+        {
+            speed = 15.5f,
+            gravity = 11.0f,
+            maxLifetimeSeconds = 3.2f,
+            impactRadius = 0.28f,
+            impactFlashSeconds = 0.12f,
+            launchOffset = 0.65f,
+            launchHeightOffset = 1.35f,
+            minAimDistance = 1.0f,
+            animationFps = 14f
+        };
+
         private readonly ModularEnemyAnimator anim;
         private readonly AgincourtV2RulesData rules;
         private readonly float aggroRange;
         private readonly bool s6Leashed;
+        private readonly Sprite[] arrowFrames;
+        private HostileArrowProjectile[] arrowPool;
         private Vector3 boughPos;
-        private Vector3 diveTarget;
-        private int state; // 0=Perched, 1=LeafWarn, 2=Dive, 3=MiredOrRecover, 4=Return
+        private Vector3 aimTarget;
+        private int state; // 0=Perched, 1=DrawAim, 2=Cooldown
         private float stateTimer;
         private float followThrough;
-        private bool struckThisDive;
         private bool squadBroken;
 
         public string ModuleName => "AgincourtV2.CanopyScout";
-        public bool IsMired => state == 3 && stateTimer > 1.0f;
+        public Vector3 AnchorPosition => boughPos;
+        public int ShotsFiredCount { get; private set; }
+        public Vector3 LastArrowOrigin { get; private set; }
 
-        public CanopyScoutModule(ModularEnemyAnimator animator, float aggro = 14f, bool leashS6 = false)
+        public CanopyScoutModule(ModularEnemyAnimator animator, float aggro = 16f, bool leashS6 = false, Sprite[] projectileFrames = null)
         {
             anim = animator;
             rules = AgincourtV2RulesData.Load();
-            aggroRange = aggro;
+            aggroRange = Mathf.Max(10f, aggro);
             s6Leashed = leashS6;
+            arrowFrames = projectileFrames;
         }
 
         public void Attach(ModularEnemyActor actor)
         {
             boughPos = actor.transform.position;
             if (actor.TryGetComponent(out Rigidbody2D rb))
+            {
                 rb.gravityScale = 0f;
+                rb.linearVelocity = Vector2.zero;
+            }
         }
 
-        public void Detach(ModularEnemyActor actor) { }
+        public void Detach(ModularEnemyActor actor)
+        {
+            if (arrowPool == null) return;
+            for (int i = 0; i < arrowPool.Length; i++)
+            {
+                if (arrowPool[i])
+                {
+                    if (Application.isPlaying) Object.Destroy(arrowPool[i].gameObject);
+                    else Object.DestroyImmediate(arrowPool[i].gameObject);
+                }
+            }
+            arrowPool = null;
+        }
 
         public void Tick(ModularEnemyActor actor, float dt)
         {
             if (!actor.IsAlive) return;
+            // Anchor solidly to oak bough while alive (ZERO Superman flying!)
+            actor.transform.position = boughPos;
             if (followThrough > 0f) followThrough = Mathf.Max(0f, followThrough - dt);
             if (squadBroken) { anim?.PlayIdle(); return; }
 
             Transform target = actor.PlayerTarget;
             if (!target) return;
 
-            float dx = target.position.x - actor.transform.position.x;
+            float dx = target.position.x - boughPos.x;
+            float dist = Mathf.Abs(dx);
 
             switch (state)
             {
                 case 0:
                     if (followThrough <= 0f) anim?.PlayIdle();
-                    if (Mathf.Abs(dx) > 0.25f) actor.Face(dx >= 0f);
-                    if (Mathf.Abs(dx) <= Mathf.Min(aggroRange, 7.5f))
+                    if (dist > 0.25f) actor.Face(dx >= 0f);
+                    if (dist <= aggroRange)
                     {
                         state = 1;
                         stateTimer = rules.canopyScoutWarnSec;
-                        diveTarget = new Vector3(target.position.x, target.position.y, actor.transform.position.z);
-                        struckThisDive = false;
+                        aimTarget = target.position + new Vector3(0f, 1.05f, 0f);
                         actor.BeginTelegraph(rules.canopyScoutWarnSec);
+                        followThrough = Mathf.Max(rules.canopyScoutWarnSec + 0.25f, anim ? anim.PlayAttack() : 0.85f);
                     }
                     break;
                 case 1:
+                    if (dist > 0.25f) actor.Face(dx >= 0f);
+                    aimTarget = target.position + new Vector3(0f, 1.05f, 0f);
                     stateTimer -= dt;
                     if (stateTimer <= 0f && actor.IsTelegraphReady)
                     {
+                        FireAimedArrow(actor, aimTarget);
+                        actor.ClearTelegraph();
                         state = 2;
-                        stateTimer = 0.38f;
-                        followThrough = Mathf.Max(0.45f, anim ? anim.PlayAttack() : 0.45f);
+                        stateTimer = 1.65f;
                     }
                     break;
                 case 2:
-                    actor.transform.position = Vector3.MoveTowards(actor.transform.position, diveTarget, 16f * dt);
-                    if (!struckThisDive)
-                    {
-                        Vector2 center = (Vector2)actor.transform.position + new Vector2(0f, 1.15f);
-                        if (actor.TryStrikeHero(center, new Vector2(2.8f, 3.4f), new Vector2(dx >= 0f ? 1f : -1f, -0.2f), 6.0f))
-                            struckThisDive = true;
-                    }
-                    stateTimer -= dt;
-                    if (stateTimer <= 0f || Vector2.Distance(actor.transform.position, diveTarget) <= 0.35f)
-                    {
-                        actor.ClearTelegraph();
-                        state = 3;
-                        bool inMud = actor.transform.position.y < -1.0f || AgincourtMudZone.IsPointInMud(actor.transform.position);
-                        stateTimer = inMud ? rules.canopyScoutMiredSec : rules.canopyScoutRecoverSec;
-                    }
-                    break;
-                case 3:
                     if (followThrough <= 0f) anim?.PlayIdle();
                     stateTimer -= dt;
-                    if (stateTimer <= 0f) { state = 4; stateTimer = 1.20f; }
-                    break;
-                case 4:
-                    actor.transform.position = Vector3.MoveTowards(actor.transform.position, boughPos, 9.5f * dt);
-                    anim?.PlayWalk();
-                    stateTimer -= dt;
-                    if (stateTimer <= 0f || Vector2.Distance(actor.transform.position, boughPos) <= 0.25f)
-                    {
-                        actor.transform.position = boughPos;
-                        state = 0;
-                    }
+                    if (stateTimer <= 0f) state = 0;
                     break;
             }
+        }
+
+        private void FireAimedArrow(ModularEnemyActor actor, Vector3 targetPoint)
+        {
+            if (arrowPool == null)
+            {
+                arrowPool = new HostileArrowProjectile[4];
+                for (int i = 0; i < arrowPool.Length; i++)
+                {
+                    arrowPool[i] = HostileArrowProjectile.Create(null, actor.Renderer, actor.gameObject.scene);
+                    if (arrowFrames is { Length: > 0 })
+                        arrowPool[i].ConfigureFrames(arrowFrames);
+                }
+            }
+
+            float dirSign = actor.FacingRight ? 1f : -1f;
+            // Launch directly from the archer's bow center (NOT legs!)
+            Vector3 origin = boughPos + new Vector3(dirSign * 0.65f, 1.35f, 0f);
+            Vector2 delta = (Vector2)(targetPoint - origin);
+            float speed = ScoutArrowRules.speed;
+            float flightT = Mathf.Clamp(delta.magnitude / Mathf.Max(4f, speed), 0.12f, 1.35f);
+            float vx = delta.x / flightT;
+            float vy = (delta.y + 0.5f * ScoutArrowRules.gravity * flightT * flightT) / flightT;
+            Vector2 velocity = new Vector2(vx, vy);
+            if (velocity.sqrMagnitude > speed * speed * 1.45f)
+                velocity = velocity.normalized * (speed * 1.15f);
+
+            HostileArrowProjectile chosen = null;
+            for (int i = 0; i < arrowPool.Length; i++)
+            {
+                if (arrowPool[i] && !arrowPool[i].IsActive)
+                {
+                    chosen = arrowPool[i];
+                    break;
+                }
+            }
+            if (!chosen && arrowPool.Length > 0)
+                chosen = arrowPool[0];
+            if (chosen)
+                chosen.Launch(origin, velocity, actor.gameObject, ScoutArrowRules);
+
+            LastArrowOrigin = origin;
+            ShotsFiredCount++;
         }
 
         public void OnSignal(ModularEnemyActor actor, in EncounterSignal signal)
@@ -478,8 +541,8 @@ namespace EpochOfWar.Combat.AgincourtV2
             else if (s6Leashed && signal.Kind == "agincourt.commander_horn_broken" && state == 1)
             {
                 actor.ClearTelegraph();
-                state = 3;
-                stateTimer = 3.0f;
+                state = 2;
+                stateTimer = 2.6f;
             }
         }
 

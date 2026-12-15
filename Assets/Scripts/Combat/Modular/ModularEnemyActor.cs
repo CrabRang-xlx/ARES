@@ -223,13 +223,13 @@ namespace EpochOfWar.Combat.Modular
                 return;
 
             Vector3 pos = transform.position;
-            // Check whether solid, currently-enabled bridge ground supports the corpse right underneath.
-            RaycastHit2D groundHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.45f), Vector2.down, 0.60f, SolidGroundLayerMask);
+            // Check whether solid, currently-enabled ground supports the corpse right underneath.
+            RaycastHit2D groundHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.55f), Vector2.down, 0.85f, SolidGroundLayerMask);
             bool supported = groundHit.collider && groundHit.collider.enabled;
             if (supported)
             {
                 corpseFallSpeed = 0f;
-                if (Mathf.Abs(pos.y - groundHit.point.y) <= 0.45f)
+                if (Mathf.Abs(pos.y - groundHit.point.y) <= 0.65f)
                 {
                     pos.y = groundHit.point.y;
                     transform.position = pos;
@@ -237,13 +237,13 @@ namespace EpochOfWar.Combat.Modular
                 return;
             }
 
-            // Unsupported (airborne grappler, knocked off pier, or collapsing plank vanished): fall naturally into river!
+            // Unsupported (airborne grappler, canopy scout, or collapsing plank vanished): fall naturally under gravity!
             corpseFallSpeed = Mathf.Min(18f, corpseFallSpeed + 26f * dt);
             pos.y -= corpseFallSpeed * dt;
 
-            // Catch lower solid deck if falling onto bridge from overhead rail
-            RaycastHit2D landHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.35f), Vector2.down, 0.45f, SolidGroundLayerMask);
-            if (landHit.collider && landHit.collider.enabled && pos.y <= landHit.point.y + 0.15f)
+            // Catch lower solid/one-way deck cleanly without hovering
+            RaycastHit2D landHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.45f), Vector2.down, 0.70f, SolidGroundLayerMask);
+            if (landHit.collider && landHit.collider.enabled && pos.y <= landHit.point.y + 0.25f)
             {
                 pos.y = landHit.point.y;
                 corpseFallSpeed = 0f;

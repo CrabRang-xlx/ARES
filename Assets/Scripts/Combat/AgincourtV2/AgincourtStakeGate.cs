@@ -49,7 +49,7 @@ namespace EpochOfWar.Combat.AgincourtV2
         public bool CanTrigger(MechanismTriggerKind trigger)
         {
             return (state == StakeGateState.Standing2 || state == StakeGateState.Standing1) &&
-                   trigger == MechanismTriggerKind.CrossbowShot;
+                   trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.HeavyMelee or MechanismTriggerKind.WarhammerSlam;
         }
 
         public bool TriggerMechanism(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)

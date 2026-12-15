@@ -1,0 +1,603 @@
+fileFormatVersion: 2
+guid: 4d62fda893f364848ae229645faee07d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3790326467755730667
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_0
+  - first:
+      213: 1610547998003087468
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_1
+  - first:
+      213: -208082025160663800
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_2
+  - first:
+      213: -6969832535243111832
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_3
+  - first:
+      213: 8409885610905412728
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_4
+  - first:
+      213: -3944957874058630559
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_5
+  - first:
+      213: -4650302247475993792
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_6
+  - first:
+      213: -8102912246670723051
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_7
+  - first:
+      213: -7627118206221414208
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_8
+  - first:
+      213: -605515246798304591
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_9
+  - first:
+      213: 8734153467096133647
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_10
+  - first:
+      213: 7235636119818866136
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_11
+  - first:
+      213: -2400508255939580563
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_12
+  - first:
+      213: 5054939222849422681
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_13
+  - first:
+      213: 3738518388335021107
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_14
+  - first:
+      213: -8263422166793892551
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_15
+  - first:
+      213: 7744765165982027151
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_16
+  - first:
+      213: 1098498998834994885
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_17
+  - first:
+      213: 443463071447012024
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_18
+  - first:
+      213: -5244820686264302965
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_19
+  - first:
+      213: -4011281710043087860
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_20
+  - first:
+      213: -8577934789239647539
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_21
+  - first:
+      213: -1822986348681709399
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_22
+  - first:
+      213: 3123378976534277646
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_23
+  - first:
+      213: 1545495783462169302
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_24
+  - first:
+      213: 8862736756894972605
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_25
+  - first:
+      213: 4354879076156037029
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_26
+  - first:
+      213: -3024156262022261842
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_27
+  - first:
+      213: -1977656660647150746
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_28
+  - first:
+      213: -6925923066683891053
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_29
+  - first:
+      213: -4725423417875084778
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_30
+  - first:
+      213: -902020752493686733
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_31
+  - first:
+      213: -2871270330649665231
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_32
+  - first:
+      213: -5405808874544403974
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_33
+  - first:
+      213: 6124824907916169633
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_34
+  - first:
+      213: -5445379358022880618
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_35
+  - first:
+      213: 6215486874253158787
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_36
+  - first:
+      213: 1475138492210579199
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_37
+  - first:
+      213: -2728173368759114986
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_38
+  - first:
+      213: 7622202900669093221
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_39
+  - first:
+      213: -6817419153098965309
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_40
+  - first:
+      213: 658521143768963106
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_41
+  - first:
+      213: -1861225741589822132
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_42
+  - first:
+      213: -737988544815661064
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_43
+  - first:
+      213: 636269781238427944
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_44
+  - first:
+      213: 1902447230726291072
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_45
+  - first:
+      213: -4713190519031913985
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_46
+  - first:
+      213: -7116913565338449041
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_47
+  - first:
+      213: 5735959581376318826
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_48
+  - first:
+      213: -8395573839582467641
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_49
+  - first:
+      213: -1042206277315590047
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_50
+  - first:
+      213: 5932038491087453018
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_51
+  - first:
+      213: 9141490267314862373
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_52
+  - first:
+      213: 4473929410630713066
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_53
+  - first:
+      213: -2306312384469109828
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_54
+  - first:
+      213: 3019474806803624805
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_55
+  - first:
+      213: 8663953819660981513
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_56
+  - first:
+      213: -80311512248244706
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_57
+  - first:
+      213: -5563462209913038953
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_58
+  - first:
+      213: 3539045226798340377
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_59
+  - first:
+      213: -1046154554333747051
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_60
+  - first:
+      213: 5364904102538010320
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_61
+  - first:
+      213: 4216647891856216869
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_62
+  - first:
+      213: 8400051959147810350
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_63
+  - first:
+      213: 3743299497248484700
+    second: VFX_AcreV2_HeatPlume_12f_Sheet_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51998aad82e066bc0800000000000000
+      internalID: -3790326467755730667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68c0b20fd0d95610800000000000000
+      internalID: 1610547998003087468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d9726208ebc1df0800000000000000
+      internalID: -208082025160663800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862cfd8ac3e264f90800000000000000
+      internalID: -6969832535243111832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874afa7d76ae5b470800000000000000
+      internalID: 8409885610905412728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16aeadef6b1b049c0800000000000000
+      internalID: -3944957874058630559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0432ef88ebec67fb0800000000000000
+      internalID: -4650302247475993792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51877032e3cac8f80800000000000000
+      internalID: -8102912246670723051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c01242d668072690800000000000000
+      internalID: -7627118206221414208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba01885717c897f0800000000000000
+      internalID: -605515246798304591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00f2048d42f53970800000000000000
+      internalID: 8734153467096133647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VFX_AcreV2_HeatPlume_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd0ac507b42a6460800000000000000
+      internalID: 7235636119818866136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e80309af00105a744bc26ed26135c9d2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VFX_AcreV2_HeatPlume_12f_Sheet_F01: -3790326467755730667
+      VFX_AcreV2_HeatPlume_12f_Sheet_F02: 1610547998003087468
+      VFX_AcreV2_HeatPlume_12f_Sheet_F03: -208082025160663800
+      VFX_AcreV2_HeatPlume_12f_Sheet_F04: -6969832535243111832
+      VFX_AcreV2_HeatPlume_12f_Sheet_F05: 8409885610905412728
+      VFX_AcreV2_HeatPlume_12f_Sheet_F06: -3944957874058630559
+      VFX_AcreV2_HeatPlume_12f_Sheet_F07: -4650302247475993792
+      VFX_AcreV2_HeatPlume_12f_Sheet_F08: -8102912246670723051
+      VFX_AcreV2_HeatPlume_12f_Sheet_F09: -7627118206221414208
+      VFX_AcreV2_HeatPlume_12f_Sheet_F10: -605515246798304591
+      VFX_AcreV2_HeatPlume_12f_Sheet_F11: 8734153467096133647
+      VFX_AcreV2_HeatPlume_12f_Sheet_F12: 7235636119818866136
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

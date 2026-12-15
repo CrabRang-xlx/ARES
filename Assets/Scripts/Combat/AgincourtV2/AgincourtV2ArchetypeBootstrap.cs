@@ -13,6 +13,7 @@ namespace EpochOfWar.Combat.AgincourtV2
         [SerializeField] private AgincourtV2EnemyArchetype archetype = AgincourtV2EnemyArchetype.MudHound;
         [SerializeField] private float aggroRange = 16f;
         [SerializeField] private bool s6ArenaLeash;
+        [SerializeField] private Sprite[] projectileFrames;
 
         private ModularEnemyActor actor;
         private ModularEnemyAnimator animator;
@@ -26,11 +27,12 @@ namespace EpochOfWar.Combat.AgincourtV2
             AttachModule();
         }
 
-        public void ConfigureArchetype(AgincourtV2EnemyArchetype kind, float aggro = 16f, bool leashS6 = false)
+        public void ConfigureArchetype(AgincourtV2EnemyArchetype kind, float aggro = 16f, bool leashS6 = false, Sprite[] arrowFrames = null)
         {
             archetype = kind;
             aggroRange = Mathf.Max(6f, aggro);
             s6ArenaLeash = leashS6;
+            projectileFrames = arrowFrames;
         }
 
         public void AttachModule()
@@ -51,7 +53,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                     actor.AddModule(new LongbowSignalBearerModule(animator, aggroRange, s6ArenaLeash));
                     break;
                 case AgincourtV2EnemyArchetype.CanopyScout:
-                    actor.AddModule(new CanopyScoutModule(animator, aggroRange, s6ArenaLeash));
+                    actor.AddModule(new CanopyScoutModule(animator, aggroRange, s6ArenaLeash, projectileFrames));
                     break;
                 case AgincourtV2EnemyArchetype.RainCommander:
                     actor.AddModule(new RainNightCommanderModule(animator, aggroRange));

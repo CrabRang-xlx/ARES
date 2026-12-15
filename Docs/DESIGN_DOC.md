@@ -4,7 +4,7 @@
 > **项目主理人**：**MIJIHA**
 > **团队规模**：**5 人协作团队**（MIJIHA + 4 名成员）+ AI 辅助开发管线
 > **引擎与平台**：Unity 6 (`6000.6.7f1` · URP 2D Render Graph) · Windows PC x64 Standalone（键鼠优先，`UnityEngine.InputSystem` 预留手柄扩展）
-> **当前仓库**：`https://github.com/Frank233-23-2/ARES`（若 GitHub 账号名同步完成，按新用户名地址更新）
+> **当前仓库**：`https://github.com/MIJIHa0/ARES`
 > **当前里程碑基线**：**Era 1（古典时代）+ Era 2（中世纪 V2 去同质化精修）+ 古羊皮纸世界地图完整闭环已打通** · `209 / 209` EditMode 自动化测试全绿 · Windows x64 独立版打包零错零警告。
 
 ---

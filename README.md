@@ -25,7 +25,7 @@
 1. 安装 **Unity `6000.6.7f1`**（含 Windows Build Support）。
 2. 克隆本仓库并用 Unity Hub 打开项目根目录：
    ```bash
-   git clone https://github.com/Frank233-23-2/ARES.git
+   git clone https://github.com/MIJIHa0/ARES.git
    ```
 3. 打开入口场景 `Assets/Scenes/WorldMap_Main.unity`，点击 **Play** 即可从第一时代世界地图一路玩到第二时代通关。
 4. 如需一键打包 Windows x64 独立可执行版，在 Unity 顶部菜单点击：

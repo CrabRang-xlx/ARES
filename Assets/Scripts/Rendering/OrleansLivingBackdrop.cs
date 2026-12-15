@@ -12,6 +12,7 @@ namespace EpochOfWar.Rendering
     /// - Periodic burning trebuchet fireball arcs across the storm sky
     /// - Camera-tracked diagonal pixel rain curtain across the foreground & subtle Loire moat rain ripples
     /// </summary>
+    [DefaultExecutionOrder(60)]
     [DisallowMultipleComponent]
     public sealed class OrleansLivingBackdrop : MonoBehaviour
     {
@@ -46,15 +47,41 @@ namespace EpochOfWar.Rendering
         private float nextLaunchAt;
         private float nextRippleAt;
         private float shotAge = float.PositiveInfinity;
+        private float windFpsMultiplier = 1f;
+        private float windSlantDegrees;
+
+        public void SetWindParameters(float fpsMultiplier, float slantDegrees)
+        {
+            windFpsMultiplier = Mathf.Clamp(fpsMultiplier, 0.5f, 2.2f);
+            windSlantDegrees = Mathf.Clamp(slantDegrees, -24f, 24f);
+        }
 
         private void Update() => Advance(Time.deltaTime);
 
+        private void LateUpdate()
+        {
+            if (trackedCamera)
+                SyncRainToCamera(trackedCamera.transform.position, elapsed);
+        }
+
+        private void OnEnable()
+        {
+            EncounterSignalBus.OnSignalPublished += HandleWeatherSignal;
+        }
+
         private void OnDisable()
         {
+            EncounterSignalBus.OnSignalPublished -= HandleWeatherSignal;
             if (boulder) boulder.enabled = false;
             if (flash) flash.enabled = false;
             if (impactSmoke) impactSmoke.enabled = false;
             shotAge = float.PositiveInfinity;
+        }
+
+        private void HandleWeatherSignal(EncounterSignal signal)
+        {
+            if (signal.Kind == "weather.wind_state")
+                SetWindParameters(signal.Position.x, signal.Position.y);
         }
 
         private void Advance(float deltaTime)
@@ -85,8 +112,8 @@ namespace EpochOfWar.Rendering
                 roofGlow[i].color = tint;
             }
 
-            // Camera-tracked diagonal pixel rain curtain across the active viewport (zero seams!)
-            if (trackedCamera)
+            // Camera-tracked diagonal pixel rain curtain synced in LateUpdate (after PixelSafeCameraRig)
+            if (!Application.isPlaying && trackedCamera)
                 SyncRainToCamera(trackedCamera.transform.position, elapsed);
 
             // Gentle Loire river raindrop ripple pulse
@@ -116,14 +143,15 @@ namespace EpochOfWar.Rendering
             if (rainPanels == null)
                 return;
 
-            Sprite rainFrame = LoopFrame(rainCurtainFrames, Mathf.Max(0f, timeSec) * Mathf.Max(1f, weatherFps));
+            Sprite rainFrame = LoopFrame(rainCurtainFrames, Mathf.Max(0f, timeSec) * Mathf.Max(1f, weatherFps * windFpsMultiplier));
             float cellW = rainFrame ? rainFrame.bounds.size.x : 8f;
             float cellH = rainFrame ? rainFrame.bounds.size.y : 6f;
             float snapX = Mathf.Round(camPos.x * 16f) / 16f;
             float snapY = Mathf.Round(camPos.y * 16f) / 16f;
+            Quaternion rainRot = Mathf.Abs(windSlantDegrees) > 0.05f ? Quaternion.Euler(0f, 0f, windSlantDegrees) : Quaternion.identity;
 
             int idx = 0;
-            for (int ry = -1; ry <= 1; ry++)
+            for (int ry = -2; ry <= 2; ry++)
             {
                 for (int rx = -3; rx <= 3; rx++)
                 {
@@ -134,7 +162,7 @@ namespace EpochOfWar.Rendering
                     sr.sortingLayerName = "FG";
                     sr.sortingOrder = 18;
                     sr.color = weatherTint.a > 0.01f ? weatherTint : new Color(0.84f, 0.91f, 1f, 0.38f);
-                    sr.transform.position = new Vector3(snapX + rx * cellW, snapY + ry * cellH, 0f);
+                    sr.transform.SetPositionAndRotation(new Vector3(snapX + rx * cellW, snapY + ry * cellH, 0f), rainRot);
                 }
             }
         }
@@ -143,7 +171,7 @@ namespace EpochOfWar.Rendering
         {
             if (rainCurtainFrames == null || rainCurtainFrames.Length == 0)
                 return;
-            if (rainPanels != null && rainPanels.Length == 21 && rainPanels[0])
+            if (rainPanels != null && rainPanels.Length == 35 && rainPanels[0])
                 return;
 
             Transform containerParent = transform.parent ? transform.parent : transform;
@@ -151,7 +179,7 @@ namespace EpochOfWar.Rendering
             if (existingRoot)
             {
                 SpriteRenderer[] found = existingRoot.GetComponentsInChildren<SpriteRenderer>(true);
-                if (found.Length == 21)
+                if (found.Length == 35)
                 {
                     rainPanels = found;
                     return;
@@ -169,7 +197,7 @@ namespace EpochOfWar.Rendering
                     DestroyImmediate(rainRoot.transform.GetChild(c).gameObject);
             }
 
-            rainPanels = new SpriteRenderer[21]; // 7x3 grid covers full 40u x 22.5u viewport + overscan
+            rainPanels = new SpriteRenderer[35]; // 7x5 grid covers full 40u x 22.5u viewport + generous vertical overscan
             for (int i = 0; i < rainPanels.Length; i++)
             {
                 var tile = new GameObject($"RainTile_{i:D2}");

@@ -88,11 +88,11 @@
       "bottomBandType": "RainMoatReflection",
       "waterLineWorldY": -3.50,
       "killZoneWorldY": -4.8,
-      "checkpointCount": 2,
+      "checkpointCount": 3,
       "stageEndEliteId": "enm_e2_elite_oil_gate_master",
       "enemyPool": ["enm_e2_orl_powder_porter", "enm_e2_orl_chain_grappler", "enm_e2_orl_oil_cart", "enm_e2_orl_bridge_sapper"],
       "variants": [
-        { "id": "orleans_storm_siege", "nameZh": "卢瓦尔暴雨攻城", "weather": "StormRain", "catapultIntervalSec": 7.5 }
+        { "id": "orleans_storm_siege", "nameZh": "卢瓦尔暴雨攻城", "weather": "StormRain", "catapultIntervalSec": 0.0 }
       ]
     },
     {

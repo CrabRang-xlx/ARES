@@ -25,6 +25,8 @@ namespace EpochOfWar.Combat.AgincourtV2
         [SerializeField] private Transform gatePivot;
         [SerializeField] private BoxCollider2D coverCollider;
         [SerializeField] private BoxCollider2D bridgeCollider;
+        [SerializeField] private GameObject laidBridgeVisual;
+        [SerializeField] private GameObject ropeKnotVisual;
         [SerializeField] private float fallDurationSec = 0.65f;
 
         private StakeGateState state = StakeGateState.Standing2;
@@ -35,15 +37,20 @@ namespace EpochOfWar.Combat.AgincourtV2
         public bool IsCoverActive => coverCollider && coverCollider.enabled;
         public bool IsBridgeActive => bridgeCollider && bridgeCollider.enabled;
 
-        public void Configure(Transform pivot, BoxCollider2D cover, BoxCollider2D bridge, float fallSec = 0.65f)
+        public void Configure(Transform pivot, BoxCollider2D cover, BoxCollider2D bridge, float fallSec = 0.65f,
+            GameObject bridgeVis = null, GameObject knotVis = null)
         {
             gatePivot = pivot;
             coverCollider = cover;
             bridgeCollider = bridge;
+            laidBridgeVisual = bridgeVis;
+            ropeKnotVisual = knotVis;
             fallDurationSec = Mathf.Max(0.1f, fallSec);
             state = StakeGateState.Standing2;
             if (coverCollider) coverCollider.enabled = true;
             if (bridgeCollider) bridgeCollider.enabled = false;
+            if (laidBridgeVisual) laidBridgeVisual.SetActive(false);
+            if (ropeKnotVisual) ropeKnotVisual.SetActive(true);
         }
 
         public bool CanTrigger(MechanismTriggerKind trigger)
@@ -58,6 +65,8 @@ namespace EpochOfWar.Combat.AgincourtV2
             state = StakeGateState.Falling;
             fallElapsed = 0f;
             if (coverCollider) coverCollider.enabled = false;
+            if (ropeKnotVisual) ropeKnotVisual.SetActive(false);
+            EncounterSignalBus.Publish(new EncounterSignal("agincourt.stake_gate_down", transform.position, 4f, instigator));
             return true;
         }
 
@@ -66,6 +75,11 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (state == StakeGateState.Standing2)
             {
                 state = StakeGateState.Standing1;
+                if (gatePivot)
+                {
+                    foreach (var sr in gatePivot.GetComponentsInChildren<SpriteRenderer>(true))
+                        sr.color = new Color(0.86f, 0.72f, 0.62f, 1f);
+                }
                 WaterShockwaveBus.RaiseHeavyImpact(0.25f, Vector2.left);
             }
             else if (state == StakeGateState.Standing1)
@@ -73,6 +87,8 @@ namespace EpochOfWar.Combat.AgincourtV2
                 state = StakeGateState.Shattered;
                 if (coverCollider) coverCollider.enabled = false;
                 if (bridgeCollider) bridgeCollider.enabled = false;
+                if (ropeKnotVisual) ropeKnotVisual.SetActive(false);
+                if (gatePivot) gatePivot.gameObject.SetActive(false);
                 WaterShockwaveBus.RaiseHeavyImpact(0.40f, Vector2.down);
             }
         }
@@ -91,6 +107,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                 state = StakeGateState.LaidBridge;
                 if (coverCollider) coverCollider.enabled = false;
                 if (bridgeCollider) bridgeCollider.enabled = true;
+                if (laidBridgeVisual) laidBridgeVisual.SetActive(true);
                 WaterShockwaveBus.RaiseHeavyImpact(0.35f, Vector2.down);
             }
         }

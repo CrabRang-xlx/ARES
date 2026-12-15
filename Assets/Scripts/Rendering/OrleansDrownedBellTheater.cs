@@ -24,7 +24,9 @@ namespace EpochOfWar.Rendering
         private const float TollDurationSec = 2.4f;
         private Transform tollingBell;
         private Vector3 tollBasePos;
-        private AudioSource bellAudio;
+        private Vector3[] bellRestPositions = Array.Empty<Vector3>();
+        private AudioSource bellClangAudio;
+        private AudioSource bellHornAudio;
         private AudioClip clangClip;
         private AudioClip hornClip;
         private SpriteRenderer ringRenderer;
@@ -37,6 +39,21 @@ namespace EpochOfWar.Rendering
         public void ConfigureBells(Transform[] bells)
         {
             drownedBells = bells ?? Array.Empty<Transform>();
+            CaptureRestPositions();
+        }
+
+        private void Awake() => CaptureRestPositions();
+
+        private void CaptureRestPositions()
+        {
+            if (drownedBells == null || drownedBells.Length == 0)
+            {
+                bellRestPositions = Array.Empty<Vector3>();
+                return;
+            }
+            bellRestPositions = new Vector3[drownedBells.Length];
+            for (int i = 0; i < drownedBells.Length; i++)
+                bellRestPositions[i] = drownedBells[i] ? drownedBells[i].position : Vector3.zero;
         }
 
         private void OnEnable()
@@ -123,7 +140,11 @@ namespace EpochOfWar.Rendering
             if (drownedBells == null || drownedBells.Length == 0)
                 return;
 
+            if (bellRestPositions == null || bellRestPositions.Length != drownedBells.Length)
+                CaptureRestPositions();
+
             Transform best = null;
+            int bestIdx = -1;
             float bestDist = float.PositiveInfinity;
             for (int i = 0; i < drownedBells.Length; i++)
             {
@@ -133,6 +154,7 @@ namespace EpochOfWar.Rendering
                 {
                     bestDist = d;
                     best = drownedBells[i];
+                    bestIdx = i;
                 }
             }
             if (!best)
@@ -144,7 +166,7 @@ namespace EpochOfWar.Rendering
                 tollingBell.position = tollBasePos;
             }
             tollingBell = best;
-            tollBasePos = best.position;
+            tollBasePos = bestIdx >= 0 && bestIdx < bellRestPositions.Length ? bellRestPositions[bestIdx] : best.position;
             tollElapsed = 0f;
             TollCount++;
 
@@ -174,24 +196,30 @@ namespace EpochOfWar.Rendering
         {
             if (!Application.isPlaying)
                 return;
-            if (!bellAudio)
+            if (!bellClangAudio)
             {
-                bellAudio = GetComponent<AudioSource>() ?? gameObject.AddComponent<AudioSource>();
-                bellAudio.playOnAwake = false;
-                bellAudio.spatialBlend = 0f;
+                var go = new GameObject("DrownedBell_ClangAudio");
+                go.transform.SetParent(transform, false);
+                bellClangAudio = go.AddComponent<AudioSource>();
+                bellClangAudio.playOnAwake = false;
+                bellClangAudio.spatialBlend = 0f;
+                bellClangAudio.pitch = 0.34f; // Deep cathedral bronze bell strike resonance!
+            }
+            if (!bellHornAudio)
+            {
+                var go = new GameObject("DrownedBell_HornAudio");
+                go.transform.SetParent(transform, false);
+                bellHornAudio = go.AddComponent<AudioSource>();
+                bellHornAudio.playOnAwake = false;
+                bellHornAudio.spatialBlend = 0f;
+                bellHornAudio.pitch = 0.56f;
             }
             if (!clangClip) clangClip = Resources.Load<AudioClip>("Audio/SFX/sfx_shield_clang");
             if (!hornClip) hornClip = Resources.Load<AudioClip>("Audio/SFX/sfx_naval_horn");
             if (clangClip)
-            {
-                bellAudio.pitch = 0.34f; // Deep cathedral bronze bell strike resonance!
-                bellAudio.PlayOneShot(clangClip, 0.62f);
-            }
+                bellClangAudio.PlayOneShot(clangClip, 0.62f);
             if (hornClip)
-            {
-                bellAudio.pitch = 0.56f;
-                bellAudio.PlayOneShot(hornClip, 0.24f);
-            }
+                bellHornAudio.PlayOneShot(hornClip, 0.24f);
         }
 
         private static Sprite GetOrCreateRingSprite()

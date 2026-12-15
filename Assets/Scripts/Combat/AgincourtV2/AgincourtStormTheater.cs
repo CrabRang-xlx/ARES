@@ -31,6 +31,8 @@ namespace EpochOfWar.Combat.AgincourtV2
         private float clock;
         private AgincourtStormPhase phase = AgincourtStormPhase.Calm;
         private bool poleConducting;
+        private int remainingConductStrikes;
+        private bool crackleWarned;
         private Vector2 polePoint;
         private bool struckThisFlash;
         private bool subscribed;
@@ -73,6 +75,8 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (Vector2.Distance(worldPos, puddleCenter) <= puddleRadius)
             {
                 poleConducting = true;
+                remainingConductStrikes = 2;
+                crackleWarned = false;
                 polePoint = worldPos;
             }
         }
@@ -97,6 +101,12 @@ namespace EpochOfWar.Combat.AgincourtV2
             else if (clock <= rules.stormFlashEndSec) next = AgincourtStormPhase.Flash;
             else next = AgincourtStormPhase.Afterglow;
 
+            if (poleConducting && !crackleWarned && clock >= rules.stormFlashStartSec - 0.85f && clock < rules.stormFlashStartSec)
+            {
+                crackleWarned = true;
+                EncounterSignalBus.Publish(new EncounterSignal("agincourt.puddle_crackling", polePoint, puddleRadius, gameObject));
+            }
+
             if (next != phase)
             {
                 phase = next;
@@ -104,6 +114,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                 if (phase == AgincourtStormPhase.Flash)
                 {
                     struckThisFlash = false;
+                    crackleWarned = false;
                     if (poleConducting)
                         ExecutePuddleConduction(overrideHero);
                 }
@@ -115,6 +126,12 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (struckThisFlash) return;
             struckThisFlash = true;
             ConductedStrikeCount++;
+            if (remainingConductStrikes > 0)
+            {
+                remainingConductStrikes--;
+                if (remainingConductStrikes <= 0)
+                    poleConducting = false;
+            }
 
             WaterShockwaveBus.RaiseHeavyImpact(0.42f, Vector2.down);
             EncounterSignalBus.Publish(new EncounterSignal("agincourt.puddle_lightning", polePoint, puddleRadius, gameObject));

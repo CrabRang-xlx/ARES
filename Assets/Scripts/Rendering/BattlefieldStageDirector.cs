@@ -25,6 +25,7 @@ namespace EpochOfWar.Rendering
             [Range(0f, 1.5f)] public float parallaxFactorX = 0.25f;
             [Range(0f, 1.0f)] public float parallaxFactorY = 0.08f;
             [HideInInspector] public Vector3 initialPos;
+            [HideInInspector] public Vector3 runtimeShiftOffset;
             [HideInInspector] public bool captured;
         }
 
@@ -198,8 +199,8 @@ namespace EpochOfWar.Rendering
                     var layer = parallaxLayers[i];
                     if (layer == null || layer.layerRoot == null) continue;
 
-                    float targetX = layer.initialPos.x + camDelta.x * (1f - layer.parallaxFactorX);
-                    float targetY = layer.initialPos.y + camDelta.y * (1f - layer.parallaxFactorY);
+                    float targetX = layer.initialPos.x + layer.runtimeShiftOffset.x + camDelta.x * (1f - layer.parallaxFactorX);
+                    float targetY = layer.initialPos.y + layer.runtimeShiftOffset.y + camDelta.y * (1f - layer.parallaxFactorY);
                     targetX = Mathf.Round(targetX / snapUnit) * snapUnit;
                     targetY = Mathf.Round(targetY / snapUnit) * snapUnit;
                     layer.layerRoot.position = new Vector3(targetX, targetY, layer.initialPos.z);
@@ -207,6 +208,22 @@ namespace EpochOfWar.Rendering
             }
 
             WaterShockwaveBus.PushToShaders(waterLineWorldY, waterReflectionEnabled);
+        }
+
+        public bool ApplyLayerShift(Transform layerRoot, Vector3 shiftOffset)
+        {
+            if (!layerRoot || parallaxLayers == null)
+                return false;
+            for (int i = 0; i < parallaxLayers.Length; i++)
+            {
+                var layer = parallaxLayers[i];
+                if (layer != null && layer.layerRoot == layerRoot)
+                {
+                    layer.runtimeShiftOffset = shiftOffset;
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>

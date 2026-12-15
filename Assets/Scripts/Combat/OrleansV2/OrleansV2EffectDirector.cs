@@ -108,7 +108,8 @@ namespace EpochOfWar.Combat.OrleansV2
                 if (b.Renderer && b.Frames != null && b.Frames.Length > 0)
                 {
                     int idx = Mathf.Clamp(Mathf.FloorToInt(t * b.Frames.Length), 0, b.Frames.Length - 1);
-                    b.Renderer.sprite = b.Frames[idx];
+                    if (b.Frames[idx])
+                        b.Renderer.sprite = b.Frames[idx];
                 }
 
                 if (b.FlashLight)
@@ -142,6 +143,11 @@ namespace EpochOfWar.Combat.OrleansV2
                     {
                         SpawnBurst(signal.Position, new Color(1f, 0.76f, 0.34f, 1f), 0.68f, 4.4f, new Color(1f, 0.52f, 0.14f));
                         PlayClip(ref clipBrazierIgnite, "Audio/SFX/sfx_brazier_ignite", 0.68f, 0.86f);
+                    }
+                    else if (signal.Payload == "arena_valve")
+                    {
+                        SpawnBurst(signal.Position, new Color(0.95f, 0.88f, 0.72f, 1f), 0.56f, 3.6f, new Color(1f, 0.72f, 0.34f));
+                        PlayClip(ref clipBrazierIgnite, "Audio/SFX/sfx_brazier_ignite", 0.55f, 1.12f);
                     }
                     break;
             }
@@ -198,9 +204,12 @@ namespace EpochOfWar.Combat.OrleansV2
         {
             if (audioSource)
                 return;
-            audioSource = GetComponent<AudioSource>();
-            if (!audioSource)
-                audioSource = gameObject.AddComponent<AudioSource>();
+            // Dedicated child AudioSource prevents pitch stomping from OrleansDrownedBellTheater on the same host.
+            Transform existing = transform.Find("OrleansV2Effects_Audio");
+            GameObject host = existing ? existing.gameObject : new GameObject("OrleansV2Effects_Audio");
+            if (!existing)
+                host.transform.SetParent(transform, false);
+            audioSource = host.GetComponent<AudioSource>() ?? host.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
         }

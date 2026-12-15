@@ -63,14 +63,31 @@ namespace EpochOfWar.Combat.AcreV2
             if (state == 5)
             {
                 Vector3 p = actor.transform.position;
-                p.y -= 12f * dt;
+                float step = 12f * dt;
+                p.y -= step;
+                // Stop cleanly on solid stone decks instead of ghosting through castle floors!
+                const int walkableMask = (1 << 10) | (1 << 11);
+                RaycastHit2D floorHit = Physics2D.Raycast(new Vector2(p.x, p.y + step + 0.25f), Vector2.down, step + 0.55f, walkableMask);
+                if (floorHit.collider && floorHit.collider.enabled && p.y <= floorHit.point.y + 0.12f)
+                {
+                    p.y = floorHit.point.y;
+                    actor.transform.position = p;
+                    WaterShockwaveBus.RaiseHeavyImpact(0.30f, Vector2.down);
+                    anim?.PlayDeath();
+                    actor.ApplyDamage(new DamagePayload(actor.MaxHp + 99, 99, Vector2.down, 0f, true, 0, 1, actor.gameObject, false));
+                    return;
+                }
                 actor.transform.position = p;
                 if (p.y <= rules.sinkWorldY)
                 {
                     WaterShockwaveBus.EmitShockwave(p.x, 4.4f, 0.55f);
                     EncounterSignalBus.Publish(new EncounterSignal("theater.splashdown", p, 4f, actor.gameObject));
                     anim?.PlayDeath();
+                    actor.MarkCorpseSplashed();
                     actor.ApplyDamage(new DamagePayload(actor.MaxHp + 99, 99, Vector2.down, 0f, true, 0, 1, actor.gameObject, false));
+                    if (actor.Renderer)
+                        actor.Renderer.enabled = false;
+                    actor.gameObject.SetActive(false);
                 }
                 return;
             }
@@ -96,6 +113,7 @@ namespace EpochOfWar.Combat.AcreV2
                         diveTarget = new Vector3(target.position.x, target.position.y, actor.transform.position.z);
                         struckThisDive = false;
                         actor.BeginTelegraph(rules.assassinWarnSec);
+                        followThrough = Mathf.Max(rules.assassinWarnSec + 0.42f, anim ? anim.PlayAttack(rules.assassinWarnSec + 0.42f) : 1.02f);
                     }
                     break;
                 case 1: // Warn
@@ -104,7 +122,6 @@ namespace EpochOfWar.Combat.AcreV2
                     {
                         state = 2;
                         stateTimer = 0.42f;
-                        followThrough = Mathf.Max(0.42f, anim ? anim.PlayAttack() : 0.42f);
                     }
                     break;
                 case 2: // Dive
@@ -157,6 +174,7 @@ namespace EpochOfWar.Combat.AcreV2
             {
                 state = 5;
                 actor.ClearTelegraph();
+                anim?.PlayDeath();
                 actor.transform.position += new Vector3(actor.FacingRight ? -0.55f : 0.55f, 0f, 0f);
                 return true;
             }
@@ -176,6 +194,8 @@ namespace EpochOfWar.Combat.AcreV2
         private int state; // 0=Push, 1=Windup, 2=Shove, 3=Reload
         private float stateTimer;
         private float followThrough;
+        private float fuseTimer;
+        private GameObject fuseInstigator;
         private bool struckThisShove;
         private bool blasted;
 
@@ -195,6 +215,13 @@ namespace EpochOfWar.Combat.AcreV2
         {
             if (blasted || !actor.IsAlive)
                 return;
+            if (fuseTimer > 0f)
+            {
+                fuseTimer -= dt;
+                if (fuseTimer <= 0f)
+                    Detonate(actor, fuseInstigator);
+                return;
+            }
             if (followThrough > 0f)
                 followThrough = Mathf.Max(0f, followThrough - dt);
 
@@ -221,6 +248,7 @@ namespace EpochOfWar.Combat.AcreV2
                         stateTimer = 0.55f;
                         struckThisShove = false;
                         actor.BeginTelegraph(0.55f);
+                        followThrough = Mathf.Max(0.95f, anim ? anim.PlayAttack(0.95f) : 0.95f);
                     }
                     else if (actor.MoveGroundedHorizontal(rules.barrelPushSpeed, dx, dt, checkLedge: true))
                     {
@@ -237,7 +265,6 @@ namespace EpochOfWar.Combat.AcreV2
                     {
                         state = 2;
                         stateTimer = 0.38f;
-                        followThrough = Mathf.Max(0.45f, anim ? anim.PlayAttack() : 0.45f);
                     }
                     break;
                 case 2: // Shove
@@ -279,9 +306,20 @@ namespace EpochOfWar.Combat.AcreV2
         {
             if (blasted || tag != WeakPointTag.PowderJar)
                 return false;
-            if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.ExplosionBlast)
+            if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.ExplosionBlast)
             {
                 Detonate(actor, instigator);
+                return true;
+            }
+            if (trigger is MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.HeavyMelee)
+            {
+                // Brief 0.45s sparking fuse lets melee Warhammer players dash clear instead of eating forced self-damage.
+                if (fuseTimer <= 0f)
+                {
+                    fuseTimer = 0.45f;
+                    fuseInstigator = instigator;
+                    actor.BeginTelegraph(0.45f);
+                }
                 return true;
             }
             return false;
@@ -331,10 +369,12 @@ namespace EpochOfWar.Combat.AcreV2
         private readonly float phaseOffsetRad;
         private readonly float chainLength;
         private readonly float deckLandY;
+        private readonly Transform chainVisual;
         private Vector3 pivotPos;
         private float phaseTime;
         private float fallSpeed;
         private float coalCooldown;
+        private bool coalStrikePending;
         private bool severed;
         private bool landed;
 
@@ -344,7 +384,7 @@ namespace EpochOfWar.Combat.AcreV2
         public float CurrentAngleDeg { get; private set; }
         public Vector3 PivotWorldPos => pivotPos;
 
-        public AcreCagePendulumModule(ModularEnemyAnimator animator, float amplitudeDeg = 14f, float phaseSec = 0f, float chainLen = 3.5f, float landY = 7.6f)
+        public AcreCagePendulumModule(ModularEnemyAnimator animator, float amplitudeDeg = 14f, float phaseSec = 0f, float chainLen = 3.5f, float landY = 7.6f, Transform chainVis = null)
         {
             anim = animator;
             rules = AcreV2RulesData.Load();
@@ -352,6 +392,7 @@ namespace EpochOfWar.Combat.AcreV2
             phaseOffsetRad = (phaseSec / Mathf.Max(0.5f, rules.cageSwingPeriodSec)) * Mathf.PI * 2f;
             chainLength = Mathf.Max(2.0f, chainLen);
             deckLandY = landY;
+            chainVisual = chainVis;
         }
 
         public void Attach(ModularEnemyActor actor)
@@ -360,6 +401,21 @@ namespace EpochOfWar.Combat.AcreV2
             actor.SinkWorldY = rules.sinkWorldY;
             if (actor.TryGetComponent(out Rigidbody2D rb))
                 rb.gravityScale = 0f;
+            actor.Killed += () =>
+            {
+                if (!severed)
+                {
+                    severed = true;
+                    fallSpeed = 2.5f;
+                    if (chainVisual) chainVisual.gameObject.SetActive(false);
+                }
+                if (!landed)
+                {
+                    landed = true;
+                    Vector3 impactPos = new Vector3(actor.transform.position.x, deckLandY, actor.transform.position.z);
+                    OnCageImpact(actor, impactPos);
+                }
+            };
         }
 
         public void Detach(ModularEnemyActor actor) { }
@@ -371,6 +427,7 @@ namespace EpochOfWar.Combat.AcreV2
 
             if (severed)
             {
+                if (chainVisual) chainVisual.gameObject.SetActive(false);
                 fallSpeed = Mathf.Min(20f, fallSpeed + 26f * dt);
                 Vector3 pos = actor.transform.position;
                 pos.y -= fallSpeed * dt;
@@ -388,30 +445,61 @@ namespace EpochOfWar.Combat.AcreV2
                 return;
             }
 
-            if (!actor.IsAlive)
-            {
-                severed = true;
-                return;
-            }
-
             phaseTime += dt;
             float period = Mathf.Max(0.5f, rules.cageSwingPeriodSec);
             CurrentAngleDeg = swingAmplitudeDeg * Mathf.Sin((phaseTime / period) * Mathf.PI * 2f + phaseOffsetRad);
             float rad = CurrentAngleDeg * Mathf.Deg2Rad;
-            actor.transform.position = new Vector3(
+            Vector3 cagePos = new Vector3(
                 pivotPos.x + Mathf.Sin(rad) * chainLength,
                 pivotPos.y - Mathf.Cos(rad) * chainLength,
                 actor.transform.position.z);
+            actor.transform.position = cagePos;
+            UpdateChainVisual(cagePos);
             anim?.PlayWalk();
 
-            if (coalCooldown > 0f)
-                coalCooldown -= dt;
-            else if (actor.PlayerTarget && Mathf.Abs(actor.PlayerTarget.position.x - actor.transform.position.x) <= 5.5f)
+            if (coalStrikePending && actor.IsTelegraphReady)
             {
-                coalCooldown = period * 2f;
+                coalStrikePending = false;
+                // Swinging fire-cage coal shower hits Hero directly beneath or inside cage arc (strictly DEC-005 damage == 1).
+                float dropHeight = Mathf.Max(2.2f, cagePos.y - deckLandY + 1.2f);
+                Vector2 coalCenter = new Vector2(cagePos.x, (cagePos.y + deckLandY) * 0.5f + 0.5f);
+                actor.TryStrikeHero(coalCenter, new Vector2(2.4f, dropHeight), new Vector2(CurrentAngleDeg >= 0f ? 1f : -1f, 0.2f), 5.2f);
+                actor.ClearTelegraph();
+            }
+
+            if (coalCooldown > 0f)
+            {
+                coalCooldown -= dt;
+            }
+            else if (actor.PlayerTarget && Mathf.Abs(actor.PlayerTarget.position.x - cagePos.x) <= 5.5f &&
+                actor.PlayerTarget.position.y >= deckLandY - 1.5f && actor.PlayerTarget.position.y <= pivotPos.y)
+            {
+                coalCooldown = period * 1.5f;
+                coalStrikePending = true;
                 actor.BeginTelegraph(0.45f);
                 anim?.PlayAttack();
             }
+        }
+
+        private void UpdateChainVisual(Vector3 cagePos)
+        {
+            if (!chainVisual)
+                return;
+            Vector3 anchorTop = pivotPos;
+            Vector3 anchorBot = cagePos + new Vector3(0f, 2.2f, 0f);
+            Vector3 delta = anchorBot - anchorTop;
+            float dist = Mathf.Max(0.4f, delta.magnitude);
+            chainVisual.position = (anchorTop + anchorBot) * 0.5f;
+            float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg + 90f;
+            chainVisual.rotation = Quaternion.Euler(0f, 0f, angle);
+            Vector3 sc = chainVisual.localScale;
+            if (chainVisual.TryGetComponent(out SpriteRenderer sr) && sr.sprite)
+            {
+                float fillY = sr.sprite.bounds.size.y * 0.75f;
+                if (fillY > 0.001f)
+                    sc.y = dist / fillY;
+            }
+            chainVisual.localScale = sc;
         }
 
         public void OnSignal(ModularEnemyActor actor, in EncounterSignal signal) { }
@@ -424,7 +512,9 @@ namespace EpochOfWar.Combat.AcreV2
             if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.ExplosionBlast)
             {
                 severed = true;
+                coalStrikePending = false;
                 fallSpeed = 2.5f;
+                if (chainVisual) chainVisual.gameObject.SetActive(false);
                 actor.ClearTelegraph();
                 anim?.PlayDeath();
                 return true;
@@ -472,6 +562,8 @@ namespace EpochOfWar.Combat.AcreV2
         private int state; // 0=Idle, 1=Paint, 2=Spray, 3=Vent
         private float stateTimer;
         private float followThrough;
+        private float tankFuseTimer;
+        private GameObject tankFuseInstigator;
         private bool struckThisSpray;
         private bool tankRuptured;
 
@@ -492,6 +584,13 @@ namespace EpochOfWar.Combat.AcreV2
         {
             if (tankRuptured || !actor.IsAlive)
                 return;
+            if (tankFuseTimer > 0f)
+            {
+                tankFuseTimer -= dt;
+                if (tankFuseTimer <= 0f)
+                    RuptureTank(actor, tankFuseInstigator);
+                return;
+            }
             if (followThrough > 0f)
                 followThrough = Mathf.Max(0f, followThrough - dt);
 
@@ -518,6 +617,8 @@ namespace EpochOfWar.Combat.AcreV2
                         stateTimer = rules.siphonPaintSec;
                         struckThisSpray = false;
                         actor.BeginTelegraph(rules.siphonPaintSec);
+                        float totalDur = rules.siphonPaintSec + rules.siphonSpraySec;
+                        followThrough = Mathf.Max(totalDur, anim ? anim.PlayAttack(totalDur) : totalDur);
                     }
                     else if (actor.MoveGroundedHorizontal(1.65f, dx, dt, checkLedge: true))
                     {
@@ -534,7 +635,6 @@ namespace EpochOfWar.Combat.AcreV2
                     {
                         state = 2;
                         stateTimer = rules.siphonSpraySec;
-                        followThrough = Mathf.Max(rules.siphonSpraySec, anim ? anim.PlayAttack() : rules.siphonSpraySec);
                     }
                     break;
                 case 2: // Spray
@@ -559,7 +659,7 @@ namespace EpochOfWar.Combat.AcreV2
                     if (stateTimer <= 0f)
                     {
                         state = 0;
-                        anim?.PlayIdle();
+                        anim?.EndVent();
                     }
                     break;
             }
@@ -572,23 +672,39 @@ namespace EpochOfWar.Combat.AcreV2
         {
             if (tankRuptured || tag != WeakPointTag.PressureTank)
                 return false;
-            if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.ExplosionBlast)
+            if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.ExplosionBlast)
             {
-                tankRuptured = true;
-                Vector2 center = (Vector2)actor.transform.position + new Vector2(0f, 1.1f);
-                WaterShockwaveBus.RaiseHeavyImpact(0.45f, Vector2.down);
-                if (actor.PlayerTarget && Vector2.Distance(center, actor.PlayerTarget.position) <= rules.siphonTankBlastRadius &&
-                    actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
+                RuptureTank(actor, instigator);
+                return true;
+            }
+            if (trigger is MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.HeavyMelee)
+            {
+                if (tankFuseTimer <= 0f)
                 {
-                    DamageRules.ApplyHostileDamage(heroDmg, ((Vector2)actor.PlayerTarget.position - center).normalized, 6.5f, actor.gameObject);
+                    tankFuseTimer = 0.45f;
+                    tankFuseInstigator = instigator;
+                    actor.BeginTelegraph(0.45f);
                 }
-                EncounterSignalBus.Publish(new EncounterSignal("acre.siphon_burst", center, rules.siphonTankBlastRadius, instigator));
-                anim?.PlayDeath();
-                if (actor.IsAlive)
-                    actor.ApplyDamage(new DamagePayload(actor.MaxHp + 99, 99, Vector2.up, 0f, true, 0, 1, instigator, false));
                 return true;
             }
             return false;
+        }
+
+        private void RuptureTank(ModularEnemyActor actor, GameObject instigator)
+        {
+            if (tankRuptured) return;
+            tankRuptured = true;
+            Vector2 center = (Vector2)actor.transform.position + new Vector2(0f, 1.1f);
+            WaterShockwaveBus.RaiseHeavyImpact(0.45f, Vector2.down);
+            if (actor.PlayerTarget && Vector2.Distance(center, actor.PlayerTarget.position) <= rules.siphonTankBlastRadius &&
+                actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
+            {
+                DamageRules.ApplyHostileDamage(heroDmg, ((Vector2)actor.PlayerTarget.position - center).normalized, 6.5f, actor.gameObject);
+            }
+            EncounterSignalBus.Publish(new EncounterSignal("acre.siphon_burst", center, rules.siphonTankBlastRadius, instigator));
+            anim?.PlayDeath();
+            if (actor.IsAlive)
+                actor.ApplyDamage(new DamagePayload(actor.MaxHp + 99, 99, Vector2.up, 0f, true, 0, 1, instigator, false));
         }
     }
 
@@ -606,6 +722,8 @@ namespace EpochOfWar.Combat.AcreV2
         private int state; // 0=March, 1=Windup, 2=Sweep, 3=Recover, 4=Stunned
         private float stateTimer;
         private float followThrough;
+        private int swingCount;
+        private bool brazierSlamAttack;
         private bool struckThisSweep;
         private bool finalCutExposed;
         private bool executedPublished;
@@ -614,7 +732,7 @@ namespace EpochOfWar.Combat.AcreV2
         public bool IsStunned => state == 4;
         public bool IsFinalCutWindow => finalCutExposed;
 
-        public AcreWardenModule(ModularEnemyAnimator animator, float aggro = 20f)
+        public AcreWardenModule(ModularEnemyAnimator animator, float aggro = 13.5f)
         {
             anim = animator;
             rules = AcreV2RulesData.Load();
@@ -639,6 +757,7 @@ namespace EpochOfWar.Combat.AcreV2
             if (!finalCutExposed && actor.CurrentHp <= Mathf.CeilToInt(actor.MaxHp * rules.wardenFinalCutHpRatio))
             {
                 finalCutExposed = true;
+                actor.ResetWeakPoint();
                 EncounterSignalBus.Publish(new EncounterSignal("acre.warden_final_window", actor.transform.position, 4f, actor.gameObject));
             }
 
@@ -648,7 +767,7 @@ namespace EpochOfWar.Combat.AcreV2
                 if (stateTimer <= 0f)
                 {
                     state = 0;
-                    anim?.PlayIdle();
+                    anim?.EndVent();
                 }
                 return;
             }
@@ -658,26 +777,33 @@ namespace EpochOfWar.Combat.AcreV2
                 return;
 
             float dx = target.position.x - actor.transform.position.x;
+            float dy = Mathf.Abs(target.position.y - actor.transform.position.y);
             float dist = Mathf.Abs(dx);
 
             switch (state)
             {
                 case 0: // March
-                    if (dist > aggroRange)
+                    if (dist > aggroRange || dy > 3.5f)
                     {
                         if (followThrough <= 0f) anim?.PlayIdle();
                         return;
                     }
                     if (Mathf.Abs(dx) > 0.35f)
                         actor.Face(dx >= 0f);
-                    if (dist <= 3.6f)
+                    bool phaseTwo = actor.CurrentHp * 2 <= actor.MaxHp;
+                    float attackReach = phaseTwo && (swingCount % 2 == 1) ? 4.4f : 3.6f;
+                    if (dist <= attackReach)
                     {
                         state = 1;
-                        stateTimer = 0.65f;
+                        brazierSlamAttack = phaseTwo && (swingCount % 2 == 1);
+                        swingCount++;
+                        stateTimer = brazierSlamAttack ? 0.78f : 0.65f;
                         struckThisSweep = false;
-                        actor.BeginTelegraph(0.65f);
+                        actor.BeginTelegraph(stateTimer);
+                        float totalDur = stateTimer + 0.55f;
+                        followThrough = Mathf.Max(totalDur, anim ? anim.PlayAttack(totalDur) : totalDur);
                     }
-                    else if (actor.MoveGroundedHorizontal(2.4f, dx, dt, checkLedge: true))
+                    else if (actor.MoveGroundedHorizontal(phaseTwo ? 2.75f : 2.4f, dx, dt, checkLedge: true))
                     {
                         if (followThrough <= 0f) anim?.PlayWalk();
                     }
@@ -692,15 +818,22 @@ namespace EpochOfWar.Combat.AcreV2
                     {
                         state = 2;
                         stateTimer = 0.48f;
-                        followThrough = Mathf.Max(0.85f, anim ? anim.PlayAttack() : 0.85f);
+                        if (brazierSlamAttack)
+                        {
+                            WaterShockwaveBus.RaiseHeavyImpact(0.42f, Vector2.down);
+                            EncounterSignalBus.Publish(new EncounterSignal("acre.cage_impact",
+                                (Vector2)actor.transform.position + new Vector2(actor.FacingRight ? 2.2f : -2.2f, 0.5f),
+                                Mathf.Max(2.2f, rules.wardenBrazierBurnSec), actor.gameObject));
+                        }
                     }
                     break;
-                case 2: // Flail Sweep
+                case 2: // Flail Sweep / Overhead Brazier Slam
                     if (!struckThisSweep)
                     {
                         float dirSign = actor.FacingRight ? 1f : -1f;
-                        Vector2 hitCenter = (Vector2)actor.transform.position + new Vector2(dirSign * 1.45f, 1.35f);
-                        if (actor.TryStrikeHero(hitCenter, new Vector2(3.2f, 3.8f), new Vector2(dirSign, 0.25f), 8.2f))
+                        Vector2 hitCenter = (Vector2)actor.transform.position + new Vector2(dirSign * (brazierSlamAttack ? 2.0f : 1.45f), 1.35f);
+                        Vector2 hitSize = brazierSlamAttack ? new Vector2(4.4f, 3.8f) : new Vector2(3.2f, 3.8f);
+                        if (actor.TryStrikeHero(hitCenter, hitSize, new Vector2(dirSign, 0.25f), brazierSlamAttack ? 9.2f : 8.2f))
                             struckThisSweep = true;
                     }
                     stateTimer -= dt;
@@ -724,11 +857,13 @@ namespace EpochOfWar.Combat.AcreV2
         {
             if (!actor.IsAlive) return;
             if (signal.Kind == "acre.warden_cage_stun" ||
-                (signal.Kind == "acre.cage_impact" && Mathf.Abs(signal.Position.x - actor.transform.position.x) <= 2.4f))
+                (signal.Kind == "acre.cage_impact" && signal.Sender != actor.gameObject &&
+                 Mathf.Abs(signal.Position.x - actor.transform.position.x) <= 2.4f))
             {
                 state = 4;
                 stateTimer = rules.wardenStunSec;
                 actor.ClearTelegraph();
+                actor.ResetWeakPoint();
                 anim?.PlayVent();
             }
         }

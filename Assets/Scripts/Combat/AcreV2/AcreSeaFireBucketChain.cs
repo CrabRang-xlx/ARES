@@ -1,5 +1,6 @@
 #nullable disable
 
+using EpochOfWar.Combat.Modular;
 using EpochOfWar.Core;
 using UnityEngine;
 
@@ -35,7 +36,8 @@ namespace EpochOfWar.Combat.AcreV2
 
         public bool CanTrigger(MechanismTriggerKind trigger)
         {
-            return state == 0 && trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam or MechanismTriggerKind.ExplosionBlast;
+            return state == 0 && trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam
+                or MechanismTriggerKind.HeavyMelee or MechanismTriggerKind.ExplosionBlast;
         }
 
         public bool TriggerMechanism(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)
@@ -45,6 +47,7 @@ namespace EpochOfWar.Combat.AcreV2
             state = 1;
             timer = severDelaySec;
             if (chainVisual) chainVisual.SetActive(false);
+            EncounterSignalBus.Publish(new EncounterSignal("acre.drawbridge_latch", transform.position, 4f, instigator));
             return true;
         }
 
@@ -77,6 +80,14 @@ namespace EpochOfWar.Combat.AcreV2
                 {
                     state = 3;
                     WaterShockwaveBus.EmitShockwave(p.x, 6.4f, 0.85f);
+                    // Tactical Greek-fire splash scorches cliff battery enemies near the drop zone!
+                    Collider2D[] hits = Physics2D.OverlapCircleAll(new Vector2(p.x + 4.5f, 8.2f), 7.5f);
+                    for (int i = 0; i < hits.Length; i++)
+                    {
+                        ModularEnemyActor enemy = hits[i].GetComponentInParent<ModularEnemyActor>();
+                        if (enemy && enemy.IsAlive)
+                            enemy.ApplyDamage(new DamagePayload(44, 30, Vector2.right, 5.5f, true, 0, 2, gameObject, false));
+                    }
                     EncounterSignalBus.Publish(new EncounterSignal("acre.bucket_impact", new Vector2(p.x, seaSurfaceY), 10f, gameObject));
                     if (bucketVisual) bucketVisual.gameObject.SetActive(false);
                 }

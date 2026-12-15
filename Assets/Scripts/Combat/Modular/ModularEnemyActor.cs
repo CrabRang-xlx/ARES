@@ -69,9 +69,12 @@ namespace EpochOfWar.Combat.Modular
         private float telegraphDuration;
         private bool telegraphActive;
         private bool weakPointConsumed;
-        private const int SolidGroundLayerMask = 1 << 10;
+        private const int WallLayerMask = 1 << 10;
+        private const int WalkableGroundMask = (1 << 10) | (1 << 11);
 
         public float SinkWorldY { get => sinkWorldY; set => sinkWorldY = value; }
+        public void ResetWeakPoint() => weakPointConsumed = false;
+        public void MarkCorpseSplashed() => corpseSplashed = true;
 
         public string EnemyId => enemyId;
         public EnemyMotorKind MotorKind => motorKind;
@@ -128,6 +131,8 @@ namespace EpochOfWar.Combat.Modular
             bodyCollider = GetComponent<BoxCollider2D>();
             if (!spriteRenderer)
                 spriteRenderer = GetComponent<SpriteRenderer>() ?? GetComponentInChildren<SpriteRenderer>();
+            if (spriteRenderer)
+                facingRight = !spriteRenderer.flipX;
         }
 
         private void OnEnable()
@@ -168,8 +173,24 @@ namespace EpochOfWar.Combat.Modular
             if (telegraphActive)
                 telegraphElapsed += dt;
 
+            if (!spriteRenderer)
+                spriteRenderer = GetComponent<SpriteRenderer>() ?? GetComponentInChildren<SpriteRenderer>();
             if (spriteRenderer)
-                spriteRenderer.color = hurtFlashRemaining > 0f ? new Color(1f, 0.52f, 0.46f, 1f) : Color.white;
+            {
+                if (hurtFlashRemaining > 0f)
+                {
+                    spriteRenderer.color = new Color(1f, 0.52f, 0.46f, 1f);
+                }
+                else if (telegraphActive)
+                {
+                    float pulse = 0.5f + 0.5f * Mathf.Sin(telegraphElapsed * 28f);
+                    spriteRenderer.color = Color.Lerp(new Color(1f, 0.86f, 0.58f, 1f), new Color(1f, 0.56f, 0.36f, 1f), pulse);
+                }
+                else
+                {
+                    spriteRenderer.color = Color.white;
+                }
+            }
 
             if (Mathf.Abs(knockbackVelX) > 0.05f)
             {
@@ -198,16 +219,16 @@ namespace EpochOfWar.Combat.Modular
             float halfW = bodyCollider ? bodyCollider.size.x * 0.5f : 0.55f;
             Vector3 pos = transform.position;
 
-            // Wall check at waist height
-            RaycastHit2D wallHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.85f), new Vector2(sign, 0f), halfW + 0.25f, SolidGroundLayerMask);
+            // Wall check at waist height (solid ground only, never blocked by one-way platforms)
+            RaycastHit2D wallHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.85f), new Vector2(sign, 0f), halfW + 0.25f, WallLayerMask);
             if (wallHit.collider && wallHit.collider.enabled)
                 return false;
 
-            // Ledge / gap check ahead so enemies never blindly walk off bridge breaches
+            // Ledge / gap check ahead across both Solid Ground (10) and OneWayPlatform (11)
             if (checkLedge)
             {
                 Vector2 probeOrigin = new Vector2(pos.x + sign * (halfW + 0.35f), pos.y + 0.55f);
-                RaycastHit2D groundAhead = Physics2D.Raycast(probeOrigin, Vector2.down, 1.35f, SolidGroundLayerMask);
+                RaycastHit2D groundAhead = Physics2D.Raycast(probeOrigin, Vector2.down, 1.35f, WalkableGroundMask);
                 if (!groundAhead.collider || !groundAhead.collider.enabled)
                     return false;
             }
@@ -223,8 +244,8 @@ namespace EpochOfWar.Combat.Modular
                 return;
 
             Vector3 pos = transform.position;
-            // Check whether solid, currently-enabled ground supports the corpse right underneath.
-            RaycastHit2D groundHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.55f), Vector2.down, 0.85f, SolidGroundLayerMask);
+            // Check whether solid or one-way enabled ground supports the corpse right underneath.
+            RaycastHit2D groundHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.55f), Vector2.down, 0.85f, WalkableGroundMask);
             bool supported = groundHit.collider && groundHit.collider.enabled;
             if (supported)
             {
@@ -242,7 +263,7 @@ namespace EpochOfWar.Combat.Modular
             pos.y -= corpseFallSpeed * dt;
 
             // Catch lower solid/one-way deck cleanly without hovering
-            RaycastHit2D landHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.45f), Vector2.down, 0.70f, SolidGroundLayerMask);
+            RaycastHit2D landHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.45f), Vector2.down, 0.70f, WalkableGroundMask);
             if (landHit.collider && landHit.collider.enabled && pos.y <= landHit.point.y + 0.25f)
             {
                 pos.y = landHit.point.y;
@@ -347,6 +368,11 @@ namespace EpochOfWar.Combat.Modular
             if (killed)
             {
                 ClearTelegraph();
+                hurtFlashRemaining = 0f;
+                if (!spriteRenderer)
+                    spriteRenderer = GetComponent<SpriteRenderer>() ?? GetComponentInChildren<SpriteRenderer>();
+                if (spriteRenderer)
+                    spriteRenderer.color = Color.white;
                 knockbackVelX = 0f;
                 corpseFallSpeed = 0f;
                 corpseSplashed = false;

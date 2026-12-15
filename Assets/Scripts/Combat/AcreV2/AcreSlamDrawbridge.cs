@@ -14,6 +14,7 @@ namespace EpochOfWar.Combat.AcreV2
     {
         [SerializeField] private Transform bridgePivot;
         [SerializeField] private BoxCollider2D bridgeDeckCollider;
+        [SerializeField] private BoxCollider2D raisedBarrierCollider;
         [SerializeField] private GameObject chainVisual;
         [SerializeField] private float lowerDurationSec = 0.40f;
 
@@ -25,24 +26,26 @@ namespace EpochOfWar.Combat.AcreV2
         public bool IsDown => state == 2;
         public bool IsDeckSolid => bridgeDeckCollider && bridgeDeckCollider.enabled;
 
-        public void Configure(Transform pivot, BoxCollider2D deckCol, GameObject chain, float lowerSec = 0.40f)
+        public void Configure(Transform pivot, BoxCollider2D deckCol, GameObject chain, float lowerSec = 0.40f, BoxCollider2D barrierCol = null)
         {
             bridgePivot = pivot;
             bridgeDeckCollider = deckCol;
+            raisedBarrierCollider = barrierCol;
             chainVisual = chain;
             lowerDurationSec = Mathf.Max(0.1f, lowerSec);
             if (bridgeDeckCollider) bridgeDeckCollider.enabled = false;
+            if (raisedBarrierCollider) raisedBarrierCollider.enabled = true;
             if (bridgePivot)
             {
                 bridgePivot.localRotation = Quaternion.Euler(0f, 0f, 88f);
-                bridgePivot.gameObject.SetActive(false);
+                bridgePivot.gameObject.SetActive(true);
             }
         }
 
         public bool CanTrigger(MechanismTriggerKind trigger)
         {
             return state == 0 && trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.WarhammerSlam
-                or MechanismTriggerKind.HeavyMelee or MechanismTriggerKind.PlayerProximity or MechanismTriggerKind.ExplosionBlast;
+                or MechanismTriggerKind.HeavyMelee or MechanismTriggerKind.ExplosionBlast;
         }
 
         public bool TriggerMechanism(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)
@@ -52,7 +55,9 @@ namespace EpochOfWar.Combat.AcreV2
             state = 1;
             elapsed = 0f;
             if (chainVisual) chainVisual.SetActive(false);
+            if (raisedBarrierCollider) raisedBarrierCollider.enabled = false;
             if (bridgePivot) bridgePivot.gameObject.SetActive(true);
+            EncounterSignalBus.Publish(new EncounterSignal("acre.drawbridge_latch", transform.position, 4f, instigator));
             return true;
         }
 

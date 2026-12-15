@@ -121,6 +121,7 @@ namespace EpochOfWar.Rendering
             if (dt <= 0f || activeShifts.Count == 0)
                 return;
 
+            var stageDirector = GetComponent<BattlefieldStageDirector>();
             for (int i = activeShifts.Count - 1; i >= 0; i--)
             {
                 var entry = activeShifts[i];
@@ -132,7 +133,15 @@ namespace EpochOfWar.Rendering
                 entry.age += dt;
                 float t = Mathf.Clamp01(entry.age / entry.duration);
                 float smooth = t * t * (3f - 2f * t);
-                entry.target.localPosition = Vector3.Lerp(entry.start, entry.end, smooth);
+                Vector3 current = Vector3.Lerp(entry.start, entry.end, smooth);
+                if (stageDirector && stageDirector.ApplyLayerShift(entry.target, current - entry.start))
+                {
+                    // Applied cleanly through parallax runtimeShiftOffset so LateUpdate preserves it.
+                }
+                else
+                {
+                    entry.target.localPosition = current;
+                }
                 if (t >= 1f)
                     activeShifts.RemoveAt(i);
                 else

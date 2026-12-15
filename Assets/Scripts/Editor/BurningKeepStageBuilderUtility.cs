@@ -176,7 +176,7 @@ namespace EpochOfWar.Editor
                 ("live_keep_s2_siege_towers_hoarding.png", 44.0f, 0.04f, 48.0f, 4.60f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0),
                 ("live_keep_s3_west_harbor_breach.png", 76.0f, 7.64f, 82.0f, 10.60f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
                 ("live_keep_s4_keep_bastion_mangonel.png", 122.0f, 10.24f, 128.0f, 14.20f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0),
-                ("live_keep_s5_siege_ramp_gallery.png", 180.5f, 20.14f, 184.0f, 20.45f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
+                ("live_keep_s5_siege_ramp_gallery.png", 180.5f, 19.44f, 184.0f, 20.45f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
                 ("live_keep_s6_breached_keep_drawbridge.png", 206.0f, 14.14f, 206.0f, 17.00f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 2),
                 ("live_keep_s7_inner_court_keep_warden.png", 220.0f, 13.54f, 224.0f, 16.50f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0)
             };
@@ -585,6 +585,12 @@ namespace EpochOfWar.Editor
             AssignTransforms(settings.FindProperty("trenchArcherSquads"), layout.BuildAcreHarborTheater());
             settings.FindProperty("arrowMaterial").objectReferenceValue = layout.Unlit;
             settings.ApplyModifiedPropertiesWithoutUndo();
+
+            if (!go.TryGetComponent(out AcreV2EffectDirector fxDirector))
+                fxDirector = go.AddComponent<AcreV2EffectDirector>();
+            Sprite[] blastFrames = LoadSheet("Assets/Art/Era2/StageOrleans/VFX_OrleansV2_PowderBlast_12f_Sheet.png");
+            fxDirector.Configure(blastFrames, layout.Unlit);
+            EditorUtility.SetDirty(fxDirector);
         }
 
         private static BattlefieldStageDirector.ParallaxLayerBinding Parallax(string label, Transform root, float x, float y)
@@ -713,30 +719,30 @@ namespace EpochOfWar.Editor
                 Ground(terrain, Road, "S2-A2", 38.0f, 48.0f, 0.0f);          // 10u = 1x10u exact arch module (4.0u forgiving gap!)
                 PierCap(terrain, "S2-A2_EastCap", 48.0f, 0.0f);
 
-                // S2-S3 Smooth Corbeled Limestone Ascent (ALL One-Way thin 0.24u colliders -> zero head-bonk!)
-                CorbelLedge(terrain, "S2-Step1", 46.5f, 54.5f, 2.4f, oneWay: true);
+                // S2-S3 Smooth Corbeled Limestone Ascent + Optional Heat-Plume Reward Ledge (Δh=5.1u > H_max=4.25u!)
+                CorbelLedge(terrain, "S2-PlumeCache", 40.2f, 45.2f, 5.1f, oneWay: true);
+                CorbelLedge(terrain, "S2-Step1", 47.5f, 54.5f, 2.4f, oneWay: true);
                 CorbelLedge(terrain, "S2-A3",    52.5f, 60.5f, 4.8f, oneWay: true);
                 CorbelLedge(terrain, "S2-B1",    44.5f, 52.5f, 6.8f, oneWay: true);
                 CorbelLedge(terrain, "S3-A",     53.5f, 68.0f, 7.6f, oneWay: true);
                 CorbelLedge(terrain, "S3-B",     70.0f, 108.0f, 7.6f, oneWay: false);
 
-                // S4 Vertical Pendulum Fire-Cage Shaft (y: 7.6 -> 17.2, exact +2.4u forgiving One-Way steps!)
+                // S4 Vertical Pendulum Fire-Cage Shaft (S4-L2 solid for safe Ares Shrine, zero overlap with S4-L1!)
                 CorbelLedge(terrain, "S4-F0",    108.0f, 118.0f, 7.6f, oneWay: false);
-                CorbelLedge(terrain, "S4-L1",    117.5f, 126.5f, 10.0f, oneWay: true);
-                CorbelLedge(terrain, "S4-L2",    125.5f, 134.5f, 12.4f, oneWay: true);
+                CorbelLedge(terrain, "S4-L1",    117.5f, 125.0f, 10.0f, oneWay: true);
+                CorbelLedge(terrain, "S4-L2",    125.5f, 134.5f, 12.4f, oneWay: false);
                 CorbelLedge(terrain, "S4-L3",    133.5f, 142.5f, 14.8f, oneWay: true);
                 CorbelLedge(terrain, "S4-L4",    141.5f, 150.5f, 17.2f, oneWay: true);
 
-                // S5 High Gallery (y=19.4) -> Widened S5-F2 (178..187.5) grounds BOTH towers of SeaWallGate + Slam Drawbridge (187.5..194)
-                CorbelLedge(terrain, "S5-F1",    150.0f, 166.0f, 19.4f, oneWay: false);
+                // S5 High Gallery (y=19.4) -> Genuine un-jumpable 11.5u Drawbridge Chasm (186.5..198.0 > D_max=9.80u!)
+                CorbelLedge(terrain, "S5-F1",    151.0f, 166.0f, 19.4f, oneWay: false);
                 CorbelLedge(terrain, "S5-H1",    168.5f, 176.0f, 21.0f, oneWay: true);
-                CorbelLedge(terrain, "S5-F2",    178.0f, 187.5f, 19.4f, oneWay: false);
-                CorbelLedge(terrain, "S5-BypassLedge", 188.5f, 193.0f, 17.4f, oneWay: true);
-                CorbelLedge(terrain, "S6-D6",    201.0f, 214.0f, 14.0f, oneWay: false);
+                CorbelLedge(terrain, "S5-F2",    176.5f, 186.5f, 19.4f, oneWay: false);
+                CorbelLedge(terrain, "S6-D6",    202.5f, 214.0f, 14.0f, oneWay: false);
                 CorbelLedge(terrain, "S7-Court", 214.0f, 246.0f, 13.5f, oneWay: false);
 
                 Box(Place(terrain, "Right Boundary Wall", 240.25f, 18.0f), GroundLayer, new Vector2(0.5f, 18f));
-                Box(Place(terrain, "Western Boundary", -6.0f, 6.0f), GroundLayer, new Vector2(0.5f, 18f));
+                Box(Place(terrain, "Western Boundary", 0.5f, 6.0f), GroundLayer, new Vector2(0.5f, 18f));
                 Place(root, Stage.bottomBandType, 0f, Stage.waterLineWorldY);
 
                 // Narrow dark shoreline strip ONLY sealing the y=-2.85..-3.55 arch gap while keeping harbor water reflection 100% unobstructed!
@@ -762,34 +768,50 @@ namespace EpochOfWar.Editor
                 Prop(s1, "PROP_AcreV2_CrusaderPaviseRack", 20.0f, 0f);
                 AnimatedBonfire(Prop(s1, "LM_AcreV2_PitchVat", 27.5f, 0f), 1.0f, 1.0f, 3.0f, 7.0f, 0.2f);
 
-                // S2: Sea-Cliff Z-Climb + Optional Visible Animated Heat Plume (+1.8u Updraft VFX!)
+                // S2: Sea-Cliff Z-Climb + Unobstructed Burning Vent Heat Plume (+1.8u Updraft -> unlocks S2-PlumeCache Quiver!)
                 Transform s2 = screens[1];
-                Prop(s2, "PROP_AcreV2_SeaBeaconTower", 42.5f, 0f);
-                Transform plume = Place(s2, "AcreHeatPlume_S2", 49.5f, 3.0f);
-                BoxCollider2D plumeCol = Box(plume, GroundLayer, new Vector2(2.6f, 6.0f));
+                Prop(s2, "PROP_AcreV2_SeaBeaconTower", 38.6f, 0f);
+                Transform plumeVat = Prop(s2, "LM_AcreV2_PitchVat", 46.2f, 0f);
+                AnimatedBonfire(plumeVat, 0.95f, 1.0f, 3.2f, 7.2f, 0.4f);
+                Transform plume = Place(s2, "AcreHeatPlume_S2", 46.2f, 2.0f);
+                BoxCollider2D plumeCol = Box(plume, GroundLayer, new Vector2(2.6f, 4.0f));
                 plumeCol.isTrigger = true;
                 plume.gameObject.AddComponent<AcreHeatPlume>().Configure(1.80f);
                 Sprite[] plumeFrames = Art("VFX_AcreV2_HeatPlume_12f_Sheet");
                 if (plumeFrames.Length > 0)
                 {
-                    Transform pVis = Place(plume, "HeatPlumeEmbers_12f", 49.5f, 0.0f);
+                    Transform pVis = Place(plume, "HeatPlumeEmbers_12f", 46.2f, 0.45f);
                     var pLoop = pVis.gameObject.AddComponent<AnimatedSpriteLoop2D>();
-                    pLoop.targetRenderer = Renderer(pVis, plumeFrames[0], Unlit, "PlayBack", 4);
+                    pLoop.targetRenderer = Renderer(pVis, plumeFrames[0], Unlit, "Play", 4);
                     pLoop.frames = plumeFrames;
                     pLoop.framesPerSecond = 12f;
                 }
-                FireLightOnly(plume, 0f, -2.0f, 3.0f, 7.0f);
-                Shrine(s2, "ShrineAres_Acre_S3A", 63.5f, 7.6f);
-                Quiver(s2, 2, 66.5f, 7.6f);
+                Quiver(s2, 6, 42.5f, 5.1f);
+                Quiver(s2, 2, 65.5f, 7.6f);
 
-                // S3: Cliff Battery + M3 Sea-Fire Bucket Chain + Harbor Arch Ruin & Pavise Rack
+                // S3: Cliff Battery + M3 Sea-Fire Bucket Chain (anchored to real timber crane jib with pixel-art iron chain!)
                 Transform s3 = screens[2];
-                Transform bucketRoot = Place(s3, "AcreSeaFireBucketChain_S3", 69.0f, 16.0f);
-                Prop(s3, "PROP_AcreV2_CliffHoistCrane", 66.4f, 7.6f);
-                Transform bucketVis = Place(bucketRoot, "HangingGreekFireCask", 69.0f, 11.8f);
+                Transform bucketRoot = Place(s3, "AcreSeaFireBucketChain_S3", 69.0f, 13.6f);
+                Prop(s3, "PROP_AcreV2_CliffHoistCrane", 67.2f, 7.6f);
+                Sprite timberTile = Art("TILE_AcreV2_CharredScaffold").FirstOrDefault();
+                if (timberTile)
+                {
+                    Transform craneJib = Place(s3, "S3_BucketCraneJib", 68.1f, 16.05f);
+                    SpriteRenderer jibSr = Renderer(craneJib, timberTile, lit, "PlayBack", 4);
+                    jibSr.drawMode = SpriteDrawMode.Sliced;
+                    jibSr.size = new Vector2(4.2f, timberTile.bounds.size.y);
+                }
+                Transform bucketVis = Place(bucketRoot, "HangingGreekFireCask", 69.0f, 12.2f);
                 Renderer(bucketVis, Art("LM_AcreV2_PitchVat").FirstOrDefault(), lit, "Play", 5);
-                GameObject chainVis = Place(bucketRoot, "BucketChainLink", 69.0f, 14.0f).gameObject;
-                BoxCollider2D pinCol = Box(bucketRoot, LayerMask.NameToLayer("Enemy"), new Vector2(1.4f, 1.4f));
+                GameObject chainVis = Place(bucketRoot, "BucketChainLink", 69.0f, 14.3f).gameObject;
+                Sprite chainArt = Art("PROP_Acre_Drawbridge_Chain").FirstOrDefault();
+                if (chainArt)
+                {
+                    SpriteRenderer chainSr = Renderer(chainVis.transform, chainArt, lit, "PlayBack", 4);
+                    chainSr.drawMode = SpriteDrawMode.Tiled;
+                    chainSr.size = new Vector2(chainArt.bounds.size.x, 3.6f);
+                }
+                BoxCollider2D pinCol = Box(bucketRoot, LayerMask.NameToLayer("Enemy"), new Vector2(2.2f, 4.4f));
                 pinCol.isTrigger = true;
                 bucketRoot.gameObject.AddComponent<AcreSeaFireBucketChain>().Configure(bucketVis, chainVis, -1.35f, 0.10f);
                 Prop(s3, "PROP_AcreV2_HarborArchRuin", 76.5f, 7.6f);
@@ -798,40 +820,40 @@ namespace EpochOfWar.Editor
                 Prop(s3, "PROP_AcreV2_CliffHoistCrane", 96.5f, 7.6f);
                 Shrine(s3, "ShrineAres_Acre_S3B", 72.5f, 7.6f);
 
-                // S4: Vertical Pendulum Fire-Cage Shaft (y: 7.6 -> 17.2) with continuous overhead gantry beam + iron chain drops!
+                // S4: Vertical Pendulum Fire-Cage Shaft (beam raised to y=22.8 & right cage lowered to 16.4 so pulleys clear beam!)
                 Transform s4 = screens[3];
-                Shrine(s4, "ShrineAres_Acre_S4", 129.5f, 12.4f);
-                AnimatedBonfire(Prop(s4, "LM_AcreV2_PitchVat", 132.5f, 12.4f), 1.0f, 1.0f, 3.0f, 7.0f, 1.4f);
-                Quiver(s4, 3, 112.0f, 7.6f);
+                Shrine(s4, "ShrineAres_Acre_S4", 129.0f, 12.4f);
+                AnimatedBonfire(Prop(s4, "LM_AcreV2_PitchVat", 133.4f, 12.4f), 1.0f, 1.0f, 3.0f, 7.0f, 1.4f);
+                Quiver(s4, 3, 110.5f, 7.6f);
                 Prop(s4, "PROP_AcreV2_CliffHoistCrane", 111.0f, 7.6f);
                 Prop(s4, "PROP_AcreV2_CliffHoistCrane", 120.0f, 10.0f);
                 Prop(s4, "PROP_AcreV2_CliffHoistCrane", 136.0f, 14.8f);
-                AddOverheadBeamAndChains(s4, "S4_CageGantryBeam", 109.0f, 142.5f, 21.4f, 7.6f, 14.8f,
-                    new[] { (114.0f, 10.5f), (123.0f, 12.9f), (139.0f, 17.7f) });
+                s4CageChains = AddOverheadBeamAndChains(s4, "S4_CageGantryBeam", 109.0f, 141.5f, 22.8f, 7.6f, 14.8f,
+                    new[] { (114.0f, 10.5f), (123.0f, 12.9f), (139.0f, 16.4f) });
 
-                // S5: High-Altitude Gallery + Charred One-Way Plank + Shattered Ballista in clear view on S5-H1 + Grounded Gatehouse + Slam Drawbridge
+                // S5: High-Altitude Gallery + Charred One-Way Plank + Shattered Ballista + Grounded Gatehouse + Un-Jumpable 11.5u Slam Drawbridge
                 Transform s5 = screens[4];
-                Shrine(s5, "ShrineAres_Acre_S5", 152.0f, 19.4f);
+                Shrine(s5, "ShrineAres_Acre_S5", 152.5f, 19.4f);
                 Prop(s5, "PROP_AcreV2_ShatteredBallista", 172.0f, 21.0f);
                 AnimatedBonfire(Prop(s5, "LM_AcreV2_PitchVat", 164.0f, 19.4f), 1.0f, 1.0f, 3.0f, 7.0f, 2.1f);
-                Quiver(s5, 4, 180.0f, 19.4f);
+                Quiver(s5, 4, 178.5f, 19.4f);
                 CharredOneWayPlank(s5, "S5-OW1", 176.0f, 178.5f, 21.0f);
-                Prop(s5, "PROP_AcreV2_SeaWallGate", 182.8f, 19.4f);
-                BuildSlamDrawbridge(s5, "AcreSlamDrawbridge_S5", 187.5f, 194.5f, 19.4f);
+                Prop(s5, "PROP_AcreV2_SeaWallGate", 181.8f, 19.4f);
+                BuildSlamDrawbridge(s5, "AcreSlamDrawbridge_S5", 186.5f, 198.0f, 19.4f);
 
-                // S6: Cascading Charred One-Way Drop Planks (S+Space Descent y=19.4 -> 14.0) + Shattered Ballista + Harbor Arch Ruin
+                // S6: Cascading Charred One-Way Drop Planks (5 zigzagging planks + S5-OW1 = 6 total, crisp clearance to S6-D6!)
                 Transform s6 = screens[5];
-                CharredOneWayPlank(s6, "S6-D1", 194.0f, 198.5f, 19.4f);
-                CharredOneWayPlank(s6, "S6-D2", 195.0f, 200.0f, 18.2f);
-                CharredOneWayPlank(s6, "S6-D3", 196.5f, 201.5f, 17.0f);
-                CharredOneWayPlank(s6, "S6-D4", 198.0f, 203.0f, 15.8f);
-                CharredOneWayPlank(s6, "S6-D5", 199.5f, 204.5f, 14.6f);
-                Prop(s6, "PROP_AcreV2_ShatteredBallista", 204.8f, 14.0f);
-                Prop(s6, "PROP_AcreV2_HarborArchRuin", 208.5f, 14.0f);
+                CharredOneWayPlank(s6, "S6-D1", 197.5f, 200.8f, 19.4f);
+                CharredOneWayPlank(s6, "S6-D2", 199.1f, 202.2f, 18.1f);
+                CharredOneWayPlank(s6, "S6-D3", 197.4f, 200.6f, 16.8f);
+                CharredOneWayPlank(s6, "S6-D4", 199.0f, 202.1f, 15.6f);
+                CharredOneWayPlank(s6, "S6-D5", 198.2f, 201.6f, 14.4f);
+                Prop(s6, "PROP_AcreV2_ShatteredBallista", 206.0f, 14.0f);
+                Prop(s6, "PROP_AcreV2_HarborArchRuin", 209.0f, 14.0f);
                 Shrine(s6, "ShrineAres_Acre_S6", 212.0f, 14.0f);
-                Quiver(s6, 5, 202.2f, 14.0f);
+                Quiver(s6, 5, 204.2f, 14.0f);
 
-                // S7: Inner Keep Fire-Court (y=13.5, Sea Beacon Tower + Overhead Gantry Beam + Elite ChainWarden!)
+                // S7: Inner Keep Fire-Court (beam at y=23.4 & cages at y=16.8 so all 3 pulleys hang cleanly below timber beam!)
                 Transform s7 = screens[6];
                 Prop(s7, "PROP_AcreV2_CliffHoistCrane", 215.5f, 13.5f);
                 Prop(s7, "PROP_AcreV2_SeaBeaconTower", 221.5f, 13.5f);
@@ -839,8 +861,8 @@ namespace EpochOfWar.Editor
                 FireLightOnly(eastGate, -1.6f, 2.3f, 2.8f, 6.8f);
                 FireLightOnly(eastGate, 1.6f, 2.3f, 2.8f, 6.8f);
                 AnimatedBonfire(Prop(s7, "LM_AcreV2_PitchVat", 228.0f, 13.5f), 1.0f, 1.1f, 3.6f, 8.2f, 0.5f);
-                AddOverheadBeamAndChains(s7, "S7_WardenGantryBeam", 215.5f, 238.5f, 22.6f, 13.5f, 13.5f,
-                    new[] { (219.0f, 18.2f), (228.0f, 18.2f), (237.0f, 18.2f) });
+                s7CageChains = AddOverheadBeamAndChains(s7, "S7_WardenGantryBeam", 215.5f, 238.5f, 23.4f, 13.5f, 13.5f,
+                    new[] { (219.0f, 16.8f), (228.0f, 16.8f), (237.0f, 16.8f) });
             }
 
             private void PierCap(Transform parent, string name, float x, float y)
@@ -877,43 +899,60 @@ namespace EpochOfWar.Editor
                 sr.size = new Vector2(width, sprite.bounds.size.y);
             }
 
-            private void AddOverheadBeamAndChains(Transform parent, string name, float leftX, float rightX, float beamY,
+            private Transform[] s4CageChains = Array.Empty<Transform>();
+            private Transform[] s7CageChains = Array.Empty<Transform>();
+
+            private Transform[] AddOverheadBeamAndChains(Transform parent, string name, float leftX, float rightX, float beamY,
                 float leftDeckY, float rightDeckY, (float cx, float cageY)[] drops)
             {
                 Sprite px = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
-                if (!px) return;
-                // FX_Pixel_Particle.png has 1px transparent padding on all 4 sides (6/8 = 0.75 visible fill!)
+                if (!px) return Array.Empty<Transform>();
                 float fillX = px.bounds.size.x * 0.75f;
                 float fillY = px.bounds.size.y * 0.75f;
                 float span = rightX - leftX + 0.6f;
 
-                Transform beam = Place(parent, name, (leftX + rightX) * 0.5f, beamY);
-                var bSr = Renderer(beam, px, lit, "PlayBack", 5);
-                bSr.color = new Color32(62, 46, 38, 255);
-                beam.localScale = new Vector3(span / fillX, 0.70f / fillY, 1f);
+                // Use crisp pixel-art timber plank sprite for uniform overhead gantry beam (zero flat-brown step seams!)
+                Transform beam = Place(parent, name, (leftX + rightX) * 0.5f, beamY + 0.25f);
+                Sprite timberTile = Art("TILE_AcreV2_CharredScaffold").FirstOrDefault();
+                if (timberTile)
+                {
+                    var bSr = Renderer(beam, timberTile, lit, "PlayBack", 3);
+                    bSr.drawMode = SpriteDrawMode.Tiled;
+                    bSr.tileMode = SpriteTileMode.Continuous;
+                    bSr.size = new Vector2(span, timberTile.bounds.size.y);
+                }
+                else
+                {
+                    var bSr = Renderer(beam, px, lit, "PlayBack", 3);
+                    bSr.color = new Color32(62, 46, 38, 255);
+                    beam.localScale = new Vector3(span / fillX, 0.65f / fillY, 1f);
+                }
 
-                // Vertical support stanchions solidly connecting both decks all the way UP into the beam ends (ZERO gaps!)
+                // Vertical support stanchions strictly behind gatehouse masonry (PlayBack:-2) & grounded squarely onto deck!
                 foreach (var (sx, deckY) in new[] { (leftX, leftDeckY), (rightX, rightDeckY) })
                 {
-                    float topY = beamY + 0.25f;
+                    float topY = beamY;
                     float h = Mathf.Max(1.0f, topY - deckY);
                     Transform post = Place(parent, name + "_Post", sx, deckY + h * 0.5f);
-                    var pSr = Renderer(post, px, lit, "PlayBack", 4);
-                    pSr.color = new Color32(52, 40, 34, 255);
-                    post.localScale = new Vector3(0.65f / fillX, h / fillY, 1f);
+                    var pSr = Renderer(post, px, lit, "PlayBack", -2);
+                    pSr.color = new Color32(48, 36, 30, 255);
+                    post.localScale = new Vector3(0.42f / fillX, h / fillY, 1f);
                 }
 
-                // Iron suspension chain dropping solidly from beamY straight down into each FireCage pulley ring!
+                // Iron suspension chains dropping cleanly from beneath beamY straight down into each FireCage!
+                var chains = new Transform[drops.Length];
                 for (int i = 0; i < drops.Length; i++)
                 {
-                    float topY = beamY;
-                    float botY = drops[i].cageY + 2.5f;
+                    float topY = beamY - 0.15f;
+                    float botY = drops[i].cageY + 2.2f;
                     float h = Mathf.Max(0.8f, topY - botY);
                     Transform ch = Place(parent, $"{name}_Chain_{i + 1}", drops[i].cx, botY + h * 0.5f);
-                    var cSr = Renderer(ch, px, lit, "PlayBack", 4);
+                    var cSr = Renderer(ch, px, lit, "PlayBack", 2);
                     cSr.color = new Color32(48, 52, 62, 255);
-                    ch.localScale = new Vector3(0.22f / fillX, h / fillY, 1f);
+                    ch.localScale = new Vector3(0.20f / fillX, h / fillY, 1f);
+                    chains[i] = ch;
                 }
+                return chains;
             }
 
             private void CharredOneWayPlank(Transform parent, string name, float left, float right, float y)
@@ -930,7 +969,9 @@ namespace EpochOfWar.Editor
                 effector.useSideFriction = false;
                 effector.useSideBounce = false;
                 Sprite tile = Art("TILE_AcreV2_CharredScaffold").FirstOrDefault();
-                SpriteRenderer sr = Renderer(deck, tile, lit, "Play", 2);
+                Transform vis = Place(deck, "PlankVisual", (left + right) * 0.5f, y);
+                vis.localPosition = Vector3.zero;
+                SpriteRenderer sr = Renderer(vis, tile, lit, "Play", 2);
                 if (tile)
                 {
                     sr.drawMode = SpriteDrawMode.Sliced;
@@ -950,22 +991,43 @@ namespace EpochOfWar.Editor
                 Transform leaf = new GameObject("BridgeLeaf").transform;
                 leaf.SetParent(pivot, false);
                 leaf.localPosition = new Vector3(span * 0.5f, 0f, 0f);
-                Sprite tile = Art("TILE_AcreV2_CharredScaffold").FirstOrDefault();
-                SpriteRenderer sr = Renderer(leaf, tile, lit, "PlayBack", 3);
+                Sprite tile = Art("PROP_Acre_Drawbridge_Leaf").FirstOrDefault() ?? Art("TILE_AcreV2_CharredScaffold").FirstOrDefault();
+                SpriteRenderer sr = Renderer(leaf, tile, lit, "Play", 3);
                 if (tile)
                 {
-                    sr.drawMode = SpriteDrawMode.Sliced;
+                    sr.drawMode = SpriteDrawMode.Tiled;
                     sr.size = new Vector2(span, tile.bounds.size.y);
                 }
                 Transform deckObj = Place(bridgeRoot, "BridgeDeckCollider", hingeX + span * 0.5f, y);
                 BoxCollider2D deckCol = Box(deckObj, GroundLayer, new Vector2(span, 0.45f));
                 deckCol.offset = new Vector2(0f, -0.225f);
                 deckCol.enabled = false;
-                GameObject chainVis = Place(bridgeRoot, "DrawbridgeChainAnchor", rightX - 0.6f, y + 1.2f).gameObject;
-                BoxCollider2D latchCol = Box(bridgeRoot, LayerMask.NameToLayer("Enemy"), new Vector2(1.4f, 1.4f));
-                latchCol.offset = new Vector2(span - 0.6f, 1.2f);
+
+                // Raised solid barrier blocks crossing until the approach-side chain latch is severed by melee or crossbow!
+                Transform barrierObj = Place(bridgeRoot, "RaisedDrawbridgeBarrier", hingeX + 0.45f, y + 2.6f);
+                BoxCollider2D barrierCol = Box(barrierObj, GroundLayer, new Vector2(0.7f, 5.2f));
+                barrierCol.enabled = true;
+
+                // Pixel-art iron pulley & drawbridge chain anchor on the approach side (zero flat yellow debug box!)
+                GameObject chainVis = Place(bridgeRoot, "DrawbridgeChainAnchor", hingeX - 0.15f, y + 2.0f).gameObject;
+                Sprite pulleyArt = Art("PROP_Acre_Drawbridge_Pulley").FirstOrDefault();
+                Sprite chainArt = Art("PROP_Acre_Drawbridge_Chain").FirstOrDefault();
+                if (pulleyArt)
+                {
+                    Renderer(chainVis.transform, pulleyArt, lit, "PlayFront", 6);
+                }
+                if (chainArt)
+                {
+                    Transform chainLink = Place(chainVis.transform, "DrawbridgeChainLink", hingeX - 0.15f, y + 3.1f);
+                    chainLink.localPosition = new Vector3(0f, 0.9f, 0f);
+                    SpriteRenderer csr = Renderer(chainLink, chainArt, lit, "PlayFront", 5);
+                    csr.drawMode = SpriteDrawMode.Tiled;
+                    csr.size = new Vector2(chainArt.bounds.size.x, 2.2f);
+                }
+                BoxCollider2D latchCol = Box(bridgeRoot, LayerMask.NameToLayer("Enemy"), new Vector2(2.4f, 3.2f));
+                latchCol.offset = new Vector2(0.15f, 1.8f);
                 latchCol.isTrigger = true;
-                bridgeRoot.gameObject.AddComponent<AcreSlamDrawbridge>().Configure(pivot, deckCol, chainVis, 0.40f);
+                bridgeRoot.gameObject.AddComponent<AcreSlamDrawbridge>().Configure(pivot, deckCol, chainVis, 0.40f, barrierCol);
             }
 
             public Transform Backdrop(string label, string art, string sortingLayer)
@@ -1037,19 +1099,23 @@ namespace EpochOfWar.Editor
                 Transform theaterRoot = Place(root, "AcreHarborTheaterV2");
                 Sprite[] boatFrames = Art("VFX_Acre_HarborGalley_12f_Sheet");
                 var boats = new Transform[2];
-                float[] boatXs = { 50.0f, 69.0f };
+                float[] boatXs = { 48.0f, 56.5f };
                 for (int i = 0; i < 2; i++)
                 {
-                    Transform b = Place(theaterRoot, $"Acre_LandingBoat_{i + 1}", boatXs[i], -2.35f);
+                    Transform b = Place(theaterRoot, $"Acre_LandingBoat_{i + 1}", boatXs[i], -1.22f);
                     b.localScale = new Vector3(0.72f, 0.72f, 1f);
-                    Renderer(b, boatFrames.FirstOrDefault(), Unlit, "BG3", 3);
+                    var bLoop = b.gameObject.AddComponent<AnimatedSpriteLoop2D>();
+                    bLoop.targetRenderer = Renderer(b, boatFrames.FirstOrDefault(), Unlit, "PlayBack", 2);
+                    bLoop.frames = boatFrames;
+                    bLoop.framesPerSecond = 8f;
+                    bLoop.initialPhaseOffset = i * 2.4f;
                     boats[i] = b;
                 }
-                Transform wreck = Place(theaterRoot, "Acre_ShipwreckHulk", 38.0f, -2.40f);
+                Transform wreck = Place(theaterRoot, "Acre_ShipwreckHulk", 38.0f, -1.28f);
                 wreck.localScale = new Vector3(0.70f, 0.70f, 1f);
-                Renderer(wreck, boatFrames.FirstOrDefault(), Unlit, "BG3", 2).color = new Color(0.55f, 0.45f, 0.42f, 1f);
+                Renderer(wreck, boatFrames.FirstOrDefault(), Unlit, "PlayBack", 1).color = new Color(0.55f, 0.45f, 0.42f, 1f);
 
-                Sprite[] flameFrames = LoadSheet(PropsAnim + "VFX_BonfireFlame_12f_Sheet.png");
+                Sprite[] flameFrames = LoadSheet(PropsAnim + "VFX_BrazierFire_16f_Sheet.png");
                 var fireSegs = new GameObject[6];
                 for (int i = 0; i < 6; i++)
                 {
@@ -1071,17 +1137,18 @@ namespace EpochOfWar.Editor
                 // S1: Flaming pitch barrel pusher tutorial
                 SpawnModular(1, "enm_e2_acre_barrel_roller", AcreV2EnemyArchetype.BarrelRoller, 0.04f, 24.5f);
 
-                // S2-S3: Grounded Cliff assassins on stone ledges + Siphon crew + Barrel pusher
-                SpawnModular(2, "enm_e2_acre_barrel_roller", AcreV2EnemyArchetype.BarrelRoller, 0.04f, 44.5f);
+                // S2-S3: BarrelRoller spaced west of HeatPlume (46.2) so burning vent & embers remain 100% clear!
+                SpawnModular(2, "enm_e2_acre_barrel_roller", AcreV2EnemyArchetype.BarrelRoller, 0.04f, 42.2f);
                 SpawnModular(3, "enm_e2_acre_cliff_assassin", AcreV2EnemyArchetype.CliffAssassin, 7.64f, 75.0f);
                 SpawnModular(3, "enm_e2_acre_siphon_crew", AcreV2EnemyArchetype.SiphonCrew, 7.64f, 86.0f);
                 SpawnModular(3, "enm_e2_acre_barrel_roller", AcreV2EnemyArchetype.BarrelRoller, 7.64f, 100.5f);
 
-                // S4: Vertical crane shaft — 3 pendulum FireCages anchored to overhead gantry + cliff assassin
-                SpawnModular(4, "enm_e2_acre_cliff_assassin", AcreV2EnemyArchetype.CliffAssassin, 7.64f, 111.5f);
-                SpawnModular(4, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 10.5f, 114.0f, ampDeg: 12f, phaseSec: 0f, chainLen: 10.9f, landY: 7.6f);
-                SpawnModular(4, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 12.9f, 123.0f, ampDeg: 12f, phaseSec: 0.73f, chainLen: 8.5f, landY: 10.0f);
-                SpawnModular(4, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 17.7f, 139.0f, ampDeg: 15f, phaseSec: 1.46f, chainLen: 3.7f, landY: 14.8f);
+                // S4: Vertical crane shaft — 3 pendulum FireCages anchored cleanly beneath y=22.8 beam + enemies underneath!
+                SpawnModular(4, "enm_e2_acre_cliff_assassin", AcreV2EnemyArchetype.CliffAssassin, 7.64f, 114.2f);
+                SpawnModular(4, "enm_e2_acre_barrel_roller", AcreV2EnemyArchetype.BarrelRoller, 10.04f, 122.8f);
+                SpawnModular(4, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 10.5f, 114.0f, ampDeg: 12f, phaseSec: 0f, chainLen: 12.3f, landY: 7.6f, chainVis: s4CageChains.Length > 0 ? s4CageChains[0] : null);
+                SpawnModular(4, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 12.9f, 123.0f, ampDeg: 12f, phaseSec: 0.73f, chainLen: 9.9f, landY: 10.0f, chainVis: s4CageChains.Length > 1 ? s4CageChains[1] : null);
+                SpawnModular(4, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 16.4f, 139.0f, ampDeg: 15f, phaseSec: 1.46f, chainLen: 6.4f, landY: 14.8f, chainVis: s4CageChains.Length > 2 ? s4CageChains[2] : null);
 
                 // S5: High-altitude gallery defenders (grounded solidly on S5-F1 y=19.4!)
                 SpawnModular(5, "enm_e2_acre_siphon_crew", AcreV2EnemyArchetype.SiphonCrew, 19.44f, 159.0f);
@@ -1090,15 +1157,15 @@ namespace EpochOfWar.Editor
                 // S6: Descent terrace guard (y=14.0)
                 SpawnModular(6, "enm_e2_acre_barrel_roller", AcreV2EnemyArchetype.BarrelRoller, 14.04f, 206.5f);
 
-                // S7: Inner Keep Fire-Court — 3 Overhead FireCages + Elite ChainWarden!
-                SpawnModular(7, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 18.2f, 219.0f, ampDeg: 22f, phaseSec: 0f, chainLen: 3.2f, landY: 13.5f);
-                SpawnModular(7, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 18.2f, 228.0f, ampDeg: 22f, phaseSec: 0.733f, chainLen: 3.2f, landY: 13.5f);
-                SpawnModular(7, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 18.2f, 237.0f, ampDeg: 22f, phaseSec: 1.467f, chainLen: 3.2f, landY: 13.5f);
+                // S7: Inner Keep Fire-Court — 3 Overhead FireCages (exact 6.6u chain to beamY=23.4, pulleys cleanly below beam!) + Elite ChainWarden!
+                SpawnModular(7, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 16.8f, 219.0f, ampDeg: 20f, phaseSec: 0f, chainLen: 6.6f, landY: 13.5f, chainVis: s7CageChains.Length > 0 ? s7CageChains[0] : null);
+                SpawnModular(7, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 16.8f, 228.0f, ampDeg: 20f, phaseSec: 0.733f, chainLen: 6.6f, landY: 13.5f, chainVis: s7CageChains.Length > 1 ? s7CageChains[1] : null);
+                SpawnModular(7, "enm_e2_acre_fire_cage", AcreV2EnemyArchetype.FireCage, 16.8f, 237.0f, ampDeg: 20f, phaseSec: 1.467f, chainLen: 6.6f, landY: 13.5f, chainVis: s7CageChains.Length > 2 ? s7CageChains[2] : null);
                 SpawnModular(7, "enm_e2_elite_acre_warden", AcreV2EnemyArchetype.ChainWarden, 13.54f, 228.0f);
             }
 
             private void SpawnModular(int screen, string enemyId, AcreV2EnemyArchetype archetype, float y, float x,
-                float ampDeg = 14f, float phaseSec = 0f, float chainLen = 3.5f, float landY = 7.6f)
+                float ampDeg = 14f, float phaseSec = 0f, float chainLen = 3.5f, float landY = 7.6f, Transform chainVis = null)
             {
                 EnemyData enemy = data.GetEnemy(enemyId);
                 if (enemy == null)
@@ -1166,7 +1233,7 @@ namespace EpochOfWar.Editor
                 animSo.ApplyModifiedPropertiesWithoutUndo();
 
                 var boot = go.gameObject.AddComponent<AcreV2ArchetypeBootstrap>();
-                boot.ConfigureArchetype(archetype, enemy.isElite ? 22f : 16f, ampDeg, phaseSec, chainLen, landY);
+                boot.ConfigureArchetype(archetype, enemy.isElite ? 13.5f : 16f, ampDeg, phaseSec, chainLen, landY, chainVis);
                 EnemyCount++;
             }
 

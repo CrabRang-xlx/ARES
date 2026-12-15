@@ -171,7 +171,7 @@ namespace EpochOfWar.Editor
             {
                 ("live_orleans_s1_ram_bridgehead.png", 13.0f, 0.04f, 20.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0),
                 ("live_orleans_s2_grappler_oilcart.png", 55.5f, 0.04f, 60.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0),
-                ("live_orleans_s3_collapsing_chase.png", 85.0f, 0.04f, 100.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
+                ("live_orleans_s3_collapsing_chase.png", 93.2f, 0.04f, 100.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
                 ("live_orleans_s4_oil_gatehouse.png", 131.5f, 0.04f, 140.0f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0),
                 ("live_orleans_s5_crank_tower_climb.png", 178.0f, 2.79f, 180.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 2),
                 ("live_orleans_s6_chapel_gauntlet.png", 214.0f, 0.04f, 220.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5),
@@ -673,11 +673,11 @@ namespace EpochOfWar.Editor
 
         private sealed class StageLayout
         {
-            // Orléans V2 anti-homogenized bridge spans (NO twin 7.5u drawbridges! Uses V5 RainStoneBridge + Ram Breach + Collapsing Planks!)
-            private const float RamBreachLeft = 86.0f;
-            private const float RamBreachRight = 90.2f;
-            private const float CollapseStart = 96.2f;
-            private const float CollapseEnd = 114.2f;
+            // Orléans V2 anti-homogenized bridge spans (10.6u Ram Breach > D_max=9.8u + Collapsing Planks!)
+            private const float RamBreachLeft = 81.0f;
+            private const float RamBreachRight = 91.6f;
+            private const float CollapseStart = 96.4f;
+            private const float CollapseEnd = 114.4f;
 
             private const string Road = "TILE_OrleansV2_RainStoneBridge";
             private const string Bastion = "TILE_Orleans_TimberDeck";
@@ -757,7 +757,7 @@ namespace EpochOfWar.Editor
                 BastionGround(terrain, Bastion, "Barbican Step 2", 241.0f, 242.0f, 1.4375f);
                 BastionGround(terrain, Bastion, "Barbican Courtyard", 242.0f, 292.5f, 2.0f);
                 Box(Place(terrain, "Right Boundary Wall", 279.5f, 5f), GroundLayer, new Vector2(0.5f, 13f));
-                Box(Place(terrain, "Western Boundary", -8f, 5f), GroundLayer, new Vector2(0.5f, 13f));
+                Box(Place(terrain, "Western Boundary", 0.5f, 5f), GroundLayer, new Vector2(0.5f, 13f));
                 Place(root, Stage.bottomBandType, 0f, Stage.waterLineWorldY);
 
                 // Seal narrow wet shoreline shadow seam right above the -3.50u Loire river mirror line (exact 56px bridge height!)
@@ -780,30 +780,30 @@ namespace EpochOfWar.Editor
                 Quiver(s1, 1, 20.2f, 0f);
                 Prop(s1, "PROP_OrleansV2_StoneShrineArch", 34.0f, 0f);
 
-                // Pushable Battering Ram (walk behind to push across S1->S2->S3 breach!)
+                // Pushable Battering Ram (brisk ~21.8u push from S2 into the un-jumpable 10.6u S3 breach!)
                 Transform ramBridge = Place(screens[2], "RamBreachRampCollider", (RamBreachLeft + RamBreachRight) * 0.5f, -0.15f);
-                Box(ramBridge, GroundLayer, new Vector2(RamBreachRight - RamBreachLeft + 0.4f, 0.35f));
+                Box(ramBridge, GroundLayer, new Vector2(RamBreachRight - RamBreachLeft + 0.6f, 0.35f));
                 ramBridge.gameObject.SetActive(false);
-                Transform ram = Place(s1, "PROP_OrleansV2_BatteringRam", 25.5f, 0f);
+                Transform ram = Place(screens[1], "PROP_OrleansV2_BatteringRam", 64.0f, 0f);
                 Renderer(ram, Art("PROP_OrleansV2_BatteringRam").FirstOrDefault(), lit, "Play", 3);
                 Box(ram, LayerMask.NameToLayer("Default"), new Vector2(6.5f, 2.8f)).isTrigger = true;
                 var ramComp = ram.gameObject.AddComponent<PushableBatteringRam>();
-                ramComp.Configure(hero, 18.0f, RamBreachLeft - 1.5f, ramBridge.gameObject);
+                ramComp.Configure(hero, 58.0f, (RamBreachLeft + RamBreachRight) * 0.5f - 0.5f, ramBridge.gameObject);
                 FireLightOnly(ram, -3.4f, 1.6f, 2.0f, 5.2f);
 
                 // === SCREEN 2 (40..80): Rain-Lashed Causeway + Overhead Chain Rail + Oil Cart Escort ===
                 Transform s2 = screens[1];
                 AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 47.0f), 0.88f, 1.0f, 3.0f, 6.8f, 0.3f);
+                Quiver(s2, 2, 50.5f, 0f);
                 Prop(s2, "PROP_Orleans_Banners", 53.5f);
                 Prop(s2, "PROP_OrleansV2_SiegeMantlet", 58.0f, 0f);
-                Prop(s2, "PROP_Orleans_Banners", 72.5f);
-                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 77.5f), 0.88f, 1.0f, 3.0f, 6.8f, 1.4f);
-                Quiver(s2, 2, 62.0f, 0f);
+                Prop(s2, "PROP_Orleans_Banners", 70.5f);
+                AnimatedBonfire(Prop(s2, "LM_Orleans_PitchCauldron", 73.5f), 0.88f, 1.0f, 3.0f, 6.8f, 1.4f);
                 OverheadIronRail(s2, "S2_GrapplerRail", 49.0f, 64.0f, 6.275f);
 
                 // === SCREEN 3 (80..120): Ram Breach + Pier Caps + 4 Sequential Collapsing Bridge Planks Chase! ===
                 Transform s3 = screens[2];
-                Transform s3Barricade = Prop(s3, "LM_Orleans_SiegeBarricade", 83.0f);
+                Transform s3Barricade = Prop(s3, "LM_Orleans_SiegeBarricade", 77.2f);
                 AnimatedBonfire(s3Barricade, 0.55f, 0.90f, 2.6f, 6.2f, 0.9f, -1);
                 // Clean broken stone pier end-caps eliminate mid-arch scissor cuts!
                 Sprite pierCap = Art("PROP_OrleansV2_StonePierCap").FirstOrDefault();
@@ -817,12 +817,18 @@ namespace EpochOfWar.Editor
                 {
                     float pxCenter = CollapseStart + 2.0f + pIdx * 4.65f;
                     Transform plank = Place(s3, $"CollapsingPlank_{pIdx + 1}", pxCenter, 0f);
-                    SpriteRenderer psr = Renderer(plank, plankSprite, lit, "Play", 2);
-                    psr.drawMode = SpriteDrawMode.Tiled;
-                    psr.size = new Vector2(3.6f, plankSprite ? plankSprite.bounds.size.y : 1.0f);
                     BoxCollider2D pcol = Box(plank, GroundLayer, new Vector2(3.6f, 0.45f));
                     pcol.offset = new Vector2(0f, -0.225f);
-                    plank.gameObject.AddComponent<CollapsingBridgePlank>();
+                    Transform plankVis = Place(plank, "PlankVisual", pxCenter, 0f);
+                    plankVis.localPosition = Vector3.zero;
+                    SpriteRenderer psr = Renderer(plankVis, plankSprite, lit, "Play", 2);
+                    psr.drawMode = SpriteDrawMode.Tiled;
+                    psr.size = new Vector2(3.6f, plankSprite ? plankSprite.bounds.size.y : 1.0f);
+                    var plankComp = plank.gameObject.AddComponent<CollapsingBridgePlank>();
+                    var pso = new SerializedObject(plankComp);
+                    pso.FindProperty("solidCollider").objectReferenceValue = pcol;
+                    pso.FindProperty("visualRenderer").objectReferenceValue = psr;
+                    pso.ApplyModifiedPropertiesWithoutUndo();
                 }
                 OverheadIronRail(s3, "S3_GrapplerRail", 96.5f, 113.5f, 6.375f);
                 Prop(s3, "PROP_Orleans_Banners", 115.2f);
@@ -912,10 +918,14 @@ namespace EpochOfWar.Editor
                 winchCol.offset = new Vector2(0f, 1.1f);
                 winchCol.isTrigger = true;
                 var crank = winch.gameObject.AddComponent<RoofWinchCrankMechanism>();
-                crank.Configure(hero, portcullis, 2.2f, archHeight - 0.50f);
+                // Lift 4.10u so hoisted iron spikes sit at y=3.05u, cleanly clearing Hero's 2.74u head!
+                crank.Configure(hero, portcullis, 2.0f, 4.10f);
+                Quiver(s5, 5, 179.2f, TowerRoofDeckY);
 
                 // === SCREEN 6 (200..240): Inner Causeway + Burning Gothic Chapel + Ambush Gauntlet ===
                 Transform s6 = screens[5];
+                Prop(s6, "PROP_OrleansV2_StoneShrineArch", 205.5f, 0f);
+                Quiver(s6, 4, 208.5f, 0f);
                 Transform chapel = Prop(s6, "LM_Orleans_RuinedChapel", 212.5f);
                 Light2D chapelLight = AnimatedBonfire(chapel, 1.75f, 0.92f, 3.6f, 8.4f, 0.5f, -1);
                 Transform chapelFlame = chapel.Find("BonfireFlame_16f");
@@ -925,9 +935,8 @@ namespace EpochOfWar.Editor
                 chapelSmoke.localPosition = new Vector3(-0.55f, 2.95f, 0f);
                 AnimatedBonfire(Prop(s6, "LM_Orleans_SiegeBarricade", 226.0f), 0.55f, 0.90f, 2.8f, 6.6f, 1.8f, -1);
                 Prop(s6, "PROP_OrleansV2_SiegeMantlet", 220.5f, 0f);
-                Prop(s6, "PROP_Orleans_Banners", 232.0f);
-                Prop(s6, "PROP_OrleansV2_StoneShrineArch", 235.5f, 0f);
-                Quiver(s6, 4, 236.0f, 0f);
+                Prop(s6, "PROP_Orleans_Banners", 232.2f);
+                Shrine(s6, "ShrineAres_Orleans_Barbican", 235.5f, 0f);
 
                 // === SCREEN 7 (240..280): East Furnace Courtyard + OilGateMaster System Elite + 2 Stanchion Boiler Valves ===
                 Transform s7 = screens[6];
@@ -1039,9 +1048,9 @@ namespace EpochOfWar.Editor
                     bells.Add(bell);
                 }
 
-                // 3 localized French relief volley launch points on the bridgehead / far bank (replaces ships!)
+                // 6 localized French relief volley launch points spanning all 7 screens (replaces ships!)
                 Transform volleyRoot = Place(root, "FrenchReliefVolleyAnchors");
-                float[] volleyXs = { 28.0f, 134.0f, 218.0f };
+                float[] volleyXs = { 28.0f, 76.0f, 134.0f, 178.0f, 218.0f, 256.0f };
                 var anchors = new List<Transform>(volleyXs.Length);
                 for (int i = 0; i < volleyXs.Length; i++)
                     anchors.Add(Place(volleyRoot, $"FrenchReliefPoint_{i + 1}", volleyXs[i], 2.8f));
@@ -1057,17 +1066,17 @@ namespace EpochOfWar.Editor
 
                 // Screen 2: Overhead Chain Grappler (locked to S2_GrapplerRail at y=6.275u, sweeps Hero at deck y=0!) + Rolling Oil Cart
                 SpawnModular(2, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 1.15f, 56.5f, railSpan: 7.5f);
-                SpawnModular(2, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 67.0f);
-                SpawnModular(2, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 74.5f);
+                SpawnModular(2, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 69.8f);
+                SpawnModular(2, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 74.8f);
 
                 // Screen 3: Collapsing Plank Chase — Sappers & Overhead Grappler!
                 SpawnModular(3, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 94.0f);
                 SpawnModular(3, "enm_e2_orl_chain_grappler", OrleansV2EnemyArchetype.ChainGrappler, 1.25f, 105.0f, railSpan: 8.5f);
                 SpawnModular(3, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 117.5f);
 
-                // Screen 4: Les Tourelles Boiling-Oil Gatehouse Defenders (shoot valve to scald them!)
-                SpawnModular(4, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 141.5f);
-                SpawnModular(4, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 145.5f);
+                // Screen 4: Les Tourelles Boiling-Oil Gatehouse Defenders (positioned squarely in diverted oil splash!)
+                SpawnModular(4, "enm_e2_orl_oil_cart", OrleansV2EnemyArchetype.OilCart, 0.04f, 139.0f);
+                SpawnModular(4, "enm_e2_orl_powder_porter", OrleansV2EnemyArchetype.PowderPorter, 0.04f, 142.8f);
 
                 // Screen 5: Single-Screen 3-Tier Vertical Crank Tower Defenders!
                 SpawnModular(5, "enm_e2_orl_bridge_sapper", OrleansV2EnemyArchetype.BridgeSapper, 0.04f, 173.0f);
@@ -1133,6 +1142,7 @@ namespace EpochOfWar.Editor
                 actor.Configure(enemy.id, motor, enemy.maxHp, enemy.goldFirstClear, enemy.isElite, wp, false, hero);
                 var actorSo = new SerializedObject(actor);
                 actorSo.FindProperty("spriteRenderer").objectReferenceValue = renderer;
+                actorSo.FindProperty("sinkWorldY").floatValue = -3.65f;
                 actorSo.ApplyModifiedPropertiesWithoutUndo();
 
                 var anim = go.gameObject.AddComponent<ModularEnemyAnimator>();

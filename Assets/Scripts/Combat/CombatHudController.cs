@@ -87,6 +87,7 @@ namespace EpochOfWar.Combat
         private static readonly Color Gold = new Color32(238, 173, 67, 255);
         private static readonly Color Crimson = new Color32(173, 38, 52, 255);
         private readonly Dictionary<EnemyUnitController, MiniBar> miniBars = new Dictionary<EnemyUnitController, MiniBar>();
+        private readonly Dictionary<ModularEnemyActor, MiniBar> modularMiniBars = new Dictionary<ModularEnemyActor, MiniBar>();
         private readonly Image[] fervorPips = new Image[4];
         private static Sprite vignetteSprite;
 
@@ -94,6 +95,7 @@ namespace EpochOfWar.Combat
         private HeroCombatController combat;
         private HeroMovementController movement;
         private EnemyUnitController[] enemies = System.Array.Empty<EnemyUnitController>();
+        private ModularEnemyActor[] modularEnemies = System.Array.Empty<ModularEnemyActor>();
         private EnemyUnitController elite;
         private ModularEnemyActor modularElite;
         private ModularEnemyActor shownModularElite;
@@ -340,6 +342,37 @@ namespace EpochOfWar.Combat
                 bar.Fill.transform.localPosition = new Vector3((width - 18f) / 32f, 0f, 0f);
                 bar.Fill.transform.localScale = new Vector3(width, 2f, 1f);
             }
+
+            foreach (ModularEnemyActor enemy in modularEnemies)
+            {
+                if (!enemy || enemy.gameObject.scene != gameObject.scene || enemy.IsElite)
+                    continue;
+
+                bool visible = enemy.IsAlive && enemy.CurrentHp < enemy.MaxHp;
+                if (!modularMiniBars.TryGetValue(enemy, out MiniBar bar))
+                {
+                    if (!visible)
+                        continue;
+                    bar = CreateMiniBar(enemy.transform);
+                    modularMiniBars.Add(enemy, bar);
+                }
+                else if (!bar.Root)
+                {
+                    continue;
+                }
+
+                bar.Root.gameObject.SetActive(visible);
+                if (!visible)
+                    continue;
+
+                Bounds bounds = enemy.BodyBounds;
+                Vector3 anchor = new Vector3(Mathf.Round(bounds.center.x * 16f) / 16f,
+                    Mathf.Round((bounds.max.y + 0.32f) * 16f) / 16f, enemy.transform.position.z);
+                bar.Root.position = anchor;
+                int width = Mathf.Max(1, Mathf.RoundToInt(18f * enemy.CurrentHp / enemy.MaxHp));
+                bar.Fill.transform.localPosition = new Vector3((width - 18f) / 32f, 0f, 0f);
+                bar.Fill.transform.localScale = new Vector3(width, 2f, 1f);
+            }
         }
 
         public void TrackEnemies()
@@ -364,7 +397,8 @@ namespace EpochOfWar.Combat
 
             modularElite = null;
             nearest = float.PositiveInfinity;
-            foreach (ModularEnemyActor candidate in FindObjectsByType<ModularEnemyActor>())
+            modularEnemies = FindObjectsByType<ModularEnemyActor>();
+            foreach (ModularEnemyActor candidate in modularEnemies)
             {
                 if (!candidate || !candidate.IsElite || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene)
                     continue;
@@ -571,13 +605,17 @@ namespace EpochOfWar.Combat
                 string modNameKey = modularElite.EnemyId switch
                 {
                     "enm_e2_elite_oil_gate_master" => "hud.boss.elite.oil_gate_master.name",
+                    "enm_e2_elite_acre_warden" => "hud.boss.elite.acre_warden.name",
+                    "enm_e2_ag_elite_rain_commander" => "hud.boss.elite.rain_commander.name",
                     _ => "hud.boss.elite.siege_captain.name"
                 };
                 bossName.text = LocalizationService.Get(modNameKey);
                 phaseBadge.SetActive(false);
                 bossHpBar.UpdateFill(BossHealthRatio);
-                float gauge = modularElite.TryGetComponent(out OrleansV2ArchetypeBootstrap boot) ? boot.BoilerPressureNormalized : 0f;
-                poiseBar.UpdateFill(gauge);
+                bool hasBoilerGauge = modularElite.TryGetComponent(out OrleansV2ArchetypeBootstrap boot);
+                poisePanel.SetActive(hasBoilerGauge);
+                if (hasBoilerGauge)
+                    poiseBar.UpdateFill(boot.BoilerPressureNormalized);
                 return;
             }
             shownModularElite = null;
@@ -646,18 +684,26 @@ namespace EpochOfWar.Combat
             if (!isElite && !isBoss)
                 return;
 
+            string stageKey = StageKey();
+            bool isBossStage = stageKey == "agincourt" || stageKey == "cannae";
             string key = id == "boss_e2_agincourt" ? "hud.toast.boss_slain.agincourt" :
-                isBoss ? "hud.toast.boss_slain.cannae" : StageKey() switch
+                isBoss ? "hud.toast.boss_slain.cannae" : stageKey switch
             {
                 "alesia" => "hud.toast.elite_slain.alesia",
                 "thermopylae" => "hud.toast.elite_slain.thermopylae",
                 "orleans" => "hud.toast.elite_slain.orleans",
                 "burning_keep" => "hud.toast.elite_slain.burning_keep",
+                "agincourt" => "hud.toast.elite_slain.agincourt",
                 "theodosian" => "hud.toast.elite_slain.theodosian",
                 "golden_horn" => "hud.toast.elite_slain.golden_horn",
                 _ => "hud.toast.elite_slain"
             };
             ShowToast(LocalizationService.Get(key));
+
+            // On Boss stages (Agincourt / Cannae), defeating a mid-stage elite (e.g. RainCommander)
+            // must NEVER lock hero movement or end the stage before the actual Boss fight!
+            if (isBossStage && !isBoss)
+                return;
 
             if (Application.isPlaying && !victoryRecorded)
             {
@@ -1182,12 +1228,14 @@ namespace EpochOfWar.Combat
             return image;
         }
 
-        private static MiniBar CreateMiniBar(EnemyUnitController enemy)
+        private static MiniBar CreateMiniBar(EnemyUnitController enemy) => CreateMiniBar(enemy.transform);
+
+        private static MiniBar CreateMiniBar(Transform parent)
         {
-            SpriteRenderer Make(string name, Transform parent, Color tint, int order)
+            SpriteRenderer Make(string name, Transform host, Color tint, int order)
             {
                 var go = new GameObject(name);
-                go.transform.SetParent(parent, false);
+                go.transform.SetParent(host, false);
                 var sprite = go.AddComponent<SpriteRenderer>();
                 sprite.sprite = CombatFeedbackDirector.Pixel;
                 sprite.color = tint;
@@ -1197,7 +1245,7 @@ namespace EpochOfWar.Combat
             }
 
             var anchor = new GameObject("Enemy Mini HP");
-            anchor.transform.SetParent(enemy.transform, false);
+            anchor.transform.SetParent(parent, false);
             var background = Make("Frame", anchor.transform, Obsidian, 28);
             background.transform.localScale = new Vector3(20f, 4f, 1f);
             var fill = Make("Fill", anchor.transform, Crimson, 29);

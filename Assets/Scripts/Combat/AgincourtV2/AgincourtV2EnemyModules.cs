@@ -70,6 +70,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                         stateTimer = rules.mudHoundTelegraphSec;
                         struckThisLeap = false;
                         actor.BeginTelegraph(rules.mudHoundTelegraphSec);
+                        followThrough = Mathf.Max(rules.mudHoundTelegraphSec + 0.30f, anim ? anim.PlayAttack() : 0.72f);
                     }
                     else if (actor.MoveGroundedHorizontal(rules.mudHoundSpeed, dx, dt, checkLedge: true))
                     {
@@ -84,7 +85,6 @@ namespace EpochOfWar.Combat.AgincourtV2
                     {
                         state = 2;
                         stateTimer = 0.28f;
-                        followThrough = Mathf.Max(0.35f, anim ? anim.PlayAttack() : 0.35f);
                     }
                     break;
                 case 2:
@@ -121,8 +121,10 @@ namespace EpochOfWar.Combat.AgincourtV2
             else if (s6Leashed && signal.Kind == "agincourt.commander_horn_broken" && state is 1 or 2)
             {
                 actor.ClearTelegraph();
+                followThrough = 0f;
                 state = 3;
                 stateTimer = 2.0f;
+                anim?.PlayIdle(force: true);
             }
         }
 
@@ -171,6 +173,7 @@ namespace EpochOfWar.Combat.AgincourtV2
         {
             if (snapped || !actor.IsAlive) return;
             if (followThrough > 0f) followThrough = Mathf.Max(0f, followThrough - dt);
+            ClampS6Leash(actor);
             if (squadBroken) { anim?.PlayIdle(); return; }
 
             Transform target = actor.PlayerTarget;
@@ -189,9 +192,11 @@ namespace EpochOfWar.Combat.AgincourtV2
                         stateTimer = rules.stakeAmbusherTelegraphSec;
                         struckThisSpring = false;
                         actor.BeginTelegraph(rules.stakeAmbusherTelegraphSec);
+                        followThrough = Mathf.Max(rules.stakeAmbusherTelegraphSec + 0.30f, anim ? anim.PlayAttack() : 0.70f);
                     }
                     else if (Mathf.Abs(dx) <= 9.5f && dy <= 2.5f && followThrough <= 0f && actor.MoveGroundedHorizontal(3.4f, dx, dt))
                     {
+                        ClampS6Leash(actor);
                         anim?.PlayWalk();
                     }
                     else if (followThrough <= 0f)
@@ -205,7 +210,6 @@ namespace EpochOfWar.Combat.AgincourtV2
                     {
                         state = 2;
                         stateTimer = 0.22f;
-                        followThrough = Mathf.Max(0.50f, anim ? anim.PlayAttack() : 0.50f);
                     }
                     break;
                 case 2:
@@ -213,6 +217,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                     {
                         float dirSign = actor.FacingRight ? 1f : -1f;
                         actor.MoveGroundedHorizontal(4.2f, dirSign, dt);
+                        ClampS6Leash(actor);
                         Vector2 center = (Vector2)actor.transform.position + new Vector2(dirSign * 1.45f, 0.90f);
                         if (actor.TryStrikeHero(center, new Vector2(2.6f, 1.6f), new Vector2(dirSign, 0.25f), 6.5f))
                             struckThisSpring = true;
@@ -233,11 +238,26 @@ namespace EpochOfWar.Combat.AgincourtV2
             }
         }
 
+        private void ClampS6Leash(ModularEnemyActor actor)
+        {
+            if (!s6Leashed) return;
+            Vector3 p = actor.transform.position;
+            p.x = Mathf.Clamp(p.x, 211.5f, 224.5f);
+            actor.transform.position = p;
+        }
+
         public void OnSignal(ModularEnemyActor actor, in EncounterSignal signal)
         {
             if (s6Leashed && signal.Kind == "agincourt.commander_dead") squadBroken = true;
             else if (s6Leashed && signal.Kind == "agincourt.commander_horn_complete" && state == 3) stateTimer = 0f;
-            else if (s6Leashed && signal.Kind == "agincourt.commander_horn_broken") { state = 3; stateTimer = 3.0f; }
+            else if (s6Leashed && signal.Kind == "agincourt.commander_horn_broken")
+            {
+                actor.ClearTelegraph();
+                followThrough = 0f;
+                state = 3;
+                stateTimer = 3.0f;
+                anim?.PlayIdle(force: true);
+            }
         }
 
         public bool OnWeakPointTriggered(ModularEnemyActor actor, WeakPointTag tag, MechanismTriggerKind trigger,
@@ -315,7 +335,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                         state = 1;
                         stateTimer = rules.signalBearerPlantSec;
                         actor.BeginTelegraph(rules.signalBearerPlantSec);
-                        followThrough = Mathf.Max(rules.signalBearerPlantSec, anim ? anim.PlayAttack() : rules.signalBearerPlantSec);
+                        followThrough = Mathf.Max(rules.signalBearerPlantSec, anim ? anim.PlayAttack(rules.signalBearerPlantSec) : rules.signalBearerPlantSec);
                         EncounterSignalBus.Publish(new EncounterSignal("agincourt.volley_start", actor.transform.position, 6f, actor.gameObject));
                     }
                     break;
@@ -344,8 +364,10 @@ namespace EpochOfWar.Combat.AgincourtV2
             else if (s6Leashed && signal.Kind == "agincourt.commander_horn_broken" && state == 1)
             {
                 actor.ClearTelegraph();
+                followThrough = 0f;
                 state = 2;
                 stateTimer = 3.5f;
+                anim?.PlayIdle(force: true);
             }
         }
 
@@ -356,9 +378,13 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (trigger is MechanismTriggerKind.CrossbowShot or MechanismTriggerKind.HeavyMelee or MechanismTriggerKind.WarhammerSlam)
             {
                 actor.ClearTelegraph();
+                followThrough = 0f;
                 state = 3;
                 DropMetalPole(actor);
+                anim?.PlayIdle(force: true);
                 EncounterSignalBus.Publish(new EncounterSignal("agincourt.volley_cancelled", actor.transform.position, 6f, instigator));
+                if (actor.IsAlive)
+                    actor.ApplyDamage(new DamagePayload(24, 24, dir, 4f, true, 0, 2, instigator, true));
                 return true;
             }
             return false;
@@ -502,6 +528,11 @@ namespace EpochOfWar.Combat.AgincourtV2
                     arrowPool[i] = HostileArrowProjectile.Create(null, actor.Renderer, actor.gameObject.scene);
                     if (arrowFrames is { Length: > 0 })
                         arrowPool[i].ConfigureFrames(arrowFrames);
+                    if (arrowPool[i].TryGetComponent(out SpriteRenderer sr))
+                    {
+                        sr.sortingLayerName = "PlayFront";
+                        sr.sortingOrder = 12;
+                    }
                 }
             }
 
@@ -509,7 +540,10 @@ namespace EpochOfWar.Combat.AgincourtV2
             // Launch directly from the archer's bow center (NOT legs!)
             Vector3 origin = boughPos + new Vector3(dirSign * 0.65f, 1.35f, 0f);
             Vector2 delta = (Vector2)(targetPoint - origin);
-            float speed = ScoutArrowRules.speed;
+            float windMul = (delta.x < 0f && AgincourtWindDirector.ActiveDirector)
+                ? AgincourtWindDirector.ActiveDirector.Sample(boughPos.x, 9.5f).WestArrowSpeedMul
+                : 1f;
+            float speed = ScoutArrowRules.speed * windMul;
             float flightT = Mathf.Clamp(delta.magnitude / Mathf.Max(4f, speed), 0.12f, 1.35f);
             float vx = delta.x / flightT;
             float vy = (delta.y + 0.5f * ScoutArrowRules.gravity * flightT * flightT) / flightT;
@@ -529,7 +563,10 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (!chosen && arrowPool.Length > 0)
                 chosen = arrowPool[0];
             if (chosen)
+            {
                 chosen.Launch(origin, velocity, actor.gameObject, ScoutArrowRules);
+                CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
+            }
 
             LastArrowOrigin = origin;
             ShotsFiredCount++;
@@ -541,8 +578,10 @@ namespace EpochOfWar.Combat.AgincourtV2
             else if (s6Leashed && signal.Kind == "agincourt.commander_horn_broken" && state == 1)
             {
                 actor.ClearTelegraph();
+                followThrough = 0f;
                 state = 2;
                 stateTimer = 2.6f;
+                anim?.PlayIdle(force: true);
             }
         }
 
@@ -560,8 +599,9 @@ namespace EpochOfWar.Combat.AgincourtV2
         private readonly ModularEnemyAnimator anim;
         private readonly AgincourtV2RulesData rules;
         private readonly float aggroRange;
-        private int state; // 0=Command, 1=BlowHorn(1.4s), 2=InterruptedStagger(2.5s)
+        private int state; // 0=Command, 1=BlowHorn(1.4s), 2=InterruptedStagger(2.5s), 3=MeleeWindup
         private float hornCooldown;
+        private float meleeCooldown = 1.6f;
         private float stateTimer;
         private float followThrough;
         private bool struckThisSwing;
@@ -601,7 +641,18 @@ namespace EpochOfWar.Combat.AgincourtV2
                 if (stateTimer <= 0f)
                 {
                     state = 0;
-                    anim?.PlayIdle();
+                    anim?.EndVent();
+                }
+                return;
+            }
+
+            if (state == 4)
+            {
+                stateTimer -= dt;
+                if (stateTimer <= 0f)
+                {
+                    state = 0;
+                    anim?.PlayIdle(force: true);
                 }
                 return;
             }
@@ -631,6 +682,26 @@ namespace EpochOfWar.Combat.AgincourtV2
                 return;
             }
 
+            if (state == 3)
+            {
+                stateTimer -= dt;
+                if (stateTimer <= 0f && actor.IsTelegraphReady)
+                {
+                    if (!struckThisSwing)
+                    {
+                        float dirSign = actor.FacingRight ? 1f : -1f;
+                        Vector2 center = (Vector2)actor.transform.position + new Vector2(dirSign * 1.55f, 1.3f);
+                        if (actor.TryStrikeHero(center, new Vector2(3.2f, 3.2f), new Vector2(dirSign, 0.2f), 7.2f))
+                            struckThisSwing = true;
+                    }
+                    actor.ClearTelegraph();
+                    state = 4; // Clean follow-through recovery prevents skating while Attack finishes!
+                    stateTimer = 0.55f;
+                    meleeCooldown = 2.2f;
+                }
+                return;
+            }
+
             if (dist > aggroRange)
             {
                 if (followThrough <= 0f) anim?.PlayIdle();
@@ -639,6 +710,7 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (Mathf.Abs(dx) > 0.35f) actor.Face(dx >= 0f);
 
             hornCooldown -= dt;
+            meleeCooldown = Mathf.Max(0f, meleeCooldown - dt);
             if (hornCooldown <= 0f)
             {
                 state = 1;
@@ -646,8 +718,16 @@ namespace EpochOfWar.Combat.AgincourtV2
                 hornCooldown = rules.rainCommanderHornPeriodSec;
                 struckThisSwing = false;
                 actor.BeginTelegraph(rules.rainCommanderHornDurationSec);
-                followThrough = Mathf.Max(rules.rainCommanderHornDurationSec, anim ? anim.PlayAttack() : rules.rainCommanderHornDurationSec);
+                followThrough = Mathf.Max(rules.rainCommanderHornDurationSec, anim ? anim.PlayAttack(rules.rainCommanderHornDurationSec) : rules.rainCommanderHornDurationSec);
                 EncounterSignalBus.Publish(new EncounterSignal("agincourt.commander_horn_start", actor.transform.position, 24f, actor.gameObject, "s6"));
+            }
+            else if (dist <= 3.3f && meleeCooldown <= 0f && Mathf.Abs(target.position.y - actor.transform.position.y) <= 2.4f)
+            {
+                state = 3;
+                stateTimer = 0.55f;
+                struckThisSwing = false;
+                actor.BeginTelegraph(0.55f);
+                followThrough = Mathf.Max(1.10f, anim ? anim.PlayAttack(1.10f) : 1.10f);
             }
             else if (dist > 3.2f && actor.MoveGroundedHorizontal(2.1f, dx, dt, checkLedge: true))
             {
@@ -666,7 +746,7 @@ namespace EpochOfWar.Combat.AgincourtV2
             stateTimer = rules.rainCommanderStaggerSec;
             hornCooldown = rules.rainCommanderHornPeriodSec;
             actor.ClearTelegraph();
-            actor.ApplyStagger(rules.rainCommanderStaggerSec);
+            // Do NOT double-stagger by halting StepTick for another full 2.5s; keep exact single 2.5s interrupted window!
             anim?.PlayVent();
             EncounterSignalBus.Publish(new EncounterSignal("agincourt.commander_horn_broken", actor.transform.position, 24f, actor.gameObject, "s6"));
         }

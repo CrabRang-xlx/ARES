@@ -16,6 +16,7 @@ namespace EpochOfWar.Combat.AcreV2
         [SerializeField] private float swingPhaseSec;
         [SerializeField] private float chainLength = 3.5f;
         [SerializeField] private float deckLandY = 7.6f;
+        [SerializeField] private Transform chainVisual;
 
         private ModularEnemyActor actor;
         private ModularEnemyAnimator animator;
@@ -30,7 +31,7 @@ namespace EpochOfWar.Combat.AcreV2
         }
 
         public void ConfigureArchetype(AcreV2EnemyArchetype kind, float aggro = 16f,
-            float ampDeg = 14f, float phaseSec = 0f, float chainLen = 3.5f, float landY = 7.6f)
+            float ampDeg = 14f, float phaseSec = 0f, float chainLen = 3.5f, float landY = 7.6f, Transform chainVis = null)
         {
             archetype = kind;
             aggroRange = Mathf.Max(6f, aggro);
@@ -38,6 +39,7 @@ namespace EpochOfWar.Combat.AcreV2
             swingPhaseSec = phaseSec;
             chainLength = chainLen;
             deckLandY = landY;
+            chainVisual = chainVis;
         }
 
         public void AttachModule()
@@ -55,7 +57,7 @@ namespace EpochOfWar.Combat.AcreV2
                     actor.AddModule(new AcreBarrelPusherModule(animator, aggroRange));
                     break;
                 case AcreV2EnemyArchetype.FireCage:
-                    actor.AddModule(new AcreCagePendulumModule(animator, swingAmplitudeDeg, swingPhaseSec, chainLength, deckLandY));
+                    actor.AddModule(new AcreCagePendulumModule(animator, swingAmplitudeDeg, swingPhaseSec, chainLength, deckLandY, chainVisual));
                     break;
                 case AcreV2EnemyArchetype.SiphonCrew:
                     actor.AddModule(new AcreSiphonCrewModule(animator, aggroRange));

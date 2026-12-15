@@ -88,6 +88,7 @@ namespace EpochOfWar.Player
                 HeroAnimClip.Hurt => frameCount / 0.24f,
                 HeroAnimClip.Ignite => frameCount / 0.75f,
                 HeroAnimClip.Combo30 => comboFps * ComboSpeedMultiplier,
+                HeroAnimClip.DashAttack => movesetFps * Mathf.Max(1f, ComboSpeedMultiplier),
                 HeroAnimClip.RangedShot when rangedShotFps > 0f => rangedShotFps,
                 HeroAnimClip.BowWalkAim when rangedShotFps > 0f => rangedShotFps,
                 _ => movesetFps
@@ -176,7 +177,23 @@ namespace EpochOfWar.Player
                 (CurrentClip == HeroAnimClip.Idle || CurrentClip == HeroAnimClip.Run ||
                 CurrentClip == HeroAnimClip.Jump || CurrentClip == HeroAnimClip.BowWalkAim))
             {
+                double preservedElapsed = elapsedFrames;
+                bool preservedFinished = IsFinished;
                 PlayClip(CurrentClip, loopClip);
+                if (frameCount > 0)
+                {
+                    if (loopClip)
+                    {
+                        elapsedFrames = preservedElapsed % frameCount;
+                        SetFrame(firstFrame + (int)elapsedFrames);
+                    }
+                    else
+                    {
+                        elapsedFrames = System.Math.Min(preservedElapsed, frameCount - 1);
+                        IsFinished = preservedFinished || elapsedFrames >= frameCount - 1;
+                        SetFrame(firstFrame + (int)elapsedFrames);
+                    }
+                }
             }
         }
 

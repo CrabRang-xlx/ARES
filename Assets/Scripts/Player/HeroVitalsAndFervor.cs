@@ -532,6 +532,14 @@ namespace EpochOfWar.Player
 
         public void HealToFull() => RestoreHealth(MaxHp);
 
+        public void GrantInvulnerability(float seconds)
+        {
+            if (seconds <= 0f)
+                return;
+            EnsureInitialized();
+            invulnerableUntil = Math.Max(invulnerableUntil, Time.timeAsDouble + seconds);
+        }
+
         public void SetVictorySafeState()
         {
             EnsureInitialized();

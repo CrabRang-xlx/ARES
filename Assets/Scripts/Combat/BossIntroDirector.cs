@@ -144,6 +144,8 @@ namespace EpochOfWar.Combat
                     if (movement.TryGetComponent(out Rigidbody2D body))
                         body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
                 }
+                if (heroTransform.TryGetComponent(out HeroVitalsAndFervor vitals))
+                    vitals.GrantInvulnerability(Mathf.Max(1.5f, introDurationSec + 0.6f));
             }
 
             if (mainCamera)
@@ -184,10 +186,15 @@ namespace EpochOfWar.Combat
             {
                 roared = true;
                 if (boss)
+                {
                     boss.PlayIntroRoar();
+                    CombatEventBus.RaiseCombatSound(CombatSound.ElephantRoar);
+                }
                 if (agincourtBoss)
+                {
                     agincourtBoss.PlayIntroRoar();
-                CombatEventBus.RaiseCombatSound(CombatSound.ElephantRoar);
+                    CombatEventBus.RaiseCombatSound(CombatSound.NavalHorn);
+                }
                 CombatEventBus.RaiseCombatSound(CombatSound.GaulWarCry);
                 WaterShockwaveBus.RaiseHeavyImpact(0.75f, Vector2.down);
             }

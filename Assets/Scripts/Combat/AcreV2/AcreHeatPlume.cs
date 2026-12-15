@@ -1,5 +1,6 @@
 #nullable disable
 
+using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
 
@@ -37,6 +38,7 @@ namespace EpochOfWar.Combat.AcreV2
             if (hero.ApplyApexBonusOnce(apexBonusHeight))
             {
                 cooldown = rearmDelaySec;
+                EncounterSignalBus.Publish(new EncounterSignal("acre.heat_plume", transform.position, 2.5f, gameObject));
                 return true;
             }
             return false;

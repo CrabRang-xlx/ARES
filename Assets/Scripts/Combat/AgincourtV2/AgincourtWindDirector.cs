@@ -1,5 +1,6 @@
 #nullable disable
 
+using EpochOfWar.Core;
 using EpochOfWar.Player;
 using UnityEngine;
 
@@ -38,16 +39,31 @@ namespace EpochOfWar.Combat.AgincourtV2
     {
         [SerializeField] private HeroMovementController hero;
         private AgincourtV2RulesData rules;
+        private AgincourtWindPhase lastBroadcastPhase = (AgincourtWindPhase)(-1);
         private float clock;
 
+        public static AgincourtWindDirector ActiveDirector { get; private set; }
         public float Clock => clock;
 
-        private void Awake() => rules = AgincourtV2RulesData.Load();
+        private void Awake()
+        {
+            rules = AgincourtV2RulesData.Load();
+            ActiveDirector = this;
+        }
+
+        private void OnEnable() => ActiveDirector = this;
+
+        private void OnDisable()
+        {
+            if (ActiveDirector == this)
+                ActiveDirector = null;
+        }
 
         public void Configure(HeroMovementController targetHero)
         {
             hero = targetHero;
             rules = AgincourtV2RulesData.Load();
+            ActiveDirector = this;
         }
 
         private void Update() => StepWind(Time.deltaTime);
@@ -61,11 +77,24 @@ namespace EpochOfWar.Combat.AgincourtV2
                 AgincourtWindSample s = Sample(hero.transform.position.x, hero.BaseMoveSpeed);
                 hero.AirWindDriftX = s.AirDriftX;
                 AgincourtMudZone.ResolveTerrainMultiplier(hero);
+
+                // Broadcast wind phase changes cleanly via EncounterSignalBus so OrleansLivingBackdrop slants rain visibly!
+                if (s.Phase != lastBroadcastPhase)
+                {
+                    lastBroadcastPhase = s.Phase;
+                    float fpsMul = s.Phase == AgincourtWindPhase.Lull ? 0.90f : 1.45f;
+                    float slant = s.WindDir > 0f ? -14f : (s.WindDir < 0f ? 14f : 0f);
+                    EncounterSignalBus.Publish(new EncounterSignal("weather.wind_state", new Vector2(fpsMul, slant), 0f, gameObject));
+                }
             }
         }
 
         public AgincourtWindSample Sample(float worldX, float baseMoveSpeed = 7f)
         {
+            // Never leak S1-S6 wind drift into the untouched Boss Arena (x >= 235)!
+            if (worldX >= 235f)
+                return new AgincourtWindSample(AgincourtWindPhase.Lull, 0f, 0f, 1f);
+
             rules ??= AgincourtV2RulesData.Load();
             float halfCycle = Mathf.Max(1f, rules.windCycleSec);
             float fullCycle = halfCycle * 2f;

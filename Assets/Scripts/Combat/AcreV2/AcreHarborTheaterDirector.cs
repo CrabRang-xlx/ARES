@@ -1,6 +1,7 @@
 #nullable disable
 
 using EpochOfWar.Core;
+using EpochOfWar.Player;
 using UnityEngine;
 
 namespace EpochOfWar.Combat.AcreV2
@@ -32,6 +33,7 @@ namespace EpochOfWar.Combat.AcreV2
         private Vector3[] boatStartPos;
         private bool boatsRetreating;
         private bool subscribed;
+        private Transform heroTransform;
 
         public AcreHarborTheaterState CurrentState => state;
         public int LandingBoatCount => landingBoats != null ? landingBoats.Length : 0;
@@ -93,7 +95,16 @@ namespace EpochOfWar.Combat.AcreV2
             }
         }
 
-        private void Update() => StepTheater(Time.deltaTime);
+        private void Update()
+        {
+            if (!heroTransform && Application.isPlaying)
+            {
+                var hero = FindAnyObjectByType<HeroMovementController>();
+                if (hero) heroTransform = hero.transform;
+            }
+            float heroY = heroTransform ? heroTransform.position.y : 0f;
+            StepTheater(Time.deltaTime, heroY);
+        }
 
         public void StepTheater(float dt, float heroY = 0f)
         {

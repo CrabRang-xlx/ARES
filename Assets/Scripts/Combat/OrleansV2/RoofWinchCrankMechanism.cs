@@ -16,6 +16,7 @@ namespace EpochOfWar.Combat.OrleansV2
         private Vector3 gateClosedPos;
         private float progress;
         private bool opened;
+        private bool bonusVolleyFired;
 
         public WeakPointTag MechanismTag => WeakPointTag.ChainAnchor;
         public float Progress => progress;
@@ -62,21 +63,39 @@ namespace EpochOfWar.Combat.OrleansV2
                 progress = Mathf.Clamp01(progress + dt / windDurationSec);
                 ApplyGatePosition();
                 if (progress >= 1f)
+                {
+                    FireTowerTacticalSalvo();
                     CompleteOpen();
+                }
             }
         }
 
-        public bool CanTrigger(MechanismTriggerKind trigger) => !opened;
+        public bool CanTrigger(MechanismTriggerKind trigger) => !opened || !bonusVolleyFired;
 
         public bool TriggerMechanism(MechanismTriggerKind trigger, Vector2 hitPoint, Vector2 direction, GameObject instigator)
         {
-            if (opened)
+            if (opened && bonusVolleyFired)
                 return false;
-            progress = Mathf.Clamp01(progress + 0.55f);
-            ApplyGatePosition();
-            if (progress >= 1f)
-                CompleteOpen();
+            FireTowerTacticalSalvo();
+            if (!opened)
+            {
+                progress = Mathf.Clamp01(progress + 0.55f);
+                ApplyGatePosition();
+                if (progress >= 1f)
+                    CompleteOpen();
+            }
             return true;
+        }
+
+        private void FireTowerTacticalSalvo()
+        {
+            if (bonusVolleyFired)
+                return;
+            bonusVolleyFired = true;
+            Vector2 origin = transform.position;
+            Vector2 target = new Vector2(transform.position.x + 18f, 0.5f);
+            NavalArcherVolleyBus.RequestVolley(origin, true, target, gameObject, "wep_e2_arbalest",
+                explicitElevation: true, scheduledWave: true);
         }
 
         private void ApplyGatePosition()

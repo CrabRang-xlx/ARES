@@ -63,9 +63,25 @@ namespace EpochOfWar.Combat.AgincourtV2
                 hero.TerrainSpeedMultiplier = 1f;
                 return 1f;
             }
-            float mul = IsPointInMud(hero.transform.position) ? AgincourtV2RulesData.Load().mudSpeedMultiplier : 1f;
+            float mul = ResolvePointMultiplier(hero.transform.position);
             hero.TerrainSpeedMultiplier = mul;
             return mul;
+        }
+
+        public static float ResolvePointMultiplier(Vector2 worldPos)
+        {
+            float slowest = 1f;
+            bool inMud = false;
+            for (int i = 0; i < ActiveZones.Count; i++)
+            {
+                AgincourtMudZone z = ActiveZones[i];
+                if (!z || !z.zoneCollider || !z.zoneCollider.enabled) continue;
+                if (!z.zoneCollider.bounds.Contains(new Vector3(worldPos.x, worldPos.y, z.transform.position.z))) continue;
+                if (z.isDryDeckOverride) return 1f;
+                inMud = true;
+                slowest = Mathf.Min(slowest, Mathf.Clamp(z.mudMultiplier, 0.3f, 1.0f));
+            }
+            return inMud ? slowest : 1f;
         }
 
         private void OnTriggerStay2D(Collider2D other)

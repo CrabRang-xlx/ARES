@@ -291,7 +291,13 @@ namespace EpochOfWar.Player
             BeginSwing();
             movement.StopComboLunge();
             PlaySwingSound(true);
-            SetAttackState(HeroCombatState.JumpAttack, HeroAnimClip.JumpAttack);
+            int jumpLen = animator.GetClipLength(HeroAnimClip.JumpAttack);
+            int descentEnd = jumpLen >= 8 ? (jumpLen / 2 - 1) : -1;
+            CurrentState = HeroCombatState.JumpAttack;
+            movement.AttackMovementLocked = true;
+            movement.JumpAllowedDuringAttack = false;
+            animator.SetFacingRight(movement.FacingRight);
+            animator.PlayClip(HeroAnimClip.JumpAttack, descentEnd > 0, 0, descentEnd);
             movement.ApplyImpulseVelocity(Vector2.down * plungeSpeed);
         }
 
@@ -652,8 +658,10 @@ namespace EpochOfWar.Player
             int firstFrame = GetComboBoundary(clipLength, step);
             int lastFrame = Mathf.Max(firstFrame, GetComboBoundary(clipLength, step + 1) - 1);
             int cancelPct = equippedMelee?.id == LongswordId ? 32 : (equippedMelee?.id == WarhammerId ? 58 : 45);
-            comboCancelAtFrame = Mathf.Min(lastFrame, firstFrame + Mathf.Max(2, (lastFrame - firstFrame) * cancelPct / 100));
             comboHitAtFrame = firstFrame + Mathf.Max(0, lastFrame - firstFrame) / 3;
+            int rawCancel = firstFrame + Mathf.Max(2, (lastFrame - firstFrame) * cancelPct / 100);
+            // Always guarantee >= 2 active slash frames after comboHitAtFrame before recovery cancel opens!
+            comboCancelAtFrame = Mathf.Min(lastFrame, Mathf.Max(comboHitAtFrame + 2, rawCancel));
             comboSwept = false;
             if (movement.HorizontalInput != 0f)
                 movement.Face(movement.HorizontalInput > 0f);
@@ -741,6 +749,9 @@ namespace EpochOfWar.Player
             if (!hit)
                 HeroCombatTime.Hitstop(this, rules.plungeWhiffHitstopSeconds);
             CurrentState = HeroCombatState.PlungeRecover;
+            int jumpLen = animator.GetClipLength(HeroAnimClip.JumpAttack);
+            if (jumpLen >= 8)
+                animator.PlayClip(HeroAnimClip.JumpAttack, false, jumpLen / 2, jumpLen - 1);
             float waveRadius = equippedMelee?.id == WarhammerId ? 11.0f : 8.5f;
             WaterShockwaveBus.EmitShockwave(transform.position.x, waveRadius, equippedMelee?.id == WarhammerId ? 1.35f : 1.15f);
             WaterShockwaveBus.RaiseHeavyImpact(equippedMelee?.id == WarhammerId ? 0.92f : 0.75f, Vector2.down);
@@ -815,7 +826,7 @@ namespace EpochOfWar.Player
             if (movement.IsGrounded)
                 state = movement.HorizontalInput == 0f ? HeroCombatState.Idle : HeroCombatState.Run;
 
-            if (animator.CurrentClip == HeroAnimClip.Hurt && !animator.IsFinished && movement.IsGrounded)
+            if (animator.CurrentClip == HeroAnimClip.Hurt && !animator.IsFinished)
                 return;
             if (!force && state == CurrentState && animator.CurrentClip != HeroAnimClip.Hurt)
                 return;
@@ -840,13 +851,14 @@ namespace EpochOfWar.Player
             if (!vitals || keyboard == null || movement.MovementLocked || HeroCombatTime.IsInHitstop)
                 return;
 
-            if (keyboard.qKey.wasPressedThisFrame || keyboard.digit1Key.wasPressedThisFrame)
+            // Keep 1/2 reserved exclusively for Active Item slots in CombatHudController (no keybind overlap).
+            if (keyboard.qKey.wasPressedThisFrame)
                 vitals.TryCastHeal();
-            else if (keyboard.rKey.wasPressedThisFrame || keyboard.digit2Key.wasPressedThisFrame)
+            else if (keyboard.rKey.wasPressedThisFrame)
                 vitals.TryCastWeaponEnchant();
-            else if (keyboard.cKey.wasPressedThisFrame || keyboard.digit3Key.wasPressedThisFrame)
+            else if (keyboard.cKey.wasPressedThisFrame)
                 vitals.TryCastLinebreaker();
-            else if (keyboard.vKey.wasPressedThisFrame || keyboard.digit4Key.wasPressedThisFrame)
+            else if (keyboard.vKey.wasPressedThisFrame)
                 vitals.TryCastAresEdict();
         }
 
@@ -943,8 +955,8 @@ namespace EpochOfWar.Player
             Vector2 center = origin + swingDirection * (range * 0.5f);
             Vector2 size = new Vector2(range, Mathf.Min(range, bounds.size.y));
 
-            // Allow Warhammer / Heavy swings to smash interactive wooden barriers, oil carts, and weak-point chains
-            if (isWarhammer || isFinisher)
+            // Allow any melee swing to activate interactive world mechanisms (valves, chains, stake gates),
+            // while reserving enemy weak-point melee triggers for Warhammer / Heavy finishers.
             {
                 MechanismTriggerKind trig = isWarhammer ? MechanismTriggerKind.WarhammerSlam : MechanismTriggerKind.HeavyMelee;
                 Collider2D[] mechHits = Physics2D.OverlapBoxAll(center, size, 0f);
@@ -952,12 +964,21 @@ namespace EpochOfWar.Player
                 {
                     Collider2D mc = mechHits[m];
                     if (!mc || mc.gameObject == gameObject) continue;
-                    IWeakPointTarget wp = mc.GetComponentInParent<IWeakPointTarget>();
-                    if (wp != null && wp.IsWeakPointActive)
-                        wp.OnWeakPointTriggered(trig, mc.bounds.center, swingDirection, gameObject);
+                    if (isWarhammer || isFinisher)
+                    {
+                        IWeakPointTarget wp = mc.GetComponentInParent<IWeakPointTarget>();
+                        if (wp != null && wp.IsWeakPointActive)
+                            wp.OnWeakPointTriggered(trig, mc.bounds.center, swingDirection, gameObject);
+                    }
                     IInteractiveMechanism mech = mc.GetComponentInParent<IInteractiveMechanism>();
-                    if (mech != null && mech.CanTrigger(trig))
-                        mech.TriggerMechanism(trig, mc.bounds.center, swingDirection, gameObject);
+                    if (mech != null && mech.CanTrigger(trig) &&
+                        mech.TriggerMechanism(trig, mc.bounds.center, swingDirection, gameObject))
+                    {
+                        CombatEventBus.RaisePlayerImpact(mc.bounds.center, swingDirection,
+                            new DamageResult(true, false, false, false, false, 1), isWarhammer);
+                        HeroCombatTime.HitstopFrames(this, 3);
+                        WaterShockwaveBus.RaiseHeavyImpact(0.24f, swingDirection);
+                    }
                 }
             }
 

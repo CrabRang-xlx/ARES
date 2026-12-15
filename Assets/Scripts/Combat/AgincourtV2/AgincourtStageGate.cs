@@ -19,6 +19,7 @@ namespace EpochOfWar.Combat.AgincourtV2
 
         private bool opened;
         private bool subscribed;
+        private float openFade;
 
         public bool IsOpen => opened;
         public bool IsBlocking => gateCollider && gateCollider.enabled;
@@ -32,7 +33,20 @@ namespace EpochOfWar.Combat.AgincourtV2
 
         private void Update()
         {
-            if (opened || !heroTransform) return;
+            if (opened)
+            {
+                if (gateRenderer && gateRenderer.enabled)
+                {
+                    openFade = Mathf.Clamp01(openFade + Time.deltaTime * 2.6f);
+                    Color c = gateRenderer.color;
+                    c.a = 1f - openFade;
+                    gateRenderer.color = c;
+                    if (openFade >= 1f)
+                        gateRenderer.enabled = false;
+                }
+                return;
+            }
+            if (!heroTransform) return;
             if (Mathf.Abs(heroTransform.position.x - transform.position.x) <= autoOpenDistance)
                 OpenGate();
         }
@@ -70,8 +84,11 @@ namespace EpochOfWar.Combat.AgincourtV2
         {
             if (opened) return;
             opened = true;
+            openFade = 0f;
             if (gateCollider) gateCollider.enabled = false;
-            if (gateRenderer) gateRenderer.enabled = false;
+            if (!Application.isPlaying && gateRenderer)
+                gateRenderer.enabled = false;
+            EncounterSignalBus.Publish(new EncounterSignal("agincourt.stake_gate_down", transform.position, 4f, gameObject));
         }
 
         private void OnSignal(EncounterSignal signal)

@@ -31,6 +31,7 @@ namespace EpochOfWar.Player
         private Collider2D droppedPlatform;
         private double jumpBufferedUntil = double.NegativeInfinity;
         private double coyoteUntil = double.NegativeInfinity;
+        private double jumpUngroundUntil = double.NegativeInfinity;
         private bool dropRequested;
         private bool jumpHeld;
         private bool canCutJump;
@@ -75,6 +76,7 @@ namespace EpochOfWar.Player
             float currentRise = (vel.y * vel.y) / (2f * g);
             vel.y = Mathf.Sqrt(2f * g * (currentRise + extraHeight));
             Body.linearVelocity = vel;
+            canCutJump = false;
             apexBonusUsedThisJump = true;
             return true;
         }
@@ -169,6 +171,7 @@ namespace EpochOfWar.Player
                 {
                     velocity.y = jumpSpeed;
                     canCutJump = true;
+                    jumpUngroundUntil = Time.timeAsDouble + 0.08d;
                     ClearGrounding();
                     jumpBufferedUntil = double.NegativeInfinity;
                     jumped = true;
@@ -201,6 +204,7 @@ namespace EpochOfWar.Player
             ClearSimulatedInput();
             StopComboLunge();
             jumpBufferedUntil = double.NegativeInfinity;
+            jumpUngroundUntil = double.NegativeInfinity;
             canCutJump = false;
         }
 
@@ -265,6 +269,7 @@ namespace EpochOfWar.Player
             ClearGrounding();
             jumpBufferedUntil = double.NegativeInfinity;
             coyoteUntil = double.NegativeInfinity;
+            jumpUngroundUntil = double.NegativeInfinity;
             dropRequested = false;
             canCutJump = false;
             simulatedDashPressed = false;
@@ -295,7 +300,9 @@ namespace EpochOfWar.Player
         private void RefreshGrounding()
         {
             groundCollider = null;
-            if (Body.linearVelocity.y <= 0.01f)
+            bool allowSolidSlopeGround = Time.timeAsDouble >= jumpUngroundUntil && Body.linearVelocity.y <= 7.5f;
+            bool allowOneWayGround = Time.timeAsDouble >= jumpUngroundUntil && Body.linearVelocity.y <= 0.15f;
+            if (allowSolidSlopeGround)
             {
                 Vector2 size = groundCheckSize;
                 Vector2 center = Body.position;
@@ -332,7 +339,7 @@ namespace EpochOfWar.Player
                         break;
                     }
 
-                    if (feetY + size.y * 0.5f >= hit.bounds.max.y)
+                    if (allowOneWayGround && feetY + size.y * 0.5f >= hit.bounds.max.y)
                         groundCollider = hit;
                 }
             }

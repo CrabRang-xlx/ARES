@@ -37,16 +37,16 @@ namespace EpochOfWar.Combat.OrleansV2
             if (oilColumnRenderer)
                 oilColumnRenderer.enabled = false; // Completely shut off front boiling-oil stream!
 
-            Vector2 splashCenter = (Vector2)transform.position + new Vector2(2.6f, 0.25f);
-            Collider2D[] hits = Physics2D.OverlapCircleAll(splashCenter + new Vector2(0f, 1.15f), 3.6f);
+            Vector2 splashCenter = (Vector2)transform.position + new Vector2(3.6f, 0.25f);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(splashCenter + new Vector2(0f, 1.15f), 4.8f);
             for (int i = 0; i < hits.Length; i++)
             {
                 ModularEnemyActor enemy = hits[i].GetComponentInParent<ModularEnemyActor>();
                 if (enemy && enemy.IsAlive)
-                    enemy.ApplyDamage(new DamagePayload(34, 24, Vector2.right, 5f, true, 0, 2, instigator, false));
+                    enemy.ApplyDamage(new DamagePayload(38, 24, Vector2.right, 5f, true, 0, 2, instigator, false));
             }
-            WaterShockwaveBus.EmitShockwave(splashCenter.x, 4.5f, 0.6f);
-            EncounterSignalBus.Publish(new EncounterSignal("orleans.oil_valve_divert", splashCenter, 3.6f, instigator, "gatehouse"));
+            WaterShockwaveBus.EmitShockwave(splashCenter.x, 4.8f, 0.65f);
+            EncounterSignalBus.Publish(new EncounterSignal("orleans.oil_valve_divert", splashCenter, 4.8f, instigator, "gatehouse"));
         }
 
         private void Update() => StepHazard(Time.deltaTime);

@@ -34,6 +34,29 @@ namespace EpochOfWar.Combat.OrleansV2
 
         private void Awake() => EnsureRefs();
 
+        private void OnEnable() => CombatEventBus.OnHeroRespawned += HandleRespawn;
+
+        private void OnDisable() => CombatEventBus.OnHeroRespawned -= HandleRespawn;
+
+        private void HandleRespawn(string checkpointId, Vector3 pos) => RestoreImmediate();
+
+        public void RestoreImmediate()
+        {
+            EnsureRefs();
+            state = 0;
+            timer = 0f;
+            if (visualRenderer && visualRenderer.transform != transform)
+                visualRenderer.transform.localPosition = Vector3.zero;
+            else
+                transform.position = restPosition;
+            if (solidCollider) solidCollider.enabled = true;
+            if (visualRenderer)
+            {
+                visualRenderer.enabled = true;
+                visualRenderer.color = Color.white;
+            }
+        }
+
         private void OnCollisionEnter2D(Collision2D collision)
         {
             if (state == 0 && collision.collider.CompareTag("Player"))
@@ -61,9 +84,10 @@ namespace EpochOfWar.Combat.OrleansV2
             if (state == 1)
             {
                 float jitter = Mathf.Sin(Time.time * 54f) * 0.08f;
-                transform.position = restPosition + new Vector3(jitter, -0.04f, 0f);
+                if (visualRenderer && visualRenderer.transform != transform)
+                    visualRenderer.transform.localPosition = new Vector3(jitter, -0.04f, 0f);
                 if (visualRenderer)
-                    visualRenderer.color = new Color(1f, 0.82f, 0.68f, 1f);
+                    visualRenderer.color = new Color(1f, 0.78f, 0.56f, 1f);
                 if (timer <= 0f)
                 {
                     state = 2;
@@ -75,14 +99,7 @@ namespace EpochOfWar.Combat.OrleansV2
             }
             else if (state == 2 && timer <= 0f)
             {
-                state = 0;
-                transform.position = restPosition;
-                if (solidCollider) solidCollider.enabled = true;
-                if (visualRenderer)
-                {
-                    visualRenderer.enabled = true;
-                    visualRenderer.color = Color.white;
-                }
+                RestoreImmediate();
             }
         }
     }

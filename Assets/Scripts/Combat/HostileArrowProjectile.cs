@@ -152,6 +152,10 @@ namespace EpochOfWar.Combat
                     bool hitsPlayer = collider.gameObject.layer == playerLayer;
                     if (!hitsPlayer && collider.isTrigger)
                         continue;
+                    // Allow hostile arrows fired from elevated perches/ridges to pass cleanly through one-way decks.
+                    if (!hitsPlayer && collider.usedByEffector &&
+                        collider.TryGetComponent(out PlatformEffector2D effector) && effector.useOneWay)
+                        continue;
 
                     IDamageable target = hitsPlayer ? collider.GetComponentInParent<IDamageable>() : null;
                     if (hitsPlayer && (target == null || !target.IsAlive))

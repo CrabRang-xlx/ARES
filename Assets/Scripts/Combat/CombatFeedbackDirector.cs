@@ -97,6 +97,7 @@ namespace EpochOfWar.Combat
             CombatEventBus.OnHeroHurt += HeroHurt;
             CombatEventBus.OnHeroDied += HeroDied;
             CombatEventBus.OnCombatSound += Play;
+            CombatEventBus.OnAttackSound += Play;
             CombatEventBus.OnFervorSkillCast += SkillCast;
             CombatEventBus.OnBrazierIgnited += BrazierIgnited;
             CombatEventBus.OnQuiverPickedUp += QuiverPickedUp;
@@ -114,6 +115,7 @@ namespace EpochOfWar.Combat
             CombatEventBus.OnHeroHurt -= HeroHurt;
             CombatEventBus.OnHeroDied -= HeroDied;
             CombatEventBus.OnCombatSound -= Play;
+            CombatEventBus.OnAttackSound -= Play;
             CombatEventBus.OnFervorSkillCast -= SkillCast;
             CombatEventBus.OnBrazierIgnited -= BrazierIgnited;
             CombatEventBus.OnQuiverPickedUp -= QuiverPickedUp;
@@ -246,7 +248,6 @@ namespace EpochOfWar.Combat
             else if (result.GuardBroken)
                 message = LocalizationService.Get("combat.popup.guard_break") + " " + message;
             ShowPopup(message, position + Vector3.up * 0.5f, tint);
-            Play(block ? CombatSound.ShieldClang : heavy ? CombatSound.HitHeavy : CombatSound.HitFlesh);
         }
 
         private void HeroHurt(Vector2 direction, int amount)
@@ -374,12 +375,14 @@ namespace EpochOfWar.Combat
             }
         }
 
-        private void Play(CombatSound sound)
+        private void Play(CombatSound sound) => Play(sound, null);
+
+        private void Play(CombatSound sound, WeaponData weapon)
         {
             if (!audioSource || !Application.isPlaying)
                 return;
 
-            AudioClip clip = ProceduralCombatAudio.GetClip(sound);
+            AudioClip clip = ProceduralCombatAudio.GetWeaponClip(sound, weapon);
             if (!clip)
                 return;
 

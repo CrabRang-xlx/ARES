@@ -238,35 +238,58 @@ namespace EpochOfWar.Combat.Modular
             return true;
         }
 
+        private bool TryFindSupportingGround(Vector2 feetPos, float maxDrop, out float surfaceY)
+        {
+            const float probeAbove = 0.16f;
+            Vector2 origin = new Vector2(feetPos.x, feetPos.y + probeAbove);
+            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, Vector2.down, probeAbove + maxDrop, WalkableGroundMask);
+            bool found = false;
+            float bestY = float.NegativeInfinity;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                RaycastHit2D hit = hits[i];
+                if (!hit.collider || !hit.collider.enabled || hit.collider.isTrigger)
+                    continue;
+                // Ignore rays that start INSIDE an overhead deck collider or hit underside/wall normals
+                if (hit.distance <= 0.001f || hit.normal.y < 0.5f)
+                    continue;
+                if (hit.point.y > feetPos.y + probeAbove)
+                    continue;
+                if (!found || hit.point.y > bestY)
+                {
+                    bestY = hit.point.y;
+                    found = true;
+                }
+            }
+            surfaceY = bestY;
+            return found;
+        }
+
         private void StepCorpsePhysics(float dt)
         {
             if (corpseSplashed)
                 return;
 
             Vector3 pos = transform.position;
-            // Check whether solid or one-way enabled ground supports the corpse right underneath.
-            RaycastHit2D groundHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.55f), Vector2.down, 0.85f, WalkableGroundMask);
-            bool supported = groundHit.collider && groundHit.collider.enabled;
-            if (supported)
+            // Only snap to a valid top surface strictly at/below the corpse's feet (never snag underneath overhead one-way decks!)
+            if (corpseFallSpeed <= 0.01f && TryFindSupportingGround(pos, 0.28f, out float supportY))
             {
                 corpseFallSpeed = 0f;
-                if (Mathf.Abs(pos.y - groundHit.point.y) <= 0.65f)
-                {
-                    pos.y = groundHit.point.y;
-                    transform.position = pos;
-                }
+                pos.y = supportY;
+                transform.position = pos;
                 return;
             }
 
-            // Unsupported (airborne grappler, canopy scout, or collapsing plank vanished): fall naturally under gravity!
+            // Unsupported (airborne grappler, canopy scout, knocked off plank, or collapsing plank vanished): fall naturally under gravity!
+            float prevY = pos.y;
             corpseFallSpeed = Mathf.Min(18f, corpseFallSpeed + 26f * dt);
-            pos.y -= corpseFallSpeed * dt;
+            float fallStep = corpseFallSpeed * dt;
+            pos.y -= fallStep;
 
-            // Catch lower solid/one-way deck cleanly without hovering
-            RaycastHit2D landHit = Physics2D.Raycast(new Vector2(pos.x, pos.y + 0.45f), Vector2.down, 0.70f, WalkableGroundMask);
-            if (landHit.collider && landHit.collider.enabled && pos.y <= landHit.point.y + 0.25f)
+            // Sweep across the full frame drop from prevY down to pos.y so corpses land cleanly on lower decks without hovering or tunneling
+            if (TryFindSupportingGround(new Vector2(pos.x, prevY), fallStep + 0.18f, out float landY) && landY >= pos.y - 0.12f)
             {
-                pos.y = landHit.point.y;
+                pos.y = landY;
                 corpseFallSpeed = 0f;
                 transform.position = pos;
                 return;

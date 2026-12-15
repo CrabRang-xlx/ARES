@@ -492,7 +492,7 @@ namespace EpochOfWar.Editor
                 Material cloudMat = source ? source.sharedMaterial : layout.Unlit;
                 int sortLayer = source ? source.sortingLayerID : SortingLayer.NameToID("Sky");
                 int sortOrder = source ? source.sortingOrder : -10;
-                float cloudY = 11.2f;
+                float cloudY = 8.8f;
                 float tileW = highClouds.bounds.size.x;
                 if (!clouds.TryGetComponent(out DriftingCloudLayer drift))
                     drift = clouds.gameObject.AddComponent<DriftingCloudLayer>();
@@ -804,7 +804,7 @@ namespace EpochOfWar.Editor
                 Shrine(s1, "ShrineAres_Agincourt_Start", 10.5f, 0f);
                 Prop(s1, "PROP_AgincourtV2_MuddyWarCampTent", 14.0f, 0f);
                 Quiver(s1, 1, 18.2f, 0f);
-                AnimatedBonfire(Prop(s1, "PROP_Agincourt_MudBonfire", 24.5f, 0f), 1.0f, 1.0f, 3.2f, 7.2f, 0.3f);
+                AnimatedBonfire(Prop(s1, "PROP_Agincourt_MudBonfire", 24.5f, 0f), 1.78f, 1.05f, 3.2f, 7.2f, 0.3f, -1);
                 Prop(s1, "PROP_AgincourtV2_ChevalDeFrise", 30.5f, 0f);
                 Prop(s1, "PROP_AgincourtV2_ArrowSupplyCart", 36.5f, 0f);
 
@@ -819,13 +819,13 @@ namespace EpochOfWar.Editor
                 Transform s3 = screens[2];
                 BuildStakeGate(s3, "AgincourtStakeGate_S3", 88.5f, 99.1f, 0f);
                 Quiver(s3, 3, 102.5f, 0f);
-                AnimatedBonfire(Prop(s3, "PROP_Agincourt_MudBonfire", 100.2f, 0f), 1.0f, 1.0f, 3.2f, 7.2f, 1.1f);
+                AnimatedBonfire(Prop(s3, "PROP_Agincourt_MudBonfire", 100.2f, 0f), 1.78f, 1.05f, 3.2f, 7.2f, 1.1f, -1);
                 Prop(s3, "PROP_AgincourtV2_ArrowSupplyCart", 104.2f, 0f);
 
-                // Screen 4: Tramecourt Woods LeeZone + Watch Post + Bogged Banner in Trench + Oak Boughs seated cleanly on decks (zero brown boxes!)
+                // Screen 4: Tramecourt Woods LeeZone + Grounded Watch Post in Trench Bay + Bogged Banner + Oak Boughs seated cleanly on decks
                 Transform s4 = screens[3];
                 Shrine(s4, "ShrineAres_Agincourt_Mid", 120.5f, 0f);
-                Prop(s4, "PROP_AgincourtV2_MuddyWatchPost", 125.8f, 0f);
+                Prop(s4, "PROP_AgincourtV2_MuddyWatchPost", 128.5f, -3.00f);
                 Prop(s4, "PROP_AgincourtV2_OakCanopyBough", 133.5f, 0f);
                 Prop(s4, "PROP_AgincourtV2_BoggedKnightBanner", 139.0f, -3.00f);
                 Prop(s4, "PROP_AgincourtV2_OakCanopyBough", 153.5f, 0.80f);
@@ -836,13 +836,13 @@ namespace EpochOfWar.Editor
                 Prop(s5, "PROP_AgincourtV2_ShatteredWagon", 181.5f, 0f);
                 BuildConductivePuddle(s5, 191.0f, 0f, 5.2f);
                 Prop(s5, "PROP_AgincourtV2_MuddyWarCampTent", 194.2f, 0f);
-                AnimatedBonfire(Prop(s5, "PROP_Agincourt_MudBonfire", 196.2f, 0f), 1.0f, 1.0f, 3.2f, 7.2f, 2.0f);
+                AnimatedBonfire(Prop(s5, "PROP_Agincourt_MudBonfire", 196.2f, 0f), 1.78f, 1.05f, 3.2f, 7.2f, 2.0f, -1);
                 Shrine(s5, "ShrineAres_Agincourt_S5", 199.5f, 0f);
                 Quiver(s5, 5, 189.2f, 0f);
 
                 // Screen 6: Ridge Commander Arena + Flat-Seated WatchPost + Non-Blocking S6 Visual Passage Marker at x=230.4!
                 Transform s6 = screens[5];
-                Prop(s6, "PROP_AgincourtV2_MuddyWatchPost", 212.5f, 0.90f);
+                Prop(s6, "PROP_AgincourtV2_MuddyWatchPost", 215.2f, 0.90f);
                 Prop(s6, "PROP_AgincourtV2_OakCanopyBough", 214.0f, 0.90f);
                 Transform s6Gate = Place(s6, "AgincourtStageGate_S6", 230.4f, 0f);
                 SpriteRenderer gateSr = Renderer(s6Gate, Art("PROP_AgincourtV2_ChevalDeFrise").FirstOrDefault(), lit, "PlayBack", 2);
@@ -1057,8 +1057,8 @@ namespace EpochOfWar.Editor
                 Transform pavilion = Prop(arena, "PROP_Agincourt_RoyalPavilion", 264.0f);
                 if (pavilion.TryGetComponent(out SpriteRenderer pavSr))
                     pavSr.color = new Color32(198, 204, 220, 255);
-                AnimatedBonfire(Prop(arena, "PROP_Agincourt_MudBonfire", 254.0f), 1.45f, 1.70f, 4.2f, 9.4f, 0.9f);
-                AnimatedBonfire(Prop(arena, "PROP_Agincourt_MudBonfire", 278.0f), 1.45f, 1.70f, 4.2f, 9.4f, 2.4f);
+                AnimatedBonfire(Prop(arena, "PROP_Agincourt_MudBonfire", 254.0f), 1.82f, 1.25f, 4.2f, 9.4f, 0.9f, -1);
+                AnimatedBonfire(Prop(arena, "PROP_Agincourt_MudBonfire", 278.0f), 1.82f, 1.25f, 4.2f, 9.4f, 2.4f, -1);
                 Prop(arena, "PROP_Agincourt_Banners", 247.5f);
                 Prop(arena, "PROP_Agincourt_Banners", 284.5f);
                 Prop(arena, "PROP_Agincourt_StakePalisade", 293.0f);
@@ -1479,7 +1479,7 @@ namespace EpochOfWar.Editor
                 return sr;
             }
 
-            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.4f, float outerRadius = 8.0f, float phaseOffset = 0f)
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.4f, float outerRadius = 8.0f, float phaseOffset = 0f, int sortingOrder = -1)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
                 flame.localScale = new Vector3(flameScale, flameScale, 1f);
@@ -1490,7 +1490,7 @@ namespace EpochOfWar.Editor
                     if (loop.targetRenderer)
                     {
                         loop.targetRenderer.sortingLayerName = "PlayBack";
-                        loop.targetRenderer.sortingOrder = 4;
+                        loop.targetRenderer.sortingOrder = sortingOrder;
                     }
                 }
                 return FireLightOnly(prop, 0f, flameOffsetY + 0.45f, intensity, outerRadius);
@@ -1514,6 +1514,11 @@ namespace EpochOfWar.Editor
             private (Transform flame, Light2D light) Fire(Transform prop, float offsetY)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BrazierFire_16f", offsetY);
+                if (flame.TryGetComponent(out AnimatedSpriteLoop2D loop) && loop.targetRenderer)
+                {
+                    loop.targetRenderer.sortingLayerName = "PlayBack";
+                    loop.targetRenderer.sortingOrder = -1;
+                }
                 var light = Place(prop, "Warm Fire Light", prop.position.x, prop.position.y + offsetY)
                     .gameObject.AddComponent<Light2D>();
                 light.lightType = Light2D.LightType.Point;
@@ -1565,7 +1570,7 @@ namespace EpochOfWar.Editor
                 if (shrine.TryGetComponent(out SpriteRenderer shrineSr))
                     shrineSr.color = new Color32(194, 206, 224, 255);
                 Transform brazier = Prop(parent, "PROP_Orleans_Brazier", x + 2.55f, y);
-                var (flame, light) = Fire(brazier, 0.85f);
+                var (flame, light) = Fire(brazier, 0.96f);
                 flame.gameObject.SetActive(false);
                 light.enabled = false;
 

@@ -120,6 +120,8 @@ namespace EpochOfWar.WorldMap
         private Text warSmokeLabel;
         private Image warSmokeFill;
         private Text langBtnLabel;
+        private Text resetRunBtnLabel;
+        private Text quitBtnLabel;
 
         // Bottom location banner & toast
         private Text locationBannerLabel;
@@ -1066,10 +1068,12 @@ namespace EpochOfWar.WorldMap
             CloseActiveModal(checkSmokeTrigger: false);
             activeModal = WorldMapModalKind.PostBossChoice;
             RectTransform frame = CreateModalFrame("PostBoss Choice Modal", new Vector2(1020f, 540f));
-            AddHeaderRibbon(frame, LocalizationService.Get("boss.victory.title"), 208f, 32, width: 570f);
+            string bossTitleKey = IsEra2 ? "boss.victory.era2.title" : "boss.victory.title";
+            string bossSubKey = IsEra2 ? "boss.victory.era2.subtitle" : "boss.victory.subtitle";
+            AddHeaderRibbon(frame, LocalizationService.Get(bossTitleKey), 208f, 32, width: 620f);
             CreateGoldPill(frame, new Vector2(398f, 208f));
 
-            Text sub = CreateLabel(frame, "Sub", LocalizationService.Get("boss.victory.subtitle"),
+            Text sub = CreateLabel(frame, "Sub", LocalizationService.Get(bossSubKey),
                 new Vector2(0f, 134f), new Vector2(900f, 56f), 23, CreamText);
             sub.horizontalOverflow = HorizontalWrapMode.Wrap;
             GameTypography.StyleEpicTitle(sub, 23, CreamText, bold: false);
@@ -1120,7 +1124,8 @@ namespace EpochOfWar.WorldMap
             CloseActiveModal(checkSmokeTrigger: false);
             activeModal = WorldMapModalKind.EraComplete;
             int eraOrd = runService?.State?.eraOrder ?? 1;
-            bool canAdvanceNext = eraOrd == 1 || eraOrd == 2;
+            // Ship Era 1 + Era 2 complete campaign loop (Era 1 -> Era 2 -> Campaign Finale; no dead-end jump into unfinished Era 3)
+            bool canAdvanceNext = eraOrd == 1;
             RectTransform frame = CreateModalFrame("Era Complete Modal", new Vector2(920f, 470f));
             string titleKey = eraOrd == 1 ? "era1.complete.title" : (eraOrd == 2 ? "era2.complete.title" : "era3.complete.title");
             string bodyKey = eraOrd == 1 ? "era1.complete.body" : (eraOrd == 2 ? "era2.complete.body" : "era3.complete.body");
@@ -1396,13 +1401,35 @@ namespace EpochOfWar.WorldMap
             capImg.sprite = GetIndexedSprite(prefWaxSeals, 3);
             capImg.preserveAspect = true;
 
-            // Bilingual 中/EN toggle directly beneath top-right bar
+            // Bilingual 中/EN toggle + New Campaign + Quit utility buttons cleanly aligned beneath top-right bar
             RectTransform langBtn = CreateButton(parent, "LanguageToggleBtn", "", new Vector2(0f, 0f), new Vector2(114f, 38f), BronzeBtn,
                 () => LocalizationService.ToggleLanguage());
             langBtn.anchorMin = langBtn.anchorMax = Vector2.one;
             langBtn.anchoredPosition = new Vector2(-78f, -118f);
             langBtnLabel = langBtn.GetComponentInChildren<Text>();
             GameTypography.StyleHudPixel(langBtnLabel, 19, CreamText);
+
+            RectTransform resetBtn = CreateButton(parent, "ResetRunBtn", "", new Vector2(0f, 0f), new Vector2(114f, 38f), BronzeBtn, () =>
+            {
+                if (isRollingOrMoving) return;
+                runService.StartNewCampaign();
+                RebuildTrackNodes();
+                RefreshAllVisuals();
+                OpenPreferenceModal();
+            });
+            resetBtn.anchorMin = resetBtn.anchorMax = Vector2.one;
+            resetBtn.anchoredPosition = new Vector2(-202f, -118f);
+            resetRunBtnLabel = resetBtn.GetComponentInChildren<Text>();
+            GameTypography.StyleHudPixel(resetRunBtnLabel, 18, CreamText);
+
+            RectTransform quitBtn = CreateButton(parent, "QuitGameBtn", "", new Vector2(0f, 0f), new Vector2(98f, 38f), CrimsonBtn, () =>
+            {
+                Application.Quit();
+            });
+            quitBtn.anchorMin = quitBtn.anchorMax = Vector2.one;
+            quitBtn.anchoredPosition = new Vector2(-318f, -118f);
+            quitBtnLabel = quitBtn.GetComponentInChildren<Text>();
+            GameTypography.StyleHudPixel(quitBtnLabel, 18, CreamText);
         }
 
         private void BuildBottomLocationRibbon(RectTransform parent)
@@ -1585,6 +1612,10 @@ namespace EpochOfWar.WorldMap
                 goldLabel.text = st.gold.ToString();
             if (loadoutBtnLabel)
                 loadoutBtnLabel.text = LocalizationService.Get("worldmap.btn.loadout");
+            if (resetRunBtnLabel)
+                resetRunBtnLabel.text = LocalizationService.Get("worldmap.btn.reset");
+            if (quitBtnLabel)
+                quitBtnLabel.text = LocalizationService.Get("worldmap.btn.quit");
 
             if (prefSealImage)
             {

@@ -85,7 +85,8 @@ namespace EpochOfWar.Editor
             Material unlit = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/MAT_PixelUnlit.mat");
             if (!sky || !clouds || !lit || !unlit || !hero.TryGetComponent(out CombatHudController hud) ||
                 !hero.TryGetComponent<HeroWeaponMovesetLibrary>(out _) || !hero.TryGetComponent<FervorSkillVfxBridge>(out _))
-                throw new InvalidOperationException("[Orleans] Missing verified combat foundation in template scene.");
+                throw new InvalidOperationException(
+                    $"[Orleans] Missing verified combat foundation in template scene: sky={sky != null}, clouds={clouds != null}, lit={lit != null}, unlit={unlit != null}, hud={hero.GetComponent<CombatHudController>() != null}, moveset={hero.GetComponent<HeroWeaponMovesetLibrary>() != null}, fervorVfx={hero.GetComponent<FervorSkillVfxBridge>() != null}.");
 
             // Clean old Thermopylae level geometry while preserving Hero combat/HUD/VFX/audio & URP 2D Camera
             foreach (GameObject root in scene.GetRootGameObjects())
@@ -944,8 +945,8 @@ namespace EpochOfWar.Editor
                 FireLightOnly(eastGate, -1.6f, 2.5f, 3.2f, 7.6f);
                 FireLightOnly(eastGate, 1.6f, 4.8f, 3.8f, 8.6f);
                 // Native 1.0x pixel flames (zero Mixels!) with generous horizontal clearance from courtyard banners
-                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 245.5f, 2.0f), 1.05f, 1.0f, 3.8f, 8.6f, 0.7f);
-                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 277.0f, 2.0f), 1.05f, 1.0f, 3.8f, 8.6f, 2.1f);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 245.5f, 2.0f), 1.78f, 1.05f, 3.8f, 8.6f, 0.7f, -1);
+                AnimatedBonfire(Prop(s7, "LM_Orleans_WarBonfire", 277.0f, 2.0f), 1.78f, 1.05f, 3.8f, 8.6f, 2.1f, -1);
                 Prop(s7, "PROP_Orleans_Banners", 251.2f, 2.0f);
                 Prop(s7, "PROP_Orleans_Banners", 273.5f, 2.0f);
 
@@ -1237,7 +1238,7 @@ namespace EpochOfWar.Editor
                 return sr;
             }
 
-            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f, int sortingOrder = 4)
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f, int sortingOrder = -1)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
                 flame.localScale = new Vector3(flameScale, flameScale, 1f);
@@ -1272,6 +1273,11 @@ namespace EpochOfWar.Editor
             private (Transform flame, Light2D light) Fire(Transform prop, float offsetY)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BrazierFire_16f", offsetY);
+                if (flame.TryGetComponent(out AnimatedSpriteLoop2D loop) && loop.targetRenderer)
+                {
+                    loop.targetRenderer.sortingLayerName = "PlayBack";
+                    loop.targetRenderer.sortingOrder = -1;
+                }
                 var light = Place(prop, "Warm Fire Light", prop.position.x, prop.position.y + offsetY)
                     .gameObject.AddComponent<Light2D>();
                 light.lightType = Light2D.LightType.Point;

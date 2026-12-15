@@ -3748,24 +3748,28 @@ MonoBehaviour:
     parallaxFactorX: 0
     parallaxFactorY: 0
     initialPos: {x: 20, y: 6.6750007, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: Clouds
     layerRoot: {fileID: 1483912701}
     parallaxFactorX: 0.05
     parallaxFactorY: 0.42
     initialPos: {x: 0, y: 0, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: BG3
     layerRoot: {fileID: 1587086771}
     parallaxFactorX: 0.14
     parallaxFactorY: 0.86
     initialPos: {x: 0, y: -2.89, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: BG2
     layerRoot: {fileID: 1891297481}
     parallaxFactorX: 0.36
     parallaxFactorY: 0.96
     initialPos: {x: 0, y: -2.89, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   flickeringBraziers:
   - {fileID: 1964026933}

@@ -743,7 +743,9 @@ namespace EpochOfWar.Combat
                 "golden_horn" => LocalizationService.Get("stage.Era3_GoldenHorn.name"),
                 _ => string.Empty
             };
-            string headline = LocalizationService.Get(isBoss ? "boss.victory.title" : "battle.victory.title");
+            string bossTitleKey = StageKey() == "agincourt" ? "boss.victory.era2.title" : "boss.victory.title";
+            string bossSubKey = StageKey() == "agincourt" ? "boss.victory.era2.subtitle" : "boss.victory.subtitle";
+            string headline = LocalizationService.Get(isBoss ? bossTitleKey : "battle.victory.title");
             victoryTitleLabel.text = string.IsNullOrEmpty(stageTitle) || isBoss ? headline : $"{stageTitle} · {headline}";
             GameTypography.StyleEpicTitle(victoryTitleLabel, 32, Gold);
 
@@ -754,7 +756,7 @@ namespace EpochOfWar.Combat
             if (victorySmokeLabel && run?.State != null)
             {
                 if (isBoss)
-                    victorySmokeLabel.text = LocalizationService.Get("boss.victory.subtitle");
+                    victorySmokeLabel.text = LocalizationService.Get(bossSubKey);
                 else if (run.IsWarSmokeFull)
                     victorySmokeLabel.text = LocalizationService.Get("battle.victory.smoke_full");
                 else

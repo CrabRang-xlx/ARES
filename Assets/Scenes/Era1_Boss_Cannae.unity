@@ -3558,30 +3558,35 @@ MonoBehaviour:
     parallaxFactorX: 0
     parallaxFactorY: 0
     initialPos: {x: 20, y: 6.575, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: Sun
     layerRoot: {fileID: 1878191728}
     parallaxFactorX: 0.02
     parallaxFactorY: 0
     initialPos: {x: 25.5, y: 6.2, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: High Clouds
     layerRoot: {fileID: 1425342294}
     parallaxFactorX: 0.06
     parallaxFactorY: 0
     initialPos: {x: 20, y: 12.2, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: BG3
     layerRoot: {fileID: 305542979}
     parallaxFactorX: 0.12
     parallaxFactorY: 0.72
     initialPos: {x: 170, y: -2.9, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   - label: BG2
     layerRoot: {fileID: 701225511}
     parallaxFactorX: 0.3
     parallaxFactorY: 0.88
     initialPos: {x: 170, y: -2.9, z: 0}
+    runtimeShiftOffset: {x: 0, y: 0, z: 0}
     captured: 1
   flickeringBraziers:
   - {fileID: 999952645}
@@ -4786,6 +4791,7 @@ MonoBehaviour:
   introLocPrefix: boss.boss_e1_hannibal.intro.
   panTargetPos: {x: 262, y: 4.6}
   introDurationSec: 3.5
+  extendedMultiBeatIntro: 0
   battleSubtitle: "\u524D 216 \u5E74 \xB7 \u963F\u666E\u5229\u4E9A \xB7 \u574E\u5C3C\u5E73\u539F"
   bossTitlePrimary: "\u6C49\u5C3C\u62D4\xB7\u5DF4\u5361 \xB7 \u8FE6\u592A\u57FA\u6218\u7565\u4E4B\u9E70"
   bossTitleSecondary: "\u91CD\u7532\u6218\u8C61\xB7\u82CF\u9C81\u65AF \xB7 \u574E\u5C3C\u4E4B\u6012"

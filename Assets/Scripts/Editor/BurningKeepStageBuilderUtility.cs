@@ -766,13 +766,13 @@ namespace EpochOfWar.Editor
                 Prop(s1, "PROP_AcreV2_HarborWinchCapstan", 13.0f, 0f);
                 Quiver(s1, 1, 16.5f, 0f);
                 Prop(s1, "PROP_AcreV2_CrusaderPaviseRack", 20.0f, 0f);
-                AnimatedBonfire(Prop(s1, "LM_AcreV2_PitchVat", 27.5f, 0f), 1.0f, 1.0f, 3.0f, 7.0f, 0.2f);
+                AnimatedBonfire(Prop(s1, "LM_AcreV2_PitchVat", 27.5f, 0f), 2.05f, 1.0f, 3.0f, 7.0f, 0.2f, -1);
 
                 // S2: Sea-Cliff Z-Climb + Unobstructed Burning Vent Heat Plume (+1.8u Updraft -> unlocks S2-PlumeCache Quiver!)
                 Transform s2 = screens[1];
                 Prop(s2, "PROP_AcreV2_SeaBeaconTower", 38.6f, 0f);
                 Transform plumeVat = Prop(s2, "LM_AcreV2_PitchVat", 46.2f, 0f);
-                AnimatedBonfire(plumeVat, 0.95f, 1.0f, 3.2f, 7.2f, 0.4f);
+                AnimatedBonfire(plumeVat, 2.05f, 1.0f, 3.2f, 7.2f, 0.4f, -1);
                 Transform plume = Place(s2, "AcreHeatPlume_S2", 46.2f, 2.0f);
                 BoxCollider2D plumeCol = Box(plume, GroundLayer, new Vector2(2.6f, 4.0f));
                 plumeCol.isTrigger = true;
@@ -815,7 +815,7 @@ namespace EpochOfWar.Editor
                 pinCol.isTrigger = true;
                 bucketRoot.gameObject.AddComponent<AcreSeaFireBucketChain>().Configure(bucketVis, chainVis, -1.35f, 0.10f);
                 Prop(s3, "PROP_AcreV2_HarborArchRuin", 76.5f, 7.6f);
-                AnimatedBonfire(Prop(s3, "LM_AcreV2_PitchVat", 82.0f, 7.6f), 1.0f, 1.0f, 3.0f, 7.0f, 0.8f);
+                AnimatedBonfire(Prop(s3, "LM_AcreV2_PitchVat", 82.0f, 7.6f), 2.05f, 1.0f, 3.0f, 7.0f, 0.8f, -1);
                 Prop(s3, "PROP_AcreV2_CrusaderPaviseRack", 91.5f, 7.6f);
                 Prop(s3, "PROP_AcreV2_CliffHoistCrane", 96.5f, 7.6f);
                 Shrine(s3, "ShrineAres_Acre_S3B", 72.5f, 7.6f);
@@ -823,7 +823,7 @@ namespace EpochOfWar.Editor
                 // S4: Vertical Pendulum Fire-Cage Shaft (beam raised to y=22.8 & right cage lowered to 16.4 so pulleys clear beam!)
                 Transform s4 = screens[3];
                 Shrine(s4, "ShrineAres_Acre_S4", 129.0f, 12.4f);
-                AnimatedBonfire(Prop(s4, "LM_AcreV2_PitchVat", 133.4f, 12.4f), 1.0f, 1.0f, 3.0f, 7.0f, 1.4f);
+                AnimatedBonfire(Prop(s4, "LM_AcreV2_PitchVat", 133.4f, 12.4f), 2.05f, 1.0f, 3.0f, 7.0f, 1.4f, -1);
                 Quiver(s4, 3, 110.5f, 7.6f);
                 Prop(s4, "PROP_AcreV2_CliffHoistCrane", 111.0f, 7.6f);
                 Prop(s4, "PROP_AcreV2_CliffHoistCrane", 120.0f, 10.0f);
@@ -835,7 +835,7 @@ namespace EpochOfWar.Editor
                 Transform s5 = screens[4];
                 Shrine(s5, "ShrineAres_Acre_S5", 152.5f, 19.4f);
                 Prop(s5, "PROP_AcreV2_ShatteredBallista", 172.0f, 21.0f);
-                AnimatedBonfire(Prop(s5, "LM_AcreV2_PitchVat", 164.0f, 19.4f), 1.0f, 1.0f, 3.0f, 7.0f, 2.1f);
+                AnimatedBonfire(Prop(s5, "LM_AcreV2_PitchVat", 164.0f, 19.4f), 2.05f, 1.0f, 3.0f, 7.0f, 2.1f, -1);
                 Quiver(s5, 4, 178.5f, 19.4f);
                 CharredOneWayPlank(s5, "S5-OW1", 176.0f, 178.5f, 21.0f);
                 Prop(s5, "PROP_AcreV2_SeaWallGate", 181.8f, 19.4f);
@@ -860,7 +860,7 @@ namespace EpochOfWar.Editor
                 Transform eastGate = Prop(s7, "PROP_AcreV2_SeaWallGate", 236.5f, 13.5f);
                 FireLightOnly(eastGate, -1.6f, 2.3f, 2.8f, 6.8f);
                 FireLightOnly(eastGate, 1.6f, 2.3f, 2.8f, 6.8f);
-                AnimatedBonfire(Prop(s7, "LM_AcreV2_PitchVat", 228.0f, 13.5f), 1.0f, 1.1f, 3.6f, 8.2f, 0.5f);
+                AnimatedBonfire(Prop(s7, "LM_AcreV2_PitchVat", 228.0f, 13.5f), 2.05f, 1.1f, 3.6f, 8.2f, 0.5f, -1);
                 s7CageChains = AddOverheadBeamAndChains(s7, "S7_WardenGantryBeam", 215.5f, 238.5f, 23.4f, 13.5f, 13.5f,
                     new[] { (219.0f, 16.8f), (228.0f, 16.8f), (237.0f, 16.8f) });
             }
@@ -1099,7 +1099,7 @@ namespace EpochOfWar.Editor
                 Transform theaterRoot = Place(root, "AcreHarborTheaterV2");
                 Sprite[] boatFrames = Art("VFX_Acre_HarborGalley_12f_Sheet");
                 var boats = new Transform[2];
-                float[] boatXs = { 48.0f, 56.5f };
+                float[] boatXs = { 66.5f, 78.5f };
                 for (int i = 0; i < 2; i++)
                 {
                     Transform b = Place(theaterRoot, $"Acre_LandingBoat_{i + 1}", boatXs[i], -1.22f);
@@ -1111,7 +1111,7 @@ namespace EpochOfWar.Editor
                     bLoop.initialPhaseOffset = i * 2.4f;
                     boats[i] = b;
                 }
-                Transform wreck = Place(theaterRoot, "Acre_ShipwreckHulk", 38.0f, -1.28f);
+                Transform wreck = Place(theaterRoot, "Acre_ShipwreckHulk", 92.0f, -1.28f);
                 wreck.localScale = new Vector3(0.70f, 0.70f, 1f);
                 Renderer(wreck, boatFrames.FirstOrDefault(), Unlit, "PlayBack", 1).color = new Color(0.55f, 0.45f, 0.42f, 1f);
 
@@ -1463,7 +1463,7 @@ namespace EpochOfWar.Editor
                 return sr;
             }
 
-            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f)
+            private Light2D AnimatedBonfire(Transform prop, float flameOffsetY, float flameScale, float intensity = 3.2f, float outerRadius = 7.6f, float phaseOffset = 0f, int sortingOrder = -1)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BonfireFlame_16f", flameOffsetY);
                 flame.localScale = new Vector3(flameScale, flameScale, 1f);
@@ -1474,7 +1474,7 @@ namespace EpochOfWar.Editor
                     if (loop.targetRenderer)
                     {
                         loop.targetRenderer.sortingLayerName = "PlayBack";
-                        loop.targetRenderer.sortingOrder = 4;
+                        loop.targetRenderer.sortingOrder = sortingOrder;
                     }
                 }
                 return FireLightOnly(prop, 0f, flameOffsetY + 0.45f, intensity, outerRadius);
@@ -1498,6 +1498,11 @@ namespace EpochOfWar.Editor
             private (Transform flame, Light2D light) Fire(Transform prop, float offsetY)
             {
                 Transform flame = Loop(prop, "VFX_BrazierFire_16f_Sheet.png", "BrazierFire_16f", offsetY);
+                if (flame.TryGetComponent(out AnimatedSpriteLoop2D loop) && loop.targetRenderer)
+                {
+                    loop.targetRenderer.sortingLayerName = "PlayBack";
+                    loop.targetRenderer.sortingOrder = -1;
+                }
                 var light = Place(prop, "Warm Fire Light", prop.position.x, prop.position.y + offsetY)
                     .gameObject.AddComponent<Light2D>();
                 light.lightType = Light2D.LightType.Point;

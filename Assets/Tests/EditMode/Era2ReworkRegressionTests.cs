@@ -434,5 +434,74 @@ namespace EpochOfWar.Tests.EditMode
                 Object.DestroyImmediate(tex);
             }
         }
+
+        [Test]
+        public void CorpseNeverHangsUnderOverheadDeck_AndEra1Era2CampaignScenesAreWired()
+        {
+            // 1. Verify all 7 Era 1 + Era 2 campaign build scenes exist and route cleanly
+            string[] expectedScenes =
+            {
+                "Assets/Scenes/WorldMap_Main.unity",
+                "Assets/Scenes/Gate2_Thermopylae_Sandbox.unity",
+                "Assets/Scenes/Era1_Alesia.unity",
+                "Assets/Scenes/Era1_Boss_Cannae.unity",
+                "Assets/Scenes/Era2_RainSiegeBridge.unity",
+                "Assets/Scenes/Era2_BurningKeep.unity",
+                "Assets/Scenes/Era2_Boss_Agincourt.unity"
+            };
+            foreach (string path in expectedScenes)
+                Assert.IsTrue(System.IO.File.Exists(path), $"Missing campaign scene: {path}");
+
+            var run = new RunStateService(GameDataLoader.LoadAll(), System.IO.Path.Combine(System.IO.Path.GetTempPath(), "eow_e1e2_route_test.json"));
+            string[] stageIds =
+            {
+                "Era1_Thermopylae", "Era1_Alesia", "Era1_Boss_Cannae",
+                "Era2_RainSiegeBridge", "Era2_BurningKeep", "Era2_Boss_Agincourt"
+            };
+            foreach (string id in stageIds)
+            {
+                Assert.IsTrue(run.HasPlayableCombatScene(id), $"Stage '{id}' must resolve to a playable combat scene.");
+                Assert.IsFalse(string.IsNullOrEmpty(run.ResolveSceneNameForStageId(id)), $"Empty scene name for '{id}'.");
+            }
+
+            // 2. Verify falling corpse underneath a thin overhead one-way deck NEVER freezes mid-air under the plank
+            var deckGo = new GameObject("TestOverheadDeck") { layer = 10 };
+            var floorGo = new GameObject("TestLowerFloor") { layer = 10 };
+            var enemyGo = new GameObject("TestFallingCorpse");
+            try
+            {
+                deckGo.transform.position = new Vector3(0f, 0f, 0f);
+                var deckBox = deckGo.AddComponent<BoxCollider2D>();
+                deckBox.size = new Vector2(6f, 0.24f);
+                deckBox.offset = new Vector2(0f, -0.12f);
+
+                floorGo.transform.position = new Vector3(0f, -3.0f, 0f);
+                var floorBox = floorGo.AddComponent<BoxCollider2D>();
+                floorBox.size = new Vector2(10f, 0.5f);
+                floorBox.offset = new Vector2(0f, -0.25f);
+
+                Physics2D.SyncTransforms();
+
+                // Spawn corpse slightly underneath the overhead deck (y = -0.35), where old raycast(y+0.55) falsely snagged!
+                enemyGo.transform.position = new Vector3(0f, -0.35f, 0f);
+                enemyGo.AddComponent<SpriteRenderer>();
+                var actor = enemyGo.AddComponent<ModularEnemyActor>();
+                actor.Configure("enm_e2_ag_stake_ambusher", EnemyMotorKind.Walk, 10, 5, false);
+                actor.ApplyDamage(new DamagePayload(20, 0, Vector2.right, 0f, false, 0, 0, null, false));
+                Assert.IsFalse(actor.IsAlive);
+
+                for (int i = 0; i < 60; i++)
+                    actor.StepTick(0.02f);
+
+                Assert.AreEqual(-3.0f, enemyGo.transform.position.y, 0.08f,
+                    $"Corpse below overhead deck must settle cleanly on lower trench floor (-3.0), not hover at y={enemyGo.transform.position.y:F2}.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(enemyGo);
+                Object.DestroyImmediate(deckGo);
+                Object.DestroyImmediate(floorGo);
+            }
+        }
     }
 }

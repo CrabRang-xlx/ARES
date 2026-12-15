@@ -39,6 +39,7 @@ namespace EpochOfWar.Player
         private bool simulatedAttackPressed;
         private float comboLungeRemaining;
         private float comboLungeVelocity;
+        private bool apexBonusUsedThisJump;
         private const float ComboLungeDuration = 0.07f;
 
         public bool IsGrounded { get; private set; }
@@ -46,12 +47,39 @@ namespace EpochOfWar.Player
         public float HorizontalInput { get; private set; }
         public Rigidbody2D Body { get; private set; }
         public bool MovementLocked { get; set; }
+        public float BaseMoveSpeed => moveSpeed;
+        public float BaseJumpSpeed => jumpSpeed;
+        public float TerrainSpeedMultiplier { get; set; } = 1f;
+        public float AirWindDriftX { get; set; } = 0f;
 
         internal bool UsesSimulatedInput => usesSimulatedInput;
         internal float MoveSpeedMultiplier { get; set; } = 1f;
         internal bool AttackMovementLocked { get; set; }
         internal bool JumpAllowedDuringAttack { get; set; }
         internal event Action Jumped;
+
+        /// <summary>
+        /// Adds a one-shot extra apex height (e.g. Acre heat plume +1.8u) during an ascending jump.
+        /// Never stacks within the same jump and resets automatically on landing or disable.
+        /// </summary>
+        public bool ApplyApexBonusOnce(float extraHeight)
+        {
+            if (IsGrounded || apexBonusUsedThisJump || extraHeight <= 0f || !Body)
+                return false;
+            Vector2 vel = Body.linearVelocity;
+            if (vel.y <= 0.01f)
+                return false;
+            float g = Mathf.Abs(Physics2D.gravity.y * Mathf.Max(0.1f, Body.gravityScale));
+            if (g < 0.01f)
+                g = 17.794f;
+            float currentRise = (vel.y * vel.y) / (2f * g);
+            vel.y = Mathf.Sqrt(2f * g * (currentRise + extraHeight));
+            Body.linearVelocity = vel;
+            apexBonusUsedThisJump = true;
+            return true;
+        }
+
+        public void ResetApexBonus() => apexBonusUsedThisJump = false;
 
         private void Awake()
         {
@@ -117,10 +145,15 @@ namespace EpochOfWar.Player
             }
             else if (!AttackMovementLocked)
             {
-                float targetSpeed = HorizontalInput * moveSpeed * MoveSpeedMultiplier;
+                float terrainMul = IsGrounded ? Mathf.Clamp(TerrainSpeedMultiplier, 0.25f, 2f) : 1f;
+                float windDrift = IsGrounded ? 0f : AirWindDriftX;
+                float targetSpeed = HorizontalInput * moveSpeed * MoveSpeedMultiplier * terrainMul + windDrift;
                 float rate = HorizontalInput == 0f ? deceleration : acceleration;
                 velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, rate * Time.fixedDeltaTime);
             }
+
+            if (IsGrounded)
+                apexBonusUsedThisJump = false;
 
             bool jumped = false;
             if ((!AttackMovementLocked || JumpAllowedDuringAttack) && Time.timeAsDouble <= jumpBufferedUntil)
@@ -160,6 +193,9 @@ namespace EpochOfWar.Player
         private void OnDisable()
         {
             MoveSpeedMultiplier = 1f;
+            TerrainSpeedMultiplier = 1f;
+            AirWindDriftX = 0f;
+            apexBonusUsedThisJump = false;
             RestorePlatformCollision();
             ClearGrounding();
             ClearSimulatedInput();

@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: 95d3fe6711535194a9238f46c9d9bb53
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 359999177885492687
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_0
+  - first:
+      213: -6504787196759190941
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_1
+  - first:
+      213: 4206649592621496050
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_2
+  - first:
+      213: -6958398310303105147
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_3
+  - first:
+      213: -1754212267675422234
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_4
+  - first:
+      213: -5879431839745701056
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_5
+  - first:
+      213: 4448795947663161547
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_6
+  - first:
+      213: -2203843018267238845
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_7
+  - first:
+      213: -8817185879811869750
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_8
+  - first:
+      213: 4112412251004795464
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_9
+  - first:
+      213: -8052277741420703382
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_10
+  - first:
+      213: -3144113390772809220
+    second: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc52c4d4859fef400800000000000000
+      internalID: 359999177885492687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362d8a5228a5ab5a0800000000000000
+      internalID: -6504787196759190941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6feb64485016a30800000000000000
+      internalID: 4206649592621496050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f74bc9a9dce6f90800000000000000
+      internalID: -6958398310303105147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1f29c9c39c7a7e0800000000000000
+      internalID: -1754212267675422234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b06de64ef086ea0800000000000000
+      internalID: -5879431839745701056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8f8aaf75c4dbd30800000000000000
+      internalID: 4448795947663161547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ed47b83706a61e0800000000000000
+      internalID: -2203843018267238845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac33933682013a580800000000000000
+      internalID: -8817185879811869750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84afa1f5729321930800000000000000
+      internalID: 4112412251004795464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6195d59e00904090800000000000000
+      internalID: -8052277741420703382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf11071878ddd54d0800000000000000
+      internalID: -3144113390772809220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 122cd19463487304798d98bdcdcedfa7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 51316feff82165e4486ee0019cef07e9, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F01: 359999177885492687
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F02: -6504787196759190941
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F03: 4206649592621496050
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F04: -6958398310303105147
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F05: -1754212267675422234
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F06: -5879431839745701056
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F07: 4448795947663161547
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F08: -2203843018267238845
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F09: -8817185879811869750
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F10: 4112412251004795464
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F11: -8052277741420703382
+      ENM_E2_AginV2_CanopyScout_Idle_12f_Sheet_F12: -3144113390772809220
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

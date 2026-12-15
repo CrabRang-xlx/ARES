@@ -2,6 +2,8 @@
 
 using System.Linq;
 using EpochOfWar.Combat;
+using EpochOfWar.Combat.AgincourtV2;
+using EpochOfWar.Combat.Modular;
 using EpochOfWar.Core;
 using EpochOfWar.Editor;
 using EpochOfWar.Player;
@@ -75,9 +77,12 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsNotNull(hero, "Hero_MedievalKnight missing from Era2_Boss_Agincourt.unity");
 
             AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
-            Assert.GreaterOrEqual(shrines.Length, 2);
-            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include);
-            Assert.AreEqual(1, drawbridges.Length, "Expected 1 un-jumpable 7.5u chained ravine drawbridge in Agincourt.");
+            Assert.GreaterOrEqual(shrines.Length, 3);
+            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include).Length,
+                "Agincourt V2 must NOT reuse legacy 7.5u drawbridge template.");
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtStakeGate>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtMudZone>(FindObjectsInactive.Include).Length, 4);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtStageGate>(FindObjectsInactive.Include).Length, 1);
             ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
             Assert.GreaterOrEqual(quivers.Length, 4);
 

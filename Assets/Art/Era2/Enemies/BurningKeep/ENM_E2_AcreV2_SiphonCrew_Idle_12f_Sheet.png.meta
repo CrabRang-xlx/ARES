@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: fc0ac589279989646b72c59de3c24eac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -929958023685305417
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_0
+  - first:
+      213: 4641017090449466295
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_1
+  - first:
+      213: -1879663629032247534
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_2
+  - first:
+      213: 8722085819369586808
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_3
+  - first:
+      213: 8431902145131287780
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_4
+  - first:
+      213: -4994244219389504691
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_5
+  - first:
+      213: -7335160377785232423
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_6
+  - first:
+      213: 6004778985678470359
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_7
+  - first:
+      213: 3982643876953294554
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_8
+  - first:
+      213: -6307427541644226800
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_9
+  - first:
+      213: 5280562993806933865
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_10
+  - first:
+      213: 6810825109480519528
+    second: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb8636ca102813f0800000000000000
+      internalID: -929958023685305417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3e1c06474386040800000000000000
+      internalID: 4641017090449466295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 160
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21faf4663e71ae5e0800000000000000
+      internalID: -1879663629032247534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 160
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8700ff357d21b0970800000000000000
+      internalID: 8722085819369586808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4976da352240570800000000000000
+      internalID: 8431902145131287780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 80
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d439db5d751e0bab0800000000000000
+      internalID: -4994244219389504691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 80
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3579fef76443a90800000000000000
+      internalID: -7335160377785232423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 80
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc781c3ca2455350800000000000000
+      internalID: 6004778985678470359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad68fa05181354730800000000000000
+      internalID: 3982643876953294554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01fc7cda1148778a0800000000000000
+      internalID: -6307427541644226800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f7fe3b014584940800000000000000
+      internalID: 5280562993806933865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 867b5ed0a59e48e50800000000000000
+      internalID: 6810825109480519528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7a47da418500d4a47874cd88178933ef
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 7e552db5520b9bb4c85deebe9aacf7fc, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F01: -929958023685305417
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F02: 4641017090449466295
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F03: -1879663629032247534
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F04: 8722085819369586808
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F05: 8431902145131287780
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F06: -4994244219389504691
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F07: -7335160377785232423
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F08: 6004778985678470359
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F09: 3982643876953294554
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F10: -6307427541644226800
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F11: 5280562993806933865
+      ENM_E2_AcreV2_SiphonCrew_Idle_12f_Sheet_F12: 6810825109480519528
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

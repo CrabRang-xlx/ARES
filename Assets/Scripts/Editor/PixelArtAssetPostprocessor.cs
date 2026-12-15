@@ -494,13 +494,16 @@ namespace EpochOfWar.Editor
                 fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
                 return false;
 
-            if (fileName is "TILE_Agincourt_MudRoad.png" or "TILE_Agincourt_TimberBastion.png")
+            if (fileName is "TILE_Agincourt_MudRoad.png" or "TILE_Agincourt_TimberBastion.png" or "TILE_AgincourtV2_MudTrenchRoad.png")
                 pivot = new Vector2(0.5f, 1f);
-            else if (fileName is "BG_Sky_AgincourtStorm.png" or "BG_Agincourt_HighStormClouds.png")
+            else if (fileName is "BG_Sky_AgincourtStorm.png" or "BG_Agincourt_HighStormClouds.png" or "BG_Sky_AgincourtV5_StormOvercast.png" or "BG_Clouds_AgincourtV5_StormBanks.png")
                 pivot = new Vector2(0.5f, 0.5f);
             else if (fileName.StartsWith("PROP_Agincourt_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("PROP_AgincourtV2_", System.StringComparison.Ordinal) ||
                 fileName.StartsWith("BG3_Agincourt_", System.StringComparison.Ordinal) ||
-                fileName.StartsWith("BG2_Agincourt_", System.StringComparison.Ordinal))
+                fileName.StartsWith("BG3_AgincourtV5_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Agincourt_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_AgincourtV5_", System.StringComparison.Ordinal))
                 pivot = new Vector2(0.5f, 0f);
             else
                 return false;
@@ -530,6 +533,24 @@ namespace EpochOfWar.Editor
                     return (3, 96, 80, 48, 4);
             }
 
+            bool rainCmd = fileName.StartsWith("ENM_E2_Elite_RainCommander_", System.StringComparison.Ordinal);
+            if (rainCmd && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 128, 96, 61, 4);
+
+            if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
+                return default;
+
+            if (rainCmd)
+                return (3, 128, 96, 61, 4);
+            if (fileName.StartsWith("ENM_E2_AginV2_MudHound_", System.StringComparison.Ordinal))
+                return (3, 80, 48, 40, 4);
+            if (fileName.StartsWith("ENM_E2_AginV2_StakeAmbusher_", System.StringComparison.Ordinal))
+                return (3, 80, 64, 40, 4);
+            if (fileName.StartsWith("ENM_E2_AginV2_SignalBannerman_", System.StringComparison.Ordinal))
+                return (3, 80, 96, 40, 4);
+            if (fileName.StartsWith("ENM_E2_AginV2_CanopyScout_", System.StringComparison.Ordinal))
+                return (3, 80, 80, 40, 4);
+
             return default;
         }
 
@@ -546,16 +567,20 @@ namespace EpochOfWar.Editor
                 fileName.EndsWith("_MaskTex.png", System.StringComparison.Ordinal))
                 return false;
 
-            if (fileName is "TILE_Acre_LimestoneWall.png" or "TILE_Acre_KeepCourtyard.png")
+            if (fileName is "TILE_Acre_LimestoneWall.png" or "TILE_Acre_KeepCourtyard.png" or "TILE_AcreV2_LimestoneCliff.png")
                 pivot = new Vector2(0.5f, 1f);
             else if (fileName == "PROP_Acre_Drawbridge_Leaf.png")
                 pivot = new Vector2(0.04f, 0.5f);
-            else if (fileName is "PROP_Acre_Drawbridge_Chain.png" or "BG_Sky_AcreInferno.png" or "BG_Acre_EmberClouds.png")
+            else if (fileName is "PROP_Acre_Drawbridge_Chain.png" or "BG_Sky_AcreInferno.png" or "BG_Acre_EmberClouds.png" or "BG_Sky_AcreV5_HarborDusk.png" or "BG_Clouds_AcreV5_DuskSmoke.png")
                 pivot = new Vector2(0.5f, 0.5f);
             else if (fileName.StartsWith("PROP_Acre_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("PROP_AcreV2_", System.StringComparison.Ordinal) ||
                 fileName.StartsWith("LM_Acre_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("LM_AcreV2_", System.StringComparison.Ordinal) ||
                 fileName.StartsWith("BG3_Acre_", System.StringComparison.Ordinal) ||
-                fileName.StartsWith("BG2_Acre_", System.StringComparison.Ordinal))
+                fileName.StartsWith("BG3_AcreV5_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_Acre_", System.StringComparison.Ordinal) ||
+                fileName.StartsWith("BG2_AcreV5_", System.StringComparison.Ordinal))
                 pivot = new Vector2(0.5f, 0f);
             else
                 return false;
@@ -574,6 +599,10 @@ namespace EpochOfWar.Editor
                 case "VFX_Acre_EmberAsh_12f_Sheet.png": return (3, 128, 96, 64, 48);
             }
 
+            bool chainWarden = fileName.StartsWith("ENM_E2_Elite_ChainWarden_", System.StringComparison.Ordinal);
+            if (chainWarden && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
+                return (4, 128, 96, 61, 4);
+
             bool warden = fileName.StartsWith("ENM_E2_Elite_KeepWarden_", System.StringComparison.Ordinal);
             if (warden && fileName.EndsWith("_16f_Sheet.png", System.StringComparison.Ordinal))
                 return (4, 96, 80, 44, 4);
@@ -581,6 +610,16 @@ namespace EpochOfWar.Editor
             if (!fileName.EndsWith("_12f_Sheet.png", System.StringComparison.Ordinal))
                 return default;
 
+            if (chainWarden)
+                return (3, 128, 96, 61, 4);
+            if (fileName.StartsWith("ENM_E2_AcreV2_CliffAssassin_", System.StringComparison.Ordinal))
+                return (3, 80, 80, 40, 4);
+            if (fileName.StartsWith("ENM_E2_AcreV2_BarrelRoller_", System.StringComparison.Ordinal))
+                return (3, 96, 80, 48, 4);
+            if (fileName.StartsWith("ENM_E2_AcreV2_FireCage_", System.StringComparison.Ordinal))
+                return (3, 80, 96, 40, 8);
+            if (fileName.StartsWith("ENM_E2_AcreV2_SiphonCrew_", System.StringComparison.Ordinal))
+                return (3, 128, 80, 64, 4);
             if (warden)
                 return (3, 96, 80, 44, 4);
             if (fileName.StartsWith("ENM_E2_Keep_Halberdier_", System.StringComparison.Ordinal))
@@ -793,7 +832,8 @@ namespace EpochOfWar.Editor
                 }
             }
 
-            if (normalizedPath.StartsWith("Assets/Art/Era2/BossAgincourt/", System.StringComparison.Ordinal))
+            if (normalizedPath.StartsWith("Assets/Art/Era2/BossAgincourt/", System.StringComparison.Ordinal) ||
+                normalizedPath.StartsWith("Assets/Art/Era2/Enemies/Agincourt/", System.StringComparison.Ordinal))
             {
                 var agin = AgincourtBossSheetSpec(fileName);
                 if (agin.rows > 0)

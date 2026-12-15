@@ -2,6 +2,8 @@
 
 using System.Linq;
 using EpochOfWar.Combat;
+using EpochOfWar.Combat.AcreV2;
+using EpochOfWar.Combat.Modular;
 using EpochOfWar.Core;
 using EpochOfWar.Editor;
 using EpochOfWar.Player;
@@ -22,15 +24,16 @@ namespace EpochOfWar.Tests.EditMode
             StageData stage = data.GetStage("Era2_BurningKeep");
             Assert.IsNotNull(stage, "Missing Era2_BurningKeep in stages_era1.json");
             Assert.AreEqual(2, stage.eraOrder);
-            Assert.AreEqual(7, stage.lengthScreens);
-            Assert.AreEqual("enm_e2_elite_keep_warden", stage.stageEndEliteId);
+            Assert.AreEqual(6, stage.lengthScreens);
+            Assert.AreEqual("enm_e2_elite_acre_warden", stage.stageEndEliteId);
 
             string[] ids =
             {
-                "enm_e2_keep_halberdier",
-                "enm_e2_keep_shield_knight",
-                "enm_e2_keep_crossbow",
-                "enm_e2_elite_keep_warden"
+                "enm_e2_acre_cliff_assassin",
+                "enm_e2_acre_barrel_roller",
+                "enm_e2_acre_fire_cage",
+                "enm_e2_acre_siphon_crew",
+                "enm_e2_elite_acre_warden"
             };
             foreach (string id in ids)
             {
@@ -39,8 +42,7 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.AreEqual(1, enemy.attackDamage, $"DEC-005 violation: {id} must have attackDamage == 1");
                 Assert.AreEqual(2, enemy.eraOrder);
             }
-            Assert.IsTrue(data.GetEnemy("enm_e2_keep_shield_knight").frontShielded);
-            Assert.IsTrue(data.GetEnemy("enm_e2_elite_keep_warden").isElite);
+            Assert.IsTrue(data.GetEnemy("enm_e2_elite_acre_warden").isElite);
         }
 
         [Test]
@@ -85,9 +87,13 @@ namespace EpochOfWar.Tests.EditMode
             Assert.GreaterOrEqual(driver.bowWalkAimFrames.Length, 12);
 
             AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
-            Assert.GreaterOrEqual(shrines.Length, 2);
-            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include);
-            Assert.AreEqual(2, drawbridges.Length, "Expected 2 un-jumpable 7.5u chained drawbridges in Burning Keep.");
+            Assert.GreaterOrEqual(shrines.Length, 4);
+            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include).Length,
+                "Acre V2 must NOT reuse legacy twin 7.5u drawbridges.");
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreSlamDrawbridge>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreHeatPlume>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreSeaFireBucketChain>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreCharredDropPlank>(FindObjectsInactive.Include).Length, 6);
             ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
             Assert.GreaterOrEqual(quivers.Length, 4);
 
@@ -95,13 +101,14 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsNotNull(bg3, "BG3_AcreLayer missing from Era2_BurningKeep.unity");
             Assert.IsNotNull(bg3.GetComponent("OrleansLivingBackdrop"), "Living backdrop missing on BG3_AcreLayer");
 
-            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include);
-            Assert.GreaterOrEqual(enemies.Length, 18);
-            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_keep_halberdier"));
-            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_keep_shield_knight"));
-            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_keep_crossbow"));
-            EnemyUnitController warden = enemies.FirstOrDefault(e => e.EnemyId == "enm_e2_elite_keep_warden");
-            Assert.IsNotNull(warden, "Missing Stage-End Elite Grand Warden of the Burning Keep.");
+            ModularEnemyActor[] enemies = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include);
+            Assert.GreaterOrEqual(enemies.Length, 14);
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_acre_cliff_assassin"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_acre_barrel_roller"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_acre_fire_cage"));
+            Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_acre_siphon_crew"));
+            ModularEnemyActor warden = enemies.FirstOrDefault(e => e.EnemyId == "enm_e2_elite_acre_warden");
+            Assert.IsNotNull(warden, "Missing Stage-End Elite Chain Warden in Acre V2.");
             Assert.IsTrue(warden.IsElite);
 
             Assert.IsTrue(EditorBuildSettings.scenes.Any(s => s.enabled && s.path == BurningKeepStageBuilderUtility.Destination),

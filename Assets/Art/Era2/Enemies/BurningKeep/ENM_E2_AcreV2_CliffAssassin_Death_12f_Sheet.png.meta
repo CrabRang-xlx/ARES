@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: f2bdd387565170d478961a6e0b7b9c67
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3934886780019531946
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_0
+  - first:
+      213: 3380526292095510851
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_1
+  - first:
+      213: -52352269228759263
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_2
+  - first:
+      213: 2495588391618636694
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_3
+  - first:
+      213: -1965685850673923925
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_4
+  - first:
+      213: -826483153125445992
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_5
+  - first:
+      213: 1593662206562770046
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_6
+  - first:
+      213: -2436276308596882771
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_7
+  - first:
+      213: -7045022489373725861
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_8
+  - first:
+      213: -3713885340545843330
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_9
+  - first:
+      213: 4849208581467880726
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_10
+  - first:
+      213: 506952180749766471
+    second: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f1e8d42597469c0800000000000000
+      internalID: -3934886780019531946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349a83a70ca0aee20800000000000000
+      internalID: 3380526292095510851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1272f6573e1064ff0800000000000000
+      internalID: -52352269228759263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 160
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b64048b6c12a220800000000000000
+      internalID: 2495588391618636694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8b19a222b78b4e0800000000000000
+      internalID: -1965685850673923925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89eec1d73fdb784f0800000000000000
+      internalID: -826483153125445992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c93225553dd1610800000000000000
+      internalID: 1593662206562770046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 80
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da20263fa9b903ed0800000000000000
+      internalID: -2436276308596882771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5bad3e3f5d0b3e90800000000000000
+      internalID: -7045022489373725861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ffb34b5f0a57cc0800000000000000
+      internalID: -3713885340545843330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d3b2c3389db4340800000000000000
+      internalID: 4849208581467880726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f03bb825e090700800000000000000
+      internalID: 506952180749766471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d3c25b8f437d932478a194395feb3852
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: ead1efb832dc6564685b039500968c59, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F01: -3934886780019531946
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F02: 3380526292095510851
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F03: -52352269228759263
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F04: 2495588391618636694
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F05: -1965685850673923925
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F06: -826483153125445992
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F07: 1593662206562770046
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F08: -2436276308596882771
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F09: -7045022489373725861
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F10: -3713885340545843330
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F11: 4849208581467880726
+      ENM_E2_AcreV2_CliffAssassin_Death_12f_Sheet_F12: 506952180749766471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

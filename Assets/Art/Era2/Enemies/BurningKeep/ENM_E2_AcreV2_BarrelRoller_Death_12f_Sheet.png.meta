@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 1b39071d7cd54bc4f85c09c52680244b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2916510634537179789
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_0
+  - first:
+      213: 1808059170982288412
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_1
+  - first:
+      213: -4162712231327746928
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_2
+  - first:
+      213: -7800130237578927472
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_3
+  - first:
+      213: -8965921617634982411
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_4
+  - first:
+      213: -4118427775970061666
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_5
+  - first:
+      213: -5229338700151166143
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_6
+  - first:
+      213: -6407881713500679974
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_7
+  - first:
+      213: -3217825885786847268
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_8
+  - first:
+      213: 2704781819072218111
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_9
+  - first:
+      213: 4864981661635167089
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_10
+  - first:
+      213: -7474501626822661508
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_11
+  - first:
+      213: 8555505532853197589
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_12
+  - first:
+      213: 2804734122666008461
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_13
+  - first:
+      213: -6176878050717457013
+    second: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37523ccb7097687d0800000000000000
+      internalID: -2916510634537179789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c594b8c34871910800000000000000
+      internalID: 1808059170982288412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0943985d7431b36c0800000000000000
+      internalID: -4162712231327746928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092235330ee50c390800000000000000
+      internalID: -7800130237578927472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f50fd0dac5a29380800000000000000
+      internalID: -8965921617634982411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92d33412c768d6c0800000000000000
+      internalID: -4118427775970061666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b694f8828ad67b0800000000000000
+      internalID: -5229338700151166143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad012103881a217a0800000000000000
+      internalID: -6407881713500679974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd74e98d76cf753d0800000000000000
+      internalID: -3217825885786847268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff30cb0ebb0598520800000000000000
+      internalID: 2704781819072218111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 173cd84ab03e38340800000000000000
+      internalID: 4864981661635167089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ae72c3f5c354890800000000000000
+      internalID: -7474501626822661508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c184eb51566bbbe4f9f0e07221988d49
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 4a9582f180b537e488411578b683658a, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F01: -2916510634537179789
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F02: 1808059170982288412
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F03: -4162712231327746928
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F04: -7800130237578927472
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F05: -8965921617634982411
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F06: -4118427775970061666
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F07: -5229338700151166143
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F08: -6407881713500679974
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F09: -3217825885786847268
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F10: 2704781819072218111
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F11: 4864981661635167089
+      ENM_E2_AcreV2_BarrelRoller_Death_12f_Sheet_F12: -7474501626822661508
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

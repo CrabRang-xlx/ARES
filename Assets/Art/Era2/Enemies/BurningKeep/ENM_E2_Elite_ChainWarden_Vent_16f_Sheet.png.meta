@@ -1,0 +1,640 @@
+fileFormatVersion: 2
+guid: d8099c2abfceef2409dc59084d1296f1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1958436507800772869
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_0
+  - first:
+      213: 6931794490079981809
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_1
+  - first:
+      213: -5635967452751814261
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_2
+  - first:
+      213: -3176127464094323157
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_3
+  - first:
+      213: -235097872320559172
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_4
+  - first:
+      213: -6006277651214470812
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_5
+  - first:
+      213: 817394749520687093
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_6
+  - first:
+      213: -117663702967797045
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_7
+  - first:
+      213: 7498912703047189101
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_8
+  - first:
+      213: -8745216302702326996
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_9
+  - first:
+      213: -6778279069525603231
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_10
+  - first:
+      213: 1177967649537619392
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_11
+  - first:
+      213: 844707641356397290
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_12
+  - first:
+      213: 8281316844660833532
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_13
+  - first:
+      213: 5622749283071467538
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_14
+  - first:
+      213: 7005622246631477422
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_15
+  - first:
+      213: -2013286347991150212
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_16
+  - first:
+      213: 703776838640359297
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_17
+  - first:
+      213: -4365593976121384836
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_18
+  - first:
+      213: 3456628281192525416
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_19
+  - first:
+      213: 1496420854188083516
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_20
+  - first:
+      213: -8501636759138609009
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_21
+  - first:
+      213: 6650557327920201418
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_22
+  - first:
+      213: -7789224286309571676
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_23
+  - first:
+      213: -4705500028890530033
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_24
+  - first:
+      213: 2476973139548345721
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_25
+  - first:
+      213: 6726256073539658593
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_26
+  - first:
+      213: 2289975260179158243
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_27
+  - first:
+      213: 6216148972906014067
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_28
+  - first:
+      213: 4670605367699222528
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_29
+  - first:
+      213: -5469162748765911701
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_30
+  - first:
+      213: -2635262463895575455
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_31
+  - first:
+      213: -4724459986764853231
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_32
+  - first:
+      213: -6652293935990039627
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_33
+  - first:
+      213: 1863843694899750288
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_34
+  - first:
+      213: -6694096253522066349
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_35
+  - first:
+      213: 6353647764497730271
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_36
+  - first:
+      213: -8733749074719395324
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_37
+  - first:
+      213: -7226098214911536009
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_38
+  - first:
+      213: 8743880045605808274
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_39
+  - first:
+      213: -538402187447851920
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_40
+  - first:
+      213: 6912997912686634269
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_41
+  - first:
+      213: 2922600502038416949
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_42
+  - first:
+      213: 7108804153524032501
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_43
+  - first:
+      213: 3967054962123448601
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_44
+  - first:
+      213: -7344276402041613428
+    second: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfed0655f5c32d4e0800000000000000
+      internalID: -1958436507800772869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f03a3dcc5ea23060800000000000000
+      internalID: 6931794490079981809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81a01d567509c1b0800000000000000
+      internalID: -5635967452751814261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2eab4536e02ce3d0800000000000000
+      internalID: -3176127464094323157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb702e01bb3ccbcf0800000000000000
+      internalID: -235097872320559172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4617ef08c4a65aca0800000000000000
+      internalID: -6006277651214470812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff2376a138f75b00800000000000000
+      internalID: 817394749520687093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcab5ad4c79fd5ef0800000000000000
+      internalID: -117663702967797045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62caca5f5d711860800000000000000
+      internalID: 7498912703047189101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b09795b10c2a680800000000000000
+      internalID: -8745216302702326996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c06706917bee1a0800000000000000
+      internalID: -6778279069525603231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5779b065bf85010800000000000000
+      internalID: 1177967649537619392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea2b16df1109bb00800000000000000
+      internalID: 844707641356397290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfcb77e3bc52de270800000000000000
+      internalID: 8281316844660833532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210ae8eaea4080e40800000000000000
+      internalID: 5622749283071467538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea01b01e058f83160800000000000000
+      internalID: 7005622246631477422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 45d1ff94e6660e94d97a724d4ce7420b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 57f91615463e42b44ba587399eb36b0b, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F01: -1958436507800772869
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F02: 6931794490079981809
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F03: -5635967452751814261
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F04: -3176127464094323157
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F05: -235097872320559172
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F06: -6006277651214470812
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F07: 817394749520687093
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F08: -117663702967797045
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F09: 7498912703047189101
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F10: -8745216302702326996
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F11: -6778279069525603231
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F12: 1177967649537619392
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F13: 844707641356397290
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F14: 8281316844660833532
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F15: 5622749283071467538
+      ENM_E2_Elite_ChainWarden_Vent_16f_Sheet_F16: 7005622246631477422
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

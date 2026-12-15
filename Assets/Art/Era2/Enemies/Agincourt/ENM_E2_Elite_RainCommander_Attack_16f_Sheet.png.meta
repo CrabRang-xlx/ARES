@@ -1,0 +1,592 @@
+fileFormatVersion: 2
+guid: feb3df70ddcfe9a418d53c9cde59d5c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1577854567447027137
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_0
+  - first:
+      213: -6222910475279084630
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_1
+  - first:
+      213: 3635686485630156219
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_2
+  - first:
+      213: 132390948468472951
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_3
+  - first:
+      213: 7716463884964964105
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_4
+  - first:
+      213: 6804941227810509658
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_5
+  - first:
+      213: -4145444920011934834
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_6
+  - first:
+      213: -8032431168626667440
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_7
+  - first:
+      213: 5545953513684113680
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_8
+  - first:
+      213: 6351660783082230256
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_9
+  - first:
+      213: -7273513466701214781
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_10
+  - first:
+      213: -7606523789573798461
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_11
+  - first:
+      213: 1312629530608266815
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_12
+  - first:
+      213: -7367052322667480352
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_13
+  - first:
+      213: 8437560249444530556
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_14
+  - first:
+      213: -5629676975702165556
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_15
+  - first:
+      213: -8394722898647429748
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_16
+  - first:
+      213: -7703503022641652339
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_17
+  - first:
+      213: -8793072872125387329
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_18
+  - first:
+      213: 7615355316213774225
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_19
+  - first:
+      213: 5225829831236700254
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_20
+  - first:
+      213: 375472237810799808
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_21
+  - first:
+      213: -9050477038266202038
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_22
+  - first:
+      213: -6262965995858613328
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_23
+  - first:
+      213: 524176754463478709
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_24
+  - first:
+      213: -4904432724285119129
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_25
+  - first:
+      213: 5847546878993533626
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_26
+  - first:
+      213: 5268067833475472207
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_27
+  - first:
+      213: 1702723225531635891
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_28
+  - first:
+      213: 5300864427246498283
+    second: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32a71871a55a1ae0800000000000000
+      internalID: -1577854567447027137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3dee3a4e7c3a9a0800000000000000
+      internalID: -6222910475279084630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd7ca2989d847230800000000000000
+      internalID: 3635686485630156219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 288
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cb0febdd856d100800000000000000
+      internalID: 132390948468472951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907a7711503661b60800000000000000
+      internalID: 7716463884964964105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a535e091ef1007e50800000000000000
+      internalID: 6804941227810509658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83bdba0fcb6876c0800000000000000
+      internalID: -4145444920011934834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0505b37e862178090800000000000000
+      internalID: -8032431168626667440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01998f3465f27fc40800000000000000
+      internalID: 5545953513684113680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f1556564d1a52850800000000000000
+      internalID: 6351660783082230256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cb014ce90a4f0b90800000000000000
+      internalID: -7273513466701214781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c545ea1ae2307690800000000000000
+      internalID: -7606523789573798461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ee79d7a95673210800000000000000
+      internalID: 1312629530608266815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea30b1e1f8f2c990800000000000000
+      internalID: -7367052322667480352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79f81fb75c381570800000000000000
+      internalID: 8437560249444530556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4765625, y: 0.041666668}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7b31f2e9e5fd1b0800000000000000
+      internalID: -5629676975702165556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 15ca069961f8e9a428dc3c2eac46a0ad
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: e01eeb95a5274fd47963d0c28cc4f132, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F01: -1577854567447027137
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F02: -6222910475279084630
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F03: 3635686485630156219
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F04: 132390948468472951
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F05: 7716463884964964105
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F06: 6804941227810509658
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F07: -4145444920011934834
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F08: -8032431168626667440
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F09: 5545953513684113680
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F10: 6351660783082230256
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F11: -7273513466701214781
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F12: -7606523789573798461
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F13: 1312629530608266815
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F14: -7367052322667480352
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F15: 8437560249444530556
+      ENM_E2_Elite_RainCommander_Attack_16f_Sheet_F16: -5629676975702165556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

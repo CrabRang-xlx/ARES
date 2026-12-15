@@ -98,19 +98,19 @@
     {
       "id": "Era2_BurningKeep",
       "eraOrder": 2,
-      "nameZh": "阿卡烈焰城堡与港墙垛口",
-      "lengthScreens": 7,
-      "verticalSpanScreens": 2.8,
+      "nameZh": "阿卡烈焰海崖城堡",
+      "lengthScreens": 6,
+      "verticalSpanScreens": 3.5,
       "cameraVerticalFollow": true,
       "bottomBandEnabled": true,
-      "bottomBandType": "AcreEmberHarborReflection",
-      "waterLineWorldY": -2.90,
-      "killZoneWorldY": -4.2,
-      "checkpointCount": 2,
-      "stageEndEliteId": "enm_e2_elite_keep_warden",
-      "enemyPool": ["enm_e2_keep_halberdier", "enm_e2_keep_shield_knight", "enm_e2_keep_crossbow"],
+      "bottomBandType": "AcreGreekFireHarborV2",
+      "waterLineWorldY": -1.35,
+      "killZoneWorldY": -3.20,
+      "checkpointCount": 5,
+      "stageEndEliteId": "enm_e2_elite_acre_warden",
+      "enemyPool": ["enm_e2_acre_cliff_assassin", "enm_e2_acre_barrel_roller", "enm_e2_acre_fire_cage", "enm_e2_acre_siphon_crew"],
       "variants": [
-        { "id": "acre_ember_siege", "nameZh": "黎凡特烈焰围城", "weather": "EmberAsh", "catapultIntervalSec": 7.0 }
+        { "id": "acre_ember_siege", "nameZh": "1191 黎凡特烈焰海崖", "weather": "EmberAsh", "catapultIntervalSec": 0.0 }
       ]
     },
     {
@@ -121,14 +121,14 @@
       "verticalSpanScreens": 2.8,
       "cameraVerticalFollow": true,
       "bottomBandEnabled": true,
-      "bottomBandType": "RainMoatReflection",
+      "bottomBandType": "AgincourtMudTrenchStorm",
       "waterLineWorldY": -2.90,
       "killZoneWorldY": -4.2,
-      "checkpointCount": 2,
+      "checkpointCount": 3,
       "stageEndEliteId": "boss_e2_agincourt",
-      "enemyPool": ["enm_e2_orl_billman", "enm_e2_orl_pavise", "enm_e2_orl_longbow", "enm_e2_keep_shield_knight"],
+      "enemyPool": ["enm_e2_ag_mud_hound", "enm_e2_ag_stake_ambusher", "enm_e2_ag_longbow_bearer", "enm_e2_ag_canopy_scout", "enm_e2_ag_elite_rain_commander"],
       "variants": [
-        { "id": "agincourt_mud_storm", "nameZh": "阿金库尔暴雨泥战", "weather": "MudLightningStorm", "catapultIntervalSec": 9.0 }
+        { "id": "agincourt_mud_storm", "nameZh": "阿金库尔暴雨泥战", "weather": "MudLightningStorm", "catapultIntervalSec": 0.0 }
       ]
     },
     {

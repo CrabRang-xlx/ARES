@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using EpochOfWar.Combat;
+using EpochOfWar.Combat.AgincourtV2;
+using EpochOfWar.Combat.Modular;
+using EpochOfWar.Combat.OrleansV2;
 using EpochOfWar.Core;
 using EpochOfWar.Player;
 using EpochOfWar.Rendering;
@@ -34,6 +37,7 @@ namespace EpochOfWar.Editor
         private const string HeroEra2HiResDir = "Assets/Art/Era2/Hero/HiRes32";
         private const string StageArt = "Assets/Art/Era2/StageAgincourt";
         private const string BossArt = "Assets/Art/Era2/BossAgincourt";
+        private const string AgincourtEnemyArt = "Assets/Art/Era2/Enemies/Agincourt";
         private const string OrleansStageArt = "Assets/Art/Era2/StageOrleans";
         private const string OrleansEnemyArt = "Assets/Art/Era2/Enemies/Orleans";
         private const string KeepEnemyArt = "Assets/Art/Era2/Enemies/BurningKeep";
@@ -176,12 +180,12 @@ namespace EpochOfWar.Editor
 
             (string file, float hx, float hy, float camX, string heroSheet, int heroFrame, string bossSheet, int bossFrame)[] shots =
             {
-                ("live_agincourt_s1_mudroad_shrine.png", 17.5f, 0.04f, 20.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0, null, 0),
-                ("live_agincourt_s2_scaffolds_stakes.png", 55.5f, 0.04f, 60.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0, null, 0),
-                ("live_agincourt_s3_ravine_drawbridge.png", 95.8f, 0.04f, 102.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5, null, 0),
-                ("live_agincourt_s4_timber_bastion_shrine.png", 141.0f, 2.04f, 141.0f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0, null, 0),
-                ("live_agincourt_s5_assault_walk_wagon.png", 172.5f, 3.30f, 178.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 2, null, 0),
-                ("live_agincourt_s6_arena_approach.png", 214.0f, 0.04f, 220.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0, null, 0),
+                ("live_agincourt_s1_mudroad_shrine.png", 14.0f, 0.04f, 20.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0, null, 0),
+                ("live_agincourt_s2_scaffolds_stakes.png", 56.0f, 0.04f, 60.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0, null, 0),
+                ("live_agincourt_s3_ravine_drawbridge.png", 86.5f, 0.04f, 94.0f, "CHAR_Hero_E2_Bow_RangedShot_12f_Sheet.png", 5, null, 0),
+                ("live_agincourt_s4_timber_bastion_shrine.png", 134.0f, 0.04f, 140.0f, "CHAR_Hero_E2_Heavy_Idle_12f_Sheet.png", 0, null, 0),
+                ("live_agincourt_s5_assault_walk_wagon.png", 180.0f, 0.04f, 182.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 2, null, 0),
+                ("live_agincourt_s6_arena_approach.png", 214.0f, 0.94f, 218.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0, null, 0),
                 ("live_agincourt_s7_boss_phase1_mounted.png", 257.2f, 0.04f, 266.0f, "CHAR_Hero_E2_Polearm_Idle_12f_Sheet.png", 0, "BOSS_E2_Agincourt_Mounted_RearCommand_12f_Sheet.png", 6),
                 ("live_agincourt_s8_boss_phase2_dismounted.png", 257.2f, 0.04f, 266.0f, "CHAR_Hero_E2_OneHand_Idle_12f_Sheet.png", 0, "BOSS_E2_Agincourt_Foot_GreatswordFury_16f_Sheet.png", 7)
             };
@@ -261,7 +265,7 @@ namespace EpochOfWar.Editor
 
         private static void ReimportAgincourtArt()
         {
-            string[] dirs = { StageArt, BossArt };
+            string[] dirs = { StageArt, BossArt, AgincourtEnemyArt };
             foreach (string dir in dirs)
             {
                 if (!Directory.Exists(dir)) continue;
@@ -442,7 +446,7 @@ namespace EpochOfWar.Editor
 
         private static void PrepareAgincourtSkyAndClouds(Transform sky, Transform clouds, StageLayout layout)
         {
-            Sprite stormSky = layout.Art("BG_Sky_AgincourtStorm").FirstOrDefault();
+            Sprite stormSky = layout.Art("BG_Sky_AgincourtV5_StormOvercast", "BG_Sky_AgincourtStorm").FirstOrDefault();
             var allSkySrs = sky.GetComponentsInChildren<SpriteRenderer>(true);
             Material skyMat = allSkySrs.Select(s => s.sharedMaterial).FirstOrDefault(m => m != null) ?? layout.Unlit;
             int skySortLayer = allSkySrs.Length > 0 ? allSkySrs[0].sortingLayerID : SortingLayer.NameToID("Sky");
@@ -481,7 +485,7 @@ namespace EpochOfWar.Editor
             }
 
             // High thin storm clouds placed high at y=11.0u so distant Tramecourt woods & castles are NEVER occluded!
-            Sprite highClouds = layout.Art("BG_Agincourt_HighStormClouds").FirstOrDefault();
+            Sprite highClouds = layout.Art("BG_Clouds_AgincourtV5_StormBanks", "BG_Agincourt_HighStormClouds").FirstOrDefault();
             if (clouds && highClouds)
             {
                 SpriteRenderer source = clouds.GetComponentsInChildren<SpriteRenderer>(true).FirstOrDefault(sr => sr.sprite);
@@ -585,9 +589,16 @@ namespace EpochOfWar.Editor
                 Parallax("Sky", sky, 0f, 0f),
                 Parallax("Clouds", clouds, 0.05f, 0.40f),
                 Parallax("BG3", layout.LivingBackdrop(camera), 0.14f, 0.86f),
-                Parallax("BG2", layout.Backdrop("BG2_AgincourtLayer", "BG2_Agincourt_PavilionCamp", "BG2"), 0.34f, 0.95f)
+                Parallax("BG2", layout.Backdrop("BG2_AgincourtLayer", "BG2_AgincourtV5_TramecourtWoods", "BG2"), 0.34f, 0.95f)
             };
             EditorUtility.SetDirty(director);
+
+            if (!go.TryGetComponent(out AgincourtWindDirector windDirector))
+                windDirector = go.AddComponent<AgincourtWindDirector>();
+            windDirector.Configure(layout.HeroTransform ? layout.HeroTransform.GetComponent<HeroMovementController>() : null);
+            if (!go.TryGetComponent(out AgincourtStormTheater stormTheater))
+                stormTheater = go.AddComponent<AgincourtStormTheater>();
+            stormTheater.Configure(Array.Empty<GameObject>(), new Vector2(191.0f, 0f), 5.0f);
 
             if (!go.TryGetComponent(out AlesiaRampartVolleyRelay relay))
                 relay = go.AddComponent<AlesiaRampartVolleyRelay>();
@@ -641,8 +652,8 @@ namespace EpochOfWar.Editor
             private const float RavineLeft = 100.0f;
             private const float RavineRight = 107.5f;
 
-            private const string Road = "TILE_Agincourt_MudRoad";
-            private const string Bastion = "TILE_Agincourt_TimberBastion";
+            private const string Road = "TILE_AgincourtV2_MudTrenchRoad";
+            private const string Bastion = "TILE_AgincourtV2_MudTrenchRoad";
             private const string Catwalk = "PROP_Agincourt_TimberCatwalk";
             private const string MudStakes = "PROP_Agincourt_MudStakes";
 
@@ -657,6 +668,7 @@ namespace EpochOfWar.Editor
             public List<Light2D> Fires { get; } = new List<Light2D>();
             public Material Unlit { get; }
             public StageData Stage { get; }
+            public Transform HeroTransform => hero;
             public int EnemyCount { get; private set; }
 
             public StageLayout(Transform root, Transform hero, Material lit, Material unlit)
@@ -669,7 +681,7 @@ namespace EpochOfWar.Editor
                 for (int i = 0; i < screens.Length; i++)
                     screens[i] = Place(root, $"Screen {i + 1}");
 
-                foreach (string folder in new[] { StageArt, BossArt, OrleansStageArt, OrleansEnemyArt, KeepEnemyArt, AlesiaArt })
+                foreach (string folder in new[] { StageArt, BossArt, AgincourtEnemyArt, OrleansStageArt, OrleansEnemyArt, KeepEnemyArt, AlesiaArt })
                 {
                     if (!AssetDatabase.IsValidFolder(folder))
                         continue;
@@ -712,85 +724,171 @@ namespace EpochOfWar.Editor
             public void BuildRoutes()
             {
                 Transform terrain = Place(root, "Terrain");
-                // 110u and 220u exact 10.0u multiples -> ZERO sliced culverts anywhere!
-                Ground(terrain, Road, "West Mud Road", -10.0f, RavineLeft, 0f);
-                Ground(terrain, Road, "East Mudfield & Boss Arena", RavineRight, 327.5f, 0f);
+                // === 1415 Agincourt V2 Open Mudfield + Lower Mud-Trench (0..236); Existing Boss Floor 236..327.5 UNTOUCHED! ===
+                Ground(terrain, Road, "U1_WestMudField", -8.0f, 46.0f, 0.0f);
+
+                // S2 Upper One-Way Dry Deck (Layer 10, supports S+Space into Trench!)
+                OneWayMudDeck(terrain, "U2-A", 46.0f, 54.0f, 0.0f);
+                OneWayMudDeck(terrain, "U2-B", 54.0f, 60.0f, 0.0f);
+                OneWayMudDeck(terrain, "U2-C", 60.0f, 66.5f, 0.0f);
+                OneWayMudDeck(terrain, "U2-D", 66.5f, 72.0f, 0.0f);
+                OneWayMudDeck(terrain, "U2-E", 72.0f, 76.0f, 0.0f);
+
+                // S3 Approach + 10.6u Binary Cheval-de-Frise Stake Gate (88.5..99.1)
+                Ground(terrain, Road, "U3-A", 80.0f, 86.0f, 0.0f);
+                OneWayMudDeck(terrain, "U3-B", 86.0f, 88.5f, 0.0f);
+                Ground(terrain, Road, "U3-C", 99.1f, 106.0f, 0.0f);
+                OneWayMudDeck(terrain, "U3-D", 106.0f, 110.0f, 0.0f);
+                OneWayMudDeck(terrain, "U3-E", 114.0f, 120.0f, 0.0f);
+
+                // S4 LeeZone Wind-Sheltered Jump Chain (J1 126..131, J2 137..142, J3 148..152.5 -> High Deck y=0.80)
+                Ground(terrain, Road, "U4-A", 120.0f, 126.0f, 0.0f);
+                OneWayMudDeck(terrain, "U4-B", 131.0f, 137.0f, 0.0f);
+                OneWayMudDeck(terrain, "U4-C", 142.0f, 148.0f, 0.0f);
+                Ground(terrain, Road, "U4-D_HighMud", 152.5f, 158.0f, 0.80f);
+                Ground(terrain, Road, "U4-Ramp", 158.0f, 160.0f, 0.40f);
+
+                // S5 Tailwind 8.4u Shortcut Gap (168..176) + Puddle Field (188..204)
+                Ground(terrain, Road, "U5-A", 164.0f, 165.5f, 0.0f);
+                OneWayMudDeck(terrain, "U5-B", 165.5f, 168.0f, 0.0f);
+                OneWayMudDeck(terrain, "U5-C", 176.0f, 180.0f, 0.0f);
+                OneWayMudDeck(terrain, "U5-D", 180.0f, 184.0f, 0.0f);
+                Ground(terrain, Road, "U5-E_PuddleField", 188.0f, 204.0f, 0.0f);
+
+                // S6 Ridge Arena (204..236) -> Existing Untouched Boss Arena Floor (236..327.5)
+                Ground(terrain, Road, "U6-RampUp", 204.0f, 212.0f, 0.45f);
+                Ground(terrain, Road, "U6-Ridge", 212.0f, 224.0f, 0.90f);
+                Ground(terrain, Road, "U6-RampDown", 224.0f, 229.5f, 0.45f);
+                Ground(terrain, Road, "U6-Flat", 229.5f, 236.0f, 0.0f);
+                Ground(terrain, Road, "BossArenaFloor_ReadOnly", 236.0f, 327.5f, 0.0f);
+
+                // Lower Mud Trench Floor (x=46..184, y=-2.80) + Exit Ramp (184..188)
+                Ground(terrain, Road, "LowerMudTrench_Floor", 46.0f, 184.0f, -2.80f);
+                Transform exitRamp = Place(terrain, "LowerMudTrench_ExitRamp", 186.0f, -1.40f);
+                exitRamp.gameObject.layer = GroundLayer;
+                exitRamp.gameObject.AddComponent<EdgeCollider2D>().points = new[]
+                {
+                    new Vector2(-2.0f, -1.40f), new Vector2(2.0f, 1.40f)
+                };
+
+                // Deep Mud Zones (0.55x grounded) & Dry Deck Overrides (Dry > Mud)
+                MudZone(terrain, "MudZone_S1", 18.0f, 27.0f, 0.0f, dryOverride: false);
+                MudZone(terrain, "DryDeck_S1", 20.4f, 22.8f, 0.0f, dryOverride: true);
+                MudZone(terrain, "MudZone_Trench", 46.0f, 184.0f, -2.80f, dryOverride: false);
+                MudZone(terrain, "MudZone_S6Slope", 206.0f, 208.0f, 0.45f, dryOverride: false);
+
                 Box(Place(terrain, "Right Arena Boundary", 314.0f, 6f), GroundLayer, new Vector2(0.5f, 16f));
                 Box(Place(terrain, "Western Boundary", -8f, 6f), GroundLayer, new Vector2(0.5f, 16f));
                 Place(root, Stage.bottomBandType, 0f, Stage.waterLineWorldY);
 
+                // Screen 1: Open Mudfield + Shattered Wagon + Checkpoints/Quiver
+                Transform s1 = screens[0];
+                Prop(s1, "PROP_AgincourtV2_ShatteredWagon", 8.5f, 0f);
+                Shrine(s1, "ShrineAres_Agincourt_Start", 10.5f, 0f);
+                Quiver(s1, 1, 15.5f, 0f);
+                AnimatedBonfire(Prop(s1, "PROP_Agincourt_MudBonfire", 24.5f, 0f), 1.0f, 1.15f, 3.2f, 7.2f, 0.3f);
+                Prop(s1, "PROP_AgincourtV2_ChevalDeFrise", 30.5f, 0f);
+
+                // Screen 2: Dual-Route Mudfield + Real Oak Canopy Bough at x=64 + Quiver cleanly clear of trench StakeAmbusher at x=70!
+                Transform s2 = screens[1];
+                Prop(s2, "PROP_AgincourtV2_ShatteredWagon", 56.5f, 0f);
+                Prop(s2, "PROP_AgincourtV2_OakCanopyBough", 64.0f, 0f);
+                Quiver(s2, 2, 62.5f, 0f);
+
+                // Screen 3: Binary Cheval-de-Frise Stake Gate (10.6u gap 88.5..99.1) + Mid Quiver
+                Transform s3 = screens[2];
+                BuildStakeGate(s3, "AgincourtStakeGate_S3", 88.5f, 99.1f, 0f);
+                Quiver(s3, 3, 102.5f, 0f);
+                AnimatedBonfire(Prop(s3, "PROP_Agincourt_MudBonfire", 100.2f, 0f), 1.0f, 1.15f, 3.2f, 7.2f, 1.1f);
+                Prop(s3, "PROP_AgincourtV2_ChevalDeFrise", 104.5f, 0f);
+
+                // Screen 4: Tramecourt Woods LeeZone + Mid Checkpoint + Real Oak Boughs
+                Transform s4 = screens[3];
+                Shrine(s4, "ShrineAres_Agincourt_Mid", 120.5f, 0f);
+                Prop(s4, "PROP_AgincourtV2_OakCanopyBough", 133.0f, 0f);
+                Prop(s4, "PROP_AgincourtV2_OakCanopyBough", 151.0f, 0f);
+                Quiver(s4, 4, 155.5f, 0.80f);
+
+                // Screen 5: Tailwind Shortcut + Puddle Lightning Field (188.5..193.5)
+                Transform s5 = screens[4];
+                Prop(s5, "PROP_AgincourtV2_ShatteredWagon", 181.5f, 0f);
+                Prop(s5, "PROP_AgincourtV2_ChevalDeFrise", 196.5f, 0f);
+                AnimatedBonfire(Prop(s5, "PROP_Agincourt_MudBonfire", 199.5f, 0f), 1.0f, 1.15f, 3.2f, 7.2f, 2.0f);
+                Shrine(s5, "ShrineAres_Agincourt_S5", 202.0f, 0f);
+
+                // Screen 6: Ridge Commander Arena + S6 Exit Gate at x=230.4 (blocks premature Boss trigger at 232!)
+                Transform s6 = screens[5];
+                Prop(s6, "PROP_AgincourtV2_OakCanopyBough", 214.0f, 0.90f);
+                Quiver(s6, 5, 208.5f, 0.45f);
+                Transform s6Gate = Place(s6, "AgincourtStageGate_S6", 230.4f, 0f);
+                SpriteRenderer gateSr = Renderer(s6Gate, Art("PROP_AgincourtV2_ChevalDeFrise").FirstOrDefault(), lit, "Play", 6);
+                BoxCollider2D gateCol = Box(s6Gate, GroundLayer, new Vector2(1.2f, 4.8f));
+                gateCol.offset = new Vector2(0f, 2.4f);
+                s6Gate.gameObject.AddComponent<AgincourtStageGate>().Configure(gateCol, gateSr);
+            }
+
+            private void OneWayMudDeck(Transform parent, string name, float left, float right, float y)
+            {
+                float width = right - left;
+                Transform deck = Place(parent, name, (left + right) * 0.5f, y);
+                BoxCollider2D box = Box(deck, GroundLayer, new Vector2(width, 0.24f));
+                box.offset = new Vector2(0f, -0.12f);
+                box.usedByEffector = true;
+                var effector = deck.gameObject.AddComponent<PlatformEffector2D>();
+                effector.useOneWay = true;
+                effector.useOneWayGrouping = true;
+                effector.surfaceArc = 120f;
+                effector.useSideFriction = false;
+                effector.useSideBounce = false;
+                Sprite tile = Art(Road).FirstOrDefault();
+                SpriteRenderer sr = Renderer(deck, tile, lit, "Play", 1);
+                if (tile)
+                {
+                    sr.drawMode = SpriteDrawMode.Tiled;
+                    sr.size = new Vector2(width, 1.15f);
+                }
+                // Grounded oak support posts connecting upper trench duckboard cleanly down to trench floor (y=-2.80)
                 Sprite px = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
                 if (px)
                 {
-                    Transform shore = Place(terrain, "AgincourtMireShadowBacking", 160f, -2.805f);
-                    var sr = Renderer(shore, px, Unlit, "PlayBack", -1);
-                    sr.color = new Color32(20, 22, 28, 255);
-                    shore.localScale = new Vector3(700f / px.bounds.size.x, 0.2267f / px.bounds.size.y, 1f);
+                    float postH = Mathf.Max(0.8f, y - (-2.80f));
+                    foreach (float pxX in new[] { left + 0.35f, right - 0.35f })
+                    {
+                        Transform post = Place(parent, name + "_TimberPost", pxX, y - postH * 0.5f);
+                        var pSr = Renderer(post, px, lit, "PlayBack", 0);
+                        pSr.color = new Color32(58, 42, 32, 255);
+                        post.localScale = new Vector3(0.32f / px.bounds.size.x, postH / px.bounds.size.y, 1f);
+                    }
                 }
+            }
 
-                // Screen 1: Mired Baggage Wagon + Start Ares Shrine + Stake Palisade + Quiver
-                Transform s1 = screens[0];
-                Prop(s1, "PROP_Agincourt_BaggageWagon", 9.5f);
-                Shrine(s1, "ShrineAres_Agincourt_Start", 17.0f);
-                Quiver(s1, 1, 22.5f, 0f);
-                Prop(s1, "PROP_Agincourt_Banners", 25.5f);
-                Prop(s1, "PROP_Agincourt_StakePalisade", 30.5f);
+            private void MudZone(Transform parent, string name, float left, float right, float y, bool dryOverride)
+            {
+                Transform z = Place(parent, name, (left + right) * 0.5f, y + 0.6f);
+                BoxCollider2D col = Box(z, GroundLayer, new Vector2(right - left, 1.4f));
+                col.isTrigger = true;
+                z.gameObject.AddComponent<AgincourtMudZone>().Configure(dryOverride, 0.55f);
+            }
 
-                // Screen 2: Twin 2-Tier Archer Scaffolds + Muddy Timber Catwalk (DeckY = 3.25u) + Quiver
-                Transform s2 = screens[1];
-                Prop(s2, "PROP_Agincourt_StakePalisade", 59.5f);
-                Prop(s2, "PROP_Agincourt_Banners", 75.4f);
-                ScaffoldTower(s2, 50.5f);
-                ScaffoldTower(s2, 78.5f);
-                Prop(s2, Catwalk, 59.0f);
-                Prop(s2, Catwalk, 70.5f);
-                Platform(s2, "Screen 2 Mud Catwalk", 48.0f, 81.0f, DeckY);
-                Quiver(s2, 2, 61.5f, DeckY);
+            private void BuildStakeGate(Transform parent, string name, float leftX, float rightX, float y)
+            {
+                float span = rightX - leftX;
+                Transform gateRoot = Place(parent, name, leftX, y);
+                Transform pivot = Place(gateRoot, "StakeGatePivot", leftX, y);
+                Transform vis = Place(pivot, "StakeGateVisual", leftX + 0.4f, y);
+                Renderer(vis, Art("PROP_AgincourtV2_ChevalDeFrise").FirstOrDefault(), lit, "Play", 5);
 
-                // Screen 3: Flooded 7.5u Ravine Chained Drawbridge + Mud Stakes + Baggage Wagon + Bonfire
-                Transform s3 = screens[2];
-                Prop(s3, "PROP_Agincourt_BaggageWagon", 86.0f);
-                AnimatedBonfire(Prop(s3, "PROP_Agincourt_MudBonfire", 92.8f), 1.45f, 1.55f, 3.4f, 7.8f, 0.3f);
-                PropFront(s3, MudStakes, 98.6f, MudStakesWaterY);
-                PropFront(s3, MudStakes, 108.9f, MudStakesWaterY);
-                ChainedDrawbridge(s3, "Agincourt Ravine Drawbridge", RavineLeft, RavineRight, 0f);
-                ScaffoldTower(s3, 114.5f);
-                Platform(s3, "Ravine Watch Deck", 112.0f, 117.0f, DeckY);
+                Transform coverObj = Place(gateRoot, "StakeCoverCollider", leftX + 0.2f, y + 2.1f);
+                BoxCollider2D coverCol = Box(coverObj, GroundLayer, new Vector2(1.2f, 4.2f));
+                Transform bridgeObj = Place(gateRoot, "StakeBridgeCollider", leftX + span * 0.5f, y);
+                BoxCollider2D bridgeCol = Box(bridgeObj, GroundLayer, new Vector2(span, 0.45f));
+                bridgeCol.offset = new Vector2(0f, -0.225f);
+                bridgeCol.enabled = false;
 
-                // Screen 4: Raised Mud-Timber Field Bastion (y=2.0u, zero culvert overlap!) + Mid Ares Shrine
-                Transform s4 = screens[3];
-                Prop(s4, "PROP_Agincourt_StakePalisade", 126.5f);
-                Prop(s4, "PROP_Agincourt_Banners", 130.5f);
-                BastionGround(s4, Bastion, "Timber Bastion Step 1", 136.5f, 138.0f, 0.875f);
-                BastionGround(s4, Bastion, "Timber Bastion Step 2", 138.0f, 139.5f, 1.4375f);
-                BastionGround(s4, Bastion, "Timber Field Bastion", 139.5f, 147.5f, 2.0f);
-                Shrine(s4, "ShrineAres_Agincourt_Mid", 142.0f, 2.0f);
-                Quiver(s4, 3, 150.0f, 0f);
-                AnimatedBonfire(Prop(s4, "PROP_Agincourt_MudBonfire", 155.5f), 1.45f, 1.55f, 3.4f, 7.8f, 1.7f);
-
-                // Screen 5: Timber Assault Ramp + Long Elevated Catwalk + Quiver #4 before Boss Arena
-                Transform s5 = screens[4];
-                Transform ramp = Prop(s5, "LM_Orleans_AssaultRamp", 166.5f);
-                ramp.gameObject.layer = GroundLayer;
-                ramp.gameObject.AddComponent<EdgeCollider2D>().points = new[]
-                {
-                    new Vector2(162.2f - 166.5f, 0f), new Vector2(167.5f - 166.5f, DeckY),
-                    new Vector2(170.0f - 166.5f, DeckY)
-                };
-                Transform s5b1 = Prop(s5, Catwalk, 176.0f);
-                if (s5b1.TryGetComponent(out SpriteRenderer s5b1Sr)) s5b1Sr.sortingOrder = 1;
-                Prop(s5, Catwalk, 187.5f);
-                ScaffoldTower(s5, 195.8f);
-                Platform(s5, "Screen 5 Mud Walk", 170.0f, 198.3f, DeckY);
-                Prop(s5, "PROP_Agincourt_StakePalisade", 183.5f);
-
-                // Screen 6: Boss Arena Threshold — Baggage Wagon + Banners + Pre-Boss Quiver #4
-                Transform s6 = screens[5];
-                Prop(s6, "PROP_Agincourt_BaggageWagon", 206.0f);
-                Quiver(s6, 4, 210.5f, 0f);
-                AnimatedBonfire(Prop(s6, "PROP_Agincourt_MudBonfire", 221.5f), 1.45f, 1.60f, 3.6f, 8.2f, 3.1f);
-                Prop(s6, "PROP_Agincourt_Banners", 226.0f);
-                Prop(s6, "PROP_Agincourt_StakePalisade", 232.0f);
+                BoxCollider2D ropeKnot = Box(gateRoot, LayerMask.NameToLayer("Enemy"), new Vector2(1.4f, 1.4f));
+                ropeKnot.offset = new Vector2(-1.2f, 0.6f);
+                ropeKnot.isTrigger = true;
+                gateRoot.gameObject.AddComponent<AgincourtStakeGate>().Configure(pivot, coverCol, bridgeCol, 0.65f);
             }
 
             public AgincourtBossController BuildBossArena(Camera camera)
@@ -895,7 +993,7 @@ namespace EpochOfWar.Editor
 
             public Transform LivingBackdrop(Camera camera)
             {
-                Transform layer = Backdrop("BG3_AgincourtLayer", "BG3_Agincourt_TramecourtWoods", "BG3");
+                Transform layer = Backdrop("BG3_AgincourtLayer", "BG3_AgincourtV5_EnglishRidge", "BG3");
                 Sprite pixel = AssetDatabase.LoadAssetAtPath<Sprite>(PixelArt);
 
                 var living = layer.gameObject.AddComponent<OrleansLivingBackdrop>();
@@ -918,30 +1016,102 @@ namespace EpochOfWar.Editor
 
             public void BuildEnemies()
             {
-                // Screen 1: Agincourt mud road outposts (cleanly clear of Stake Palisade right tip at 33.5f!)
-                Spawn(1, "enm_e2_orl_billman", 0.04f, 35.0f);
-                Spawn(1, "enm_e2_orl_pavise", 0.04f, 39.2f);
+                // S1: Mudfield hound & stake ambusher tutorial
+                SpawnModular(1, "enm_e2_ag_mud_hound", AgincourtV2EnemyArchetype.MudHound, 0.04f, 28.0f);
+                SpawnModular(1, "enm_e2_ag_stake_ambusher", AgincourtV2EnemyArchetype.StakeAmbusher, 0.04f, 36.0f);
 
-                // Screen 2: Twin archer scaffolds & mud stakes (ShieldKnight cleanly 4u clear of stakes at 59.5f!)
-                Spawn(2, "enm_e2_keep_shield_knight", 0.04f, 66.5f);
-                Spawn(2, "enm_e2_orl_billman", 0.04f, 71.5f);
-                Spawn(2, "enm_e2_orl_longbow", 3.30f, 55.0f, 74.5f);
+                // S2: Dual-route mudfield + canopy scout perched on oak bough + trench ambusher
+                SpawnModular(2, "enm_e2_ag_mud_hound", AgincourtV2EnemyArchetype.MudHound, 0.04f, 58.0f);
+                SpawnModular(2, "enm_e2_ag_canopy_scout", AgincourtV2EnemyArchetype.CanopyScout, 4.9f, 64.0f);
+                SpawnModular(2, "enm_e2_ag_stake_ambusher", AgincourtV2EnemyArchetype.StakeAmbusher, -2.76f, 70.0f);
 
-                // Screen 3: Ravine defenders
-                Spawn(3, "enm_e2_orl_billman", 0.04f, 111.5f);
-                Spawn(3, "enm_e2_orl_longbow", 3.30f, 114.5f);
+                // S3: Stake gate & signal bannerman volley + trench ambusher
+                SpawnModular(3, "enm_e2_ag_stake_ambusher", AgincourtV2EnemyArchetype.StakeAmbusher, -2.76f, 91.0f);
+                SpawnModular(3, "enm_e2_ag_longbow_bearer", AgincourtV2EnemyArchetype.SignalBannerman, 0.04f, 101.5f);
 
-                // Screen 4: Timber bastion guards (cleanly spaced clear of stakes & banner!)
-                Spawn(4, "enm_e2_orl_billman", 0.04f, 133.2f);
-                Spawn(4, "enm_e2_keep_shield_knight", 0.04f, 152.5f);
+                // S4: Tramecourt Woods LeeZone canopy scouts + trench ambusher + bannerman
+                SpawnModular(4, "enm_e2_ag_canopy_scout", AgincourtV2EnemyArchetype.CanopyScout, 4.9f, 133.0f);
+                SpawnModular(4, "enm_e2_ag_stake_ambusher", AgincourtV2EnemyArchetype.StakeAmbusher, -2.76f, 145.0f);
+                SpawnModular(4, "enm_e2_ag_canopy_scout", AgincourtV2EnemyArchetype.CanopyScout, 5.2f, 151.0f);
+                SpawnModular(4, "enm_e2_ag_longbow_bearer", AgincourtV2EnemyArchetype.SignalBannerman, 0.84f, 155.0f);
 
-                // Screen 5: Elevated mud walk gauntlet
-                Spawn(5, "enm_e2_orl_longbow", 3.30f, 177.0f, 192.0f);
-                Spawn(5, "enm_e2_orl_billman", 3.30f, 184.5f);
-                Spawn(5, "enm_e2_orl_pavise", 0.04f, 179.5f, 189.5f);
+                // S5: Puddle lightning bannermen + trench ambusher
+                SpawnModular(5, "enm_e2_ag_longbow_bearer", AgincourtV2EnemyArchetype.SignalBannerman, 0.04f, 166.2f);
+                SpawnModular(5, "enm_e2_ag_stake_ambusher", AgincourtV2EnemyArchetype.StakeAmbusher, -2.76f, 180.0f);
+                SpawnModular(5, "enm_e2_ag_longbow_bearer", AgincourtV2EnemyArchetype.SignalBannerman, 0.04f, 190.5f);
 
-                // Screen 6: Final knight picket before Agincourt Boss Arena
-                Spawn(6, "enm_e2_keep_shield_knight", 0.04f, 218.2f);
+                // S6: Rain Commander Elite + Leashed Squad (strictly <= 224.5, ZERO overlap with Boss arena x>=236!)
+                SpawnModular(6, "enm_e2_ag_stake_ambusher", AgincourtV2EnemyArchetype.StakeAmbusher, 0.94f, 213.5f, leashS6: true);
+                SpawnModular(6, "enm_e2_ag_canopy_scout", AgincourtV2EnemyArchetype.CanopyScout, 5.8f, 214.0f, leashS6: true);
+                SpawnModular(6, "enm_e2_ag_mud_hound", AgincourtV2EnemyArchetype.MudHound, 0.94f, 216.5f, leashS6: true);
+                SpawnModular(6, "enm_e2_ag_mud_hound", AgincourtV2EnemyArchetype.MudHound, 0.94f, 219.0f, leashS6: true);
+                SpawnModular(6, "enm_e2_ag_elite_rain_commander", AgincourtV2EnemyArchetype.RainCommander, 0.94f, 221.0f, leashS6: true);
+                SpawnModular(6, "enm_e2_ag_longbow_bearer", AgincourtV2EnemyArchetype.SignalBannerman, 0.94f, 222.5f, leashS6: true);
+            }
+
+            private void SpawnModular(int screen, string enemyId, AgincourtV2EnemyArchetype archetype, float y, float x, bool leashS6 = false)
+            {
+                EnemyData enemy = data.GetEnemy(enemyId);
+                if (enemy == null)
+                    throw new InvalidOperationException($"[Agincourt] Missing enemy data '{enemyId}' in enemies.json.");
+
+                string label = enemy.isElite ? "E2_Elite_RainCommander" : $"{enemy.spriteId}_{x:0}";
+                Transform go = Place(screens[screen - 1], label, x, y);
+                Sprite[] idle = Clip(enemy, "Idle", 12);
+                SpriteRenderer renderer = Renderer(go, idle.FirstOrDefault(), lit, "Play", enemy.isElite ? 11 : 9);
+                renderer.flipX = true;
+
+                var body = go.gameObject.AddComponent<Rigidbody2D>();
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+                body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+                body.constraints = RigidbodyConstraints2D.FreezeRotation;
+                if (archetype == AgincourtV2EnemyArchetype.CanopyScout)
+                    body.gravityScale = 0f;
+
+                Vector2 size = archetype switch
+                {
+                    AgincourtV2EnemyArchetype.RainCommander => new Vector2(1.50f, 3.30f),
+                    AgincourtV2EnemyArchetype.MudHound => new Vector2(1.65f, 1.30f),
+                    AgincourtV2EnemyArchetype.SignalBannerman => new Vector2(1.20f, 3.20f),
+                    AgincourtV2EnemyArchetype.StakeAmbusher => new Vector2(1.50f, 1.90f),
+                    _ => new Vector2(1.10f, 2.10f)
+                };
+                Box(go, LayerMask.NameToLayer("Enemy"), size).offset = new Vector2(0f, size.y * 0.5f);
+
+                EnemyMotorKind motor = archetype switch
+                {
+                    AgincourtV2EnemyArchetype.MudHound => EnemyMotorKind.Walk,
+                    AgincourtV2EnemyArchetype.CanopyScout => EnemyMotorKind.CanopyAnchor,
+                    _ => EnemyMotorKind.Stationary
+                };
+                WeakPointTag wp = archetype switch
+                {
+                    AgincourtV2EnemyArchetype.StakeAmbusher => WeakPointTag.StakeRope,
+                    AgincourtV2EnemyArchetype.SignalBannerman => WeakPointTag.SignalBanner,
+                    _ => WeakPointTag.None
+                };
+
+                var actor = go.gameObject.AddComponent<ModularEnemyActor>();
+                actor.Configure(enemy.id, motor, enemy.maxHp, enemy.goldFirstClear, enemy.isElite, wp, false, hero);
+                var actorSo = new SerializedObject(actor);
+                actorSo.FindProperty("spriteRenderer").objectReferenceValue = renderer;
+                actorSo.ApplyModifiedPropertiesWithoutUndo();
+
+                var anim = go.gameObject.AddComponent<ModularEnemyAnimator>();
+                var animSo = new SerializedObject(anim);
+                animSo.FindProperty("targetRenderer").objectReferenceValue = renderer;
+                AssignSprites(animSo.FindProperty("idleFrames"), idle);
+                AssignSprites(animSo.FindProperty("walkFrames"), Clip(enemy, "Walk", 12));
+                AssignSprites(animSo.FindProperty("attackFrames"), Clip(enemy, "Attack", enemy.isElite ? 16 : 12));
+                AssignSprites(animSo.FindProperty("hurtFrames"), Clip(enemy, "Hurt", 12));
+                AssignSprites(animSo.FindProperty("deathFrames"), Clip(enemy, "Death", enemy.isElite ? 16 : 12));
+                if (archetype == AgincourtV2EnemyArchetype.RainCommander)
+                    AssignSprites(animSo.FindProperty("ventFrames"), Clip(enemy, "Vent", 16));
+                animSo.ApplyModifiedPropertiesWithoutUndo();
+
+                var boot = go.gameObject.AddComponent<AgincourtV2ArchetypeBootstrap>();
+                boot.ConfigureArchetype(archetype, enemy.isElite ? 22f : 16f, leashS6);
+                EnemyCount++;
             }
 
             private void Spawn(int screen, string enemyId, float y, params float[] positions)

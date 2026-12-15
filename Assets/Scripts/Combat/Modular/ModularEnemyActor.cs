@@ -47,6 +47,7 @@ namespace EpochOfWar.Combat.Modular
         [SerializeField] private Transform playerTarget;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private float telegraphMinSec = 0.40f;
+        [SerializeField] private float sinkWorldY = -3.35f;
 
         private readonly List<IEnemyBehaviorModule> modules = new List<IEnemyBehaviorModule>(6);
         private BoxCollider2D bodyCollider;
@@ -69,7 +70,8 @@ namespace EpochOfWar.Combat.Modular
         private bool telegraphActive;
         private bool weakPointConsumed;
         private const int SolidGroundLayerMask = 1 << 10;
-        private const float RiverSinkY = -3.35f;
+
+        public float SinkWorldY { get => sinkWorldY; set => sinkWorldY = value; }
 
         public string EnemyId => enemyId;
         public EnemyMotorKind MotorKind => motorKind;
@@ -171,7 +173,7 @@ namespace EpochOfWar.Combat.Modular
 
             if (Mathf.Abs(knockbackVelX) > 0.05f)
             {
-                if (motorKind != EnemyMotorKind.PendulumRail)
+                if (motorKind != EnemyMotorKind.PendulumRail && motorKind != EnemyMotorKind.ClimbWall && motorKind != EnemyMotorKind.CanopyAnchor)
                     MoveGroundedHorizontal(Mathf.Abs(knockbackVelX), Mathf.Sign(knockbackVelX), dt, checkLedge: true);
                 knockbackVelX = Mathf.MoveTowards(knockbackVelX, 0f, 18f * dt);
             }
@@ -250,7 +252,7 @@ namespace EpochOfWar.Combat.Modular
             }
 
             transform.position = pos;
-            if (pos.y <= RiverSinkY)
+            if (pos.y <= sinkWorldY)
             {
                 corpseSplashed = true;
                 WaterShockwaveBus.EmitShockwave(pos.x, 4.6f, 0.55f);

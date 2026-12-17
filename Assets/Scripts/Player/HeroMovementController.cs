@@ -67,7 +67,7 @@ namespace EpochOfWar.Player
         {
             if (IsGrounded || apexBonusUsedThisJump || extraHeight <= 0f || !Body)
                 return false;
-            Vector2 vel = Body.linearVelocity;
+            Vector2 vel = Body.velocity;
             if (vel.y <= 0.01f)
                 return false;
             float g = Mathf.Abs(Physics2D.gravity.y * Mathf.Max(0.1f, Body.gravityScale));
@@ -75,7 +75,7 @@ namespace EpochOfWar.Player
                 g = 17.794f;
             float currentRise = (vel.y * vel.y) / (2f * g);
             vel.y = Mathf.Sqrt(2f * g * (currentRise + extraHeight));
-            Body.linearVelocity = vel;
+            Body.velocity = vel;
             canCutJump = false;
             apexBonusUsedThisJump = true;
             return true;
@@ -139,7 +139,7 @@ namespace EpochOfWar.Player
             if (MovementLocked)
                 return;
 
-            Vector2 velocity = Body.linearVelocity;
+            Vector2 velocity = Body.velocity;
             if (comboLungeRemaining > 0f)
             {
                 comboLungeRemaining = Mathf.Max(0f, comboLungeRemaining - Time.fixedDeltaTime);
@@ -188,7 +188,7 @@ namespace EpochOfWar.Player
                 canCutJump = false;
             }
 
-            Body.linearVelocity = velocity;
+            Body.velocity = velocity;
             if (jumped)
                 Jumped?.Invoke();
         }
@@ -242,7 +242,7 @@ namespace EpochOfWar.Player
         public void ApplyImpulseVelocity(Vector2 velocity)
         {
             canCutJump = false;
-            Body.linearVelocity = velocity;
+            Body.velocity = velocity;
         }
 
         internal void Face(bool right) => FacingRight = right;
@@ -251,13 +251,13 @@ namespace EpochOfWar.Player
         {
             comboLungeRemaining = ComboLungeDuration;
             comboLungeVelocity = FacingRight ? speed : -speed;
-            ApplyImpulseVelocity(new Vector2(comboLungeVelocity, Body.linearVelocity.y));
+            ApplyImpulseVelocity(new Vector2(comboLungeVelocity, Body.velocity.y));
         }
 
         internal void StartRecoilDecay()
         {
             comboLungeRemaining = ComboLungeDuration;
-            comboLungeVelocity = Body.linearVelocity.x;
+            comboLungeVelocity = Body.velocity.x;
         }
 
         internal void StopComboLunge() => comboLungeRemaining = 0f;
@@ -300,8 +300,8 @@ namespace EpochOfWar.Player
         private void RefreshGrounding()
         {
             groundCollider = null;
-            bool allowSolidSlopeGround = Time.timeAsDouble >= jumpUngroundUntil && Body.linearVelocity.y <= 7.5f;
-            bool allowOneWayGround = Time.timeAsDouble >= jumpUngroundUntil && Body.linearVelocity.y <= 0.15f;
+            bool allowSolidSlopeGround = Time.timeAsDouble >= jumpUngroundUntil && Body.velocity.y <= 7.5f;
+            bool allowOneWayGround = Time.timeAsDouble >= jumpUngroundUntil && Body.velocity.y <= 0.15f;
             if (allowSolidSlopeGround)
             {
                 Vector2 size = groundCheckSize;

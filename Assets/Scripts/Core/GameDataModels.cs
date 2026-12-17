@@ -316,11 +316,13 @@ namespace EpochOfWar.Core
         public bool isElite;
         public string nameZh;
         public int maxHp;
+        public int previewDamage;
         public int attackDamage;
         public int poise;
         public bool frontShielded;
         public int moveSpeedPx;
         public int goldFirstClear;
+        public int trialGold;
         public string spriteId;
     }
 
@@ -347,8 +349,14 @@ namespace EpochOfWar.Core
         public float phase2HpThresholdPct;
         public float phase3HpThresholdPct;
         public float finaleHpThresholdPct;
+        public int previewDamage;
         public int attackDamage;
         public int hazardDamage;
+        public int previewHazard;
+        public int previewHeavy;
+        public int previewSecondary;
+        public int HeavyDamage => GameDataLoader.BalancePreview ? previewHeavy : attackDamage;
+        public int SecondaryDamage => GameDataLoader.BalancePreview ? previewSecondary : attackDamage;
         public int goldReward;
         public BossPhaseData[] phases;
         public CannaeBossCombatRules cannae;
@@ -486,6 +494,11 @@ namespace EpochOfWar.Core
     [Serializable]
     public sealed class HeroCombatRules
     {
+        public int previewMaxHp;
+        public float previewInvulnerabilitySeconds;
+        public float previewRespawnInvulnerabilitySeconds;
+        public int previewVowReductionPercent;
+        public float previewAreaIntervalSeconds;
         public int maxHp;
         public float invulnerabilitySeconds;
         public float hitFlashSeconds;

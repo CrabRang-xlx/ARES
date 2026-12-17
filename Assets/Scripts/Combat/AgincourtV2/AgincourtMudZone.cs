@@ -21,7 +21,8 @@ namespace EpochOfWar.Combat.AgincourtV2
 
         private BoxCollider2D zoneCollider;
         public bool IsDryDeckOverride => isDryDeckOverride;
-        public float MudMultiplier => mudMultiplier;
+        public float MudMultiplier => EpochOfWar.Core.GameDataLoader.BalancePreview
+            ? AgincourtV2RulesData.Load().trialMud : mudMultiplier;
 
         private void Awake() => zoneCollider = GetComponent<BoxCollider2D>();
 
@@ -79,7 +80,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                 if (!z.zoneCollider.bounds.Contains(new Vector3(worldPos.x, worldPos.y, z.transform.position.z))) continue;
                 if (z.isDryDeckOverride) return 1f;
                 inMud = true;
-                slowest = Mathf.Min(slowest, Mathf.Clamp(z.mudMultiplier, 0.3f, 1.0f));
+                slowest = Mathf.Min(slowest, Mathf.Clamp(z.MudMultiplier, 0.3f, 1.0f));
             }
             return inMud ? slowest : 1f;
         }

@@ -33,7 +33,10 @@ namespace EpochOfWar.Combat.AcreV2
         public float wardenStunSec = 3.00f;
         public float wardenFinalCutHpRatio = 0.40f;
         public float wardenBrazierBurnSec = 2.50f;
-        public int heroDamageLock = 1;
+        public float trialWarning;
+        public int previewBarrelBlast;
+        public int previewSpray;
+        public int heroDamageLock = 1; // Legacy development metadata only.
 
         private static AcreV2RulesData cached;
 

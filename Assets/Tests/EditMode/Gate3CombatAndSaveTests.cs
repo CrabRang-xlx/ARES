@@ -41,6 +41,7 @@ namespace EpochOfWar.Tests.EditMode
         [TearDown]
         public void TearDown()
         {
+            GameDataLoader.PreviewInTests = false;
             for (int i = 0; i < createdObjects.Count; i++)
             {
                 if (createdObjects[i] != null)
@@ -1335,14 +1336,14 @@ namespace EpochOfWar.Tests.EditMode
             Assert.That(enemy.ApplyDamage(CreatePayload(enemy.MaxHp, Vector2.right, guardBreak: true)).Killed, Is.True);
             Assert.That(body.simulated && main.enabled, Is.True);
             Assert.That(hurtbox.enabled, Is.False);
-            Assert.That(body.linearVelocity.x, Is.EqualTo(2.2f).Within(0.001f));
+            Assert.That(body.velocity.x, Is.EqualTo(2.2f).Within(0.001f));
             double now = Time.timeAsDouble;
             InvokePrivate(enemy, "TickAi", now + 0.1d);
             Assert.That(body.simulated, Is.True);
 
             body.position = new Vector2(691f, 0.53f);
             go.transform.position = new Vector3(691f, 0.53f);
-            body.linearVelocity = Vector2.zero;
+            body.velocity = Vector2.zero;
             Physics2D.SyncTransforms();
             InvokePrivate(enemy, "TickAi", now + 0.2d);
             Assert.That(body.simulated, Is.False);
@@ -1484,7 +1485,7 @@ namespace EpochOfWar.Tests.EditMode
             hero.EquippedMeleeWeaponId = pilum.id;
             InvokePrivate(combat, "RefreshWeapon");
             InvokePrivate(combat, "StartCombo", 0);
-            Assert.That(movement.Body.linearVelocity.x, Is.EqualTo(pilum.forwardImpulse * facing).Within(0.001f));
+            Assert.That(movement.Body.velocity.x, Is.EqualTo(pilum.forwardImpulse * facing).Within(0.001f));
             Assert.That(pilum.forwardImpulse, Is.Positive);
             InvokePrivate(combat, "SweepMelee");
 
@@ -1562,6 +1563,112 @@ namespace EpochOfWar.Tests.EditMode
             bool guardBreak = false, bool isPlayerAttack = false, GameObject source = null)
         {
             return new DamagePayload(amount, poiseDamage, direction, 0f, guardBreak, 0, 0, source, isPlayerAttack);
+        }
+
+        private HeroVitalsAndFervor CreatePreviewHero()
+        {
+            GameDataLoader.PreviewInTests = true;
+            var hero = CreateHero(Vector3.zero);
+            Assert.AreEqual(100, hero.CurrentHp);
+            Assert.AreEqual(12, hero.MaxArrows);
+            return hero;
+        }
+
+        private static void AdvanceHitClock(HeroVitalsAndFervor hero, double elapsed)
+        {
+            double end = GetPrivateField<double>(hero, "invulnerableUntil");
+            SetPrivateField(hero, "invulnerableUntil", end - elapsed);
+        }
+
+        private static DamageResult PreviewHit(HeroVitalsAndFervor hero, int amount, long id = 0) =>
+            DamageRules.ApplyHostileDamage(hero, Vector2.left, 0, null, damage: amount, attackId: id);
+
+        [Test]
+        public void BalancePreview_DataProfilesStaySeparate()
+        {
+            var dev = GameDataLoader.LoadAll();
+            Assert.AreEqual(10, dev.Stages.heroCombatRules.maxHp);
+            Assert.AreEqual(1, DamageRules.CreateHostilePayload(Vector2.left, 3, null, damage: 22).Amount);
+            GameDataLoader.PreviewInTests = true;
+            var data = GameDataLoader.LoadAll();
+            Assert.IsEmpty(data.ValidateInvariants());
+            Assert.AreEqual(47, data.Enemies.enemies.Length);
+            Assert.AreEqual(4, data.Bosses.bosses.Length);
+            Assert.AreEqual(9, data.GetEnemy(TowerShieldId).attackDamage);
+            Assert.AreEqual(1, dev.GetEnemy(TowerShieldId).attackDamage);
+            Assert.AreEqual(18, data.GetBoss("boss_e1_hannibal").HeavyDamage);
+            Assert.AreEqual(10, data.GetBoss("boss_e2_agincourt").hazardDamage);
+            Assert.AreEqual(22, data.GetBoss("boss_e4_marshal_ney").SecondaryDamage);
+            var p = DamageRules.CreateHostilePayload(Vector2.left, 3, null, 7, 4, true, 14);
+            Assert.AreEqual(14, p.Amount);
+            Assert.AreEqual(7, p.PoiseDamage);
+            Assert.AreEqual(4, p.HitstopFrames);
+            Assert.AreEqual(3f, p.KnockbackImpulse);
+            Assert.IsTrue(p.GuardBreak);
+        }
+
+        [Test]
+        public void BalancePreview_TenthHitIsLethal()
+        {
+            var hero = CreatePreviewHero();
+            for (int hit = 1; hit <= 10; ++hit)
+            {
+                Assert.AreEqual(hit == 10, PreviewHit(hero, 10).Killed);
+                Assert.AreEqual(100 - 10 * hit, hero.CurrentHp);
+                AdvanceHitClock(hero, 1);
+            }
+        }
+
+        [Test]
+        public void BalancePreview_HitWindowAndDuplicateId()
+        {
+            var hero = CreatePreviewHero();
+            long id = DamageRules.NewAttackId();
+            Assert.IsTrue(PreviewHit(hero, 8, id).Applied);
+            AdvanceHitClock(hero, 0.30);
+            Assert.IsFalse(PreviewHit(hero, 14).Applied);
+            AdvanceHitClock(hero, 0.45);
+            Assert.IsFalse(PreviewHit(hero, 8, id).Applied);
+            Assert.IsTrue(PreviewHit(hero, 14).Applied);
+            AdvanceHitClock(hero, 1);
+            Assert.IsTrue(PreviewHit(hero, 22).Applied);
+            Assert.AreEqual(56, hero.CurrentHp);
+        }
+
+        [Test]
+        public void BalancePreview_RespawnWindow()
+        {
+            var hero = CreatePreviewHero();
+            hero.KillImmediate();
+            AdvanceHitClock(hero, 1.4);
+            Assert.IsFalse(PreviewHit(hero, 12).Applied);
+            AdvanceHitClock(hero, 0.2);
+            Assert.IsTrue(PreviewHit(hero, 12).Applied);
+            Assert.AreEqual(88, hero.CurrentHp);
+        }
+
+        [Test]
+        public void BalancePreview_MigratesSaveAndCapsHealing()
+        {
+            var hero = CreatePreviewHero();
+            var save = new CheckpointSaveData { heroMaxHp = 10, heroHp = 6 };
+            hero.ApplySaveData(save);
+            Assert.AreEqual(100, hero.MaxHp);
+            Assert.AreEqual(60, hero.CurrentHp);
+            Assert.AreEqual(6, save.heroHp);
+            hero.HealToFull();
+            Assert.AreEqual(100, hero.CurrentHp);
+        }
+
+        [Test]
+        public void BalancePreview_VowRoundsHalfUpAndProtectsForDuration()
+        {
+            var hero = CreatePreviewHero();
+            SetPrivateField(hero, "phoenixVowEndsAt", Time.timeAsDouble + 4);
+            Assert.AreEqual(7, PreviewHit(hero, 10).DamageDealt);
+            AdvanceHitClock(hero, 1);
+            Assert.AreEqual(13, PreviewHit(hero, 20).DamageDealt);
+            Assert.AreEqual(1, DamageRules.ResolveDamage(1, 95));
         }
 
         private HeroVitalsAndFervor CreateHero(Vector3 position)

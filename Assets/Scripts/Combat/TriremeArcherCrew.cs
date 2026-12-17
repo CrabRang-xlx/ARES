@@ -157,7 +157,7 @@ namespace EpochOfWar.Combat
 
         private bool IsNearestCrew(float originX, float distance)
         {
-            foreach (var crew in FindObjectsByType<TriremeArcherCrew>())
+            foreach (var crew in FindObjectsByType<TriremeArcherCrew>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (crew.isActiveAndEnabled && crew.gameObject.scene == gameObject.scene &&
                     Mathf.Abs(originX - crew.transform.position.x) < distance)
@@ -242,7 +242,7 @@ namespace EpochOfWar.Combat
                 float flightTime = Mathf.Max(0.15f, launchY / gravityMagnitude + descentTime);
                 var initialVelocity = new Vector2((target.x - origin.x) / flightTime, launchY);
                 arrow.Launch(origin, initialVelocity, target.y, fireArrowFrames, waterShockwaveStrength,
-                    volleyWeapon, volley.Source, volley.HasExplicitTargetElevation);
+                    volleyWeapon, volley.Source, volley.HasExplicitTargetElevation, volley.WaveTargets);
                 return true;
             }
 

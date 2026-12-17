@@ -76,14 +76,14 @@ namespace EpochOfWar.Tests.EditMode
             GameObject hero = GameObject.Find("Hero_MedievalKnight");
             Assert.IsNotNull(hero, "Hero_MedievalKnight missing from Era2_Boss_Agincourt.unity");
 
-            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
+            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(shrines.Length, 3);
-            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include).Length,
+            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length,
                 "Agincourt V2 must NOT reuse legacy 7.5u drawbridge template.");
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtStakeGate>(FindObjectsInactive.Include).Length, 1);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtMudZone>(FindObjectsInactive.Include).Length, 4);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtStageGate>(FindObjectsInactive.Include).Length, 1);
-            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtStakeGate>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtMudZone>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 4);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AgincourtStageGate>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(quivers.Length, 4);
 
             BossIntroDirector intro = Object.FindAnyObjectByType<BossIntroDirector>();

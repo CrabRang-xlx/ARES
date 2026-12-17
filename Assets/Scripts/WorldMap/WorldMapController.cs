@@ -95,6 +95,11 @@ namespace EpochOfWar.WorldMap
         private const float MapTheaterZoom = 1.48f;
         private const float MapFocusX = 0.49f;
         private const float MapFocusY = 0.44f;
+#if UNITY_EDITOR
+        public Sprite PreviewMap => parchmentBaseMap;
+        public static Vector2 PreviewOffset => new Vector2(0.5f - MapFocusX, MapFocusY - 0.5f);
+        public static float PreviewZoom => MapTheaterZoom;
+#endif
         private static readonly Color32 InkPath = new Color32(46, 28, 16, 215);
         private static readonly Color32 InkPathVisited = new Color32(158, 34, 42, 230);
 
@@ -226,7 +231,7 @@ namespace EpochOfWar.WorldMap
         {
             if (isRollingOrMoving || activeModal != WorldMapModalKind.None || runService?.State == null)
                 return false;
-            return runService.State.preferenceChosen && !runService.State.awaitingPostBossChoice && !runService.State.era1Completed;
+            return !runService.State.finalPending && runService.State.preferenceChosen && !runService.State.awaitingPostBossChoice && !runService.State.era1Completed;
         }
 
         public void TriggerDiceRoll()
@@ -321,10 +326,12 @@ namespace EpochOfWar.WorldMap
             switch (node.nodeType)
             {
                 case WorldMapNodeType.Boss:
+                    if (runService.LateTrial) { ContinueFinal(); break; }
                     LaunchBattleStage(node.stageId, tileIndex, isBoss: true);
                     break;
                 case WorldMapNodeType.Battle:
-                    LaunchBattleStage(node.stageId, tileIndex, isBoss: false);
+                    string stage = runService.LateTrial ? runService.NextTrialStage() : node.stageId;
+                    if (!string.IsNullOrEmpty(stage)) LaunchBattleStage(stage, tileIndex, isBoss: false);
                     break;
                 case WorldMapNodeType.Blacksmith:
                     runService.ApplyNodeWarSmoke(WorldMapNodeType.Blacksmith);
@@ -349,7 +356,7 @@ namespace EpochOfWar.WorldMap
             if (runService.State.awaitingPostBossChoice || runService.State.era1Completed)
                 return;
 
-            if (runService.IsWarSmokeFull)
+            if (runService.IsWarSmokeFull || runService.State.finalPending)
             {
                 ShowToast(LocalizationService.Get("worldmap.war_smoke.max_warn"), 2.4f);
                 if (Application.isPlaying)
@@ -362,9 +369,28 @@ namespace EpochOfWar.WorldMap
             isRollingOrMoving = true;
             yield return new WaitForSecondsRealtime(1.1f);
             isRollingOrMoving = false;
+            if (runService.LateTrial) { ContinueFinal(); yield break; }
             EraData era = runService.GetCurrentEra();
             string bossStage = era != null && !string.IsNullOrEmpty(era.bossStageId) ? era.bossStageId : "Era1_Boss_Cannae";
             LaunchBattleStage(bossStage, runService.State.nodes.Length - 1, isBoss: true);
+        }
+
+        private bool supplyShop;
+        private void ContinueFinal()
+        {
+            var state = runService.State;
+            string stage = runService.NextTrialStage();
+            if (stage != null) { LaunchBattleStage(stage, state.currentTileIndex, false); return; }
+            if (!state.supplyUsed)
+            {
+                state.supplyUsed = true;
+                runService.Save();
+                supplyShop = true;
+                if (state.preferredNodeType == WorldMapNodeType.Merchant) OpenMerchantModal();
+                else OpenBlacksmithModal();
+                return;
+            }
+            LaunchBattleStage(runService.GetCurrentEra().bossStageId, state.currentTileIndex, true);
         }
 
         private void LaunchBattleStage(string stageId, int nodeIndex, bool isBoss, int bonusGold = 0)
@@ -449,21 +475,23 @@ namespace EpochOfWar.WorldMap
             previewStageBonusGold = bonusGold;
 
             RectTransform frame = CreateModalFrame("Era2 Stage Preview", new Vector2(920f, 460f));
-            AddHeaderRibbon(frame, LocalizationService.Get("worldmap.era2.stage_preview.title"), 166f, 32);
+            AddHeaderRibbon(frame, LocalizationService.Get(runService.LateTrial ? "trial.stage.title" : "worldmap.era2.stage_preview.title"), 166f, 32);
 
             WorldMapNodeState cur = runService.State.nodes[Mathf.Clamp(runService.State.currentTileIndex, 0, runService.State.nodes.Length - 1)];
             string locName = LocalizationService.Get($"loc.{cur.locationId}.name", cur.locationId);
-            string body = LocalizationService.Format("worldmap.era2.stage_preview.body", locName);
+            string body = runService.LateTrial ? LocalizationService.Format("trial.stage.body",stageId)
+                : LocalizationService.Format("worldmap.era2.stage_preview.body", locName);
             Text bodyTxt = CreateLabel(frame, "Body", body, new Vector2(0f, 36f), new Vector2(820f, 128f), 22, CreamText);
             bodyTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
             GameTypography.StyleEpicTitle(bodyTxt, 22, CreamText, bold: false);
 
-            int reward = (isBoss ? 240 : 85) + bonusGold;
+            int reward = runService.LateTrial ? runService.TrialStageReward(stageId, isBoss) : (isBoss ? 240 : 85);
             CreateButton(frame, "ResolveSkirmishBtn",
                 LocalizationService.Format("worldmap.era2.stage_preview.btn", reward),
                 new Vector2(0f, -130f), new Vector2(460f, 56f), CrimsonBtn, () =>
                 {
                     PlayClip(coinChimeClip, 0.75f);
+                    if (activeModal != WorldMapModalKind.StagePreview) return;
                     runService.RecordBattleVictory(reward, isBoss);
                     CloseActiveModal(checkSmokeTrigger: false);
                     if (isBoss)
@@ -490,7 +518,7 @@ namespace EpochOfWar.WorldMap
             {
                 OpenPreferenceModal();
             }
-            else if (runService.IsWarSmokeFull)
+            else if (runService.IsWarSmokeFull || runService.State.finalPending)
             {
                 ShowToast(LocalizationService.Get("worldmap.war_smoke.max_warn"), 2.6f);
                 if (Application.isPlaying)
@@ -514,6 +542,7 @@ namespace EpochOfWar.WorldMap
 
             if (activeModalObject)
             {
+                activeModalObject.SetActive(false);
                 if (Application.isPlaying)
                     Destroy(activeModalObject);
                 else
@@ -523,7 +552,13 @@ namespace EpochOfWar.WorldMap
 
             RefreshAllVisuals();
 
-            if (wasPostBossShop)
+            if (supplyShop && checkSmokeTrigger)
+            {
+                supplyShop = false;
+                ContinueFinal();
+                return;
+            }
+            if (wasPostBossShop && checkSmokeTrigger)
             {
                 runService.CompletePostBossShopVisit();
                 OpenEraCompleteModal();
@@ -544,6 +579,7 @@ namespace EpochOfWar.WorldMap
             RectTransform frame = CreateModalFrame("Preference Modal", new Vector2(1140f, 620f));
             string prefTitleKey = runService?.State?.eraOrder switch
             {
+                4 => "worldmap.pref.era4.title",
                 3 => "worldmap.pref.era3.title",
                 2 => "worldmap.pref.era2.title",
                 _ => "worldmap.pref.title"
@@ -616,7 +652,9 @@ namespace EpochOfWar.WorldMap
 
             RectTransform frame = CreateModalFrame("Blacksmith Modal", new Vector2(1180f, 740f));
             string smithTitleKey = IsEra3 ? "worldmap.blacksmith.era3.title" : (IsEra2 ? "worldmap.blacksmith.era2.title" : "worldmap.blacksmith.title");
+            if (runService.State.eraOrder == 4) smithTitleKey = "trial.smith";
             string smithSubKey = IsEra3 ? "worldmap.blacksmith.era3.subtitle" : (IsEra2 ? "worldmap.blacksmith.era2.subtitle" : "worldmap.blacksmith.subtitle");
+            if (runService.State.eraOrder == 4) smithSubKey = "worldmap.blacksmith.subtitle";
             AddHeaderRibbon(frame, LocalizationService.Get(smithTitleKey), 300f, 30, width: 620f);
             Text sub = CreateLabel(frame, "Sub", LocalizationService.Get(smithSubKey),
                 new Vector2(0f, 236f), new Vector2(1020f, 30f), 19, MutedText);
@@ -1070,6 +1108,7 @@ namespace EpochOfWar.WorldMap
             RectTransform frame = CreateModalFrame("PostBoss Choice Modal", new Vector2(1020f, 540f));
             string bossTitleKey = IsEra2 ? "boss.victory.era2.title" : "boss.victory.title";
             string bossSubKey = IsEra2 ? "boss.victory.era2.subtitle" : "boss.victory.subtitle";
+            if (runService.LateTrial) { bossTitleKey = "trial.boss.title"; bossSubKey = "trial.boss.subtitle"; }
             AddHeaderRibbon(frame, LocalizationService.Get(bossTitleKey), 208f, 32, width: 620f);
             CreateGoldPill(frame, new Vector2(398f, 208f));
 
@@ -1125,10 +1164,12 @@ namespace EpochOfWar.WorldMap
             activeModal = WorldMapModalKind.EraComplete;
             int eraOrd = runService?.State?.eraOrder ?? 1;
             // Ship Era 1 + Era 2 complete campaign loop (Era 1 -> Era 2 -> Campaign Finale; no dead-end jump into unfinished Era 3)
-            bool canAdvanceNext = eraOrd == 1;
+            bool canAdvanceNext = eraOrd == 1 || (runService.Data.Trial != null && eraOrd < 4);
             RectTransform frame = CreateModalFrame("Era Complete Modal", new Vector2(920f, 470f));
             string titleKey = eraOrd == 1 ? "era1.complete.title" : (eraOrd == 2 ? "era2.complete.title" : "era3.complete.title");
             string bodyKey = eraOrd == 1 ? "era1.complete.body" : (eraOrd == 2 ? "era2.complete.body" : "era3.complete.body");
+            if (eraOrd == 4) { titleKey = "era4.complete.title"; bodyKey = "era4.complete.body"; }
+            if (eraOrd == 2 && canAdvanceNext) bodyKey = "trial.era2.complete";
             AddHeaderRibbon(frame, LocalizationService.Get(titleKey), 168f, 34);
 
             Text body = CreateLabel(frame, "Body", LocalizationService.Get(bodyKey),
@@ -1139,7 +1180,8 @@ namespace EpochOfWar.WorldMap
             if (canAdvanceNext)
             {
                 string advBtnKey = eraOrd == 1 ? "worldmap.btn.advance_era2" : "worldmap.btn.advance_era3";
-                CreateButton(frame, "AdvanceEra2Btn", LocalizationService.Get(advBtnKey),
+                CreateButton(frame, "AdvanceEra2Btn", eraOrd == 3
+                    ? (LocalizationService.IsEnglish ? "Era IV" : "进入第四时代") : LocalizationService.Get(advBtnKey),
                     new Vector2(-180f, -138f), new Vector2(360f, 56f), CrimsonBtn, () =>
                     {
                         PlayClip(forgeClangClip, 0.75f);
@@ -1169,7 +1211,9 @@ namespace EpochOfWar.WorldMap
 
         public void AdvanceIntoEra2()
         {
-            if (runService == null || !runService.AdvanceToNextEra())
+            if (activeModal != WorldMapModalKind.EraComplete || runService?.State == null ||
+                runService.State.eraOrder >= (runService.Data.Trial != null ? 4 : 2) || !runService.State.era1Completed ||
+                runService.State.awaitingPostBossChoice || !runService.AdvanceToNextEra())
                 return;
             CloseActiveModal(checkSmokeTrigger: false);
             RebuildTrackNodes();

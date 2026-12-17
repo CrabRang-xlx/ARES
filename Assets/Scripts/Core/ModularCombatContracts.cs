@@ -38,7 +38,15 @@ namespace EpochOfWar.Core
     /// </summary>
     public static class DamageRules
     {
-        public const int EnemyToPlayerDamage = 1;
+        private static long nextAttackId;
+        public static long NewAttackId() => ++nextAttackId;
+
+        public static int ResolveDamage(int amount, int reductionPercent)
+        {
+            if (amount <= 0) return 0;
+            long scaled = (long)amount * (100 - Mathf.Clamp(reductionPercent, 0, 100));
+            return Mathf.Max(1, (int)((scaled + 50) / 100));
+        }
         public const float DefaultPostHitInvulnSec = 0.70f;
         public const float SharedHazardLockoutSec = 0.40f;
 
@@ -48,11 +56,13 @@ namespace EpochOfWar.Core
             GameObject source,
             int poiseDamage = 8,
             int hitstopFrames = 2,
-            bool guardBreak = false)
+            bool guardBreak = false,
+            int damage = 1,
+            long attackId = 0)
         {
             Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.left;
             return new DamagePayload(
-                EnemyToPlayerDamage,
+                GameDataLoader.BalancePreview ? Mathf.Max(1, damage) : 1,
                 Mathf.Max(0, poiseDamage),
                 dir,
                 Mathf.Max(0f, knockbackImpulse),
@@ -60,7 +70,7 @@ namespace EpochOfWar.Core
                 0,
                 Mathf.Max(0, hitstopFrames),
                 source,
-                false);
+                false, attackId);
         }
 
         public static DamageResult ApplyHostileDamage(
@@ -70,11 +80,13 @@ namespace EpochOfWar.Core
             GameObject source,
             int poiseDamage = 8,
             int hitstopFrames = 2,
-            bool guardBreak = false)
+            bool guardBreak = false,
+            int damage = 1,
+            long attackId = 0)
         {
             if (target == null || !target.IsAlive)
                 return default;
-            DamagePayload payload = CreateHostilePayload(direction, knockbackImpulse, source, poiseDamage, hitstopFrames, guardBreak);
+            DamagePayload payload = CreateHostilePayload(direction, knockbackImpulse, source, poiseDamage, hitstopFrames, guardBreak, damage, attackId);
             return target.ApplyDamage(payload);
         }
     }

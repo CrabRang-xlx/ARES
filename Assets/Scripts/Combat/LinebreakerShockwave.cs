@@ -16,7 +16,7 @@ namespace EpochOfWar.Combat
         private static Sprite fallbackSprite;
 
         private readonly Collider2D[] hits = new Collider2D[128];
-        private readonly HashSet<EntityId> hitTargets = new HashSet<EntityId>(256);
+        private readonly HashSet<int> hitTargets = new HashSet<int>(256);
         private FervorSkillData settings;
         private ContactFilter2D enemyFilter;
         private int groundMask;
@@ -52,7 +52,7 @@ namespace EpochOfWar.Combat
             var horizontalDirection = facingRight ? Vector2.right : Vector2.left;
             payload = new DamagePayload(damage.Amount, damage.PoiseDamage, horizontalDirection,
                 damage.KnockbackImpulse, damage.GuardBreak, damage.FervorGainOnHit, damage.HitstopFrames,
-                damage.Source, damage.IsPlayerAttack);
+                damage.Source, damage.IsPlayerAttack, damage.AttackId, damage.RawSkill, damage.BossFraction);
             enemyFilter = new ContactFilter2D { useTriggers = true };
             enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
             groundMask = LayerMask.GetMask("Ground", "OneWayPlatform");
@@ -123,7 +123,7 @@ namespace EpochOfWar.Combat
                     continue;
                 IDamageable target = hits[i].GetComponentInParent<IDamageable>();
                 if (target is Component component && component && target.IsAlive &&
-                    hitTargets.Add(component.GetEntityId()))
+                    hitTargets.Add(component.GetInstanceID()))
                 {
                     Vector3 contact = hits[i].ClosestPoint(center);
                     DamageResult impact = target.ApplyDamage(payload);

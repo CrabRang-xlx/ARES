@@ -113,25 +113,25 @@ namespace EpochOfWar.Tests.EditMode
             Assert.AreEqual("wep_e2_longsword", vitals.EquippedMeleeWeaponId);
 
             // Shrines, Quivers, Anti-Homogenized V2 Mechanics, Drowned Bell Theater & 5 Modular V2 Archetypes
-            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
+            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(shrines.Length, 2);
-            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include).Length,
+            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length,
                 "Orléans V2 must NOT reuse the legacy twin 7.5u drawbridge template!");
-            Assert.GreaterOrEqual(Object.FindObjectsByType<PushableBatteringRam>(FindObjectsInactive.Include).Length, 1);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<CollapsingBridgePlank>(FindObjectsInactive.Include).Length, 4);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<BoilingOilSpoutHazard>(FindObjectsInactive.Include).Length, 1);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<OrleansOilValveMechanism>(FindObjectsInactive.Include).Length, 3);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<RoofWinchCrankMechanism>(FindObjectsInactive.Include).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<PushableBatteringRam>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<CollapsingBridgePlank>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 4);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<BoilingOilSpoutHazard>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<OrleansOilValveMechanism>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 3);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<RoofWinchCrankMechanism>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
             OrleansDrownedBellTheater bellTheater = Object.FindAnyObjectByType<OrleansDrownedBellTheater>();
             Assert.IsNotNull(bellTheater, "Missing 《河下安魂》 OrleansDrownedBellTheater.");
             Assert.GreaterOrEqual(bellTheater.BellCount, 3);
-            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
+            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(quivers.Length, 4);
             GameObject bg3 = GameObject.Find("BG3_OrleansLayer");
             Assert.IsNotNull(bg3, "BG3_OrleansLayer missing from Era2_RainSiegeBridge.unity");
             Assert.IsNotNull(bg3.GetComponent("OrleansLivingBackdrop"), "OrleansLivingBackdrop missing on BG3_OrleansLayer");
 
-            ModularEnemyActor[] enemies = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include);
+            ModularEnemyActor[] enemies = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(enemies.Length, 16);
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_powder_porter"));
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_orl_chain_grappler"));

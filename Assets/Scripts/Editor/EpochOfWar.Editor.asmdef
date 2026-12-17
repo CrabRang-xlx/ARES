@@ -5,7 +5,6 @@
     "Unity.2D.Sprite.Editor",
     "UnityEngine.UI",
     "Unity.RenderPipelines.Universal.Runtime",
-    "Unity.RenderPipelines.Universal.2D.Runtime",
     "EpochOfWar.Core",
     "EpochOfWar.Player",
     "EpochOfWar.Combat",

@@ -62,7 +62,7 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsNotNull(theater);
             Assert.AreEqual(2, theater.LandingBoatCount, "Acre V2 theater must have exactly 2 distant landing boats.");
 
-            AcreCharredDropPlank[] planks = Object.FindObjectsByType<AcreCharredDropPlank>(FindObjectsInactive.Include);
+            AcreCharredDropPlank[] planks = Object.FindObjectsByType<AcreCharredDropPlank>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(planks.Length, 6);
             foreach (AcreCharredDropPlank plank in planks)
             {
@@ -72,7 +72,7 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.IsTrue(eff.useOneWay);
             }
 
-            AcreV2ArchetypeBootstrap[] boots = Object.FindObjectsByType<AcreV2ArchetypeBootstrap>(FindObjectsInactive.Include);
+            AcreV2ArchetypeBootstrap[] boots = Object.FindObjectsByType<AcreV2ArchetypeBootstrap>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.IsTrue(boots.Any(b => b.Archetype == AcreV2EnemyArchetype.CliffAssassin));
             Assert.IsTrue(boots.Any(b => b.Archetype == AcreV2EnemyArchetype.BarrelRoller));
             Assert.IsTrue(boots.Any(b => b.Archetype == AcreV2EnemyArchetype.FireCage));

@@ -94,7 +94,7 @@ namespace EpochOfWar.Tests.EditMode
 
             Assert.That(movement.IsGrounded, Is.EqualTo(!oneWay));
             Assert.That(Physics2D.GetIgnoreCollision(heroCollider, deck), Is.EqualTo(oneWay));
-            Assert.That(movement.Body.linearVelocity.y, Is.EqualTo(oneWay ? -3f : 0f));
+            Assert.That(movement.Body.velocity.y, Is.EqualTo(oneWay ? -3f : 0f));
             Invoke(movement, "OnDisable");
             Assert.That(Physics2D.GetIgnoreCollision(heroCollider, deck), Is.False);
         }
@@ -393,12 +393,12 @@ namespace EpochOfWar.Tests.EditMode
                 Physics2D.SyncTransforms();
                 Assert.That(Invoke(ally, "TryMove", true, true, 1f), Is.EqualTo(true));
                 float speed = GameDataLoader.LoadAll().GetEnemy(BerserkerId).moveSpeedPx / 16f;
-                Assert.That(ally.GetComponent<Rigidbody2D>().linearVelocity.x,
+                Assert.That(ally.GetComponent<Rigidbody2D>().velocity.x,
                     Is.EqualTo(speed * rules.warCryBuff.speedMultiplier).Within(0.001f));
 
                 Invoke(drummer, "TickAi", Start + 1d);
                 Invoke(drummer, "TickAi", Start + 1.1d);
-                Assert.That(drummer.GetComponent<Rigidbody2D>().linearVelocity.x, Is.LessThan(0f));
+                Assert.That(drummer.GetComponent<Rigidbody2D>().velocity.x, Is.LessThan(0f));
                 Assert.That(drummer.FacingRight, Is.True);
                 Assert.That(casts, Is.EqualTo(1));
             }

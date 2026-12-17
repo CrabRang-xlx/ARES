@@ -63,7 +63,7 @@ namespace EpochOfWar.Combat
         {
             if (!heroTransform)
             {
-                foreach (var hero in FindObjectsByType<HeroMovementController>())
+                foreach (var hero in FindObjectsByType<HeroMovementController>(UnityEngine.FindObjectsSortMode.None))
                 {
                     if (hero.gameObject.scene != gameObject.scene)
                         continue;
@@ -75,7 +75,7 @@ namespace EpochOfWar.Combat
                 mainCamera = Camera.main;
             if (!boss)
             {
-                foreach (var candidate in FindObjectsByType<CannaeBossController>())
+                foreach (var candidate in FindObjectsByType<CannaeBossController>(UnityEngine.FindObjectsSortMode.None))
                 {
                     if (candidate.gameObject.scene != gameObject.scene)
                         continue;
@@ -85,7 +85,7 @@ namespace EpochOfWar.Combat
             }
             if (!boss && !agincourtBoss)
             {
-                foreach (var candidate in FindObjectsByType<AgincourtBossController>())
+                foreach (var candidate in FindObjectsByType<AgincourtBossController>(UnityEngine.FindObjectsSortMode.None))
                 {
                     if (candidate.gameObject.scene != gameObject.scene)
                         continue;
@@ -142,7 +142,7 @@ namespace EpochOfWar.Combat
                     previousMovementLock = movement.MovementLocked;
                     movement.MovementLocked = true;
                     if (movement.TryGetComponent(out Rigidbody2D body))
-                        body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+                        body.velocity = new Vector2(0f, body.velocity.y);
                 }
                 if (heroTransform.TryGetComponent(out HeroVitalsAndFervor vitals))
                     vitals.GrantInvulnerability(Mathf.Max(1.5f, introDurationSec + 0.6f));

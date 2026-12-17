@@ -22,7 +22,7 @@ namespace EpochOfWar.Player
         [SerializeField] private Light2D weaponEnchantLight;
 
         private readonly Collider2D[] sweepHits = new Collider2D[256];
-        private readonly HashSet<EntityId> sweptTargets = new HashSet<EntityId>(256);
+        private readonly HashSet<int> sweptTargets = new HashSet<int>(256);
 
         private GameDataLoader data;
         private HeroCombatRules rules;
@@ -44,6 +44,7 @@ namespace EpochOfWar.Player
         private double igniteEndsAt = double.NegativeInfinity;
         private bool igniteMovementLock;
         private double invulnerableUntil;
+        private readonly HashSet<long> appliedAttacks = new HashSet<long>();
         private bool healChannelActive;
         private double healCompletesAt;
         private double enchantEndsAt;
@@ -139,6 +140,8 @@ namespace EpochOfWar.Player
             if (item == null)
                 return false;
 
+            if (data.Trial != null && item.effectType == "GrantFervorSegments" && Fervor.IsEnchantActive)
+                return false;
             slot.charges--;
             switch (item.effectType)
             {
@@ -156,7 +159,8 @@ namespace EpochOfWar.Player
                     break;
                 case "ThrowFireBomb":
                     Vector3 origin = transform.position + new Vector3(FacingDirection.x * 2.8f, 0.8f, 0f);
-                    var bombPayload = new DamagePayload(Mathf.Max(10, Mathf.RoundToInt(item.effectValue)), 60,
+                    var bombPayload = new DamagePayload(data.Trial != null ? data.Trial.bomb[Mathf.Clamp(run.State.eraOrder - 1, 0, 3)] :
+                        Mathf.Max(10, Mathf.RoundToInt(item.effectValue)), 60,
                         FacingDirection, 5.5f, true, 0, 5, gameObject, true);
                     SweepFireBombEnemies(origin, 3.6f, bombPayload);
                     WaterShockwaveBus.EmitShockwave(origin.x, 4.2f, 0.9f);
@@ -183,7 +187,7 @@ namespace EpochOfWar.Player
             {
                 if (!sweepHits[i]) continue;
                 IDamageable target = sweepHits[i].GetComponentInParent<IDamageable>();
-                if (target is not Component comp || !comp || !target.IsAlive || !sweptTargets.Add(comp.GetEntityId()))
+                if (target is not Component comp || !comp || !target.IsAlive || !sweptTargets.Add(comp.GetInstanceID()))
                     continue;
                 DamageResult res = target.ApplyDamage(payload);
                 CombatEventBus.RaisePlayerImpact(comp.transform.position, payload.Direction, res, true);
@@ -195,7 +199,7 @@ namespace EpochOfWar.Player
             if (!IsAlive)
                 return;
             RunStateService run = RunStateService.Active;
-            if (run != null && run.HasRelic("relic_ash_medallion"))
+            if (!GameDataLoader.BalancePreview && run != null && run.HasRelic("relic_ash_medallion"))
                 RestoreHealth(1);
         }
 
@@ -216,7 +220,7 @@ namespace EpochOfWar.Player
             combat = GetComponent<HeroCombatController>();
             body = GetComponent<Rigidbody2D>();
             respawnPosition = transform.position;
-            if (maxHp <= 0)
+            if (maxHp <= 0 || GameDataLoader.BalancePreview)
                 maxHp = rules.maxHp;
             currentHp = maxHp;
             currentArrows = rules.maxArrows > 0 ? rules.maxArrows : 12;
@@ -278,8 +282,8 @@ namespace EpochOfWar.Player
             {
                 movement.Face(position.x >= transform.position.x);
                 movement.MovementLocked = true;
-                var velocity = movement.Body.linearVelocity;
-                movement.Body.linearVelocity = new Vector2(0f, velocity.y);
+                var velocity = movement.Body.velocity;
+                movement.Body.velocity = new Vector2(0f, velocity.y);
             }
             igniteMovementLock = true;
             igniteEndsAt = Time.unscaledTimeAsDouble + 0.75d;
@@ -316,7 +320,12 @@ namespace EpochOfWar.Player
             if (!IsAlive || payload.Amount <= 0 || Time.timeAsDouble < invulnerableUntil)
                 return default;
 
-            if (Time.timeAsDouble < phoenixVowEndsAt)
+            bool preview = GameDataLoader.BalancePreview;
+            if (preview && payload.AttackId != 0 && !appliedAttacks.Add(payload.AttackId))
+                return default;
+
+            bool protectedByVow = Time.timeAsDouble < phoenixVowEndsAt;
+            if (!preview && protectedByVow)
             {
                 phoenixVowEndsAt = 0d;
                 invulnerableUntil = Time.timeAsDouble + rules.invulnerabilitySeconds;
@@ -325,7 +334,8 @@ namespace EpochOfWar.Player
                 return default;
             }
 
-            int damage = Mathf.Min(currentHp, payload.Amount);
+            int reduction = preview && protectedByVow ? rules.previewVowReductionPercent : 0;
+            int damage = Mathf.Min(currentHp, DamageRules.ResolveDamage(payload.Amount, reduction));
             currentHp -= damage;
             invulnerableUntil = Time.timeAsDouble + rules.invulnerabilitySeconds;
             if (healChannelActive && heal.interruptibleByHit)
@@ -403,12 +413,23 @@ namespace EpochOfWar.Player
                 phoenixVowEndsAt = Time.timeAsDouble + (run.GetRelicData("relic_phoenix_vow")?.statValue ?? 4f);
         }
 
+        public int RangedDamage(WeaponData weapon, bool volley)
+        {
+            EnsureInitialized();
+            if (data.Trial == null) return weapon.baseDamage;
+            var run = RunStateService.Active;
+            int level = run?.GetWeaponUpgradeLevel(weapon.id) ?? 0;
+            float scaled = weapon.baseDamage * (1 + level * data.Weapons.blacksmithRules.damageBonusPerLevelPct)
+                * (run?.ComputeRelicRangedDamageMultiplier() ?? 1f);
+            return Mathf.Max(1, Mathf.FloorToInt(scaled * (volley ? data.Trial.volley : 1f) + 0.5f));
+        }
+
         public bool TrySpendForRangedVolley(bool requireFervor)
         {
             if (!IsAlive)
                 return false;
 
-            int spent = requireFervor ? rangedShot.segmentCost : 0;
+            int spent = (requireFervor || data.Trial != null) ? rangedShot.segmentCost : 0;
             if (!Fervor.TrySpendSegments(spent))
                 return false;
 
@@ -482,8 +503,12 @@ namespace EpochOfWar.Player
             int damage = WeaponUpgradeCalculator.ComputeScaledDamage(weapon, MeleeUpgradeLevel,
                 data.Weapons.blacksmithRules);
             damage = Mathf.Max(1, Mathf.RoundToInt(damage * skill.damageMultiplierOfMelee * ActiveMeleeDamageMultiplier));
+            float raw = weapon.baseDamage * (1f + MeleeUpgradeLevel * data.Weapons.blacksmithRules.damageBonusPerLevelPct)
+                * skill.damageMultiplierOfMelee * ActiveMeleeDamageMultiplier;
+            if (data.Trial != null) damage = Mathf.Max(1, Mathf.FloorToInt(raw + 0.5f));
             payload = new DamagePayload(damage, weapon.poiseBreak, FacingDirection, rules.meleeKnockbackImpulse,
-                skill.forceGuardBreak, 0, skill.hitstopFrames, gameObject, true);
+                skill.forceGuardBreak, 0, skill.hitstopFrames, gameObject, true, rawSkill: raw,
+                bossFraction: data.Trial == null ? 0 : skill == edict ? data.Trial.edict : data.Trial.breaker);
             return true;
         }
 
@@ -509,13 +534,13 @@ namespace EpochOfWar.Player
                     continue;
 
                 float offsetX = target.transform.position.x - origin.x;
-                if (Mathf.Abs(offsetX) > range || !sweptTargets.Add(target.GetEntityId()))
+                if (Mathf.Abs(offsetX) > range || !sweptTargets.Add(target.GetInstanceID()))
                     continue;
 
                 Vector2 direction = offsetX < 0f ? Vector2.left : Vector2.right;
                 var directedPayload = new DamagePayload(payload.Amount, payload.PoiseDamage, direction,
                     payload.KnockbackImpulse, payload.GuardBreak, payload.FervorGainOnHit, payload.HitstopFrames,
-                    payload.Source, payload.IsPlayerAttack);
+                    payload.Source, payload.IsPlayerAttack, payload.AttackId, payload.RawSkill, payload.BossFraction);
                 damageable.ApplyDamage(directedPayload);
             }
         }
@@ -528,6 +553,24 @@ namespace EpochOfWar.Player
             else
                 WaterShockwaveBus.EmitShockwave(origin.x, strength: skill.waterShockwaveStrength);
             WaterShockwaveBus.RaiseHeavyImpact(skill.cameraShake, direction);
+        }
+
+        public static int AwardTrialKill(Component enemy, string id, bool elite, in DamagePayload hit, int reward)
+        {
+            var run = RunStateService.Active;
+            if (run?.State == null || run.Data.Trial == null) return reward;
+            string spawn = enemy.gameObject.scene.name + "/" + id + "/";
+            for (var tr = enemy.transform; tr != null; tr = tr.parent)
+                spawn += tr.GetSiblingIndex() + ".";
+            if (!run.ClaimSpawn(spawn)) return 0;
+            int gold = run.Data.GetEnemy(id)?.goldFirstClear ?? reward;
+            var hero = hit.IsPlayerAttack && hit.Source ? hit.Source.GetComponentInParent<HeroVitalsAndFervor>() : null;
+            if (hero && hero.IsAlive && !elite && run.HasRelic("relic_ash_medallion"))
+            {
+                int actual = run.ClaimMedallionHeal(hero.MaxHp - hero.CurrentHp);
+                if (actual > 0) hero.RestoreHealth(actual);
+            }
+            return gold;
         }
 
         public void HealToFull() => RestoreHealth(MaxHp);
@@ -550,7 +593,7 @@ namespace EpochOfWar.Player
             {
                 movement.MovementLocked = true;
                 if (movement.Body)
-                    movement.Body.linearVelocity = new Vector2(0f, movement.Body.linearVelocity.y);
+                    movement.Body.velocity = new Vector2(0f, movement.Body.velocity.y);
             }
         }
 
@@ -590,6 +633,19 @@ namespace EpochOfWar.Player
             CombatEventBus.RaiseHeroRespawned(lastCheckpointId, respawnPosition);
         }
 
+        public void RecoverFromFall(int amount)
+        {
+            ApplyDamage(new DamagePayload(amount, 0, Vector2.up, 0, false, 0, 0, null, false));
+            if (!IsAlive) return;
+            if (body || TryGetComponent(out body))
+            {
+                body.position = respawnPosition;
+                body.velocity = Vector2.zero;
+            }
+            transform.position = respawnPosition;
+            if (movement) movement.ResetAfterTeleport();
+        }
+
         public void KillImmediate()
         {
             if (IsAlive)
@@ -621,7 +677,7 @@ namespace EpochOfWar.Player
             if (animator || TryGetComponent(out animator))
                 animator.PlayClip(HeroAnimClip.Death, false);
             if (body || TryGetComponent(out body))
-                body.linearVelocity = Vector2.zero;
+                body.velocity = Vector2.zero;
         }
 
         private void ResetAtAnchor()
@@ -631,6 +687,8 @@ namespace EpochOfWar.Player
             healChannelActive = false;
             SetEnchantActive(false);
             HeroCombatTime.Release(this);
+            appliedAttacks.Clear();
+            if (GameDataLoader.BalancePreview) phoenixVowEndsAt = 0d;
             invulnerableUntil = 0d;
             if (combat || TryGetComponent(out combat))
                 combat.ResetCombatState();
@@ -640,7 +698,7 @@ namespace EpochOfWar.Player
             if (body || TryGetComponent(out body))
             {
                 body.position = respawnPosition;
-                body.linearVelocity = Vector2.zero;
+                body.velocity = Vector2.zero;
                 body.angularVelocity = 0f;
             }
 
@@ -684,8 +742,10 @@ namespace EpochOfWar.Player
             EnsureInitialized();
             if (save.heroMaxHp > 0)
             {
-                maxHp = save.heroMaxHp;
-                currentHp = Mathf.Clamp(save.heroHp, 0, maxHp);
+                maxHp = GameDataLoader.BalancePreview ? rules.maxHp : save.heroMaxHp;
+                int hp = Mathf.Clamp(save.heroHp, 0, save.heroMaxHp);
+                currentHp = hp == 0 ? 0 : Mathf.Max(1,
+                    (int)(((long)hp * maxHp + save.heroMaxHp / 2) / save.heroMaxHp));
             }
 
             SetArrows(save.heroArrows < 0 ? MaxArrows : Mathf.Clamp(save.heroArrows, 0, MaxArrows));

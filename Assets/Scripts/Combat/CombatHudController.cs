@@ -232,8 +232,37 @@ namespace EpochOfWar.Combat
                 DestroyImmediate(languageToggle.gameObject);
         }
 
+        private System.Collections.IEnumerator StageWaves(RunStateService run, int index)
+        {
+            var all = new List<EnemyUnitController>();
+            foreach (var enemy in FindObjectsByType<EnemyUnitController>(FindObjectsSortMode.None))
+                if (enemy.gameObject.scene == gameObject.scene && !enemy.IsElite)
+                    all.Add(enemy);
+            all.Sort((a,b) => a.transform.position.x.CompareTo(b.transform.position.x));
+            int count = Mathf.Min(all.Count, run.Data.Trial.rosterSizes[index]);
+            var selected = new List<EnemyUnitController>();
+            for (int i=0; i<count; i++)
+                selected.Add(all[Mathf.RoundToInt(i * (all.Count - 1f) / Mathf.Max(1, count - 1))]);
+            int batch = run.State.clearedMask == 0 ? Mathf.Max(1, run.Data.Trial.waveSize) : Mathf.Max(1, count);
+            foreach (var e in all)
+                if (!selected.Contains(e) || selected.IndexOf(e) >= batch) e.gameObject.SetActive(false);
+            for (int i=batch; i<count; i+=batch)
+            {
+                var previous = selected.GetRange(i-batch, batch);
+                while (previous.Exists(e => e && e.IsAlive)) yield return null;
+                for (int j=i; j<Mathf.Min(count,i+batch); j++)
+                    if (selected[j]) selected[j].gameObject.SetActive(true);
+            }
+        }
+
         private void Start()
         {
+            var campaign = RunStateService.Active;
+            if (campaign != null && campaign.LateTrial)
+            {
+                int index = System.Array.IndexOf(campaign.GetCurrentEra().commonStageIds, gameObject.scene.name);
+                if (index >= 0) StartCoroutine(StageWaves(campaign, 2 * (campaign.State.eraOrder - 3) + index));
+            }
             if (!keybindStrip)
             {
                 foreach (GameObject root in gameObject.scene.GetRootGameObjects())
@@ -377,7 +406,7 @@ namespace EpochOfWar.Combat
 
         public void TrackEnemies()
         {
-            enemies = FindObjectsByType<EnemyUnitController>();
+            enemies = FindObjectsByType<EnemyUnitController>(UnityEngine.FindObjectsSortMode.None);
             if (!hero)
                 TryGetComponent(out hero);
 
@@ -397,7 +426,7 @@ namespace EpochOfWar.Combat
 
             modularElite = null;
             nearest = float.PositiveInfinity;
-            modularEnemies = FindObjectsByType<ModularEnemyActor>();
+            modularEnemies = FindObjectsByType<ModularEnemyActor>(UnityEngine.FindObjectsSortMode.None);
             foreach (ModularEnemyActor candidate in modularEnemies)
             {
                 if (!candidate || !candidate.IsElite || !candidate.IsAlive || candidate.gameObject.scene != gameObject.scene)
@@ -412,7 +441,7 @@ namespace EpochOfWar.Combat
 
             cannaeBoss = null;
             nearest = float.PositiveInfinity;
-            foreach (CannaeBossController candidate in FindObjectsByType<CannaeBossController>())
+            foreach (CannaeBossController candidate in FindObjectsByType<CannaeBossController>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (candidate.gameObject.scene != gameObject.scene || !candidate.isActiveAndEnabled || !candidate.IsAlive ||
                     (!candidate.IsActive && candidate.CurrentHp == candidate.MaxHp))
@@ -427,7 +456,7 @@ namespace EpochOfWar.Combat
 
             agincourtBoss = null;
             nearest = float.PositiveInfinity;
-            foreach (AgincourtBossController candidate in FindObjectsByType<AgincourtBossController>())
+            foreach (AgincourtBossController candidate in FindObjectsByType<AgincourtBossController>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (candidate.gameObject.scene != gameObject.scene || !candidate.isActiveAndEnabled || !candidate.IsAlive ||
                     (!candidate.IsActive && candidate.CurrentHp == candidate.MaxHp))
@@ -680,6 +709,7 @@ namespace EpochOfWar.Combat
         private void OnEnemyKilled(string id, bool isElite, int reward)
         {
             stageSpoilsGold += Mathf.Max(0, reward);
+            if (GameDataLoader.BalancePreview && hero) hero.Gold += Mathf.Max(0, reward);
             bool isBoss = id == "boss_e1_hannibal" || id == "boss_e2_agincourt";
             if (!isElite && !isBoss)
                 return;
@@ -854,7 +884,7 @@ namespace EpochOfWar.Combat
                 combat.InterruptAttack();
             if (movement)
             {
-                movement.ApplyImpulseVelocity(new Vector2(0f, movement.Body.linearVelocity.y));
+                movement.ApplyImpulseVelocity(new Vector2(0f, movement.Body.velocity.y));
                 movement.MovementLocked = true;
             }
             sanctuary = statue;

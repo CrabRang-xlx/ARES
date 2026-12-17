@@ -66,7 +66,7 @@ namespace EpochOfWar.Combat
 
         private bool HasActiveTrireme()
         {
-            foreach (TriremeArcherCrew crew in FindObjectsByType<TriremeArcherCrew>())
+            foreach (TriremeArcherCrew crew in FindObjectsByType<TriremeArcherCrew>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (crew.isActiveAndEnabled && crew.gameObject.scene == gameObject.scene)
                     return true;
@@ -219,7 +219,7 @@ namespace EpochOfWar.Combat
             float flightTime = launchY / gravity + Mathf.Sqrt(2f * (apex - target.y) / gravity);
             Vector2 velocity = new Vector2((target.x - origin.x) / flightTime, launchY);
             GetArrow().Launch(origin, velocity, target.y, fireArrowFrames, shockwaveStrength,
-                weapon, volley.Source, volley.HasExplicitTargetElevation);
+                weapon, volley.Source, volley.HasExplicitTargetElevation, volley.WaveTargets);
         }
 
         private Camera StageCamera(float focusX)

@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "heroCombatRules": {
     "maxHp": 10,
+    "previewMaxHp": 100,
+    "previewInvulnerabilitySeconds": 0.70,
+    "previewRespawnInvulnerabilitySeconds": 1.5,
+    "previewVowReductionPercent": 35,
+    "previewAreaIntervalSeconds": 1.0,
     "invulnerabilitySeconds": 0.65,
     "hitFlashSeconds": 0.08,
     "meleeKnockbackImpulse": 3,

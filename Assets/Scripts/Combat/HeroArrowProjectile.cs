@@ -14,7 +14,7 @@ namespace EpochOfWar.Combat
         private const float MaxTravelDistance = 20f;
         private const float ViewportMargin = 1.2f;
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(24);
-        private readonly HashSet<EntityId> piercedTargets = new HashSet<EntityId>(4);
+        private readonly HashSet<int> piercedTargets = new HashSet<int>(4);
         private static Sprite fallback;
         private ContactFilter2D filter;
         private SpriteRenderer art;
@@ -139,11 +139,11 @@ namespace EpochOfWar.Combat
                 {
                     IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                     if (target is not Component targetComp || !targetComp || !target.IsAlive ||
-                        !piercedTargets.Add(targetComp.GetEntityId()))
+                        !piercedTargets.Add(targetComp.GetInstanceID()))
                         continue;
 
                     int hitstop = weapon.hitstopFrames is { Length: > 0 } ? weapon.hitstopFrames[0] : 0;
-                    var payload = new DamagePayload(weapon.baseDamage, weapon.poiseBreak, direction, 1f,
+                    var payload = new DamagePayload(hero.RangedDamage(weapon, false), weapon.poiseBreak, direction, 1f,
                         false, weapon.fervorGainPerHit, hitstop, hero.gameObject, true);
                     DamageResult result = target.ApplyDamage(payload);
                     hero.ResolveBowImpact(new Vector3(hit.point.x, hit.point.y, transform.position.z),

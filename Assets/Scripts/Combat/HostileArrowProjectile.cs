@@ -10,7 +10,7 @@ namespace EpochOfWar.Combat
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class HostileArrowProjectile : MonoBehaviour
     {
-        internal const int DevPhaseAttackDamage = 1;
+        private int hitDamage;
 
         [SerializeField] private Sprite[] flightFrames = null;
 
@@ -70,12 +70,13 @@ namespace EpochOfWar.Combat
             return arrow;
         }
 
-        public void Launch(Vector3 position, Vector2 velocity, GameObject attackSource, HostileProjectileRules settings)
+        public void Launch(Vector3 position, Vector2 velocity, GameObject attackSource, HostileProjectileRules settings, int damage = 1)
         {
             Prepare();
             origin = position;
             initialVelocity = velocity;
             source = attackSource;
+            hitDamage = GameDataLoader.BalancePreview ? Mathf.Max(1, damage) : 1;
             rules = settings;
             flightAge = 0f;
             flashRemaining = 0f;
@@ -166,7 +167,7 @@ namespace EpochOfWar.Combat
                     flashRemaining = rules.impactFlashSeconds;
                     arrowRenderer.color = new Color(1f, 0.93f, 0.69f);
                     if (hitsPlayer)
-                        target.ApplyDamage(new DamagePayload(DevPhaseAttackDamage, 0, velocity.normalized, 0f,
+                        target.ApplyDamage(new DamagePayload(hitDamage, 0, velocity.normalized, 0f,
                             false, 0, 0, source, false));
                     if (flashRemaining <= 0f)
                         gameObject.SetActive(false);

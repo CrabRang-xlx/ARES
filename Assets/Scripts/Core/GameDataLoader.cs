@@ -7,6 +7,24 @@ using UnityEngine;
 
 namespace EpochOfWar.Core
 {
+    [Serializable]
+    public sealed class TrialWeapon
+    {
+        public string id;
+        public int gain, baseDamage, reach;
+    }
+
+    [Serializable]
+    public sealed class BalanceTrial
+    {
+        public float upgrade, heal, enchant, multiplier, cryCooldown, cryDuration, hornCooldown, volley, edict, breaker, salve, laurel, medallion, horn;
+        public int hurt, lateSmoke, forgeLimit, gainCap;
+        public int[] forgeGold, bomb, healCaps, lateRewards, lateBossGold, rosterSizes;
+        public int waveSize, fallDamage, heavyEnemy, fireline;
+        public EnemyData[] era4Enemies;
+        public TrialWeapon[] weapons;
+    }
+
     public sealed class GameDataLoader
     {
         public ErasDatabase Eras { get; }
@@ -18,6 +36,46 @@ namespace EpochOfWar.Core
         public EventsDatabase Events { get; }
         public StagesDatabase Stages { get; }
 
+        // Only explicitly marked trial builds use the tuning profile.
+#if UNITY_EDITOR
+        public const string PreviewKey = "EpochOfWar.BalancePreview";
+        public static bool PreviewInTests { get; set; }
+        public static bool BalancePreview => Application.isPlaying
+            ? UnityEditor.SessionState.GetBool(PreviewKey, false) : PreviewInTests;
+#elif ARES_BALANCE_TRIAL
+        public static bool BalancePreview => true;
+#else
+        public static bool BalancePreview => false;
+#endif
+        private readonly bool preview = BalancePreview;
+
+        public BalanceTrial Trial { get; private set; }
+        private void ApplyPreview()
+        {
+            var hero = Stages.heroCombatRules;
+            if (hero.previewMaxHp <= 0 || hero.previewInvulnerabilitySeconds <= 0 ||
+                hero.previewRespawnInvulnerabilitySeconds <= 0 || hero.previewAreaIntervalSeconds < 1 ||
+                hero.previewVowReductionPercent < 0 || hero.previewVowReductionPercent > 100)
+                throw new InvalidDataException("Invalid hero balance preview.");
+            hero.maxHp = hero.previewMaxHp;
+            hero.invulnerabilitySeconds = hero.previewInvulnerabilitySeconds;
+            hero.respawnInvulnerabilitySeconds = hero.previewRespawnInvulnerabilitySeconds;
+            foreach (var enemy in Enemies.enemies)
+            {
+                if (enemy.attackDamage != 1 || enemy.previewDamage <= 0)
+                    throw new InvalidDataException("Invalid damage for " + enemy.id);
+                enemy.attackDamage = enemy.previewDamage;
+            }
+            foreach (var boss in Bosses.bosses)
+            {
+                if (boss.attackDamage != 1 || boss.hazardDamage != 1 || boss.previewDamage <= 0 ||
+                    boss.previewHazard <= 0 || boss.previewHeavy <= 0 || boss.previewSecondary <= 0)
+                    throw new InvalidDataException("Invalid damage for " + boss.id);
+                boss.attackDamage = boss.previewDamage;
+                boss.hazardDamage = boss.previewHazard;
+            }
+        }
+
         private GameDataLoader(Func<string, string> read)
         {
             Eras = Parse<ErasDatabase>(read("eras"));
@@ -28,6 +86,37 @@ namespace EpochOfWar.Core
             ItemsAndRelics = Parse<ItemsAndRelicsDatabase>(read("items_and_relics"));
             Events = Parse<EventsDatabase>(read("events"));
             Stages = Parse<StagesDatabase>(read("stages_era1"));
+            if (preview)
+            {
+                Trial = Parse<BalanceTrial>(read("balance_trial"));
+                ApplyPreview();
+                Weapons.blacksmithRules.damageBonusPerLevelPct = Trial.upgrade;
+                foreach (var rule in Trial.weapons)
+                {
+                    var weapon = GetWeapon(rule.id);
+                    weapon.baseDamage = rule.baseDamage;
+                    weapon.rangePx = rule.reach;
+                    weapon.fervorCost = 0;
+                    weapon.fervorGainPerHit = rule.gain;
+                }
+                FervorSkills.fervorSystem.gainOnHurt = Trial.hurt;
+                GetFervorSkill("skill_zhishang").healPercentMaxHp = Trial.heal;
+                var enchant = GetFervorSkill("skill_cuihuo");
+                enchant.durationSec = Trial.enchant;
+                enchant.meleeDamageMultiplier = Trial.multiplier;
+                Enemies.combatRules.warCryBuff.cooldownSeconds = Trial.cryCooldown;
+                Enemies.combatRules.warCryBuff.durationSeconds = Trial.cryDuration;
+                foreach (var enemy in Enemies.enemies) enemy.goldFirstClear = enemy.trialGold;
+                foreach (var item in ItemsAndRelics.activeItems)
+                    if (item.id == "item_war_salve") item.effectValue = Trial.salve;
+                foreach (var relic in ItemsAndRelics.passiveRelics)
+                    switch (relic.id)
+                    {
+                        case "relic_iron_laurel": relic.statValue = Trial.laurel; break;
+                        case "relic_ash_medallion": relic.statValue = Trial.medallion; break;
+                        case "relic_powder_horn": relic.statValue = Trial.horn; break;
+                    }
+            }
         }
 
         public static GameDataLoader LoadAll()
@@ -54,7 +143,8 @@ namespace EpochOfWar.Core
         public EraData GetEra(string id) => Find(Eras?.eras, id, static era => era.id);
         public WeaponData GetWeapon(string id) => Find(Weapons?.weapons, id, static weapon => weapon.id);
         public FervorSkillData GetFervorSkill(string id) => Find(FervorSkills?.skills, id, static skill => skill.id);
-        public EnemyData GetEnemy(string id) => Find(Enemies?.enemies, id, static enemy => enemy.id);
+        public EnemyData GetEnemy(string id) => Find(Enemies?.enemies, id, static enemy => enemy.id)
+            ?? Find(Trial?.era4Enemies, id, static enemy => enemy.id);
         public BossData GetBoss(string id) => Find(Bosses?.bosses, id, static boss => boss.id);
         public StageData GetStage(string id) => Find(Stages?.stages, id, static stage => stage.id);
 
@@ -92,8 +182,8 @@ namespace EpochOfWar.Core
             {
                 foreach (var enemy in Enemies.enemies)
                 {
-                    if (enemy != null && enemy.attackDamage != 1)
-                        violations.Add($"Enemy '{enemy.id}' attackDamage must be 1.");
+                    if (enemy != null && enemy.attackDamage != (preview ? enemy.previewDamage : 1))
+                        violations.Add($"Enemy '{enemy.id}' attackDamage does not match the active damage profile.");
                 }
             }
 
@@ -104,10 +194,10 @@ namespace EpochOfWar.Core
                     if (boss == null)
                         continue;
 
-                    if (boss.attackDamage != 1)
-                        violations.Add($"Boss '{boss.id}' attackDamage must be 1.");
-                    if (boss.hazardDamage != 1)
-                        violations.Add($"Boss '{boss.id}' hazardDamage must be 1.");
+                    if (boss.attackDamage != (preview ? boss.previewDamage : 1))
+                        violations.Add($"Boss '{boss.id}' attackDamage does not match the active damage profile.");
+                    if (boss.hazardDamage != (preview ? boss.previewHazard : 1))
+                        violations.Add($"Boss '{boss.id}' hazardDamage does not match the active damage profile.");
                 }
             }
 

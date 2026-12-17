@@ -1,541 +1,2619 @@
 {
   "entries": [
-    { "key": "ui.lang.toggle", "zh": "中/EN", "en": "EN/中" },
-    { "key": "ui.lang.label", "zh": "语言", "en": "LANGUAGE" },
-    { "key": "ui.lang.zh", "zh": "中文", "en": "Chinese" },
-    { "key": "ui.lang.en", "zh": "英文", "en": "English" },
-
-    { "key": "hud.label.hp", "zh": "生命", "en": "HP" },
-    { "key": "hud.label.fervor", "zh": "战意", "en": "FERVOR" },
-    { "key": "hud.label.arrows", "zh": "箭矢", "en": "ARROWS" },
-    { "key": "hud.label.gold", "zh": "金", "en": "GOLD" },
-    { "key": "hud.label.poise", "zh": "韧性", "en": "POISE" },
-    { "key": "hud.fallback.melee.sword", "zh": "剑", "en": "BLADE" },
-    { "key": "hud.fallback.melee.axe", "zh": "斧", "en": "AXE" },
-    { "key": "hud.fallback.melee.spear", "zh": "矛", "en": "SPEAR" },
-    { "key": "hud.fallback.ranged.bow", "zh": "弓", "en": "BOW" },
-
-    { "key": "hud.boss.cannae.name", "zh": "前 216 坎尼 · 汉尼拔与重甲战象", "en": "CANNAE 216 BC · HANNIBAL & WAR ELEPHANT" },
-    { "key": "hud.boss.cannae.phase.finale", "zh": "终局 · 坎尼之钳", "en": "FINALE · THE CANNAE PINCER" },
-    { "key": "hud.boss.cannae.phase.2", "zh": "二阶段 · 战象破阵", "en": "PHASE II · ELEPHANT BREAKTHROUGH" },
-    { "key": "hud.boss.cannae.phase.3", "zh": "三阶段 · 双翼合围", "en": "PHASE III · DOUBLE ENVELOPMENT" },
-    { "key": "hud.boss.elite.immortal.name", "zh": "不死军百夫长", "en": "IMMORTAL CENTURION" },
-    { "key": "hud.boss.elite.immortal.phase.2", "zh": "二阶段 · 帝王狂怒", "en": "PHASE II · IMPERIAL FURY" },
-    { "key": "hud.boss.elite.chieftain.name", "zh": "高卢部族战酋", "en": "GALLIC TRIBAL CHIEFTAIN" },
-    { "key": "hud.boss.elite.chieftain.phase.2", "zh": "二阶段 · 部族狂怒", "en": "PHASE II · TRIBAL FURY" },
-    { "key": "hud.boss.elite.siege_captain.name", "zh": "奥尔良攻城骑士队长", "en": "ORLÉANS SIEGE KNIGHT CAPTAIN" },
-    { "key": "hud.boss.elite.oil_gate_master.name", "zh": "守桥司炉重甲工官", "en": "BOILING-OIL GATE MASTER" },
-    { "key": "hud.boss.elite.acre_warden.name", "zh": "阿卡铁链火笼守卫长", "en": "ACRE CHAIN-CAGE WARDEN" },
-    { "key": "hud.boss.elite.keep_warden.name", "zh": "阿卡烈焰守城大团长", "en": "GRAND WARDEN OF THE BURNING KEEP" },
-    { "key": "hud.boss.elite.rain_commander.name", "zh": "泥雨阵前号角督战官", "en": "RAIN-STORM FIELD COMMANDER" },
-    { "key": "hud.boss.agincourt.name", "zh": "1415 阿金库尔 · 铁甲统帅", "en": "AGINCOURT 1415 · THE IRON COMMANDER" },
-    { "key": "hud.boss.elite.janissary.name", "zh": "耶尼切里重炮卫队长", "en": "JANISSARY BOMBARDIER CAPTAIN" },
-    { "key": "hud.boss.elite.admiral_corsair.name", "zh": "金角湾铁链提督", "en": "ADMIRAL OF THE GOLDEN HORN" },
-
-    { "key": "hud.toast.out_of_arrows", "zh": "箭矢已耗尽 · 寻找关卡箭篓补给", "en": "Out of Arrows · Find a Quiver to Resupply" },
-    { "key": "hud.toast.elite_slain", "zh": "强敌已斩 · 前路肃清", "en": "Champion Slain · The Path Lies Open" },
-    { "key": "hud.toast.elite_slain.thermopylae", "zh": "强敌已斩 · 温泉关通道肃清", "en": "Champion Slain · Thermopylae Pass Cleared" },
-    { "key": "hud.toast.elite_slain.alesia", "zh": "强敌已斩 · 阿莱西亚木垒肃清", "en": "Champion Slain · Alesia Ramparts Cleared" },
-    { "key": "hud.toast.elite_slain.orleans", "zh": "强敌已斩 · 奥尔良石桥瓮城肃清", "en": "Champion Slain · Orléans Barbican Cleared" },
-    { "key": "hud.toast.elite_slain.burning_keep", "zh": "强敌已斩 · 阿卡内堡火海肃清", "en": "Champion Slain · Burning Keep Inner Court Cleared" },
-    { "key": "hud.toast.elite_slain.agincourt", "zh": "阵前督战官已斩 · 通往主阵之路已开", "en": "Field Commander Slain · The Main Line Awaits" },
-    { "key": "hud.toast.elite_slain.theodosian", "zh": "强敌已斩 · 狄奥多西断墙缺口肃清", "en": "Champion Slain · Theodosian Breach Cleared" },
-    { "key": "hud.toast.elite_slain.golden_horn", "zh": "强敌已斩 · 金角湾铁链港肃清", "en": "Champion Slain · Golden Horn Boom Secured" },
-    { "key": "hud.toast.boss_slain.cannae", "zh": "坎尼大捷 · 汉尼拔与战象已溃", "en": "Victory at Cannae · Hannibal & Surus Defeated" },
-    { "key": "hud.toast.boss_slain.agincourt", "zh": "阿金库尔大捷 · 铁甲统帅与长弓阵列已破", "en": "Victory at Agincourt · The Iron Commander Defeated" },
-    { "key": "hud.toast.fervor_trial", "zh": "战意试炼 · 战意已补满", "en": "Fervor Trial · Fervor Refilled" },
-    { "key": "hud.toast.weapon_swapped", "zh": "已切换武器：{0}", "en": "Equipped: {0}" },
-    { "key": "hud.toast.checkpoint_lit", "zh": "阿瑞斯圣火已燃 · 血量与箭矢已补满 · 进度已存档", "en": "Sacred Flame Lit · HP & Arrows Restored · Saved" },
-    { "key": "hud.toast.checkpoint_rest", "zh": "战神休整 · 血量与箭矢已补满 · 进度已存档", "en": "Rested at Shrine · HP & Arrows Restored · Saved" },
-    { "key": "hud.toast.lang_switched", "zh": "语言已切换为简体中文", "en": "Language switched to English" },
-
-    { "key": "shrine.ares.title", "zh": "阿瑞斯神龛", "en": "ARES SHRINE" },
-    { "key": "shrine.ares.option.rest", "zh": "1  战神休整 · 补给并存档", "en": "1  Rest at Shrine · Resupply & Save" },
-    { "key": "shrine.ares.option.weapon", "zh": "2  切换武器", "en": "2  Switch Weapon" },
-    { "key": "shrine.ares.option.fervor", "zh": "3  战意试炼补满", "en": "3  Fervor Trial · Refill" },
-    { "key": "shrine.ares.option.leave", "zh": "4  离开神龛", "en": "4  Leave Shrine" },
-    { "key": "shrine.ares.option.lang", "zh": "5  切换语言（中 / EN）", "en": "5  Language (EN / 中)" },
-    { "key": "shrine.ares.status.lit", "zh": "圣火已燃", "en": "FLAME LIT" },
-    { "key": "shrine.ares.status.unlit", "zh": "圣火未燃", "en": "FLAME UNLIT" },
-
-    { "key": "prompt.ares.ignite", "zh": "[F] 点燃阿瑞斯雕像", "en": "[F] Ignite Ares Shrine" },
-    { "key": "prompt.ares.open", "zh": "[F] 阿瑞斯神龛", "en": "[F] Ares Shrine" },
-    { "key": "prompt.ares.rest", "zh": "[F] 战神休整", "en": "[F] Rest at Shrine" },
-    { "key": "prompt.platform.drop", "zh": "[S] 下穿平台", "en": "[S] Drop Through" },
-
-    { "key": "combat.popup.block", "zh": "格挡!", "en": "BLOCKED!" },
-    { "key": "combat.popup.shield_mitigation", "zh": "盾挡减伤", "en": "GLANCING" },
-    { "key": "combat.popup.guard_break", "zh": "破盾!", "en": "GUARD BREAK!" },
-    { "key": "combat.popup.war_cry", "zh": "战吼激励!", "en": "WAR CRY!" },
-    { "key": "combat.popup.arrows_gain", "zh": "+{0} 箭", "en": "+{0} ARROWS" },
-
-    { "key": "hud.telemetry.thermopylae", "zh": "ERA 1 温泉关  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射箭  |  E 战船齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 1 THERMOPYLAE  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Bow  |  E Naval Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.alesia", "zh": "ERA 1 阿莱西亚  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射箭  |  E 攻城齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 1 ALESIA  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Bow  |  E Siege Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.cannae", "zh": "ERA 1 坎尼会战  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射箭  |  E 攻城齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 1 CANNAE  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Bow  |  E Siege Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.orleans", "zh": "ERA 2 奥尔良暴雨石桥  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射弩  |  E 卢瓦尔齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 2 ORLÉANS BRIDGE  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Crossbow  |  E River Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.burning_keep", "zh": "ERA 2 阿卡烈焰城堡  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射弩  |  E 战船齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 2 BURNING KEEP  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Crossbow  |  E Galley Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.agincourt", "zh": "ERA 2 1415 阿金库尔泥战  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射弩  |  E 齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 2 AGINCOURT 1415  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Crossbow  |  E Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.theodosian", "zh": "ERA 3 1453 狄奥多西断墙  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 火绳枪  |  E 港湾齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 3 THEODOSIAN WALLS 1453  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Arquebus  |  E Harbor Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-    { "key": "hud.telemetry.golden_horn", "zh": "ERA 3 1453 金角湾铁链港  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 火绳枪  |  E 战舰齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏", "en": "ERA 3 GOLDEN HORN 1453  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Arquebus  |  E Galley Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide" },
-
-    { "key": "stage.Era1_Thermopylae.name", "zh": "温泉关海岸险道", "en": "Thermopylae Coastal Pass" },
-    { "key": "stage.Era1_Thermopylae.desc", "zh": "爱琴海崖夹一线险道，塞琉古军阵扼关而守；血暮之下，唯向前。", "en": "A narrow pass between Aegean cliff and sea. The Seleucid line holds the defile; beneath blood dusk, advance." },
-    { "key": "stage.Era1_Alesia.name", "zh": "阿莱西亚双层木垒", "en": "Alesia Double Rampart" },
-    { "key": "stage.Era1_Alesia.desc", "zh": "凯撒围城工事内外皆敌；高卢木垒与深壕之间，杀声不绝。", "en": "Caesar's circumvallation faces foes within and without. Between the Murus Gallicus and moat, steel never rests." },
-    { "key": "stage.Era1_Boss_Cannae.name", "zh": "前 216 年 · 坎尼会战", "en": "216 BC · Battle of Cannae" },
-    { "key": "stage.Era1_Boss_Cannae.desc", "zh": "汉尼拔以双翼合围罗马军团；阿普利亚平原上，苏鲁斯与战象踏碎阵列。", "en": "Hannibal closes the double envelopment upon the legions. On the Apulian plain, Surus tramples the line." },
-    { "key": "stage.Era2_RainSiegeBridge.name", "zh": "奥尔良暴雨石桥与云梯垛口", "en": "Orléans Rain Siege Bridge" },
-    { "key": "stage.Era2_RainSiegeBridge.desc", "zh": "1429 年卢瓦尔暴雨倾盆，奥尔良石桥沸油倾泻；冲城车、塌陷桥板与司炉重甲扼守瓮城。", "en": "1429. Torrential rain lashes Orléans' burning bridge; boiling-oil sluices, collapsing spans, and the Gate Master bar the barbican." },
-    { "key": "stage.Era2_BurningKeep.name", "zh": "阿卡烈焰城堡与港墙垛口", "en": "Acre Burning Keep & Harbor Ramparts" },
-    { "key": "stage.Era2_BurningKeep.desc", "zh": "1191 年黎凡特海崖火光冲天，希腊火笼、烈焰上升气流与海港吊桥交错；铁链守卫长死守高堡内庭。", "en": "1191. Greek fire lights the sea-cliffs of Acre; burning cages, thermal updrafts, and the Chain Warden hold the high keep." },
-    { "key": "stage.Era2_Boss_Agincourt.name", "zh": "1415 年 · 阿金库尔暴雨泥战", "en": "1415 · Battle of Agincourt" },
-    { "key": "stage.Era2_Boss_Agincourt.desc", "zh": "特拉姆库尔树林夹道，骤雨将泥地化作泥潭；防骑尖木桩之后，铁甲统帅率英格兰长弓阵列严阵以待。", "en": "Hemmed by the woods of Tramecourt, rain turns the field to mire. Behind sharpened stakes, the Iron Commander and English longbows await." },
-    { "key": "boss.boss_e2_agincourt.intro.subtitle", "zh": "1415 年 10 月 25 日 · 法兰西北部 · 阿金库尔泥地", "en": "25 OCTOBER 1415 · NORTHERN FRANCE · AGINCOURT" },
-    { "key": "boss.boss_e2_agincourt.intro.title_primary", "zh": "阿金库尔铁甲统帅", "en": "THE IRON COMMANDER OF AGINCOURT" },
-    { "key": "boss.boss_e2_agincourt.intro.title_secondary", "zh": "重铠铁骑 · 英格兰长弓阵列之主", "en": "ARMORED DESTRIER · LORD OF THE LONGBOW LINE" },
-    { "key": "boss.boss_e2_agincourt.intro.quote", "zh": "“暴雨与泥泞之中，唯有紫杉长弓与钢铁意志不倒。”", "en": "\"In rain and mire, only yew bow and iron will endure.\"" },
-    { "key": "stage.Era3_TheodosianWalls.name", "zh": "1453 狄奥多西三重断墙", "en": "1453 · Theodosian Triple Walls" },
-    { "key": "enemy.enm_e2_orl_powder_porter.name", "zh": "火药罐背负工兵", "en": "Powder-Jar Sapper" },
-    { "key": "enemy.enm_e2_orl_chain_grappler.name", "zh": "悬链铁钩突袭兵", "en": "Chain-Rail Grappler" },
-    { "key": "enemy.enm_e2_orl_oil_cart.name", "zh": "沸油炉推车手", "en": "Boiling-Oil Cart Crew" },
-    { "key": "enemy.enm_e2_orl_bridge_sapper.name", "zh": "断桥斧凿破坏兵", "en": "Bridge-Breaker Sapper" },
-    { "key": "enemy.enm_e2_elite_oil_gate_master.name", "zh": "守桥司炉重甲工官", "en": "Boiling-Oil Gate Master" },
-    { "key": "enemy.enm_e2_acre_cliff_assassin.name", "zh": "海崖绳索刺客", "en": "Sea-Cliff Assassin" },
-    { "key": "enemy.enm_e2_acre_barrel_roller.name", "zh": "希腊火滚桶手", "en": "Greek-Fire Barrel Roller" },
-    { "key": "enemy.enm_e2_acre_fire_cage.name", "zh": "铁链烈焰吊笼", "en": "Chained Fire Cage" },
-    { "key": "enemy.enm_e2_acre_siphon_crew.name", "zh": "虹吸喷火重甲手", "en": "Greek-Fire Siphon Crew" },
-    { "key": "enemy.enm_e2_elite_acre_warden.name", "zh": "阿卡铁链火笼守卫长", "en": "Acre Chain-Cage Warden" },
-    { "key": "enemy.enm_e2_ag_mud_hound.name", "zh": "泥潭战犬", "en": "Mudfield War-Hound" },
-    { "key": "enemy.enm_e2_ag_stake_ambusher.name", "zh": "泥壕钩镰伏兵", "en": "Mud-Trench Billhooker" },
-    { "key": "enemy.enm_e2_ag_signal_bannerman.name", "zh": "长弓阵旗令官", "en": "Longbow Signal Bannerman" },
-    { "key": "enemy.enm_e2_ag_canopy_scout.name", "zh": "树冠狙击弓手", "en": "Oak-Canopy Archer" },
-    { "key": "enemy.enm_e2_ag_elite_rain_commander.name", "zh": "泥雨阵前号角督战官", "en": "Rain-Storm Field Commander" },
-    { "key": "stage.Era3_TheodosianWalls.desc", "zh": "乌尔班巨炮震裂千年红砖城垣，圣索菲亚穹顶在硝烟中巍然矗立；热那亚佣兵与耶尼切里火绳枪手血战缺口。", "en": "Urban's super-cannon splits the banded brick walls beneath Hagia Sophia's dome; condottieri clash with Janissary gunners at the breach." },
-    { "key": "enemy.enm_e3_ott_azab_spear.name", "zh": "阿扎布长枪兵", "en": "Ottoman Azab Spearman" },
-    { "key": "enemy.enm_e3_ott_azab_spear.desc", "zh": "率先冲锋断墙缺口的轻装长枪兵，迅捷连刺压制。", "en": "Swift vanguard spearman swarming the blasted breaches." },
-    { "key": "enemy.enm_e3_ott_kalkan_shield.name", "zh": "西帕希圆盾卫兵", "en": "Sipahi Kalkan Shieldbearer" },
-    { "key": "enemy.enm_e3_ott_kalkan_shield.desc", "zh": "手执铁铆圆盾与弯刀的重装精锐，正面大幅减伤。", "en": "Armored infantry with iron-bossed Kalkan shield blunting frontal blows." },
-    { "key": "enemy.enm_e3_ott_arquebusier.name", "zh": "耶尼切里火绳枪手", "en": "Janissary Arquebusier" },
-    { "key": "enemy.enm_e3_ott_arquebusier.desc", "zh": "戴高毡帽的精锐火枪兵，于高台瞄准发射灼热铅弹。", "en": "Elite matchlock gunner firing scorching lead shot from elevated scaffolding." },
-    { "key": "enemy.enm_e3_elite_janissary_gunner.name", "zh": "耶尼切里重炮卫队长", "en": "Janissary Bombardier Captain" },
-    { "key": "enemy.enm_e3_elite_janissary_gunner.desc", "zh": "双阶段近卫重炮长官，挥动长柄战斧与青铜手炮镇守城门。", "en": "Two-phase Janissary commander wielding pole-axe and bronze hand-bombard." },
-    { "key": "weapon.wep_e3_partisan.name", "zh": "热那亚长镋枪", "en": "Genoese Winged Partisan" },
-    { "key": "weapon.wep_e3_partisan.desc", "zh": "文艺复兴宽翼长镋枪，远距刺击破开火枪阵线。", "en": "Renaissance winged spear that punches through matchlock formations." },
-    { "key": "stage.Era3_GoldenHorn.name", "zh": "1453 金角湾铁链港", "en": "1453 · Golden Horn Chain Harbor" },
-    { "key": "stage.Era3_GoldenHorn.desc", "zh": "深夜寒涛拍打加拉塔灯塔与横跨海峡的巨型铁链，威尼斯战船与奥斯曼登船海盗在希腊火光下激战码头。", "en": "Midnight swells crash beneath Galata Tower and the colossal harbor chain as Venetian galleys and Ottoman corsairs clash in Greek fire." },
-    { "key": "enemy.enm_e3_horn_corsair_pike.name", "zh": "海盗登船长枪兵", "en": "Ottoman Corsair Boarding Pikeman" },
-    { "key": "enemy.enm_e3_horn_corsair_pike.desc", "zh": "擅用勾刃登船长枪突袭栈桥与石岸的敏捷海战精兵。", "en": "Agile boarding pikeman sweeping piers with a hooked naval polearm." },
-    { "key": "enemy.enm_e3_horn_shield_marine.name", "zh": "战船重盾水兵", "en": "Galley Shield Marine" },
-    { "key": "enemy.enm_e3_horn_shield_marine.desc", "zh": "执铜铆圆盾与海战弯刀的重甲水兵，正面强韧减伤。", "en": "Armored marine behind a bronze-bossed buckler blunting frontal strikes." },
-    { "key": "enemy.enm_e3_horn_bombardier.name", "zh": "舰载手炮炮手", "en": "Shipboard Hand-Cannoneer" },
-    { "key": "enemy.enm_e3_horn_bombardier.desc", "zh": "盘踞港口吊塔栈桥，发射灼热铁霰弹封锁海堤。", "en": "Perched on harbor crane decks, blasting scorching grapeshot across the quay." },
-    { "key": "enemy.enm_e3_elite_admiral_corsair.name", "zh": "金角湾铁链提督", "en": "Admiral of the Golden Horn" },
-    { "key": "enemy.enm_e3_elite_admiral_corsair.desc", "zh": "双阶段奥斯曼舰队提督，挥动鎏金登船大戟与青铜手炮扼守铁链主塔。", "en": "Two-phase Ottoman naval commander guarding the chain bastion with gilded halberd and bombard." },
-    { "key": "enemy.enm_e2_keep_halberdier.name", "zh": "城堡长戟卫士", "en": "Keep Halberdier" },
-    { "key": "enemy.enm_e2_keep_halberdier.desc", "zh": "身披熏黑罩袍的长戟守兵，擅长中距劈刺压制。", "en": "Soot-stained keep guard wielding a long steel halberd." },
-    { "key": "enemy.enm_e2_keep_shield_knight.name", "zh": "圣殿塔盾骑士", "en": "Templar Tower-Shield Knight" },
-    { "key": "enemy.enm_e2_keep_shield_knight.desc", "zh": "重型焦铁塔盾正面大幅减伤，挥锤重砸逼退来敌。", "en": "Tower-shield knight whose steel guard blunts frontal strikes." },
-    { "key": "enemy.enm_e2_keep_crossbow.name", "zh": "垛口重弩手", "en": "Rampart Arbalestier" },
-    { "key": "enemy.enm_e2_keep_crossbow.desc", "zh": "盘踞木制悬廊高台，发射穿透破甲的灼热钢弩矢。", "en": "Perched on wooden hoardings, firing heavy ember-tipped bolts." },
-    { "key": "enemy.enm_e2_elite_keep_warden.name", "zh": "阿卡烈焰守城大团长", "en": "Grand Warden of the Burning Keep" },
-    { "key": "enemy.enm_e2_elite_keep_warden.desc", "zh": "双阶段内堡统帅，挥舞炽焰重戟连刺裂地，威压整座火海堡垒。", "en": "Two-phase citadel champion sweeping the burning courtyard with a flaming great-halberd." },
-
-    { "key": "stage.Era1_Thermopylae.variant.twilight_clear", "zh": "血暮海风", "en": "Blood-Dusk Sea Wind" },
-    { "key": "stage.Era1_Thermopylae.variant.ash_storm", "zh": "焚船灰烬风", "en": "Ash Wind of Burning Ships" },
-    { "key": "stage.Era1_Thermopylae.variant.coastal_rain", "zh": "爱琴暴雨夜", "en": "Aegean Storm Night" },
-    { "key": "stage.Era1_Alesia.variant.dusk_siege", "zh": "围城暮烟", "en": "Dusk Smoke of the Siege" },
-    { "key": "stage.Era1_Alesia.variant.night_fire", "zh": "焚寨火夜", "en": "Night of the Burning Camp" },
-    { "key": "stage.Era1_Boss_Cannae.variant.cannae_blood_dust", "zh": "血暮尘暴", "en": "Blood-Dusk Volturnus Storm" },
-
-    { "key": "enemy.enm_e1_sel_tower_shield.name", "zh": "塞琉古纹盾步兵", "en": "Seleucid Tower-Shield Infantry" },
-    { "key": "enemy.enm_e1_sel_tower_shield.desc", "zh": "纹盾如墙，正面减伤；绕后或以重击破防。", "en": "A painted wall of bronze that blunts frontal strikes. Take the flank or shatter the guard." },
-    { "key": "enemy.enm_e1_sel_phalanx.name", "zh": "东方长矛方阵兵", "en": "Seleucid Phalangite" },
-    { "key": "enemy.enm_e1_sel_phalanx.desc", "zh": "长矛如林，层层推进，锋线不散。", "en": "A forest of sarissas advances rank by rank, its line unbroken." },
-    { "key": "enemy.enm_e1_sel_fire_archer.name", "zh": "高崖火箭手", "en": "Cliff Fire Archer" },
-    { "key": "enemy.enm_e1_sel_fire_archer.desc", "zh": "据高崖倾泻火箭，逼近则退。", "en": "Rains fire arrows from high ground and yields when pressed." },
-    { "key": "enemy.enm_e1_sel_twin_blade.name", "zh": "木架双刀突袭兵", "en": "Scaffold Twin-Blade Skirmisher" },
-    { "key": "enemy.enm_e1_sel_twin_blade.desc", "zh": "木架间翻跃突袭，双刀快而薄。", "en": "Leaps across timber scaffolds with swift, relentless twin blades." },
-    { "key": "enemy.enm_e1_sel_elite_immortal.name", "zh": "不死军百夫长", "en": "Immortal Centurion" },
-    { "key": "enemy.enm_e1_sel_elite_immortal.desc", "zh": "不死军百夫长，盾厚刀沉，怒时攻势更烈。", "en": "An Immortal champion of heavy shield and blade whose fury mounts in battle." },
-    { "key": "enemy.enm_e1_gaul_berserker.name", "zh": "高卢圆盾狂战士", "en": "Gallic Round-Shield Berserker" },
-    { "key": "enemy.enm_e1_gaul_berserker.desc", "zh": "圆盾狂徒，舍命冲锋。", "en": "A round-shield fanatic who charges without fear of death." },
-    { "key": "enemy.enm_e1_gaul_javelin.name", "zh": "高卢标枪投掷手", "en": "Gallic Javelin Thrower" },
-    { "key": "enemy.enm_e1_gaul_javelin.desc", "zh": "高处以标枪扰阵，伺机掷出。", "en": "Hurls iron javelins from ramparts to break the Roman advance." },
-    { "key": "enemy.enm_e1_gaul_heavy_axe.name", "zh": "高卢巨斧重兵", "en": "Gallic Great-Axe Warrior" },
-    { "key": "enemy.enm_e1_gaul_heavy_axe.desc", "zh": "巨斧开山，慢而必杀。", "en": "Wields a heavy two-handed axe that splits shield and bone." },
-    { "key": "enemy.enm_e1_gaul_horn_drummer.name", "zh": "高卢战号鼓手", "en": "Gallic Carnyx Drummer" },
-    { "key": "enemy.enm_e1_gaul_horn_drummer.desc", "zh": "战号一响，全军振奋。", "en": "Sounds the bronze Carnyx to rally nearby warriors with speed and poise." },
-    { "key": "enemy.enm_e1_gaul_elite_chieftain.name", "zh": "高卢部族战酋", "en": "Gallic Tribal Chieftain" },
-    { "key": "enemy.enm_e1_gaul_elite_chieftain.desc", "zh": "部族战酋，狂怒之下力压群雄。", "en": "A fierce tribal warlord whose wrath rallies the walls of Alesia." },
-    { "key": "enemy.enm_e2_elite_siege_captain.name", "zh": "攻城重铠骑士队长", "en": "Siege Knight Captain" },
-    { "key": "enemy.enm_e2_elite_siege_captain.desc", "zh": "身披黑铁哥特重铠与双角王冠大盔，手握锯齿双手大剑镇守奥尔良瓮城。", "en": "Clad in horned gothic plate, wielding a serrated flamberge greatsword at the Orléans barbican." },
-    { "key": "enemy.enm_e2_orl_billman.name", "zh": "长柄钩镰步兵", "en": "English Billman" },
-    { "key": "enemy.enm_e2_orl_billman.desc", "zh": "铁锅盔配长柄钩镰枪，善中距勾刺与横扫。", "en": "Kettle-helmed footman armed with a hooked English billhook for mid-range sweeps." },
-    { "key": "enemy.enm_e2_orl_pavise.name", "zh": "重盾塔盾兵", "en": "Pavise Shieldbearer" },
-    { "key": "enemy.enm_e2_orl_pavise.desc", "zh": "持铁包边十字大塔盾减免正面伤害，需重击或绕背破防。", "en": "Braces a tall iron-rimmed pavise shield to reduce frontal damage; shatter his poise or flank." },
-    { "key": "enemy.enm_e2_orl_longbow.name", "zh": "英格兰长弓手", "en": "English Longbowman" },
-    { "key": "enemy.enm_e2_orl_longbow.desc", "zh": "盘踞云梯高台，以紫杉长弓破甲锥矢封锁桥面。", "en": "Holds elevated siege scaffolds, loosing steel-tipped bodkin arrows across the bridge." },
-    { "key": "enemy.enm_e3_elite_janissary_gunner.name", "zh": "耶尼切里重炮卫队长", "en": "Janissary Bombard Captain" },
-    { "key": "enemy.enm_e3_elite_janissary_gunner.desc", "zh": "耶尼切里重炮卫队长，硝烟中的执法者。", "en": "A Janissary bombard captain forged in black powder and flame." },
-    { "key": "enemy.enm_e4_elite_grenadier_officer.name", "zh": "近卫掷弹兵军官", "en": "Guard Grenadier Officer" },
-    { "key": "enemy.enm_e4_elite_grenadier_officer.desc", "zh": "近卫掷弹兵军官，火药与刺刀并进。", "en": "An Imperial Guard grenadier officer leading powder and bayonet." },
-    { "key": "enemy.enm_e1_cannae_libyan_shieldwall.name", "zh": "利比亚盾墙老兵", "en": "Libyan Shieldwall Veteran" },
-    { "key": "enemy.enm_e1_cannae_libyan_shieldwall.desc", "zh": "利比亚老兵结盾成墙，正面减伤，寸步不让。", "en": "Seasoned Libyan veterans locking Roman-captured shields to blunt frontal blows." },
-    { "key": "enemy.enm_e1_cannae_balearic_slinger.name", "zh": "巴利阿里投石手", "en": "Balearic Slinger" },
-    { "key": "enemy.enm_e1_cannae_balearic_slinger.desc", "zh": "巴利阿里投石手，石雨精准而致命。", "en": "A Balearic slinger unleashing a swift, deadly hail of lead and stone." },
-    { "key": "enemy.enm_e1_cannae_numidian_rider.name", "zh": "努米底亚标枪轻骑", "en": "Numidian Javelin Cavalry" },
-    { "key": "enemy.enm_e1_cannae_numidian_rider.desc", "zh": "努米底亚轻骑，绕翼掷枪。", "en": "Swift Numidian horsemen wheeling along the flanks to hurl javelins." },
-    { "key": "enemy.enm_e1_cannae_iberian_falcata.name", "zh": "伊比利亚弯刀手", "en": "Iberian Falcata Warrior" },
-    { "key": "enemy.enm_e1_cannae_iberian_falcata.desc", "zh": "伊比利亚弯刀手，近身快斩破盾。", "en": "An Iberian falcata warrior whose curved blade hunts the shield rim." },
-    { "key": "enemy.enm_e1_cannae_elephant_warden.name", "zh": "布匿战象督师", "en": "Punic Elephant Warden" },
-    { "key": "enemy.enm_e1_cannae_elephant_warden.desc", "zh": "战象督师，驱兽冲阵并召唤标枪齐射。", "en": "An armored warden rallying Carthaginian troops and calling javelin salvos." },
-
-    { "key": "boss.boss_e1_hannibal.name", "zh": "汉尼拔·巴卡", "en": "Hannibal Barca" },
-    { "key": "boss.boss_e1_hannibal.title", "zh": "迦太基战略之鹰", "en": "The Strategic Eagle of Carthage" },
-    { "key": "boss.boss_e1_hannibal.battle", "zh": "前 216 年 · 坎尼会战", "en": "216 BC · Battle of Cannae" },
-    { "key": "boss.boss_e1_hannibal.desc", "zh": "以双翼合围与战象踏阵著称的迦太基统帅；坎尼一役，罗马军团尽没。", "en": "The Carthaginian general who enveloped the legions at Cannae, riding the armored war elephant Surus." },
-    { "key": "boss.boss_e1_hannibal.intro.subtitle", "zh": "前 216 年 · 阿普利亚 · 坎尼平原", "en": "216 BC · Apulia · The Plains of Cannae" },
-    { "key": "boss.boss_e1_hannibal.intro.title_primary", "zh": "汉尼拔·巴卡 · 迦太基战略之鹰", "en": "Hannibal Barca · Eagle of Carthage" },
-    { "key": "boss.boss_e1_hannibal.intro.title_secondary", "zh": "重甲战象·苏鲁斯 · 坎尼之怒", "en": "Surus the Armored War Elephant · Wrath of Cannae" },
-    { "key": "boss.boss_e1_hannibal.intro.quote", "zh": "\"罗马军团，今日将葬身于自己的骄傲。\"", "en": "\"Today the legions of Rome shall be buried by their own pride.\"" },
-    { "key": "boss.boss_e1_hannibal.elephant_name", "zh": "苏鲁斯", "en": "Surus" },
-    { "key": "boss.boss_e2_agincourt.name", "zh": "阿金库尔铁甲统帅", "en": "The Iron Commander of Agincourt" },
-    { "key": "boss.boss_e2_agincourt.title", "zh": "英格兰长弓阵列之主", "en": "Lord of the English Longbow Lines" },
-    { "key": "boss.boss_e2_agincourt.battle", "zh": "1415 年 · 阿金库尔暴雨泥战", "en": "1415 · Battle of Agincourt" },
-    { "key": "boss.boss_e2_agincourt.desc", "zh": "铁甲临阵，长弓如雨；阿金库尔泥泞中的英格兰战争之主。", "en": "Iron-clad amid the mud of Agincourt, master of the English longbow line." },
-    { "key": "boss.boss_e3_constantine_xi.name", "zh": "君士坦丁十一世", "en": "Constantine XI Palaiologos" },
-    { "key": "boss.boss_e3_constantine_xi.title", "zh": "末代紫袍皇帝", "en": "The Last Emperor of the Purple" },
-    { "key": "boss.boss_e3_constantine_xi.battle", "zh": "1453 年 5 月 29 日 · 圣罗曼努斯门终战", "en": "29 May 1453 · Last Stand at St. Romanus Gate" },
-    { "key": "boss.boss_e3_constantine_xi.desc", "zh": "紫袍末帝，守圣罗曼努斯门至最后一刻。", "en": "The last emperor in purple, holding the Gate of St. Romanus to the end." },
-    { "key": "boss.boss_e4_marshal_ney.name", "zh": "米歇尔·内伊元帅", "en": "Marshal Michel Ney" },
-    { "key": "boss.boss_e4_marshal_ney.title", "zh": "勇者中之勇者 · 老近卫军终锋", "en": "Bravest of the Brave · Last Charge of the Old Guard" },
-    { "key": "boss.boss_e4_marshal_ney.battle", "zh": "1815 年 6 月 18 日 · 滑铁卢终战", "en": "18 June 1815 · The Final Battle of Waterloo" },
-    { "key": "boss.boss_e4_marshal_ney.desc", "zh": "老近卫军之锋，勇者中之勇者；滑铁卢最后的冲锋。", "en": "Spearhead of the Old Guard, the Bravest of the Brave; the last charge at Waterloo." },
-
-    { "key": "weapon.slot.melee", "zh": "近战", "en": "MELEE" },
-    { "key": "weapon.slot.ranged", "zh": "远程", "en": "RANGED" },
-    { "key": "weapon.wep_e1_gladius.name", "zh": "罗马军团短剑", "en": "Legionary Gladius" },
-    { "key": "weapon.wep_e1_gladius.desc", "zh": "短刃贴盾，三连迅捷；军团以之凿开敌阵。", "en": "A short blade for the shield line. Three swift cuts carve the way." },
-    { "key": "weapon.wep_e1_pilum.name", "zh": "百夫长重矛", "en": "Centurion Pilum" },
-    { "key": "weapon.wep_e1_pilum.desc", "zh": "百夫长重矛，长距突刺，破阵先声。", "en": "The centurion's heavy spear. Long reach, first blood." },
-    { "key": "weapon.wep_e1_bronze_axe.name", "zh": "青铜双刃战斧", "en": "Bronze War Labrys" },
-    { "key": "weapon.wep_e1_bronze_axe.desc", "zh": "青铜双刃，重劈裂甲，势若山崩。", "en": "A bronze labrys. Two edges, one ruinous arc." },
-    { "key": "weapon.wep_e1_recurve_bow.name", "zh": "古典角木反曲弓", "en": "Classical Recurve Bow" },
-    { "key": "weapon.wep_e1_recurve_bow.desc", "zh": "角木反曲，静默取命于百步之外。", "en": "Horn and wood. Precision death at a hundred paces." },
-    { "key": "weapon.wep_e2_longsword.name", "zh": "骑士手半长剑", "en": "Knight Bastard Sword" },
-    { "key": "weapon.wep_e2_longsword.desc", "zh": "骑士手半剑，攻守皆宜。", "en": "A knight's bastard sword balancing reach and guard." },
-    { "key": "weapon.wep_e2_halberd.name", "zh": "破甲长戟", "en": "Siege Halberd" },
-    { "key": "weapon.wep_e2_halberd.desc", "zh": "长戟破甲，钩啄之间裂开重铠。", "en": "A siege halberd built to hook, hammer, and split plate." },
-    { "key": "weapon.wep_e2_warhammer.name", "zh": "碎甲长柄战锤", "en": "Platebreaker Warhammer" },
-    { "key": "weapon.wep_e2_warhammer.desc", "zh": "碎甲重锤，一击震碎盾墙。", "en": "A platebreaker's hammer; one blow shatters the shieldwall." },
-    { "key": "weapon.wep_e2_arbalest.name", "zh": "绞盘重钢弩", "en": "Steel Siege Arbalest" },
-    { "key": "weapon.wep_e2_arbalest.desc", "zh": "绞盘钢弩，重矢贯穿阵列。", "en": "A windlass arbalest whose heavy bolt pierces iron." },
-    { "key": "weapon.wep_e3_kilij.name", "zh": "君士坦丁战弯刀", "en": "Byzantine War Sabre" },
-    { "key": "weapon.wep_e3_kilij.desc", "zh": "君士坦丁战弯刀，快斩如风。", "en": "A Byzantine war sabre sweeping like an eastern gale." },
-    { "key": "weapon.wep_e3_zweihander.name", "zh": "佣兵双手巨剑", "en": "Mercenary Zweihander" },
-    { "key": "weapon.wep_e3_zweihander.desc", "zh": "佣兵双手巨剑，横扫千军。", "en": "A mercenary zweihander carving wide arcs through pike ranks." },
-    { "key": "weapon.wep_e3_arquebus.name", "zh": "奥斯曼重型火绳枪", "en": "Heavy Matchlock Arquebus" },
-    { "key": "weapon.wep_e3_arquebus.desc", "zh": "奥斯曼重火绳枪，硝烟与雷霆。", "en": "A heavy matchlock speaking in smoke and thunder." },
-    { "key": "weapon.wep_e3_handcannon.name", "zh": "城防青铜手铳", "en": "Rampart Hand Cannon" },
-    { "key": "weapon.wep_e3_handcannon.desc", "zh": "城防手铳，近距轰碎重甲。", "en": "A bronze rampart hand cannon built for close-range ruin." },
-    { "key": "weapon.wep_e4_cavalry_saber.name", "zh": "帝国近卫马刀", "en": "Imperial Guard Saber" },
-    { "key": "weapon.wep_e4_cavalry_saber.desc", "zh": "近卫马刀，骑锋所向。", "en": "An Imperial Guard saber forged for the cavalry charge." },
-    { "key": "weapon.wep_e4_bayonet_musket.name", "zh": "刺刀线列长枪", "en": "Bayonet Line Musket" },
-    { "key": "weapon.wep_e4_bayonet_musket.desc", "zh": "刺刀线列枪，排枪之后是白刃。", "en": "Line musket and bayonet: volley first, then cold steel." },
-    { "key": "weapon.wep_e4_flintlock_pistol.name", "zh": "帝国军官燧发短铳", "en": "Officer Flintlock Pistol" },
-    { "key": "weapon.wep_e4_flintlock_pistol.desc", "zh": "军官燧发短铳，近身决断。", "en": "An officer's flintlock built for the decisive close shot." },
-    { "key": "weapon.wep_e4_blunderbuss.name", "zh": "近卫霰弹短炮", "en": "Guard Brass Blunderbuss" },
-    { "key": "weapon.wep_e4_blunderbuss.desc", "zh": "近卫霰弹短炮，一轰清场。", "en": "A brass guard blunderbuss; one roar clears the breach." },
-
-    { "key": "skill.skill_zhishang.name", "zh": "止伤", "en": "Staunch" },
-    { "key": "skill.skill_zhishang.desc", "zh": "凝神止血，回复 35% 生命；受击即中断。", "en": "Steady the breath and mend wounds. Restores 35% HP; interrupted by damage." },
-    { "key": "skill.skill_ranged_shot.name", "zh": "战船齐射", "en": "Naval Volley" },
-    { "key": "skill.skill_ranged_shot.desc", "zh": "召来三波远程齐射，覆盖前方战线。", "en": "Call three waves of flaming arrows across the enemy front." },
-    { "key": "skill.skill_cuihuo.name", "zh": "淬火", "en": "Temper Flame" },
-    { "key": "skill.skill_cuihuo.desc", "zh": "以圣火淬刃，12 秒内近战增伤、攻速提升。", "en": "Quench the blade in sacred flame. Raises melee damage and speed for 12 seconds." },
-    { "key": "skill.skill_duanzhen.name", "zh": "断阵", "en": "Linebreaker" },
-    { "key": "skill.skill_duanzhen.desc", "zh": "破盾裂阵的冲击波，强制破防。", "en": "A forceful shockwave that breaks guards and splits the line." },
-    { "key": "skill.skill_zhanyu.name", "zh": "战谕", "en": "Edict of Ares" },
-    { "key": "skill.skill_zhanyu.desc", "zh": "阿瑞斯之谕降临，横扫全场，天地为之失色。", "en": "The Edict of Ares descends: a sweeping strike under darkened skies." },
-
-    { "key": "worldmap.era.1.title", "zh": "第一时代 · 古典时代", "en": "ERA I · CLASSICAL ERA" },
-    { "key": "worldmap.era.1.sub", "zh": "古典时代", "en": "CLASSICAL ERA" },
-    { "key": "worldmap.era.2.title", "zh": "第二时代 · 中世纪", "en": "ERA II · MEDIEVAL ERA" },
-    { "key": "worldmap.era.3.title", "zh": "第三时代 · 文艺复兴（1453 君士坦丁堡）", "en": "ERA III · RENAISSANCE (1453 CONSTANTINOPLE)" },
-    { "key": "worldmap.pref.era3.title", "zh": "身临 1453 君士坦丁堡，你所追求的是……", "en": "At 1453 Constantinople, what do you seek..." },
-    { "key": "worldmap.blacksmith.era3.title", "zh": "拜占庭帝国军械坊", "en": "IMPERIAL BYZANTINE ARMORY" },
-    { "key": "worldmap.blacksmith.era3.subtitle", "zh": "淬炼文艺复兴名兵与火绳枪械（自动继承上时代同系强化）", "en": "Forge Renaissance steel & matchlocks (inherits previous-era family upgrades)" },
-    { "key": "worldmap.btn.advance_era3", "zh": "跨入第三时代 · 1453 君士坦丁堡", "en": "ADVANCE TO ERA III · 1453 CONSTANTINOPLE" },
-    { "key": "worldmap.node.boss.era3", "zh": "时代终战 · 1453 圣罗曼努斯门", "en": "ERA BOSS · ST. ROMANUS GATE 1453" },
-    { "key": "era3.complete.title", "zh": "君士坦丁堡史诗终结 · 圣罗曼努斯门大捷", "en": "CONSTANTINOPLE CONQUERED · ST. ROMANUS GATE" },
-    { "key": "era3.complete.body", "zh": "乌尔班巨炮归于沉寂，火绳硝烟散尽。第四时代「工业时代 · 1815 滑铁卢」待命启幕。", "en": "The super-cannons fall silent. Era IV — Industrial Age 1815 Waterloo — awaits." },
-    { "key": "loc.loc_e3_florence.name", "zh": "佛罗伦萨佣兵营", "en": "Mercenary Camp of Florence" },
-    { "key": "loc.loc_e3_florence.region", "zh": "托斯卡纳", "en": "Tuscany" },
-    { "key": "loc.loc_e3_genoa.name", "zh": "热那亚商港", "en": "Port of Genoa" },
-    { "key": "loc.loc_e3_genoa.region", "zh": "利古里亚海", "en": "Ligurian Sea" },
-    { "key": "loc.loc_e3_venice.name", "zh": "威尼斯兵工厂", "en": "Venetian Arsenal" },
-    { "key": "loc.loc_e3_venice.region", "zh": "亚得里亚海", "en": "Adriatic Sea" },
-    { "key": "loc.loc_e3_ragusa.name", "zh": "拉古萨炮垒", "en": "Artillery Bastion of Ragusa" },
-    { "key": "loc.loc_e3_ragusa.region", "zh": "达尔马提亚", "en": "Dalmatia" },
-    { "key": "loc.loc_e3_corfu.name", "zh": "科孚要塞", "en": "Fortress of Corfu" },
-    { "key": "loc.loc_e3_corfu.region", "zh": "爱奥尼亚海", "en": "Ionian Sea" },
-    { "key": "loc.loc_e3_crete.name", "zh": "克里特补给港", "en": "Harbor of Crete" },
-    { "key": "loc.loc_e3_crete.region", "zh": "爱琴海南岸", "en": "South Aegean" },
-    { "key": "loc.loc_e3_rhodes.name", "zh": "罗德岛圣城", "en": "Citadel of Rhodes" },
-    { "key": "loc.loc_e3_rhodes.region", "zh": "东地中海", "en": "Eastern Mediterranean" },
-    { "key": "loc.loc_e3_chios.name", "zh": "希俄斯火药港", "en": "Gunpowder Port of Chios" },
-    { "key": "loc.loc_e3_chios.region", "zh": "爱琴海东岸", "en": "East Aegean" },
-    { "key": "loc.loc_e3_thessalonica.name", "zh": "塞萨洛尼基", "en": "Thessalonica" },
-    { "key": "loc.loc_e3_thessalonica.region", "zh": "马其顿", "en": "Macedonia" },
-    { "key": "loc.loc_e3_gallipoli.name", "zh": "加里波利海峡", "en": "Strait of Gallipoli" },
-    { "key": "loc.loc_e3_gallipoli.region", "zh": "达达尼尔", "en": "Dardanelles" },
-    { "key": "loc.loc_e3_theodosian.name", "zh": "狄奥多西三重断墙", "en": "Theodosian Triple Walls" },
-    { "key": "loc.loc_e3_theodosian.region", "zh": "君士坦丁堡西陆墙", "en": "Constantinople Land Walls" },
-    { "key": "loc.loc_e3_goldenhorn.name", "zh": "金角湾铁链港", "en": "Golden Horn Chain Harbor" },
-    { "key": "loc.loc_e3_goldenhorn.region", "zh": "博斯普鲁斯海峡", "en": "Bosphorus Strait" },
-    { "key": "loc.loc_e3_stromanus.name", "zh": "圣罗曼努斯门 · 1453 年", "en": "St. Romanus Gate · 1453" },
-    { "key": "loc.loc_e3_stromanus.region", "zh": "君士坦丁堡主缺口", "en": "Constantinople Main Breach" },
-    { "key": "worldmap.era.2.sub", "zh": "中世纪", "en": "MEDIEVAL ERA" },
-    { "key": "worldmap.war_smoke.label", "zh": "硝烟值 {0}/{1}", "en": "WAR SMOKE {0}/{1}" },
-    { "key": "worldmap.war_smoke.max_warn", "zh": "硝烟沸腾 · 时代终战迫近！", "en": "WAR SMOKE FULL · ERA BOSS IMMINENT!" },
-    { "key": "worldmap.btn.loadout", "zh": "行囊", "en": "LOADOUT" },
-    { "key": "worldmap.btn.close", "zh": "关闭", "en": "CLOSE" },
-    { "key": "worldmap.btn.confirm", "zh": "确认", "en": "CONFIRM" },
-    { "key": "worldmap.btn.leave", "zh": "返回世界地图", "en": "RETURN TO WORLD MAP" },
-    { "key": "worldmap.btn.enter_battle", "zh": "踏入战场", "en": "ENTER BATTLE" },
-    { "key": "worldmap.btn.new_run", "zh": "开启新征途", "en": "NEW CAMPAIGN" },
-    { "key": "worldmap.dice.hint", "zh": "点击古骨骰掷出步数", "en": "Click the Bone Die to Roll" },
-    { "key": "worldmap.dice.rolling", "zh": "掷骰中…", "en": "Rolling..." },
-    { "key": "worldmap.dice.result", "zh": "掷出 {0} 点 · 前进 {0} 格", "en": "Rolled {0} · Advance {0} Tiles" },
-    { "key": "worldmap.pity.battle", "zh": "战鼓召阵 · 必赴历史战役", "en": "WAR DRUMS · BATTLE GUARANTEED" },
-    { "key": "worldmap.pity.blacksmith", "zh": "炉火相召 · 必遇军团铁匠铺", "en": "THE FORGE CALLS · BLACKSMITH GUARANTEED" },
-    { "key": "worldmap.node.start", "zh": "征途起点", "en": "CAMPAIGN START" },
-    { "key": "worldmap.node.battle", "zh": "历史战役 · 硝烟 +2", "en": "HISTORICAL BATTLE · WAR SMOKE +2" },
-    { "key": "worldmap.node.blacksmith", "zh": "军团铁匠铺 · 硝烟 +1", "en": "LEGIONARY FORGE · WAR SMOKE +1" },
-    { "key": "worldmap.node.merchant", "zh": "行商营帐 · 硝烟 +1", "en": "MERCHANT CAMP · WAR SMOKE +1" },
-    { "key": "worldmap.node.event", "zh": "历史奇遇 · 抉择硝烟", "en": "HISTORICAL EVENT · WAR SMOKE CHOICE" },
-    { "key": "worldmap.node.boss", "zh": "时代终战 · 坎尼会战", "en": "ERA BOSS · BATTLE OF CANNAE" },
-    { "key": "worldmap.node.visited", "zh": "已历经", "en": "CLEARED" },
-    { "key": "worldmap.status.tile", "zh": "第 {0}/{1} 格", "en": "TILE {0}/{1}" },
-    { "key": "worldmap.boss.locked_hint", "zh": "坎尼终战已启 · 迎战汉尼拔与战象！", "en": "Battle of Cannae Begins · Face Hannibal & Surus!" },
-
-    { "key": "worldmap.pref.title", "zh": "所处古典时代，你所追求的是……", "en": "In the Classical Era, what do you seek..." },
-    { "key": "worldmap.pref.subtitle", "zh": "所选节点将在前、中、后三段征途中各保底出现至少一处", "en": "Your chosen node is guaranteed at least once in the early, mid, and late campaign." },
-    { "key": "worldmap.pref.blacksmith.title", "zh": "铁匠铺 · 淬锋", "en": "BLACKSMITH · TEMPER" },
-    { "key": "worldmap.pref.blacksmith.desc", "zh": "三段征途中必有铁匠铺，可以战利金币锻造升级主副兵器", "en": "A forge in each of the three segments; spend spoils to temper melee and ranged arms." },
-    { "key": "worldmap.pref.merchant.title", "zh": "行商 · 备物", "en": "MERCHANT · PROVISIONS" },
-    { "key": "worldmap.pref.merchant.desc", "zh": "三段征途中必有行商，可购置主动战具与古战被动遗物", "en": "A merchant in each of the three segments; buy active war-gear and ancient passive relics." },
-    { "key": "worldmap.pref.event.title", "zh": "奇遇 · 觅机", "en": "EVENTS · FORTUNE" },
-    { "key": "worldmap.pref.event.desc", "zh": "三段征途必有历史奇遇，以抉择换取兵器、秘宝或调控硝烟", "en": "A historical encounter in each of the three segments; claim arms, hidden treasure, or bend War Smoke to your will." },
-
-    { "key": "loc.loc_hispania.name", "zh": "萨贡托前哨", "en": "Outpost of Saguntum" },
-    { "key": "loc.loc_hispania.region", "zh": "伊比利亚东岸", "en": "Eastern Iberia" },
-    { "key": "loc.loc_alesia.name", "zh": "阿莱西亚木垒", "en": "Alesia Ramparts" },
-    { "key": "loc.loc_alesia.region", "zh": "高卢腹地", "en": "Central Gaul" },
-    { "key": "loc.loc_alps.name", "zh": "阿尔卑斯北麓", "en": "Northern Alpine Pass" },
-    { "key": "loc.loc_alps.region", "zh": "高卢阿尔卑斯", "en": "Cisalpine Frontier" },
-    { "key": "loc.loc_macedon.name", "zh": "马其顿兵驿", "en": "Garrison of Macedon" },
-    { "key": "loc.loc_macedon.region", "zh": "巴尔干南麓", "en": "Southern Balkans" },
-    { "key": "loc.loc_thermopylae.name", "zh": "温泉关险道", "en": "Thermopylae Pass" },
-    { "key": "loc.loc_thermopylae.region", "zh": "希腊爱琴岸", "en": "Aegean Coast of Greece" },
-    { "key": "loc.loc_ephesus.name", "zh": "以弗所旧道", "en": "Road of Ephesus" },
-    { "key": "loc.loc_ephesus.region", "zh": "小亚细亚", "en": "Anatolia" },
-    { "key": "loc.loc_antioch.name", "zh": "安条克军械库", "en": "Armory of Antioch" },
-    { "key": "loc.loc_antioch.region", "zh": "叙利亚行省", "en": "Roman Syria" },
-    { "key": "loc.loc_arabia.name", "zh": "佩特拉商队", "en": "Caravan of Petra" },
-    { "key": "loc.loc_arabia.region", "zh": "阿拉伯北道", "en": "Northern Arabia" },
-    { "key": "loc.loc_alexandria.name", "zh": "亚历山大港商道", "en": "Tradeway of Alexandria" },
-    { "key": "loc.loc_alexandria.region", "zh": "埃及北岸", "en": "Northern Egypt" },
-    { "key": "loc.loc_cyrene.name", "zh": "昔兰尼哨站", "en": "Outpost of Cyrene" },
-    { "key": "loc.loc_cyrene.region", "zh": "北非利比亚", "en": "Cyrenaica, North Africa" },
-    { "key": "loc.loc_carthage.name", "zh": "迦太基外港", "en": "Outer Harbor of Carthage" },
-    { "key": "loc.loc_carthage.region", "zh": "北非突尼斯", "en": "Tunisia, North Africa" },
-    { "key": "loc.loc_rome.name", "zh": "罗马城", "en": "Rome" },
-    { "key": "loc.loc_rome.region", "zh": "拉丁姆平原", "en": "Latium" },
-    { "key": "loc.loc_cannae.name", "zh": "坎尼会战 · 前 216 年", "en": "Battle of Cannae · 216 BC" },
-    { "key": "loc.loc_cannae.region", "zh": "意大利普利亚", "en": "Apulia, Italy" },
-
-    { "key": "worldmap.blacksmith.title", "zh": "军团铁匠铺", "en": "LEGIONARY BLACKSMITH" },
-    { "key": "worldmap.blacksmith.subtitle", "zh": "锻造强化现有兵器（每级伤害 +18%）或解锁古典名兵", "en": "Temper your arms (+18% DMG per level) or unlock famed Classical weapons." },
-    { "key": "worldmap.blacksmith.era2.title", "zh": "王室铁匠铺", "en": "ROYAL MEDIEVAL FORGE" },
-    { "key": "worldmap.blacksmith.era2.subtitle", "zh": "锻造强化现有兵器（每级伤害 +18%）或解锁中世纪名兵", "en": "Temper your arms (+18% DMG per level) or unlock famed Medieval weapons." },
-    { "key": "worldmap.blacksmith.era3.title", "zh": "君士坦丁堡兵工厂", "en": "CONSTANTINOPLE ARSENAL" },
-    { "key": "worldmap.blacksmith.era3.subtitle", "zh": "锻造强化现有兵器（每级伤害 +18%）或解锁 1453 文艺复兴名兵", "en": "Temper your arms (+18% DMG per level) or unlock 1453 Renaissance arms." },
-    { "key": "worldmap.blacksmith.btn.upgrade", "zh": "锻造升级 ({0}金)", "en": "FORGE +1 ({0}g)" },
-    { "key": "worldmap.blacksmith.btn.buy", "zh": "购置兵器 ({0}金)", "en": "ACQUIRE ({0}g)" },
-    { "key": "worldmap.blacksmith.btn.equip", "zh": "装备", "en": "EQUIP" },
-    { "key": "worldmap.blacksmith.btn.equipped", "zh": "已装备", "en": "EQUIPPED" },
-    { "key": "worldmap.blacksmith.max", "zh": "已达满级", "en": "MAX LEVEL" },
-    { "key": "worldmap.blacksmith.dmg", "zh": "伤害 {0} → {1}", "en": "DMG {0} → {1}" },
-    { "key": "worldmap.blacksmith.base_dmg", "zh": "基础伤害 {0}", "en": "Base DMG {0}" },
-    { "key": "worldmap.blacksmith.inherited_dmg", "zh": "继承 +{0} · 伤害 {1}", "en": "Inherits +{0} · DMG {1}" },
-    { "key": "worldmap.blacksmith.no_gold", "zh": "金币不足", "en": "NOT ENOUGH GOLD" },
-    { "key": "worldmap.merchant.title", "zh": "地中海行商营帐", "en": "MEDITERRANEAN MERCHANT" },
-    { "key": "worldmap.merchant.subtitle", "zh": "主动道具装入战斗 HUD 快捷槽 [1][2]；被动遗物上限 6 枚", "en": "Active items fill combat HUD slots [1][2]; hold up to 6 passive relics." },
-    { "key": "worldmap.merchant.sec.active", "zh": "主动战具（HUD 快捷槽）", "en": "ACTIVE WAR-GEAR (HUD SLOTS)" },
-    { "key": "worldmap.merchant.sec.relics", "zh": "古战被动遗物（{0}/6）", "en": "ANCIENT PASSIVE RELICS ({0}/6)" },
-    { "key": "worldmap.merchant.btn.buy", "zh": "购买 ({0}金)", "en": "BUY ({0}g)" },
-    { "key": "worldmap.merchant.owned", "zh": "已持有", "en": "OWNED" },
-    { "key": "worldmap.merchant.slots_full", "zh": "槽位已满", "en": "SLOTS FULL" },
-    { "key": "worldmap.loadout.title", "zh": "军团行囊", "en": "LEGIONARY LOADOUT" },
-    { "key": "worldmap.loadout.weapons", "zh": "主副兵器", "en": "WEAPONS" },
-    { "key": "worldmap.loadout.items", "zh": "主动战具（[1] / [2] 使用）", "en": "ACTIVE GEAR ([1] / [2] TO USE)" },
-    { "key": "worldmap.loadout.relics", "zh": "被动遗物", "en": "PASSIVE RELICS" },
-    { "key": "worldmap.loadout.empty", "zh": "空", "en": "EMPTY" },
-
-    { "key": "item.item_war_salve.name", "zh": "军团止血膏", "en": "Legion Salve" },
-    { "key": "item.item_war_salve.desc", "zh": "立即回复 40% 生命，不耗战意；雕像休整自动补满。", "en": "Restores 40% HP at no Fervor cost. Refills at Ares Shrines." },
-    { "key": "item.item_greek_fire_flask.name", "zh": "希腊火投掷瓶", "en": "Greek Fire Flask" },
-    { "key": "item.item_greek_fire_flask.desc", "zh": "抛掷燃火陶瓶，落地炸裂并破盾。", "en": "Hurl a fire flask; shatters on impact and breaks shields." },
-    { "key": "item.item_ares_draught.name", "zh": "赤铁战意酒", "en": "Draught of Mars" },
-    { "key": "item.item_ares_draught.desc", "zh": "立即注入2格战意，宜于开场淬火破阵。", "en": "Instantly grants 2 Fervor segments for Temper or bursts." },
-    { "key": "item.item_iron_smoke_pot.name", "zh": "黑火药烟雾罐", "en": "Powder Smoke Pot" },
-    { "key": "item.item_iron_smoke_pot.desc", "zh": "释放浓烟短暂无敌，打断敌军远程瞄准。", "en": "Bursts into smoke: brief invulnerability, breaks enemy aim." },
-    { "key": "relic.relic_wolf_brooch.name", "zh": "罗马青铜狼首扣", "en": "Capitoline Wolf Brooch" },
-    { "key": "relic.relic_wolf_brooch.desc", "zh": "近战命中额外获得 20% 战意。", "en": "Melee hits grant an additional 20% Fervor." },
-    { "key": "relic.relic_iron_laurel.name", "zh": "焦铁月桂环", "en": "Scorched Iron Laurel" },
-    { "key": "relic.relic_iron_laurel.desc", "zh": "冲刺攻击或跳跃下劈命中额外回复 15 点战意，并提升 25% 破韧。", "en": "Dash Attacks and Plunge Strikes grant +15 bonus Fervor and +25% poise break." },
-    { "key": "relic.relic_ash_medallion.name", "zh": "火盆余烬徽章", "en": "Brazier Ember Medallion" },
-    { "key": "relic.relic_ash_medallion.desc", "zh": "击杀敌兵恢复 1 点生命。", "en": "Slaying a foe restores 1 HP." },
-    { "key": "relic.relic_blood_whetstone.name", "zh": "赤砂磨刀石", "en": "Crimson Whetstone" },
-    { "key": "relic.relic_blood_whetstone.desc", "zh": "主手近战武器伤害提升 15%。", "en": "Melee weapon damage increased by 15%." },
-    { "key": "relic.relic_powder_horn.name", "zh": "黄铜火药角", "en": "Brass Powder Horn" },
-    { "key": "relic.relic_powder_horn.desc", "zh": "副手远程武器伤害提升 22%，冷却缩短 15%。", "en": "Ranged weapon damage increased by 22%; cooldown shortened by 15%." },
-    { "key": "relic.relic_phoenix_vow.name", "zh": "止伤战誓印", "en": "Vow of Endurance" },
-    { "key": "relic.relic_phoenix_vow.desc", "zh": "施展「止伤」后 4 秒内获得护体减伤。", "en": "Casting Staunch grants 4 seconds of protective resilience." },
-
-    { "key": "event.evt_e1_arab_caravan.location", "zh": "叙利亚商道", "en": "Syrian Trade Road" },
-    { "key": "event.evt_e1_arab_caravan.title", "zh": "荒漠行商的铁箱", "en": "The Desert Caravan's Iron Chest" },
-    { "key": "event.evt_e1_arab_caravan.body", "zh": "黄昏沙尘中，一支武装商队停在破败的罗马里程碑旁。首领掀开油布，露出几柄未开刃的军团兵器与一袋染灰金币。", "en": "At dusk, amid the blowing sand, an armed caravan halts beside a broken Roman milestone. Its captain draws back the oilcloth: new-forged legionary arms and a sack of ash-stained gold." },
-    { "key": "event.evt_e1_arab_caravan.choice.trade_gold", "zh": "以 50 金币换取一瓶军团止血膏与 1 枚被动遗物", "en": "Trade 50 gold for Legion Salve and 1 passive relic." },
-    { "key": "event.evt_e1_arab_caravan.choice.seize_supplies", "zh": "以战神之名征用补给（硝烟 +1，获 70 金币）", "en": "Seize supplies in the name of Mars (War Smoke +1, gain 70 gold)." },
-    { "key": "event.evt_e1_arab_caravan.choice.scout_calm", "zh": "打听前线军情并绕道休整（硝烟 -1）", "en": "Gather word of the front and take a resting detour (War Smoke -1)." },
-    { "key": "event.evt_e1_ruined_shrine.location", "zh": "拉科尼亚山谷", "en": "Laconian Valley" },
-    { "key": "event.evt_e1_ruined_shrine.title", "zh": "熄灭的战神旧坛", "en": "The Extinguished Altar of Mars" },
-    { "key": "event.evt_e1_ruined_shrine.body", "zh": "断崖背风处立着一座青苔斑驳的玛尔斯旧像，石盆尚存余炭。", "en": "In the lee of a broken cliff stands a moss-scarred idol of Mars; embers still linger in its stone basin." },
-    { "key": "event.evt_e1_ruined_shrine.choice.offer_blood", "zh": "点燃残炭献祭战意（直接进入伏击战，胜后获高额金币与硝烟 +1）", "en": "Kindle the embers with an offering of Fervor (enter an ambush battle; victory yields rich gold and War Smoke +1)." },
-    { "key": "event.evt_e1_ruined_shrine.choice.pray_forge", "zh": "收集火盆赤砂打磨兵器（当前近战武器免费 +1 级，若满级则得 90 金）", "en": "Gather the brazier's crimson sand and hone your weapon (current melee weapon +1 level free; 90 gold if already max)." },
-    { "key": "event.evt_e1_gaul_deserter.location", "zh": "高卢林道", "en": "Gallic Woodland Road" },
-    { "key": "event.evt_e1_gaul_deserter.title", "zh": "迷途的军团斥候", "en": "The Lost Legion Scout" },
-    { "key": "event.evt_e1_gaul_deserter.body", "zh": "一名负伤的罗马斥候靠在枯树下，手中紧握半张标有阿莱西亚暗道的羊皮卷。", "en": "A wounded Roman scout leans against a dead tree, clutching half a parchment map marked with the hidden ways of Alesia." },
-    { "key": "event.evt_e1_gaul_deserter.choice.save_scout", "zh": "分出干粮救治斥候（硝烟 -1，获 45 金币）", "en": "Share rations and tend the scout (War Smoke -1, gain 45 gold)." },
-    { "key": "event.evt_e1_gaul_deserter.choice.take_map", "zh": "接过暗道密图直插敌后（获赤铁战意酒，硝烟 +1）", "en": "Take the secret map and strike behind enemy lines (gain Draught of Mars, War Smoke +1)." },
-    { "key": "worldmap.event.result.done", "zh": "事件已决断 · 战局推进", "en": "Decision Sealed · The Campaign Moves On" },
-    { "key": "worldmap.event.not_enough_gold", "zh": "金币不足，无法以此抉择交易", "en": "Not enough gold for this trade." },
-
-    { "key": "battle.victory.title", "zh": "战役大捷", "en": "BATTLE VICTORY" },
-    { "key": "battle.victory.spoils", "zh": "缴获军资：+{0} 金币", "en": "Spoils of War: +{0} Gold" },
-    { "key": "battle.victory.return", "zh": "返回世界地图", "en": "RETURN TO WORLD MAP" },
-    { "key": "boss.victory.title", "zh": "坎尼大捷 · 古典时代功成", "en": "VICTORY AT CANNAE · CLASSICAL ERA CONQUERED" },
-    { "key": "boss.victory.subtitle", "zh": "汉尼拔与重甲战象已溃。跨入中世纪前，择一处军营休整备战：", "en": "Hannibal and Surus are broken. Before marching into the Medieval Era, choose one camp visit:" },
-    { "key": "boss.victory.era2.title", "zh": "阿金库尔大捷 · 中世纪功成", "en": "VICTORY AT AGINCOURT · MEDIEVAL ERA CONQUERED" },
-    { "key": "boss.victory.era2.subtitle", "zh": "阿金库尔铁甲统帅与长弓阵列已溃。班师凯旋前，择一处军营犒赏休整：", "en": "The Iron Commander and longbow line are broken. Before your triumph, choose one camp visit:" },
-    { "key": "worldmap.btn.reset", "zh": "新战役", "en": "NEW RUN" },
-    { "key": "worldmap.btn.quit", "zh": "退出", "en": "QUIT" },
-    { "key": "boss.victory.choose_blacksmith", "zh": "锻造升级兵器，将强化等级无缝继承至中世纪征程。", "en": "Forge & upgrade arms — upgrades carry over into the Medieval Era." },
-    { "key": "boss.victory.choose_merchant", "zh": "采购主动战具与被动遗物，补足跨时代远征军备。", "en": "Stock active tools & passive relics for the next era's campaign." },
-    { "key": "era1.complete.title", "zh": "古典时代全境肃清", "en": "CLASSICAL ERA CONQUERED" },
-    { "key": "era1.complete.body", "zh": "战神圣火燃遍地中海。跨入第二时代「中世纪」，主角着装已自动切换为冷银暗铁骑士战甲。", "en": "The flame of Ares burns across the Mediterranean. Marching into Era II — the Medieval Era — your raiment shifts to cold-iron knight plate." },
-    { "key": "worldmap.btn.advance_era2", "zh": "跨入第二时代 · 中世纪", "en": "MARCH TO ERA II · MEDIEVAL" },
-    { "key": "worldmap.btn.advance_era3", "zh": "跨入第三时代 · 1453 文艺复兴", "en": "MARCH TO ERA III · RENAISSANCE 1453" },
-    { "key": "worldmap.pref.era2.title", "zh": "所处中世纪，你所追求的是……", "en": "In the Medieval Era, what do you seek..." },
-    { "key": "worldmap.pref.era3.title", "zh": "所处文艺复兴 · 1453 围城，你所追求的是……", "en": "In Renaissance 1453, what do you seek..." },
-    { "key": "worldmap.node.boss.era2", "zh": "时代终战 · 阿金库尔泥战", "en": "ERA BOSS · BATTLE OF AGINCOURT" },
-    { "key": "worldmap.node.boss.era3", "zh": "时代终战 · 1453 圣罗曼努斯门", "en": "ERA BOSS · GATE OF ST. ROMANUS 1453" },
-    { "key": "worldmap.era2.stage_preview.title", "zh": "中世纪战区筹备中", "en": "MEDIEVAL BATTLEFIELD IN PREPARATION" },
-    { "key": "worldmap.era2.stage_preview.body", "zh": "「{0}」实体战斗关卡即将开启建设。你可先以先遣演练结算本场战役战果，继续体验中世纪世界地图、锻造中世纪名兵与推演至 1415 阿金库尔终战。", "en": "The playable stage for \"{0}\" is next on the construction slate. You may resolve a vanguard skirmish now to keep exploring the Medieval World Map, forging knightly arms, and marching toward Agincourt 1415." },
-    { "key": "worldmap.era2.stage_preview.btn", "zh": "先遣演练 · 结算战果 (+{0}金)", "en": "VANGUARD SKIRMISH · CLAIM SPOILS (+{0}g)" },
-    { "key": "era2.complete.title", "zh": "中世纪全境肃清 · 阿金库尔大捷", "en": "MEDIEVAL ERA CONQUERED · VICTORY AT AGINCOURT" },
-    { "key": "era2.complete.body", "zh": "铁雨止息，长弓阵列已溃。从温泉关、阿莱西亚、坎尼到奥尔良、阿卡与阿金库尔，你已征服第一时代与第二时代全境战线！可随时开启新一轮双时代远征。", "en": "The iron rain ceases and the longbow line is broken. From Thermopylae, Alesia, and Cannae to Orléans, Acre, and Agincourt, you have conquered both Era I and Era II! Start a new campaign anytime." },
-    { "key": "era3.complete.title", "zh": "文艺复兴全境肃清 · 1453 圣罗曼努斯门终战", "en": "RENAISSANCE CONQUERED · GATE OF ST. ROMANUS 1453" },
-    { "key": "era3.complete.body", "zh": "硝烟散尽，千年帝都的烽火铸就传奇。第四时代「工业时代 · 拿破仑铁火」待命启幕。", "en": "Through cannon smoke and fire, the millennium city stands in legend. Era IV — Industrial Era Napoleonic Wars — awaits." },
-    { "key": "battle.victory.smoke_status", "zh": "当前硝烟值：{0}/{1}", "en": "War Smoke: {0}/{1}" },
-    { "key": "battle.victory.smoke_full", "zh": "硝烟已满 · 返图即启时代终战！", "en": "War Smoke Full · Era Boss Awaits on the Map!" },
-    { "key": "battle.victory.continue_hint", "zh": "点击按钮或按 [Enter / Space] 返回世界地图", "en": "Click or press [Enter / Space] to return to the World Map" },
-
-    { "key": "loc.loc_e2_toledo.name", "zh": "托莱多古堡", "en": "Keep of Toledo" },
-    { "key": "loc.loc_e2_toledo.region", "zh": "卡斯蒂利亚", "en": "Castile, Iberia" },
-    { "key": "loc.loc_e2_orleans.name", "zh": "奥尔良石桥", "en": "Orléans Siege Bridge" },
-    { "key": "loc.loc_e2_orleans.region", "zh": "法兰西腹地", "en": "Central France" },
-    { "key": "loc.loc_e2_venice.name", "zh": "威尼斯商港", "en": "Port of Venice" },
-    { "key": "loc.loc_e2_venice.region", "zh": "亚得里亚海", "en": "Adriatic Sea" },
-    { "key": "loc.loc_e2_cyprus.name", "zh": "塞浦路斯补给港", "en": "Outpost of Cyprus" },
-    { "key": "loc.loc_e2_cyprus.region", "zh": "东地中海", "en": "Eastern Mediterranean" },
-    { "key": "loc.loc_e2_acre.name", "zh": "阿卡攻城营", "en": "Siege of Acre" },
-    { "key": "loc.loc_e2_acre.region", "zh": "黎凡特海岸", "en": "Levantine Coast" },
-    { "key": "loc.loc_e2_damascus.name", "zh": "大马士革铁坊", "en": "Damascus Steel Forge" },
-    { "key": "loc.loc_e2_damascus.region", "zh": "叙利亚内陆", "en": "Inland Syria" },
-    { "key": "loc.loc_e2_constantinople.name", "zh": "君士坦丁堡驿站", "en": "Constantinople Crossroads" },
-    { "key": "loc.loc_e2_constantinople.region", "zh": "博斯普鲁斯", "en": "Bosphorus Strait" },
-    { "key": "loc.loc_e2_buda.name", "zh": "布达城关", "en": "Citadel of Buda" },
-    { "key": "loc.loc_e2_buda.region", "zh": "匈牙利平原", "en": "Hungarian Plain" },
-    { "key": "loc.loc_e2_vienna.name", "zh": "维也纳铁堡", "en": "Iron Keep of Vienna" },
-    { "key": "loc.loc_e2_vienna.region", "zh": "中欧行省", "en": "Central Europe" },
-    { "key": "loc.loc_e2_lubeck.name", "zh": "吕贝克商盟", "en": "Hanseatic Lübeck" },
-    { "key": "loc.loc_e2_lubeck.region", "zh": "波罗的海", "en": "Baltic Coast" },
-    { "key": "loc.loc_e2_york.name", "zh": "约克军营", "en": "Garrison of York" },
-    { "key": "loc.loc_e2_york.region", "zh": "英格兰北部", "en": "Northern England" },
-    { "key": "loc.loc_e2_london.name", "zh": "伦敦塔港", "en": "Tower of London" },
-    { "key": "loc.loc_e2_london.region", "zh": "英格兰泰晤士", "en": "Thames, England" },
-    { "key": "loc.loc_e2_agincourt.name", "zh": "阿金库尔泥战 · 1415 年", "en": "Battle of Agincourt · 1415" },
-    { "key": "loc.loc_e2_agincourt.region", "zh": "法兰西北部", "en": "Northern France" },
-
-    { "key": "loc.loc_e3_florence.name", "zh": "佛罗伦萨佣兵营", "en": "Florentine Condottieri Camp" },
-    { "key": "loc.loc_e3_florence.region", "zh": "托斯卡纳", "en": "Tuscany" },
-    { "key": "loc.loc_e3_genoa.name", "zh": "热那亚商港", "en": "Port of Genoa" },
-    { "key": "loc.loc_e3_genoa.region", "zh": "利古里亚海", "en": "Ligurian Sea" },
-    { "key": "loc.loc_e3_venice.name", "zh": "威尼斯兵工厂", "en": "Venetian Arsenal" },
-    { "key": "loc.loc_e3_venice.region", "zh": "亚得里亚海", "en": "Adriatic Sea" },
-    { "key": "loc.loc_e3_ragusa.name", "zh": "拉古萨炮垒", "en": "Ragusa Bastion" },
-    { "key": "loc.loc_e3_ragusa.region", "zh": "达尔马提亚", "en": "Dalmatia" },
-    { "key": "loc.loc_e3_corfu.name", "zh": "科孚要塞", "en": "Fortress of Corfu" },
-    { "key": "loc.loc_e3_corfu.region", "zh": "爱奥尼亚海", "en": "Ionian Sea" },
-    { "key": "loc.loc_e3_crete.name", "zh": "克里特补给港", "en": "Candia Supply Port" },
-    { "key": "loc.loc_e3_crete.region", "zh": "爱琴海南岸", "en": "Southern Aegean" },
-    { "key": "loc.loc_e3_rhodes.name", "zh": "罗德岛圣城", "en": "Citadel of Rhodes" },
-    { "key": "loc.loc_e3_rhodes.region", "zh": "东地中海", "en": "Eastern Mediterranean" },
-    { "key": "loc.loc_e3_chios.name", "zh": "希俄斯火药港", "en": "Chios Powder Port" },
-    { "key": "loc.loc_e3_chios.region", "zh": "爱琴海东岸", "en": "Eastern Aegean" },
-    { "key": "loc.loc_e3_thessalonica.name", "zh": "塞萨洛尼基", "en": "Thessalonica" },
-    { "key": "loc.loc_e3_thessalonica.region", "zh": "马其顿", "en": "Macedonia" },
-    { "key": "loc.loc_e3_gallipoli.name", "zh": "加里波利海峡", "en": "Strait of Gallipoli" },
-    { "key": "loc.loc_e3_gallipoli.region", "zh": "达达尼尔", "en": "Dardanelles" },
-    { "key": "loc.loc_e3_theodosian.name", "zh": "狄奥多西三重断墙", "en": "Theodosian Triple Walls" },
-    { "key": "loc.loc_e3_theodosian.region", "zh": "君士坦丁堡西陆墙", "en": "Western Land Walls" },
-    { "key": "loc.loc_e3_goldenhorn.name", "zh": "金角湾铁链港", "en": "Golden Horn Chain Harbor" },
-    { "key": "loc.loc_e3_goldenhorn.region", "zh": "博斯普鲁斯海峡", "en": "Bosphorus Strait" },
-    { "key": "loc.loc_e3_stromanus.name", "zh": "圣罗曼努斯门 · 1453 年", "en": "Gate of St. Romanus · 1453" },
-    { "key": "loc.loc_e3_stromanus.region", "zh": "君士坦丁堡主缺口", "en": "Main Breach, Constantinople" },
-
-    { "key": "event.evt_e2_venetian_galley.location", "zh": "威尼斯外港", "en": "Venetian Harbor" },
-    { "key": "event.evt_e2_venetian_galley.title", "zh": "暴雨中的威尼斯战船", "en": "The Venetian Galley in the Squall" },
-    { "key": "event.evt_e2_venetian_galley.body", "zh": "一艘满载十字军军械的威尼斯商船避雨靠岸，船长愿以暗市行价换取通行印信。", "en": "A Venetian galley laden with siege-stores shelters from the squall; its captain offers dark-market trade for safe passage." },
-    { "key": "event.evt_e2_venetian_galley.choice.trade_gold", "zh": "以 60 金币购入希腊火投掷瓶与 1 枚被动遗物", "en": "Trade 60 gold for a Greek Fire Flask and 1 passive relic." },
-    { "key": "event.evt_e2_venetian_galley.choice.levy_tithe", "zh": "以军税征用船舱铁锭（硝烟 +1，获 85 金币）", "en": "Levy a war tithe on the hold's iron (War Smoke +1, gain 85 gold)." },
-    { "key": "event.evt_e2_venetian_galley.choice.shelter_storm", "zh": "借港修整并探听英法军情（硝烟 -1）", "en": "Shelter in port and gather news of the front (War Smoke -1)." },
-    { "key": "event.evt_e2_templar_chapel.location", "zh": "布达雨夜旧堂", "en": "Rain-Swept Chapel of Buda" },
-    { "key": "event.evt_e2_templar_chapel.title", "zh": "熄灭的骑士圣堂火盆", "en": "The Cold Brazier of the Knight's Chapel" },
-    { "key": "event.evt_e2_templar_chapel.body", "zh": "风雨拍打着破损彩窗，战神黑铁雕像脚下仍堆着未燃尽的铁炭与精锻磨刀石。", "en": "Rain lashes shattered glass; beneath an iron statue of Ares lie smoldering coals and a fine whetstone." },
-    { "key": "event.evt_e2_templar_chapel.choice.pray_forge", "zh": "借余烬淬炼主手兵器（当前近战武器免费 +1 级，满级得 110 金）", "en": "Temper your main weapon in the embers (+1 melee level free; 110 gold if max)." },
-    { "key": "event.evt_e2_templar_chapel.choice.take_vial", "zh": "带走祭坛战意圣酒并急行军（获赤铁战意酒，硝烟 +1）", "en": "Claim the altar's Draught of Mars and force-march (War Smoke +1)." },
-    { "key": "event.evt_e2_calais_bowyer.location", "zh": "英吉利海峡岸", "en": "Shore of the English Channel" },
-    { "key": "event.evt_e2_calais_bowyer.title", "zh": "加莱雨夜的制弓老匠", "en": "The Bowyer of Calais in the Rain" },
-    { "key": "event.evt_e2_calais_bowyer.body", "zh": "泥泞哨道旁，一名弃军的老制弓匠正在火堆边烘烤紫杉长弓与军团药膏。", "en": "Beside a muddy watch-road, a veteran bowyer dries yew staves and jars of salve by a low fire." },
-    { "key": "event.evt_e2_calais_bowyer.choice.aid_bowyer", "zh": "赠予火炭护其渡海（硝烟 -1，获 55 金币）", "en": "Share coals and escort him to the pier (War Smoke -1, gain 55 gold)." },
-    { "key": "event.evt_e2_calais_bowyer.choice.buy_salve", "zh": "以 45 金币换取军团止血膏（硝烟 0）", "en": "Trade 45 gold for a jar of Legion Salve (War Smoke 0)." },
-
-    { "key": "worldmap.blacksmith.inherited", "zh": "继承 +{0}", "en": "Inherits +{0}" },
-    { "key": "worldmap.broadcast.title", "zh": "战鼓雷鸣 · 即将踏入战场", "en": "WAR DRUMS · MARCHING TO BATTLE" },
-    { "key": "worldmap.broadcast.boss_title", "zh": "时代终战 · 强敌临阵", "en": "ERA BOSS BATTLE · FACE YOUR FOE" },
-    { "key": "worldmap.broadcast.auto_hint", "zh": "点击「踏入战场」立即出征，或 2 秒后自动进阵…", "en": "Click Enter Battle to march now, or advancing shortly..." },
-    { "key": "worldmap.tooltip.melee", "zh": "主手近战兵器", "en": "MELEE WEAPON" },
-    { "key": "worldmap.tooltip.ranged", "zh": "副手远程兵器", "en": "RANGED WEAPON" },
-    { "key": "worldmap.tooltip.active_item", "zh": "主动战具 · 按 [1] / [2] 施放", "en": "ACTIVE GEAR · PRESS [1] / [2]" },
-    { "key": "worldmap.tooltip.relic", "zh": "被动遗物 · 常驻生效", "en": "PASSIVE RELIC · ALWAYS ACTIVE" },
-    { "key": "worldmap.tooltip.weapon_stats", "zh": "当前伤害：{0}  |  破韧：{1}  |  命中战意：+{2}", "en": "DMG: {0}  |  Poise: {1}  |  Fervor: +{2}" },
-    { "key": "worldmap.tooltip.item_charges", "zh": "每战可用 {0}次（阿瑞斯雕像休整自动补回）", "en": "Charges per stage: {0} (restored at Ares Shrines)" },
-    { "key": "worldmap.tooltip.hover_hint", "zh": "鼠标停留在任意物品上可查看详细效果", "en": "Hover over any weapon, gear, or relic to inspect details" },
-    { "key": "hud.toast.item_used", "zh": "已使用：{0}", "en": "Used: {0}" },
-    { "key": "hud.toast.item_empty", "zh": "道具次数已耗尽（阿瑞斯雕像休整可补充）", "en": "No charges left (rest at an Ares Shrine to replenish)." }
+    {
+      "key": "ui.lang.toggle",
+      "zh": "中/EN",
+      "en": "EN/中"
+    },
+    {
+      "key": "ui.lang.label",
+      "zh": "语言",
+      "en": "LANGUAGE"
+    },
+    {
+      "key": "ui.lang.zh",
+      "zh": "中文",
+      "en": "Chinese"
+    },
+    {
+      "key": "ui.lang.en",
+      "zh": "英文",
+      "en": "English"
+    },
+    {
+      "key": "hud.label.hp",
+      "zh": "生命",
+      "en": "HP"
+    },
+    {
+      "key": "hud.label.fervor",
+      "zh": "战意",
+      "en": "FERVOR"
+    },
+    {
+      "key": "hud.label.arrows",
+      "zh": "箭矢",
+      "en": "ARROWS"
+    },
+    {
+      "key": "hud.label.gold",
+      "zh": "金",
+      "en": "GOLD"
+    },
+    {
+      "key": "hud.label.poise",
+      "zh": "韧性",
+      "en": "POISE"
+    },
+    {
+      "key": "hud.fallback.melee.sword",
+      "zh": "剑",
+      "en": "BLADE"
+    },
+    {
+      "key": "hud.fallback.melee.axe",
+      "zh": "斧",
+      "en": "AXE"
+    },
+    {
+      "key": "hud.fallback.melee.spear",
+      "zh": "矛",
+      "en": "SPEAR"
+    },
+    {
+      "key": "hud.fallback.ranged.bow",
+      "zh": "弓",
+      "en": "BOW"
+    },
+    {
+      "key": "hud.boss.cannae.name",
+      "zh": "前 216 坎尼 · 汉尼拔与重甲战象",
+      "en": "CANNAE 216 BC · HANNIBAL & WAR ELEPHANT"
+    },
+    {
+      "key": "hud.boss.cannae.phase.finale",
+      "zh": "终局 · 坎尼之钳",
+      "en": "FINALE · THE CANNAE PINCER"
+    },
+    {
+      "key": "hud.boss.cannae.phase.2",
+      "zh": "二阶段 · 战象破阵",
+      "en": "PHASE II · ELEPHANT BREAKTHROUGH"
+    },
+    {
+      "key": "hud.boss.cannae.phase.3",
+      "zh": "三阶段 · 双翼合围",
+      "en": "PHASE III · DOUBLE ENVELOPMENT"
+    },
+    {
+      "key": "hud.boss.elite.immortal.name",
+      "zh": "不死军百夫长",
+      "en": "IMMORTAL CENTURION"
+    },
+    {
+      "key": "hud.boss.elite.immortal.phase.2",
+      "zh": "二阶段 · 帝王狂怒",
+      "en": "PHASE II · IMPERIAL FURY"
+    },
+    {
+      "key": "hud.boss.elite.chieftain.name",
+      "zh": "高卢部族战酋",
+      "en": "GALLIC TRIBAL CHIEFTAIN"
+    },
+    {
+      "key": "hud.boss.elite.chieftain.phase.2",
+      "zh": "二阶段 · 部族狂怒",
+      "en": "PHASE II · TRIBAL FURY"
+    },
+    {
+      "key": "hud.boss.elite.siege_captain.name",
+      "zh": "奥尔良攻城骑士队长",
+      "en": "ORLÉANS SIEGE KNIGHT CAPTAIN"
+    },
+    {
+      "key": "hud.boss.elite.oil_gate_master.name",
+      "zh": "守桥司炉重甲工官",
+      "en": "BOILING-OIL GATE MASTER"
+    },
+    {
+      "key": "hud.boss.elite.acre_warden.name",
+      "zh": "阿卡铁链火笼守卫长",
+      "en": "ACRE CHAIN-CAGE WARDEN"
+    },
+    {
+      "key": "hud.boss.elite.keep_warden.name",
+      "zh": "阿卡烈焰守城大团长",
+      "en": "GRAND WARDEN OF THE BURNING KEEP"
+    },
+    {
+      "key": "hud.boss.elite.rain_commander.name",
+      "zh": "泥雨阵前号角督战官",
+      "en": "RAIN-STORM FIELD COMMANDER"
+    },
+    {
+      "key": "hud.boss.agincourt.name",
+      "zh": "1415 阿金库尔 · 铁甲统帅",
+      "en": "AGINCOURT 1415 · THE IRON COMMANDER"
+    },
+    {
+      "key": "hud.boss.elite.janissary.name",
+      "zh": "耶尼切里重炮卫队长",
+      "en": "JANISSARY BOMBARDIER CAPTAIN"
+    },
+    {
+      "key": "hud.boss.elite.admiral_corsair.name",
+      "zh": "金角湾铁链提督",
+      "en": "ADMIRAL OF THE GOLDEN HORN"
+    },
+    {
+      "key": "hud.toast.out_of_arrows",
+      "zh": "箭矢已耗尽 · 寻找关卡箭篓补给",
+      "en": "Out of Arrows · Find a Quiver to Resupply"
+    },
+    {
+      "key": "hud.toast.elite_slain",
+      "zh": "强敌已斩 · 前路肃清",
+      "en": "Champion Slain · The Path Lies Open"
+    },
+    {
+      "key": "hud.toast.elite_slain.thermopylae",
+      "zh": "强敌已斩 · 温泉关通道肃清",
+      "en": "Champion Slain · Thermopylae Pass Cleared"
+    },
+    {
+      "key": "hud.toast.elite_slain.alesia",
+      "zh": "强敌已斩 · 阿莱西亚木垒肃清",
+      "en": "Champion Slain · Alesia Ramparts Cleared"
+    },
+    {
+      "key": "hud.toast.elite_slain.orleans",
+      "zh": "强敌已斩 · 奥尔良石桥瓮城肃清",
+      "en": "Champion Slain · Orléans Barbican Cleared"
+    },
+    {
+      "key": "hud.toast.elite_slain.burning_keep",
+      "zh": "强敌已斩 · 阿卡内堡火海肃清",
+      "en": "Champion Slain · Burning Keep Inner Court Cleared"
+    },
+    {
+      "key": "hud.toast.elite_slain.agincourt",
+      "zh": "阵前督战官已斩 · 通往主阵之路已开",
+      "en": "Field Commander Slain · The Main Line Awaits"
+    },
+    {
+      "key": "hud.toast.elite_slain.theodosian",
+      "zh": "强敌已斩 · 狄奥多西断墙缺口肃清",
+      "en": "Champion Slain · Theodosian Breach Cleared"
+    },
+    {
+      "key": "hud.toast.elite_slain.golden_horn",
+      "zh": "强敌已斩 · 金角湾铁链港肃清",
+      "en": "Champion Slain · Golden Horn Boom Secured"
+    },
+    {
+      "key": "hud.toast.boss_slain.cannae",
+      "zh": "坎尼大捷 · 汉尼拔与战象已溃",
+      "en": "Victory at Cannae · Hannibal & Surus Defeated"
+    },
+    {
+      "key": "hud.toast.boss_slain.agincourt",
+      "zh": "阿金库尔大捷 · 铁甲统帅与长弓阵列已破",
+      "en": "Victory at Agincourt · The Iron Commander Defeated"
+    },
+    {
+      "key": "hud.toast.fervor_trial",
+      "zh": "战意试炼 · 战意已补满",
+      "en": "Fervor Trial · Fervor Refilled"
+    },
+    {
+      "key": "hud.toast.weapon_swapped",
+      "zh": "已切换武器：{0}",
+      "en": "Equipped: {0}"
+    },
+    {
+      "key": "hud.toast.checkpoint_lit",
+      "zh": "阿瑞斯圣火已燃 · 血量与箭矢已补满 · 进度已存档",
+      "en": "Sacred Flame Lit · HP & Arrows Restored · Saved"
+    },
+    {
+      "key": "hud.toast.checkpoint_rest",
+      "zh": "战神休整 · 血量与箭矢已补满 · 进度已存档",
+      "en": "Rested at Shrine · HP & Arrows Restored · Saved"
+    },
+    {
+      "key": "hud.toast.lang_switched",
+      "zh": "语言已切换为简体中文",
+      "en": "Language switched to English"
+    },
+    {
+      "key": "shrine.ares.title",
+      "zh": "阿瑞斯神龛",
+      "en": "ARES SHRINE"
+    },
+    {
+      "key": "shrine.ares.option.rest",
+      "zh": "1  战神休整 · 补给并存档",
+      "en": "1  Rest at Shrine · Resupply & Save"
+    },
+    {
+      "key": "shrine.ares.option.weapon",
+      "zh": "2  切换武器",
+      "en": "2  Switch Weapon"
+    },
+    {
+      "key": "shrine.ares.option.fervor",
+      "zh": "3  战意试炼补满",
+      "en": "3  Fervor Trial · Refill"
+    },
+    {
+      "key": "shrine.ares.option.leave",
+      "zh": "4  离开神龛",
+      "en": "4  Leave Shrine"
+    },
+    {
+      "key": "shrine.ares.option.lang",
+      "zh": "5  切换语言（中 / EN）",
+      "en": "5  Language (EN / 中)"
+    },
+    {
+      "key": "shrine.ares.status.lit",
+      "zh": "圣火已燃",
+      "en": "FLAME LIT"
+    },
+    {
+      "key": "shrine.ares.status.unlit",
+      "zh": "圣火未燃",
+      "en": "FLAME UNLIT"
+    },
+    {
+      "key": "prompt.ares.ignite",
+      "zh": "[F] 点燃阿瑞斯雕像",
+      "en": "[F] Ignite Ares Shrine"
+    },
+    {
+      "key": "prompt.ares.open",
+      "zh": "[F] 阿瑞斯神龛",
+      "en": "[F] Ares Shrine"
+    },
+    {
+      "key": "prompt.ares.rest",
+      "zh": "[F] 战神休整",
+      "en": "[F] Rest at Shrine"
+    },
+    {
+      "key": "prompt.platform.drop",
+      "zh": "[S] 下穿平台",
+      "en": "[S] Drop Through"
+    },
+    {
+      "key": "combat.popup.block",
+      "zh": "格挡!",
+      "en": "BLOCKED!"
+    },
+    {
+      "key": "combat.popup.shield_mitigation",
+      "zh": "盾挡减伤",
+      "en": "GLANCING"
+    },
+    {
+      "key": "combat.popup.guard_break",
+      "zh": "破盾!",
+      "en": "GUARD BREAK!"
+    },
+    {
+      "key": "combat.popup.war_cry",
+      "zh": "战吼激励!",
+      "en": "WAR CRY!"
+    },
+    {
+      "key": "combat.popup.arrows_gain",
+      "zh": "+{0} 箭",
+      "en": "+{0} ARROWS"
+    },
+    {
+      "key": "hud.telemetry.thermopylae",
+      "zh": "ERA 1 温泉关  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射箭  |  E 战船齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 1 THERMOPYLAE  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Bow  |  E Naval Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.alesia",
+      "zh": "ERA 1 阿莱西亚  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射箭  |  E 攻城齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 1 ALESIA  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Bow  |  E Siege Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.cannae",
+      "zh": "ERA 1 坎尼会战  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射箭  |  E 攻城齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 1 CANNAE  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Bow  |  E Siege Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.orleans",
+      "zh": "ERA 2 奥尔良暴雨石桥  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射弩  |  E 卢瓦尔齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 2 ORLÉANS BRIDGE  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Crossbow  |  E River Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.burning_keep",
+      "zh": "ERA 2 阿卡烈焰城堡  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射弩  |  E 战船齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 2 BURNING KEEP  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Crossbow  |  E Galley Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.agincourt",
+      "zh": "ERA 2 1415 阿金库尔泥战  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 射弩  |  E 齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 2 AGINCOURT 1415  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Crossbow  |  E Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.theodosian",
+      "zh": "ERA 3 1453 狄奥多西断墙  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 火绳枪  |  E 港湾齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 3 THEODOSIAN WALLS 1453  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Arquebus  |  E Harbor Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "hud.telemetry.golden_horn",
+      "zh": "ERA 3 1453 金角湾铁链港  |  A/D 移动  Space 跳跃  S 下穿  J/左键 连击  Shift 冲刺  Tab 切武器\n右键瞄准/U 火绳枪  |  E 战舰齐射（3波）  |  Q 止伤  R 淬火  C 断阵  V 战谕  |  F 神龛  |  H 隐藏",
+      "en": "ERA 3 GOLDEN HORN 1453  |  A/D Move  Space Jump  S Drop  J/LMB Combo  Shift Dash  Tab Weapon\nRMB Aim/U Arquebus  |  E Galley Volley (3-Wave)  |  Q Heal  R Enchant  C Linebreaker  V Edict  |  F Shrine  |  H Hide"
+    },
+    {
+      "key": "stage.Era1_Thermopylae.name",
+      "zh": "温泉关海岸险道",
+      "en": "Thermopylae Coastal Pass"
+    },
+    {
+      "key": "stage.Era1_Thermopylae.desc",
+      "zh": "爱琴海崖夹一线险道，塞琉古军阵扼关而守；血暮之下，唯向前。",
+      "en": "A narrow pass between Aegean cliff and sea. The Seleucid line holds the defile; beneath blood dusk, advance."
+    },
+    {
+      "key": "stage.Era1_Alesia.name",
+      "zh": "阿莱西亚双层木垒",
+      "en": "Alesia Double Rampart"
+    },
+    {
+      "key": "stage.Era1_Alesia.desc",
+      "zh": "凯撒围城工事内外皆敌；高卢木垒与深壕之间，杀声不绝。",
+      "en": "Caesar's circumvallation faces foes within and without. Between the Murus Gallicus and moat, steel never rests."
+    },
+    {
+      "key": "stage.Era1_Boss_Cannae.name",
+      "zh": "前 216 年 · 坎尼会战",
+      "en": "216 BC · Battle of Cannae"
+    },
+    {
+      "key": "stage.Era1_Boss_Cannae.desc",
+      "zh": "汉尼拔以双翼合围罗马军团；阿普利亚平原上，苏鲁斯与战象踏碎阵列。",
+      "en": "Hannibal closes the double envelopment upon the legions. On the Apulian plain, Surus tramples the line."
+    },
+    {
+      "key": "stage.Era2_RainSiegeBridge.name",
+      "zh": "奥尔良暴雨石桥与云梯垛口",
+      "en": "Orléans Rain Siege Bridge"
+    },
+    {
+      "key": "stage.Era2_RainSiegeBridge.desc",
+      "zh": "1429 年卢瓦尔暴雨倾盆，奥尔良石桥沸油倾泻；冲城车、塌陷桥板与司炉重甲扼守瓮城。",
+      "en": "1429. Torrential rain lashes Orléans' burning bridge; boiling-oil sluices, collapsing spans, and the Gate Master bar the barbican."
+    },
+    {
+      "key": "stage.Era2_BurningKeep.name",
+      "zh": "阿卡烈焰城堡与港墙垛口",
+      "en": "Acre Burning Keep & Harbor Ramparts"
+    },
+    {
+      "key": "stage.Era2_BurningKeep.desc",
+      "zh": "1191 年黎凡特海崖火光冲天，希腊火笼、烈焰上升气流与海港吊桥交错；铁链守卫长死守高堡内庭。",
+      "en": "1191. Greek fire lights the sea-cliffs of Acre; burning cages, thermal updrafts, and the Chain Warden hold the high keep."
+    },
+    {
+      "key": "stage.Era2_Boss_Agincourt.name",
+      "zh": "1415 年 · 阿金库尔暴雨泥战",
+      "en": "1415 · Battle of Agincourt"
+    },
+    {
+      "key": "stage.Era2_Boss_Agincourt.desc",
+      "zh": "特拉姆库尔树林夹道，骤雨将泥地化作泥潭；防骑尖木桩之后，铁甲统帅率英格兰长弓阵列严阵以待。",
+      "en": "Hemmed by the woods of Tramecourt, rain turns the field to mire. Behind sharpened stakes, the Iron Commander and English longbows await."
+    },
+    {
+      "key": "boss.boss_e2_agincourt.intro.subtitle",
+      "zh": "1415 年 10 月 25 日 · 法兰西北部 · 阿金库尔泥地",
+      "en": "25 OCTOBER 1415 · NORTHERN FRANCE · AGINCOURT"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.intro.title_primary",
+      "zh": "阿金库尔铁甲统帅",
+      "en": "THE IRON COMMANDER OF AGINCOURT"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.intro.title_secondary",
+      "zh": "重铠铁骑 · 英格兰长弓阵列之主",
+      "en": "ARMORED DESTRIER · LORD OF THE LONGBOW LINE"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.intro.quote",
+      "zh": "“暴雨与泥泞之中，唯有紫杉长弓与钢铁意志不倒。”",
+      "en": "\"In rain and mire, only yew bow and iron will endure.\""
+    },
+    {
+      "key": "stage.Era3_TheodosianWalls.name",
+      "zh": "1453 狄奥多西三重断墙",
+      "en": "1453 · Theodosian Triple Walls"
+    },
+    {
+      "key": "enemy.enm_e2_orl_powder_porter.name",
+      "zh": "火药罐背负工兵",
+      "en": "Powder-Jar Sapper"
+    },
+    {
+      "key": "enemy.enm_e2_orl_chain_grappler.name",
+      "zh": "悬链铁钩突袭兵",
+      "en": "Chain-Rail Grappler"
+    },
+    {
+      "key": "enemy.enm_e2_orl_oil_cart.name",
+      "zh": "沸油炉推车手",
+      "en": "Boiling-Oil Cart Crew"
+    },
+    {
+      "key": "enemy.enm_e2_orl_bridge_sapper.name",
+      "zh": "断桥斧凿破坏兵",
+      "en": "Bridge-Breaker Sapper"
+    },
+    {
+      "key": "enemy.enm_e2_elite_oil_gate_master.name",
+      "zh": "守桥司炉重甲工官",
+      "en": "Boiling-Oil Gate Master"
+    },
+    {
+      "key": "enemy.enm_e2_acre_cliff_assassin.name",
+      "zh": "海崖绳索刺客",
+      "en": "Sea-Cliff Assassin"
+    },
+    {
+      "key": "enemy.enm_e2_acre_barrel_roller.name",
+      "zh": "希腊火滚桶手",
+      "en": "Greek-Fire Barrel Roller"
+    },
+    {
+      "key": "enemy.enm_e2_acre_fire_cage.name",
+      "zh": "铁链烈焰吊笼",
+      "en": "Chained Fire Cage"
+    },
+    {
+      "key": "enemy.enm_e2_acre_siphon_crew.name",
+      "zh": "虹吸喷火重甲手",
+      "en": "Greek-Fire Siphon Crew"
+    },
+    {
+      "key": "enemy.enm_e2_elite_acre_warden.name",
+      "zh": "阿卡铁链火笼守卫长",
+      "en": "Acre Chain-Cage Warden"
+    },
+    {
+      "key": "enemy.enm_e2_ag_mud_hound.name",
+      "zh": "泥潭战犬",
+      "en": "Mudfield War-Hound"
+    },
+    {
+      "key": "enemy.enm_e2_ag_stake_ambusher.name",
+      "zh": "泥壕钩镰伏兵",
+      "en": "Mud-Trench Billhooker"
+    },
+    {
+      "key": "enemy.enm_e2_ag_signal_bannerman.name",
+      "zh": "长弓阵旗令官",
+      "en": "Longbow Signal Bannerman"
+    },
+    {
+      "key": "enemy.enm_e2_ag_canopy_scout.name",
+      "zh": "树冠狙击弓手",
+      "en": "Oak-Canopy Archer"
+    },
+    {
+      "key": "enemy.enm_e2_ag_elite_rain_commander.name",
+      "zh": "泥雨阵前号角督战官",
+      "en": "Rain-Storm Field Commander"
+    },
+    {
+      "key": "stage.Era3_TheodosianWalls.desc",
+      "zh": "乌尔班巨炮震裂千年红砖城垣，圣索菲亚穹顶在硝烟中巍然矗立；热那亚佣兵与耶尼切里火绳枪手血战缺口。",
+      "en": "Urban's super-cannon splits the banded brick walls beneath Hagia Sophia's dome; condottieri clash with Janissary gunners at the breach."
+    },
+    {
+      "key": "enemy.enm_e3_ott_azab_spear.name",
+      "zh": "阿扎布长枪兵",
+      "en": "Ottoman Azab Spearman"
+    },
+    {
+      "key": "enemy.enm_e3_ott_azab_spear.desc",
+      "zh": "率先冲锋断墙缺口的轻装长枪兵，迅捷连刺压制。",
+      "en": "Swift vanguard spearman swarming the blasted breaches."
+    },
+    {
+      "key": "enemy.enm_e3_ott_kalkan_shield.name",
+      "zh": "西帕希圆盾卫兵",
+      "en": "Sipahi Kalkan Shieldbearer"
+    },
+    {
+      "key": "enemy.enm_e3_ott_kalkan_shield.desc",
+      "zh": "手执铁铆圆盾与弯刀的重装精锐，正面大幅减伤。",
+      "en": "Armored infantry with iron-bossed Kalkan shield blunting frontal blows."
+    },
+    {
+      "key": "enemy.enm_e3_ott_arquebusier.name",
+      "zh": "耶尼切里火绳枪手",
+      "en": "Janissary Arquebusier"
+    },
+    {
+      "key": "enemy.enm_e3_ott_arquebusier.desc",
+      "zh": "戴高毡帽的精锐火枪兵，于高台瞄准发射灼热铅弹。",
+      "en": "Elite matchlock gunner firing scorching lead shot from elevated scaffolding."
+    },
+    {
+      "key": "enemy.enm_e3_elite_janissary_gunner.name",
+      "zh": "耶尼切里重炮卫队长",
+      "en": "Janissary Bombardier Captain"
+    },
+    {
+      "key": "enemy.enm_e3_elite_janissary_gunner.desc",
+      "zh": "双阶段近卫重炮长官，挥动长柄战斧与青铜手炮镇守城门。",
+      "en": "Two-phase Janissary commander wielding pole-axe and bronze hand-bombard."
+    },
+    {
+      "key": "weapon.wep_e3_partisan.name",
+      "zh": "热那亚长镋枪",
+      "en": "Genoese Winged Partisan"
+    },
+    {
+      "key": "weapon.wep_e3_partisan.desc",
+      "zh": "文艺复兴宽翼长镋枪，远距刺击破开火枪阵线。",
+      "en": "Renaissance winged spear that punches through matchlock formations."
+    },
+    {
+      "key": "stage.Era3_GoldenHorn.name",
+      "zh": "1453 金角湾铁链港",
+      "en": "1453 · Golden Horn Chain Harbor"
+    },
+    {
+      "key": "stage.Era3_GoldenHorn.desc",
+      "zh": "深夜寒涛拍打加拉塔灯塔与横跨海峡的巨型铁链，威尼斯战船与奥斯曼登船海盗在希腊火光下激战码头。",
+      "en": "Midnight swells crash beneath Galata Tower and the colossal harbor chain as Venetian galleys and Ottoman corsairs clash in Greek fire."
+    },
+    {
+      "key": "enemy.enm_e3_horn_corsair_pike.name",
+      "zh": "海盗登船长枪兵",
+      "en": "Ottoman Corsair Boarding Pikeman"
+    },
+    {
+      "key": "enemy.enm_e3_horn_corsair_pike.desc",
+      "zh": "擅用勾刃登船长枪突袭栈桥与石岸的敏捷海战精兵。",
+      "en": "Agile boarding pikeman sweeping piers with a hooked naval polearm."
+    },
+    {
+      "key": "enemy.enm_e3_horn_shield_marine.name",
+      "zh": "战船重盾水兵",
+      "en": "Galley Shield Marine"
+    },
+    {
+      "key": "enemy.enm_e3_horn_shield_marine.desc",
+      "zh": "执铜铆圆盾与海战弯刀的重甲水兵，正面强韧减伤。",
+      "en": "Armored marine behind a bronze-bossed buckler blunting frontal strikes."
+    },
+    {
+      "key": "enemy.enm_e3_horn_bombardier.name",
+      "zh": "舰载手炮炮手",
+      "en": "Shipboard Hand-Cannoneer"
+    },
+    {
+      "key": "enemy.enm_e3_horn_bombardier.desc",
+      "zh": "盘踞港口吊塔栈桥，发射灼热铁霰弹封锁海堤。",
+      "en": "Perched on harbor crane decks, blasting scorching grapeshot across the quay."
+    },
+    {
+      "key": "enemy.enm_e3_elite_admiral_corsair.name",
+      "zh": "金角湾铁链提督",
+      "en": "Admiral of the Golden Horn"
+    },
+    {
+      "key": "enemy.enm_e3_elite_admiral_corsair.desc",
+      "zh": "双阶段奥斯曼舰队提督，挥动鎏金登船大戟与青铜手炮扼守铁链主塔。",
+      "en": "Two-phase Ottoman naval commander guarding the chain bastion with gilded halberd and bombard."
+    },
+    {
+      "key": "enemy.enm_e2_keep_halberdier.name",
+      "zh": "城堡长戟卫士",
+      "en": "Keep Halberdier"
+    },
+    {
+      "key": "enemy.enm_e2_keep_halberdier.desc",
+      "zh": "身披熏黑罩袍的长戟守兵，擅长中距劈刺压制。",
+      "en": "Soot-stained keep guard wielding a long steel halberd."
+    },
+    {
+      "key": "enemy.enm_e2_keep_shield_knight.name",
+      "zh": "圣殿塔盾骑士",
+      "en": "Templar Tower-Shield Knight"
+    },
+    {
+      "key": "enemy.enm_e2_keep_shield_knight.desc",
+      "zh": "重型焦铁塔盾正面大幅减伤，挥锤重砸逼退来敌。",
+      "en": "Tower-shield knight whose steel guard blunts frontal strikes."
+    },
+    {
+      "key": "enemy.enm_e2_keep_crossbow.name",
+      "zh": "垛口重弩手",
+      "en": "Rampart Arbalestier"
+    },
+    {
+      "key": "enemy.enm_e2_keep_crossbow.desc",
+      "zh": "盘踞木制悬廊高台，发射穿透破甲的灼热钢弩矢。",
+      "en": "Perched on wooden hoardings, firing heavy ember-tipped bolts."
+    },
+    {
+      "key": "enemy.enm_e2_elite_keep_warden.name",
+      "zh": "阿卡烈焰守城大团长",
+      "en": "Grand Warden of the Burning Keep"
+    },
+    {
+      "key": "enemy.enm_e2_elite_keep_warden.desc",
+      "zh": "双阶段内堡统帅，挥舞炽焰重戟连刺裂地，威压整座火海堡垒。",
+      "en": "Two-phase citadel champion sweeping the burning courtyard with a flaming great-halberd."
+    },
+    {
+      "key": "stage.Era1_Thermopylae.variant.twilight_clear",
+      "zh": "血暮海风",
+      "en": "Blood-Dusk Sea Wind"
+    },
+    {
+      "key": "stage.Era1_Thermopylae.variant.ash_storm",
+      "zh": "焚船灰烬风",
+      "en": "Ash Wind of Burning Ships"
+    },
+    {
+      "key": "stage.Era1_Thermopylae.variant.coastal_rain",
+      "zh": "爱琴暴雨夜",
+      "en": "Aegean Storm Night"
+    },
+    {
+      "key": "stage.Era1_Alesia.variant.dusk_siege",
+      "zh": "围城暮烟",
+      "en": "Dusk Smoke of the Siege"
+    },
+    {
+      "key": "stage.Era1_Alesia.variant.night_fire",
+      "zh": "焚寨火夜",
+      "en": "Night of the Burning Camp"
+    },
+    {
+      "key": "stage.Era1_Boss_Cannae.variant.cannae_blood_dust",
+      "zh": "血暮尘暴",
+      "en": "Blood-Dusk Volturnus Storm"
+    },
+    {
+      "key": "enemy.enm_e1_sel_tower_shield.name",
+      "zh": "塞琉古纹盾步兵",
+      "en": "Seleucid Tower-Shield Infantry"
+    },
+    {
+      "key": "enemy.enm_e1_sel_tower_shield.desc",
+      "zh": "纹盾如墙，正面减伤；绕后或以重击破防。",
+      "en": "A painted wall of bronze that blunts frontal strikes. Take the flank or shatter the guard."
+    },
+    {
+      "key": "enemy.enm_e1_sel_phalanx.name",
+      "zh": "东方长矛方阵兵",
+      "en": "Seleucid Phalangite"
+    },
+    {
+      "key": "enemy.enm_e1_sel_phalanx.desc",
+      "zh": "长矛如林，层层推进，锋线不散。",
+      "en": "A forest of sarissas advances rank by rank, its line unbroken."
+    },
+    {
+      "key": "enemy.enm_e1_sel_fire_archer.name",
+      "zh": "高崖火箭手",
+      "en": "Cliff Fire Archer"
+    },
+    {
+      "key": "enemy.enm_e1_sel_fire_archer.desc",
+      "zh": "据高崖倾泻火箭，逼近则退。",
+      "en": "Rains fire arrows from high ground and yields when pressed."
+    },
+    {
+      "key": "enemy.enm_e1_sel_twin_blade.name",
+      "zh": "木架双刀突袭兵",
+      "en": "Scaffold Twin-Blade Skirmisher"
+    },
+    {
+      "key": "enemy.enm_e1_sel_twin_blade.desc",
+      "zh": "木架间翻跃突袭，双刀快而薄。",
+      "en": "Leaps across timber scaffolds with swift, relentless twin blades."
+    },
+    {
+      "key": "enemy.enm_e1_sel_elite_immortal.name",
+      "zh": "不死军百夫长",
+      "en": "Immortal Centurion"
+    },
+    {
+      "key": "enemy.enm_e1_sel_elite_immortal.desc",
+      "zh": "不死军百夫长，盾厚刀沉，怒时攻势更烈。",
+      "en": "An Immortal champion of heavy shield and blade whose fury mounts in battle."
+    },
+    {
+      "key": "enemy.enm_e1_gaul_berserker.name",
+      "zh": "高卢圆盾狂战士",
+      "en": "Gallic Round-Shield Berserker"
+    },
+    {
+      "key": "enemy.enm_e1_gaul_berserker.desc",
+      "zh": "圆盾狂徒，舍命冲锋。",
+      "en": "A round-shield fanatic who charges without fear of death."
+    },
+    {
+      "key": "enemy.enm_e1_gaul_javelin.name",
+      "zh": "高卢标枪投掷手",
+      "en": "Gallic Javelin Thrower"
+    },
+    {
+      "key": "enemy.enm_e1_gaul_javelin.desc",
+      "zh": "高处以标枪扰阵，伺机掷出。",
+      "en": "Hurls iron javelins from ramparts to break the Roman advance."
+    },
+    {
+      "key": "enemy.enm_e1_gaul_heavy_axe.name",
+      "zh": "高卢巨斧重兵",
+      "en": "Gallic Great-Axe Warrior"
+    },
+    {
+      "key": "enemy.enm_e1_gaul_heavy_axe.desc",
+      "zh": "巨斧开山，慢而必杀。",
+      "en": "Wields a heavy two-handed axe that splits shield and bone."
+    },
+    {
+      "key": "enemy.enm_e1_gaul_horn_drummer.name",
+      "zh": "高卢战号鼓手",
+      "en": "Gallic Carnyx Drummer"
+    },
+    {
+      "key": "enemy.enm_e1_gaul_horn_drummer.desc",
+      "zh": "战号一响，全军振奋。",
+      "en": "Sounds the bronze Carnyx to rally nearby warriors with speed and poise."
+    },
+    {
+      "key": "enemy.enm_e1_gaul_elite_chieftain.name",
+      "zh": "高卢部族战酋",
+      "en": "Gallic Tribal Chieftain"
+    },
+    {
+      "key": "enemy.enm_e1_gaul_elite_chieftain.desc",
+      "zh": "部族战酋，狂怒之下力压群雄。",
+      "en": "A fierce tribal warlord whose wrath rallies the walls of Alesia."
+    },
+    {
+      "key": "enemy.enm_e2_elite_siege_captain.name",
+      "zh": "攻城重铠骑士队长",
+      "en": "Siege Knight Captain"
+    },
+    {
+      "key": "enemy.enm_e2_elite_siege_captain.desc",
+      "zh": "身披黑铁哥特重铠与双角王冠大盔，手握锯齿双手大剑镇守奥尔良瓮城。",
+      "en": "Clad in horned gothic plate, wielding a serrated flamberge greatsword at the Orléans barbican."
+    },
+    {
+      "key": "enemy.enm_e2_orl_billman.name",
+      "zh": "长柄钩镰步兵",
+      "en": "English Billman"
+    },
+    {
+      "key": "enemy.enm_e2_orl_billman.desc",
+      "zh": "铁锅盔配长柄钩镰枪，善中距勾刺与横扫。",
+      "en": "Kettle-helmed footman armed with a hooked English billhook for mid-range sweeps."
+    },
+    {
+      "key": "enemy.enm_e2_orl_pavise.name",
+      "zh": "重盾塔盾兵",
+      "en": "Pavise Shieldbearer"
+    },
+    {
+      "key": "enemy.enm_e2_orl_pavise.desc",
+      "zh": "持铁包边十字大塔盾减免正面伤害，需重击或绕背破防。",
+      "en": "Braces a tall iron-rimmed pavise shield to reduce frontal damage; shatter his poise or flank."
+    },
+    {
+      "key": "enemy.enm_e2_orl_longbow.name",
+      "zh": "英格兰长弓手",
+      "en": "English Longbowman"
+    },
+    {
+      "key": "enemy.enm_e2_orl_longbow.desc",
+      "zh": "盘踞云梯高台，以紫杉长弓破甲锥矢封锁桥面。",
+      "en": "Holds elevated siege scaffolds, loosing steel-tipped bodkin arrows across the bridge."
+    },
+    {
+      "key": "enemy.enm_e3_elite_janissary_gunner.name",
+      "zh": "耶尼切里重炮卫队长",
+      "en": "Janissary Bombard Captain"
+    },
+    {
+      "key": "enemy.enm_e3_elite_janissary_gunner.desc",
+      "zh": "耶尼切里重炮卫队长，硝烟中的执法者。",
+      "en": "A Janissary bombard captain forged in black powder and flame."
+    },
+    {
+      "key": "enemy.enm_e4_elite_grenadier_officer.name",
+      "zh": "近卫掷弹兵军官",
+      "en": "Guard Grenadier Officer"
+    },
+    {
+      "key": "enemy.enm_e4_elite_grenadier_officer.desc",
+      "zh": "近卫掷弹兵军官，火药与刺刀并进。",
+      "en": "An Imperial Guard grenadier officer leading powder and bayonet."
+    },
+    {
+      "key": "enemy.enm_e1_cannae_libyan_shieldwall.name",
+      "zh": "利比亚盾墙老兵",
+      "en": "Libyan Shieldwall Veteran"
+    },
+    {
+      "key": "enemy.enm_e1_cannae_libyan_shieldwall.desc",
+      "zh": "利比亚老兵结盾成墙，正面减伤，寸步不让。",
+      "en": "Seasoned Libyan veterans locking Roman-captured shields to blunt frontal blows."
+    },
+    {
+      "key": "enemy.enm_e1_cannae_balearic_slinger.name",
+      "zh": "巴利阿里投石手",
+      "en": "Balearic Slinger"
+    },
+    {
+      "key": "enemy.enm_e1_cannae_balearic_slinger.desc",
+      "zh": "巴利阿里投石手，石雨精准而致命。",
+      "en": "A Balearic slinger unleashing a swift, deadly hail of lead and stone."
+    },
+    {
+      "key": "enemy.enm_e1_cannae_numidian_rider.name",
+      "zh": "努米底亚标枪轻骑",
+      "en": "Numidian Javelin Cavalry"
+    },
+    {
+      "key": "enemy.enm_e1_cannae_numidian_rider.desc",
+      "zh": "努米底亚轻骑，绕翼掷枪。",
+      "en": "Swift Numidian horsemen wheeling along the flanks to hurl javelins."
+    },
+    {
+      "key": "enemy.enm_e1_cannae_iberian_falcata.name",
+      "zh": "伊比利亚弯刀手",
+      "en": "Iberian Falcata Warrior"
+    },
+    {
+      "key": "enemy.enm_e1_cannae_iberian_falcata.desc",
+      "zh": "伊比利亚弯刀手，近身快斩破盾。",
+      "en": "An Iberian falcata warrior whose curved blade hunts the shield rim."
+    },
+    {
+      "key": "enemy.enm_e1_cannae_elephant_warden.name",
+      "zh": "布匿战象督师",
+      "en": "Punic Elephant Warden"
+    },
+    {
+      "key": "enemy.enm_e1_cannae_elephant_warden.desc",
+      "zh": "战象督师，驱兽冲阵并召唤标枪齐射。",
+      "en": "An armored warden rallying Carthaginian troops and calling javelin salvos."
+    },
+    {
+      "key": "boss.boss_e1_hannibal.name",
+      "zh": "汉尼拔·巴卡",
+      "en": "Hannibal Barca"
+    },
+    {
+      "key": "boss.boss_e1_hannibal.title",
+      "zh": "迦太基战略之鹰",
+      "en": "The Strategic Eagle of Carthage"
+    },
+    {
+      "key": "boss.boss_e1_hannibal.battle",
+      "zh": "前 216 年 · 坎尼会战",
+      "en": "216 BC · Battle of Cannae"
+    },
+    {
+      "key": "boss.boss_e1_hannibal.desc",
+      "zh": "以双翼合围与战象踏阵著称的迦太基统帅；坎尼一役，罗马军团尽没。",
+      "en": "The Carthaginian general who enveloped the legions at Cannae, riding the armored war elephant Surus."
+    },
+    {
+      "key": "boss.boss_e1_hannibal.intro.subtitle",
+      "zh": "前 216 年 · 阿普利亚 · 坎尼平原",
+      "en": "216 BC · Apulia · The Plains of Cannae"
+    },
+    {
+      "key": "boss.boss_e1_hannibal.intro.title_primary",
+      "zh": "汉尼拔·巴卡 · 迦太基战略之鹰",
+      "en": "Hannibal Barca · Eagle of Carthage"
+    },
+    {
+      "key": "boss.boss_e1_hannibal.intro.title_secondary",
+      "zh": "重甲战象·苏鲁斯 · 坎尼之怒",
+      "en": "Surus the Armored War Elephant · Wrath of Cannae"
+    },
+    {
+      "key": "boss.boss_e1_hannibal.intro.quote",
+      "zh": "\"罗马军团，今日将葬身于自己的骄傲。\"",
+      "en": "\"Today the legions of Rome shall be buried by their own pride.\""
+    },
+    {
+      "key": "boss.boss_e1_hannibal.elephant_name",
+      "zh": "苏鲁斯",
+      "en": "Surus"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.name",
+      "zh": "阿金库尔铁甲统帅",
+      "en": "The Iron Commander of Agincourt"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.title",
+      "zh": "英格兰长弓阵列之主",
+      "en": "Lord of the English Longbow Lines"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.battle",
+      "zh": "1415 年 · 阿金库尔暴雨泥战",
+      "en": "1415 · Battle of Agincourt"
+    },
+    {
+      "key": "boss.boss_e2_agincourt.desc",
+      "zh": "铁甲临阵，长弓如雨；阿金库尔泥泞中的英格兰战争之主。",
+      "en": "Iron-clad amid the mud of Agincourt, master of the English longbow line."
+    },
+    {
+      "key": "boss.boss_e3_constantine_xi.name",
+      "zh": "君士坦丁十一世",
+      "en": "Constantine XI Palaiologos"
+    },
+    {
+      "key": "boss.boss_e3_constantine_xi.title",
+      "zh": "末代紫袍皇帝",
+      "en": "The Last Emperor of the Purple"
+    },
+    {
+      "key": "boss.boss_e3_constantine_xi.battle",
+      "zh": "1453 年 5 月 29 日 · 圣罗曼努斯门终战",
+      "en": "29 May 1453 · Last Stand at St. Romanus Gate"
+    },
+    {
+      "key": "boss.boss_e3_constantine_xi.desc",
+      "zh": "紫袍末帝，守圣罗曼努斯门至最后一刻。",
+      "en": "The last emperor in purple, holding the Gate of St. Romanus to the end."
+    },
+    {
+      "key": "boss.boss_e4_marshal_ney.name",
+      "zh": "米歇尔·内伊元帅",
+      "en": "Marshal Michel Ney"
+    },
+    {
+      "key": "boss.boss_e4_marshal_ney.title",
+      "zh": "勇者中之勇者 · 老近卫军终锋",
+      "en": "Bravest of the Brave · Last Charge of the Old Guard"
+    },
+    {
+      "key": "boss.boss_e4_marshal_ney.battle",
+      "zh": "1815 年 6 月 18 日 · 滑铁卢终战",
+      "en": "18 June 1815 · The Final Battle of Waterloo"
+    },
+    {
+      "key": "boss.boss_e4_marshal_ney.desc",
+      "zh": "老近卫军之锋，勇者中之勇者；滑铁卢最后的冲锋。",
+      "en": "Spearhead of the Old Guard, the Bravest of the Brave; the last charge at Waterloo."
+    },
+    {
+      "key": "weapon.slot.melee",
+      "zh": "近战",
+      "en": "MELEE"
+    },
+    {
+      "key": "weapon.slot.ranged",
+      "zh": "远程",
+      "en": "RANGED"
+    },
+    {
+      "key": "weapon.wep_e1_gladius.name",
+      "zh": "罗马军团短剑",
+      "en": "Legionary Gladius"
+    },
+    {
+      "key": "weapon.wep_e1_gladius.desc",
+      "zh": "短刃贴盾，三连迅捷；军团以之凿开敌阵。",
+      "en": "A short blade for the shield line. Three swift cuts carve the way."
+    },
+    {
+      "key": "weapon.wep_e1_pilum.name",
+      "zh": "百夫长重矛",
+      "en": "Centurion Pilum"
+    },
+    {
+      "key": "weapon.wep_e1_pilum.desc",
+      "zh": "百夫长重矛，长距突刺，破阵先声。",
+      "en": "The centurion's heavy spear. Long reach, first blood."
+    },
+    {
+      "key": "weapon.wep_e1_bronze_axe.name",
+      "zh": "青铜双刃战斧",
+      "en": "Bronze War Labrys"
+    },
+    {
+      "key": "weapon.wep_e1_bronze_axe.desc",
+      "zh": "青铜双刃，重劈裂甲，势若山崩。",
+      "en": "A bronze labrys. Two edges, one ruinous arc."
+    },
+    {
+      "key": "weapon.wep_e1_recurve_bow.name",
+      "zh": "古典角木反曲弓",
+      "en": "Classical Recurve Bow"
+    },
+    {
+      "key": "weapon.wep_e1_recurve_bow.desc",
+      "zh": "角木反曲，静默取命于百步之外。",
+      "en": "Horn and wood. Precision death at a hundred paces."
+    },
+    {
+      "key": "weapon.wep_e2_longsword.name",
+      "zh": "骑士手半长剑",
+      "en": "Knight Bastard Sword"
+    },
+    {
+      "key": "weapon.wep_e2_longsword.desc",
+      "zh": "骑士手半剑，攻守皆宜。",
+      "en": "A knight's bastard sword balancing reach and guard."
+    },
+    {
+      "key": "weapon.wep_e2_halberd.name",
+      "zh": "破甲长戟",
+      "en": "Siege Halberd"
+    },
+    {
+      "key": "weapon.wep_e2_halberd.desc",
+      "zh": "长戟破甲，钩啄之间裂开重铠。",
+      "en": "A siege halberd built to hook, hammer, and split plate."
+    },
+    {
+      "key": "weapon.wep_e2_warhammer.name",
+      "zh": "碎甲长柄战锤",
+      "en": "Platebreaker Warhammer"
+    },
+    {
+      "key": "weapon.wep_e2_warhammer.desc",
+      "zh": "碎甲重锤，一击震碎盾墙。",
+      "en": "A platebreaker's hammer; one blow shatters the shieldwall."
+    },
+    {
+      "key": "weapon.wep_e2_arbalest.name",
+      "zh": "绞盘重钢弩",
+      "en": "Steel Siege Arbalest"
+    },
+    {
+      "key": "weapon.wep_e2_arbalest.desc",
+      "zh": "绞盘钢弩，重矢贯穿阵列。",
+      "en": "A windlass arbalest whose heavy bolt pierces iron."
+    },
+    {
+      "key": "weapon.wep_e3_kilij.name",
+      "zh": "君士坦丁战弯刀",
+      "en": "Byzantine War Sabre"
+    },
+    {
+      "key": "weapon.wep_e3_kilij.desc",
+      "zh": "君士坦丁战弯刀，快斩如风。",
+      "en": "A Byzantine war sabre sweeping like an eastern gale."
+    },
+    {
+      "key": "weapon.wep_e3_zweihander.name",
+      "zh": "佣兵双手巨剑",
+      "en": "Mercenary Zweihander"
+    },
+    {
+      "key": "weapon.wep_e3_zweihander.desc",
+      "zh": "佣兵双手巨剑，横扫千军。",
+      "en": "A mercenary zweihander carving wide arcs through pike ranks."
+    },
+    {
+      "key": "weapon.wep_e3_arquebus.name",
+      "zh": "奥斯曼重型火绳枪",
+      "en": "Heavy Matchlock Arquebus"
+    },
+    {
+      "key": "weapon.wep_e3_arquebus.desc",
+      "zh": "奥斯曼重火绳枪，硝烟与雷霆。",
+      "en": "A heavy matchlock speaking in smoke and thunder."
+    },
+    {
+      "key": "weapon.wep_e3_handcannon.name",
+      "zh": "城防青铜手铳",
+      "en": "Rampart Hand Cannon"
+    },
+    {
+      "key": "weapon.wep_e3_handcannon.desc",
+      "zh": "城防手铳，近距轰碎重甲。",
+      "en": "A bronze rampart hand cannon built for close-range ruin."
+    },
+    {
+      "key": "weapon.wep_e4_cavalry_saber.name",
+      "zh": "帝国近卫马刀",
+      "en": "Imperial Guard Saber"
+    },
+    {
+      "key": "weapon.wep_e4_cavalry_saber.desc",
+      "zh": "近卫马刀，骑锋所向。",
+      "en": "An Imperial Guard saber forged for the cavalry charge."
+    },
+    {
+      "key": "weapon.wep_e4_bayonet_musket.name",
+      "zh": "刺刀线列长枪",
+      "en": "Bayonet Line Musket"
+    },
+    {
+      "key": "weapon.wep_e4_bayonet_musket.desc",
+      "zh": "刺刀线列枪，排枪之后是白刃。",
+      "en": "Line musket and bayonet: volley first, then cold steel."
+    },
+    {
+      "key": "weapon.wep_e4_flintlock_pistol.name",
+      "zh": "帝国军官燧发短铳",
+      "en": "Officer Flintlock Pistol"
+    },
+    {
+      "key": "weapon.wep_e4_flintlock_pistol.desc",
+      "zh": "军官燧发短铳，近身决断。",
+      "en": "An officer's flintlock built for the decisive close shot."
+    },
+    {
+      "key": "weapon.wep_e4_blunderbuss.name",
+      "zh": "近卫霰弹短炮",
+      "en": "Guard Brass Blunderbuss"
+    },
+    {
+      "key": "weapon.wep_e4_blunderbuss.desc",
+      "zh": "近卫霰弹短炮，一轰清场。",
+      "en": "A brass guard blunderbuss; one roar clears the breach."
+    },
+    {
+      "key": "skill.skill_zhishang.name",
+      "zh": "止伤",
+      "en": "Staunch"
+    },
+    {
+      "key": "skill.skill_zhishang.desc",
+      "zh": "凝神止血，回复 35% 生命；受击即中断。",
+      "en": "Steady the breath and mend wounds. Restores 35% HP; interrupted by damage."
+    },
+    {
+      "key": "skill.skill_ranged_shot.name",
+      "zh": "战船齐射",
+      "en": "Naval Volley"
+    },
+    {
+      "key": "skill.skill_ranged_shot.desc",
+      "zh": "召来三波远程齐射，覆盖前方战线。",
+      "en": "Call three waves of flaming arrows across the enemy front."
+    },
+    {
+      "key": "skill.skill_cuihuo.name",
+      "zh": "淬火",
+      "en": "Temper Flame"
+    },
+    {
+      "key": "skill.skill_cuihuo.desc",
+      "zh": "以圣火淬刃，12 秒内近战增伤、攻速提升。",
+      "en": "Quench the blade in sacred flame. Raises melee damage and speed for 12 seconds."
+    },
+    {
+      "key": "skill.skill_duanzhen.name",
+      "zh": "断阵",
+      "en": "Linebreaker"
+    },
+    {
+      "key": "skill.skill_duanzhen.desc",
+      "zh": "破盾裂阵的冲击波，强制破防。",
+      "en": "A forceful shockwave that breaks guards and splits the line."
+    },
+    {
+      "key": "skill.skill_zhanyu.name",
+      "zh": "战谕",
+      "en": "Edict of Ares"
+    },
+    {
+      "key": "skill.skill_zhanyu.desc",
+      "zh": "阿瑞斯之谕降临，横扫全场，天地为之失色。",
+      "en": "The Edict of Ares descends: a sweeping strike under darkened skies."
+    },
+    {
+      "key": "worldmap.era.1.title",
+      "zh": "第一时代 · 古典时代",
+      "en": "ERA I · CLASSICAL ERA"
+    },
+    {
+      "key": "worldmap.era.1.sub",
+      "zh": "古典时代",
+      "en": "CLASSICAL ERA"
+    },
+    {
+      "key": "worldmap.era.2.title",
+      "zh": "第二时代 · 中世纪",
+      "en": "ERA II · MEDIEVAL ERA"
+    },
+    {
+      "key": "worldmap.era.3.title",
+      "zh": "第三时代 · 文艺复兴（1453 君士坦丁堡）",
+      "en": "ERA III · RENAISSANCE (1453 CONSTANTINOPLE)"
+    },
+    {
+      "key": "worldmap.pref.era3.title",
+      "zh": "身临 1453 君士坦丁堡，你所追求的是……",
+      "en": "At 1453 Constantinople, what do you seek..."
+    },
+    {
+      "key": "worldmap.blacksmith.era3.title",
+      "zh": "拜占庭帝国军械坊",
+      "en": "IMPERIAL BYZANTINE ARMORY"
+    },
+    {
+      "key": "worldmap.blacksmith.era3.subtitle",
+      "zh": "淬炼文艺复兴名兵与火绳枪械（自动继承上时代同系强化）",
+      "en": "Forge Renaissance steel & matchlocks (inherits previous-era family upgrades)"
+    },
+    {
+      "key": "worldmap.btn.advance_era3",
+      "zh": "跨入第三时代 · 1453 君士坦丁堡",
+      "en": "ADVANCE TO ERA III · 1453 CONSTANTINOPLE"
+    },
+    {
+      "key": "worldmap.node.boss.era3",
+      "zh": "时代终战 · 1453 圣罗曼努斯门",
+      "en": "ERA BOSS · ST. ROMANUS GATE 1453"
+    },
+    {
+      "key": "era3.complete.title",
+      "zh": "君士坦丁堡史诗终结 · 圣罗曼努斯门大捷",
+      "en": "CONSTANTINOPLE CONQUERED · ST. ROMANUS GATE"
+    },
+    {
+      "key": "era3.complete.body",
+      "zh": "乌尔班巨炮归于沉寂，火绳硝烟散尽。第四时代「工业时代 · 1815 滑铁卢」待命启幕。",
+      "en": "The super-cannons fall silent. Era IV — Industrial Age 1815 Waterloo — awaits."
+    },
+    {
+      "key": "loc.loc_e3_florence.name",
+      "zh": "佛罗伦萨佣兵营",
+      "en": "Mercenary Camp of Florence"
+    },
+    {
+      "key": "loc.loc_e3_florence.region",
+      "zh": "托斯卡纳",
+      "en": "Tuscany"
+    },
+    {
+      "key": "loc.loc_e3_genoa.name",
+      "zh": "热那亚商港",
+      "en": "Port of Genoa"
+    },
+    {
+      "key": "loc.loc_e3_genoa.region",
+      "zh": "利古里亚海",
+      "en": "Ligurian Sea"
+    },
+    {
+      "key": "loc.loc_e3_venice.name",
+      "zh": "威尼斯兵工厂",
+      "en": "Venetian Arsenal"
+    },
+    {
+      "key": "loc.loc_e3_venice.region",
+      "zh": "亚得里亚海",
+      "en": "Adriatic Sea"
+    },
+    {
+      "key": "loc.loc_e3_ragusa.name",
+      "zh": "拉古萨炮垒",
+      "en": "Artillery Bastion of Ragusa"
+    },
+    {
+      "key": "loc.loc_e3_ragusa.region",
+      "zh": "达尔马提亚",
+      "en": "Dalmatia"
+    },
+    {
+      "key": "loc.loc_e3_corfu.name",
+      "zh": "科孚要塞",
+      "en": "Fortress of Corfu"
+    },
+    {
+      "key": "loc.loc_e3_corfu.region",
+      "zh": "爱奥尼亚海",
+      "en": "Ionian Sea"
+    },
+    {
+      "key": "loc.loc_e3_crete.name",
+      "zh": "克里特补给港",
+      "en": "Harbor of Crete"
+    },
+    {
+      "key": "loc.loc_e3_crete.region",
+      "zh": "爱琴海南岸",
+      "en": "South Aegean"
+    },
+    {
+      "key": "loc.loc_e3_rhodes.name",
+      "zh": "罗德岛圣城",
+      "en": "Citadel of Rhodes"
+    },
+    {
+      "key": "loc.loc_e3_rhodes.region",
+      "zh": "东地中海",
+      "en": "Eastern Mediterranean"
+    },
+    {
+      "key": "loc.loc_e3_chios.name",
+      "zh": "希俄斯火药港",
+      "en": "Gunpowder Port of Chios"
+    },
+    {
+      "key": "loc.loc_e3_chios.region",
+      "zh": "爱琴海东岸",
+      "en": "East Aegean"
+    },
+    {
+      "key": "loc.loc_e3_thessalonica.name",
+      "zh": "塞萨洛尼基",
+      "en": "Thessalonica"
+    },
+    {
+      "key": "loc.loc_e3_thessalonica.region",
+      "zh": "马其顿",
+      "en": "Macedonia"
+    },
+    {
+      "key": "loc.loc_e3_gallipoli.name",
+      "zh": "加里波利海峡",
+      "en": "Strait of Gallipoli"
+    },
+    {
+      "key": "loc.loc_e3_gallipoli.region",
+      "zh": "达达尼尔",
+      "en": "Dardanelles"
+    },
+    {
+      "key": "loc.loc_e3_theodosian.name",
+      "zh": "狄奥多西三重断墙",
+      "en": "Theodosian Triple Walls"
+    },
+    {
+      "key": "loc.loc_e3_theodosian.region",
+      "zh": "君士坦丁堡西陆墙",
+      "en": "Constantinople Land Walls"
+    },
+    {
+      "key": "loc.loc_e3_goldenhorn.name",
+      "zh": "金角湾铁链港",
+      "en": "Golden Horn Chain Harbor"
+    },
+    {
+      "key": "loc.loc_e3_goldenhorn.region",
+      "zh": "博斯普鲁斯海峡",
+      "en": "Bosphorus Strait"
+    },
+    {
+      "key": "loc.loc_e3_stromanus.name",
+      "zh": "圣罗曼努斯门 · 1453 年",
+      "en": "St. Romanus Gate · 1453"
+    },
+    {
+      "key": "loc.loc_e3_stromanus.region",
+      "zh": "君士坦丁堡主缺口",
+      "en": "Constantinople Main Breach"
+    },
+    {
+      "key": "worldmap.era.2.sub",
+      "zh": "中世纪",
+      "en": "MEDIEVAL ERA"
+    },
+    {
+      "key": "worldmap.war_smoke.label",
+      "zh": "硝烟值 {0}/{1}",
+      "en": "WAR SMOKE {0}/{1}"
+    },
+    {
+      "key": "worldmap.war_smoke.max_warn",
+      "zh": "硝烟沸腾 · 时代终战迫近！",
+      "en": "WAR SMOKE FULL · ERA BOSS IMMINENT!"
+    },
+    {
+      "key": "worldmap.btn.loadout",
+      "zh": "行囊",
+      "en": "LOADOUT"
+    },
+    {
+      "key": "worldmap.btn.close",
+      "zh": "关闭",
+      "en": "CLOSE"
+    },
+    {
+      "key": "worldmap.btn.confirm",
+      "zh": "确认",
+      "en": "CONFIRM"
+    },
+    {
+      "key": "worldmap.btn.leave",
+      "zh": "返回世界地图",
+      "en": "RETURN TO WORLD MAP"
+    },
+    {
+      "key": "worldmap.btn.enter_battle",
+      "zh": "踏入战场",
+      "en": "ENTER BATTLE"
+    },
+    {
+      "key": "worldmap.btn.new_run",
+      "zh": "开启新征途",
+      "en": "NEW CAMPAIGN"
+    },
+    {
+      "key": "worldmap.dice.hint",
+      "zh": "点击古骨骰掷出步数",
+      "en": "Click the Bone Die to Roll"
+    },
+    {
+      "key": "worldmap.dice.rolling",
+      "zh": "掷骰中…",
+      "en": "Rolling..."
+    },
+    {
+      "key": "worldmap.dice.result",
+      "zh": "掷出 {0} 点 · 前进 {0} 格",
+      "en": "Rolled {0} · Advance {0} Tiles"
+    },
+    {
+      "key": "worldmap.pity.battle",
+      "zh": "战鼓召阵 · 必赴历史战役",
+      "en": "WAR DRUMS · BATTLE GUARANTEED"
+    },
+    {
+      "key": "worldmap.pity.blacksmith",
+      "zh": "炉火相召 · 必遇军团铁匠铺",
+      "en": "THE FORGE CALLS · BLACKSMITH GUARANTEED"
+    },
+    {
+      "key": "worldmap.node.start",
+      "zh": "征途起点",
+      "en": "CAMPAIGN START"
+    },
+    {
+      "key": "worldmap.node.battle",
+      "zh": "历史战役 · 硝烟 +2",
+      "en": "HISTORICAL BATTLE · WAR SMOKE +2"
+    },
+    {
+      "key": "worldmap.node.blacksmith",
+      "zh": "军团铁匠铺 · 硝烟 +1",
+      "en": "LEGIONARY FORGE · WAR SMOKE +1"
+    },
+    {
+      "key": "worldmap.node.merchant",
+      "zh": "行商营帐 · 硝烟 +1",
+      "en": "MERCHANT CAMP · WAR SMOKE +1"
+    },
+    {
+      "key": "worldmap.node.event",
+      "zh": "历史奇遇 · 抉择硝烟",
+      "en": "HISTORICAL EVENT · WAR SMOKE CHOICE"
+    },
+    {
+      "key": "worldmap.node.boss",
+      "zh": "时代终战 · 坎尼会战",
+      "en": "ERA BOSS · BATTLE OF CANNAE"
+    },
+    {
+      "key": "worldmap.node.visited",
+      "zh": "已历经",
+      "en": "CLEARED"
+    },
+    {
+      "key": "worldmap.status.tile",
+      "zh": "第 {0}/{1} 格",
+      "en": "TILE {0}/{1}"
+    },
+    {
+      "key": "worldmap.boss.locked_hint",
+      "zh": "坎尼终战已启 · 迎战汉尼拔与战象！",
+      "en": "Battle of Cannae Begins · Face Hannibal & Surus!"
+    },
+    {
+      "key": "worldmap.pref.title",
+      "zh": "所处古典时代，你所追求的是……",
+      "en": "In the Classical Era, what do you seek..."
+    },
+    {
+      "key": "worldmap.pref.subtitle",
+      "zh": "所选节点将在前、中、后三段征途中各保底出现至少一处",
+      "en": "Your chosen node is guaranteed at least once in the early, mid, and late campaign."
+    },
+    {
+      "key": "worldmap.pref.blacksmith.title",
+      "zh": "铁匠铺 · 淬锋",
+      "en": "BLACKSMITH · TEMPER"
+    },
+    {
+      "key": "worldmap.pref.blacksmith.desc",
+      "zh": "三段征途中必有铁匠铺，可以战利金币锻造升级主副兵器",
+      "en": "A forge in each of the three segments; spend spoils to temper melee and ranged arms."
+    },
+    {
+      "key": "worldmap.pref.merchant.title",
+      "zh": "行商 · 备物",
+      "en": "MERCHANT · PROVISIONS"
+    },
+    {
+      "key": "worldmap.pref.merchant.desc",
+      "zh": "三段征途中必有行商，可购置主动战具与古战被动遗物",
+      "en": "A merchant in each of the three segments; buy active war-gear and ancient passive relics."
+    },
+    {
+      "key": "worldmap.pref.event.title",
+      "zh": "奇遇 · 觅机",
+      "en": "EVENTS · FORTUNE"
+    },
+    {
+      "key": "worldmap.pref.event.desc",
+      "zh": "三段征途必有历史奇遇，以抉择换取兵器、秘宝或调控硝烟",
+      "en": "A historical encounter in each of the three segments; claim arms, hidden treasure, or bend War Smoke to your will."
+    },
+    {
+      "key": "loc.loc_hispania.name",
+      "zh": "萨贡托前哨",
+      "en": "Outpost of Saguntum"
+    },
+    {
+      "key": "loc.loc_hispania.region",
+      "zh": "伊比利亚东岸",
+      "en": "Eastern Iberia"
+    },
+    {
+      "key": "loc.loc_alesia.name",
+      "zh": "阿莱西亚木垒",
+      "en": "Alesia Ramparts"
+    },
+    {
+      "key": "loc.loc_alesia.region",
+      "zh": "高卢腹地",
+      "en": "Central Gaul"
+    },
+    {
+      "key": "loc.loc_alps.name",
+      "zh": "阿尔卑斯北麓",
+      "en": "Northern Alpine Pass"
+    },
+    {
+      "key": "loc.loc_alps.region",
+      "zh": "高卢阿尔卑斯",
+      "en": "Cisalpine Frontier"
+    },
+    {
+      "key": "loc.loc_macedon.name",
+      "zh": "马其顿兵驿",
+      "en": "Garrison of Macedon"
+    },
+    {
+      "key": "loc.loc_macedon.region",
+      "zh": "巴尔干南麓",
+      "en": "Southern Balkans"
+    },
+    {
+      "key": "loc.loc_thermopylae.name",
+      "zh": "温泉关险道",
+      "en": "Thermopylae Pass"
+    },
+    {
+      "key": "loc.loc_thermopylae.region",
+      "zh": "希腊爱琴岸",
+      "en": "Aegean Coast of Greece"
+    },
+    {
+      "key": "loc.loc_ephesus.name",
+      "zh": "以弗所旧道",
+      "en": "Road of Ephesus"
+    },
+    {
+      "key": "loc.loc_ephesus.region",
+      "zh": "小亚细亚",
+      "en": "Anatolia"
+    },
+    {
+      "key": "loc.loc_antioch.name",
+      "zh": "安条克军械库",
+      "en": "Armory of Antioch"
+    },
+    {
+      "key": "loc.loc_antioch.region",
+      "zh": "叙利亚行省",
+      "en": "Roman Syria"
+    },
+    {
+      "key": "loc.loc_arabia.name",
+      "zh": "佩特拉商队",
+      "en": "Caravan of Petra"
+    },
+    {
+      "key": "loc.loc_arabia.region",
+      "zh": "阿拉伯北道",
+      "en": "Northern Arabia"
+    },
+    {
+      "key": "loc.loc_alexandria.name",
+      "zh": "亚历山大港商道",
+      "en": "Tradeway of Alexandria"
+    },
+    {
+      "key": "loc.loc_alexandria.region",
+      "zh": "埃及北岸",
+      "en": "Northern Egypt"
+    },
+    {
+      "key": "loc.loc_cyrene.name",
+      "zh": "昔兰尼哨站",
+      "en": "Outpost of Cyrene"
+    },
+    {
+      "key": "loc.loc_cyrene.region",
+      "zh": "北非利比亚",
+      "en": "Cyrenaica, North Africa"
+    },
+    {
+      "key": "loc.loc_carthage.name",
+      "zh": "迦太基外港",
+      "en": "Outer Harbor of Carthage"
+    },
+    {
+      "key": "loc.loc_carthage.region",
+      "zh": "北非突尼斯",
+      "en": "Tunisia, North Africa"
+    },
+    {
+      "key": "loc.loc_rome.name",
+      "zh": "罗马城",
+      "en": "Rome"
+    },
+    {
+      "key": "loc.loc_rome.region",
+      "zh": "拉丁姆平原",
+      "en": "Latium"
+    },
+    {
+      "key": "loc.loc_cannae.name",
+      "zh": "坎尼会战 · 前 216 年",
+      "en": "Battle of Cannae · 216 BC"
+    },
+    {
+      "key": "loc.loc_cannae.region",
+      "zh": "意大利普利亚",
+      "en": "Apulia, Italy"
+    },
+    {
+      "key": "worldmap.blacksmith.title",
+      "zh": "军团铁匠铺",
+      "en": "LEGIONARY BLACKSMITH"
+    },
+    {
+      "key": "worldmap.blacksmith.subtitle",
+      "zh": "锻造强化现有兵器（每级伤害 +18%）或解锁古典名兵",
+      "en": "Temper your arms (+18% DMG per level) or unlock famed Classical weapons."
+    },
+    {
+      "key": "worldmap.blacksmith.era2.title",
+      "zh": "王室铁匠铺",
+      "en": "ROYAL MEDIEVAL FORGE"
+    },
+    {
+      "key": "worldmap.blacksmith.era2.subtitle",
+      "zh": "锻造强化现有兵器（每级伤害 +18%）或解锁中世纪名兵",
+      "en": "Temper your arms (+18% DMG per level) or unlock famed Medieval weapons."
+    },
+    {
+      "key": "worldmap.blacksmith.era3.title",
+      "zh": "君士坦丁堡兵工厂",
+      "en": "CONSTANTINOPLE ARSENAL"
+    },
+    {
+      "key": "worldmap.blacksmith.era3.subtitle",
+      "zh": "锻造强化现有兵器（每级伤害 +18%）或解锁 1453 文艺复兴名兵",
+      "en": "Temper your arms (+18% DMG per level) or unlock 1453 Renaissance arms."
+    },
+    {
+      "key": "worldmap.blacksmith.btn.upgrade",
+      "zh": "锻造升级 ({0}金)",
+      "en": "FORGE +1 ({0}g)"
+    },
+    {
+      "key": "worldmap.blacksmith.btn.buy",
+      "zh": "购置兵器 ({0}金)",
+      "en": "ACQUIRE ({0}g)"
+    },
+    {
+      "key": "worldmap.blacksmith.btn.equip",
+      "zh": "装备",
+      "en": "EQUIP"
+    },
+    {
+      "key": "worldmap.blacksmith.btn.equipped",
+      "zh": "已装备",
+      "en": "EQUIPPED"
+    },
+    {
+      "key": "worldmap.blacksmith.max",
+      "zh": "已达满级",
+      "en": "MAX LEVEL"
+    },
+    {
+      "key": "worldmap.blacksmith.dmg",
+      "zh": "伤害 {0} → {1}",
+      "en": "DMG {0} → {1}"
+    },
+    {
+      "key": "worldmap.blacksmith.base_dmg",
+      "zh": "基础伤害 {0}",
+      "en": "Base DMG {0}"
+    },
+    {
+      "key": "worldmap.blacksmith.inherited_dmg",
+      "zh": "继承 +{0} · 伤害 {1}",
+      "en": "Inherits +{0} · DMG {1}"
+    },
+    {
+      "key": "worldmap.blacksmith.no_gold",
+      "zh": "金币不足",
+      "en": "NOT ENOUGH GOLD"
+    },
+    {
+      "key": "worldmap.merchant.title",
+      "zh": "地中海行商营帐",
+      "en": "MEDITERRANEAN MERCHANT"
+    },
+    {
+      "key": "worldmap.merchant.subtitle",
+      "zh": "主动道具装入战斗 HUD 快捷槽 [1][2]；被动遗物上限 6 枚",
+      "en": "Active items fill combat HUD slots [1][2]; hold up to 6 passive relics."
+    },
+    {
+      "key": "worldmap.merchant.sec.active",
+      "zh": "主动战具（HUD 快捷槽）",
+      "en": "ACTIVE WAR-GEAR (HUD SLOTS)"
+    },
+    {
+      "key": "worldmap.merchant.sec.relics",
+      "zh": "古战被动遗物（{0}/6）",
+      "en": "ANCIENT PASSIVE RELICS ({0}/6)"
+    },
+    {
+      "key": "worldmap.merchant.btn.buy",
+      "zh": "购买 ({0}金)",
+      "en": "BUY ({0}g)"
+    },
+    {
+      "key": "worldmap.merchant.owned",
+      "zh": "已持有",
+      "en": "OWNED"
+    },
+    {
+      "key": "worldmap.merchant.slots_full",
+      "zh": "槽位已满",
+      "en": "SLOTS FULL"
+    },
+    {
+      "key": "worldmap.loadout.title",
+      "zh": "军团行囊",
+      "en": "LEGIONARY LOADOUT"
+    },
+    {
+      "key": "worldmap.loadout.weapons",
+      "zh": "主副兵器",
+      "en": "WEAPONS"
+    },
+    {
+      "key": "worldmap.loadout.items",
+      "zh": "主动战具（[1] / [2] 使用）",
+      "en": "ACTIVE GEAR ([1] / [2] TO USE)"
+    },
+    {
+      "key": "worldmap.loadout.relics",
+      "zh": "被动遗物",
+      "en": "PASSIVE RELICS"
+    },
+    {
+      "key": "worldmap.loadout.empty",
+      "zh": "空",
+      "en": "EMPTY"
+    },
+    {
+      "key": "item.item_war_salve.name",
+      "zh": "军团止血膏",
+      "en": "Legion Salve"
+    },
+    {
+      "key": "item.item_war_salve.desc",
+      "zh": "立即回复 40% 生命，不耗战意；雕像休整自动补满。",
+      "en": "Restores 40% HP at no Fervor cost. Refills at Ares Shrines."
+    },
+    {
+      "key": "item.item_greek_fire_flask.name",
+      "zh": "希腊火投掷瓶",
+      "en": "Greek Fire Flask"
+    },
+    {
+      "key": "item.item_greek_fire_flask.desc",
+      "zh": "抛掷燃火陶瓶，落地炸裂并破盾。",
+      "en": "Hurl a fire flask; shatters on impact and breaks shields."
+    },
+    {
+      "key": "item.item_ares_draught.name",
+      "zh": "赤铁战意酒",
+      "en": "Draught of Mars"
+    },
+    {
+      "key": "item.item_ares_draught.desc",
+      "zh": "立即注入2格战意，宜于开场淬火破阵。",
+      "en": "Instantly grants 2 Fervor segments for Temper or bursts."
+    },
+    {
+      "key": "item.item_iron_smoke_pot.name",
+      "zh": "黑火药烟雾罐",
+      "en": "Powder Smoke Pot"
+    },
+    {
+      "key": "item.item_iron_smoke_pot.desc",
+      "zh": "释放浓烟短暂无敌，打断敌军远程瞄准。",
+      "en": "Bursts into smoke: brief invulnerability, breaks enemy aim."
+    },
+    {
+      "key": "relic.relic_wolf_brooch.name",
+      "zh": "罗马青铜狼首扣",
+      "en": "Capitoline Wolf Brooch"
+    },
+    {
+      "key": "relic.relic_wolf_brooch.desc",
+      "zh": "近战命中额外获得 20% 战意。",
+      "en": "Melee hits grant an additional 20% Fervor."
+    },
+    {
+      "key": "relic.relic_iron_laurel.name",
+      "zh": "焦铁月桂环",
+      "en": "Scorched Iron Laurel"
+    },
+    {
+      "key": "relic.relic_iron_laurel.desc",
+      "zh": "冲刺攻击或跳跃下劈命中额外回复 15 点战意，并提升 25% 破韧。",
+      "en": "Dash Attacks and Plunge Strikes grant +15 bonus Fervor and +25% poise break."
+    },
+    {
+      "key": "relic.relic_ash_medallion.name",
+      "zh": "火盆余烬徽章",
+      "en": "Brazier Ember Medallion"
+    },
+    {
+      "key": "relic.relic_ash_medallion.desc",
+      "zh": "击杀敌兵恢复 1 点生命。",
+      "en": "Slaying a foe restores 1 HP."
+    },
+    {
+      "key": "relic.relic_blood_whetstone.name",
+      "zh": "赤砂磨刀石",
+      "en": "Crimson Whetstone"
+    },
+    {
+      "key": "relic.relic_blood_whetstone.desc",
+      "zh": "主手近战武器伤害提升 15%。",
+      "en": "Melee weapon damage increased by 15%."
+    },
+    {
+      "key": "relic.relic_powder_horn.name",
+      "zh": "黄铜火药角",
+      "en": "Brass Powder Horn"
+    },
+    {
+      "key": "relic.relic_powder_horn.desc",
+      "zh": "副手远程武器伤害提升 22%，冷却缩短 15%。",
+      "en": "Ranged weapon damage increased by 22%; cooldown shortened by 15%."
+    },
+    {
+      "key": "relic.relic_phoenix_vow.name",
+      "zh": "止伤战誓印",
+      "en": "Vow of Endurance"
+    },
+    {
+      "key": "relic.relic_phoenix_vow.desc",
+      "zh": "施展「止伤」后 4 秒内获得护体减伤。",
+      "en": "Casting Staunch grants 4 seconds of protective resilience."
+    },
+    {
+      "key": "event.evt_e1_arab_caravan.location",
+      "zh": "叙利亚商道",
+      "en": "Syrian Trade Road"
+    },
+    {
+      "key": "event.evt_e1_arab_caravan.title",
+      "zh": "荒漠行商的铁箱",
+      "en": "The Desert Caravan's Iron Chest"
+    },
+    {
+      "key": "event.evt_e1_arab_caravan.body",
+      "zh": "黄昏沙尘中，一支武装商队停在破败的罗马里程碑旁。首领掀开油布，露出几柄未开刃的军团兵器与一袋染灰金币。",
+      "en": "At dusk, amid the blowing sand, an armed caravan halts beside a broken Roman milestone. Its captain draws back the oilcloth: new-forged legionary arms and a sack of ash-stained gold."
+    },
+    {
+      "key": "event.evt_e1_arab_caravan.choice.trade_gold",
+      "zh": "以 50 金币换取一瓶军团止血膏与 1 枚被动遗物",
+      "en": "Trade 50 gold for Legion Salve and 1 passive relic."
+    },
+    {
+      "key": "event.evt_e1_arab_caravan.choice.seize_supplies",
+      "zh": "以战神之名征用补给（硝烟 +1，获 70 金币）",
+      "en": "Seize supplies in the name of Mars (War Smoke +1, gain 70 gold)."
+    },
+    {
+      "key": "event.evt_e1_arab_caravan.choice.scout_calm",
+      "zh": "打听前线军情并绕道休整（硝烟 -1）",
+      "en": "Gather word of the front and take a resting detour (War Smoke -1)."
+    },
+    {
+      "key": "event.evt_e1_ruined_shrine.location",
+      "zh": "拉科尼亚山谷",
+      "en": "Laconian Valley"
+    },
+    {
+      "key": "event.evt_e1_ruined_shrine.title",
+      "zh": "熄灭的战神旧坛",
+      "en": "The Extinguished Altar of Mars"
+    },
+    {
+      "key": "event.evt_e1_ruined_shrine.body",
+      "zh": "断崖背风处立着一座青苔斑驳的玛尔斯旧像，石盆尚存余炭。",
+      "en": "In the lee of a broken cliff stands a moss-scarred idol of Mars; embers still linger in its stone basin."
+    },
+    {
+      "key": "event.evt_e1_ruined_shrine.choice.offer_blood",
+      "zh": "点燃残炭献祭战意（直接进入伏击战，胜后获高额金币与硝烟 +1）",
+      "en": "Kindle the embers with an offering of Fervor (enter an ambush battle; victory yields rich gold and War Smoke +1)."
+    },
+    {
+      "key": "event.evt_e1_ruined_shrine.choice.pray_forge",
+      "zh": "收集火盆赤砂打磨兵器（当前近战武器免费 +1 级，若满级则得 90 金）",
+      "en": "Gather the brazier's crimson sand and hone your weapon (current melee weapon +1 level free; 90 gold if already max)."
+    },
+    {
+      "key": "event.evt_e1_gaul_deserter.location",
+      "zh": "高卢林道",
+      "en": "Gallic Woodland Road"
+    },
+    {
+      "key": "event.evt_e1_gaul_deserter.title",
+      "zh": "迷途的军团斥候",
+      "en": "The Lost Legion Scout"
+    },
+    {
+      "key": "event.evt_e1_gaul_deserter.body",
+      "zh": "一名负伤的罗马斥候靠在枯树下，手中紧握半张标有阿莱西亚暗道的羊皮卷。",
+      "en": "A wounded Roman scout leans against a dead tree, clutching half a parchment map marked with the hidden ways of Alesia."
+    },
+    {
+      "key": "event.evt_e1_gaul_deserter.choice.save_scout",
+      "zh": "分出干粮救治斥候（硝烟 -1，获 45 金币）",
+      "en": "Share rations and tend the scout (War Smoke -1, gain 45 gold)."
+    },
+    {
+      "key": "event.evt_e1_gaul_deserter.choice.take_map",
+      "zh": "接过暗道密图直插敌后（获赤铁战意酒，硝烟 +1）",
+      "en": "Take the secret map and strike behind enemy lines (gain Draught of Mars, War Smoke +1)."
+    },
+    {
+      "key": "worldmap.event.result.done",
+      "zh": "事件已决断 · 战局推进",
+      "en": "Decision Sealed · The Campaign Moves On"
+    },
+    {
+      "key": "worldmap.event.not_enough_gold",
+      "zh": "金币不足，无法以此抉择交易",
+      "en": "Not enough gold for this trade."
+    },
+    {
+      "key": "battle.victory.title",
+      "zh": "战役大捷",
+      "en": "BATTLE VICTORY"
+    },
+    {
+      "key": "battle.victory.spoils",
+      "zh": "缴获军资：+{0} 金币",
+      "en": "Spoils of War: +{0} Gold"
+    },
+    {
+      "key": "battle.victory.return",
+      "zh": "返回世界地图",
+      "en": "RETURN TO WORLD MAP"
+    },
+    {
+      "key": "boss.victory.title",
+      "zh": "坎尼大捷 · 古典时代功成",
+      "en": "VICTORY AT CANNAE · CLASSICAL ERA CONQUERED"
+    },
+    {
+      "key": "boss.victory.subtitle",
+      "zh": "汉尼拔与重甲战象已溃。跨入中世纪前，择一处军营休整备战：",
+      "en": "Hannibal and Surus are broken. Before marching into the Medieval Era, choose one camp visit:"
+    },
+    {
+      "key": "boss.victory.era2.title",
+      "zh": "阿金库尔大捷 · 中世纪功成",
+      "en": "VICTORY AT AGINCOURT · MEDIEVAL ERA CONQUERED"
+    },
+    {
+      "key": "boss.victory.era2.subtitle",
+      "zh": "阿金库尔铁甲统帅与长弓阵列已溃。班师凯旋前，择一处军营犒赏休整：",
+      "en": "The Iron Commander and longbow line are broken. Before your triumph, choose one camp visit:"
+    },
+    {
+      "key": "worldmap.btn.reset",
+      "zh": "新战役",
+      "en": "NEW RUN"
+    },
+    {
+      "key": "worldmap.btn.quit",
+      "zh": "退出",
+      "en": "QUIT"
+    },
+    {
+      "key": "boss.victory.choose_blacksmith",
+      "zh": "锻造升级兵器，将强化等级无缝继承至中世纪征程。",
+      "en": "Forge & upgrade arms — upgrades carry over into the Medieval Era."
+    },
+    {
+      "key": "boss.victory.choose_merchant",
+      "zh": "采购主动战具与被动遗物，补足跨时代远征军备。",
+      "en": "Stock active tools & passive relics for the next era's campaign."
+    },
+    {
+      "key": "era1.complete.title",
+      "zh": "古典时代全境肃清",
+      "en": "CLASSICAL ERA CONQUERED"
+    },
+    {
+      "key": "era1.complete.body",
+      "zh": "战神圣火燃遍地中海。跨入第二时代「中世纪」，主角着装已自动切换为冷银暗铁骑士战甲。",
+      "en": "The flame of Ares burns across the Mediterranean. Marching into Era II — the Medieval Era — your raiment shifts to cold-iron knight plate."
+    },
+    {
+      "key": "worldmap.btn.advance_era2",
+      "zh": "跨入第二时代 · 中世纪",
+      "en": "MARCH TO ERA II · MEDIEVAL"
+    },
+    {
+      "key": "worldmap.btn.advance_era3",
+      "zh": "跨入第三时代 · 1453 文艺复兴",
+      "en": "MARCH TO ERA III · RENAISSANCE 1453"
+    },
+    {
+      "key": "worldmap.pref.era2.title",
+      "zh": "所处中世纪，你所追求的是……",
+      "en": "In the Medieval Era, what do you seek..."
+    },
+    {
+      "key": "worldmap.pref.era3.title",
+      "zh": "所处文艺复兴 · 1453 围城，你所追求的是……",
+      "en": "In Renaissance 1453, what do you seek..."
+    },
+    {
+      "key": "worldmap.node.boss.era2",
+      "zh": "时代终战 · 阿金库尔泥战",
+      "en": "ERA BOSS · BATTLE OF AGINCOURT"
+    },
+    {
+      "key": "worldmap.node.boss.era3",
+      "zh": "时代终战 · 1453 圣罗曼努斯门",
+      "en": "ERA BOSS · GATE OF ST. ROMANUS 1453"
+    },
+    {
+      "key": "worldmap.era2.stage_preview.title",
+      "zh": "中世纪战区筹备中",
+      "en": "MEDIEVAL BATTLEFIELD IN PREPARATION"
+    },
+    {
+      "key": "worldmap.era2.stage_preview.body",
+      "zh": "「{0}」实体战斗关卡即将开启建设。你可先以先遣演练结算本场战役战果，继续体验中世纪世界地图、锻造中世纪名兵与推演至 1415 阿金库尔终战。",
+      "en": "The playable stage for \"{0}\" is next on the construction slate. You may resolve a vanguard skirmish now to keep exploring the Medieval World Map, forging knightly arms, and marching toward Agincourt 1415."
+    },
+    {
+      "key": "worldmap.era2.stage_preview.btn",
+      "zh": "先遣演练 · 结算战果 (+{0}金)",
+      "en": "VANGUARD SKIRMISH · CLAIM SPOILS (+{0}g)"
+    },
+    {
+      "key": "era2.complete.title",
+      "zh": "中世纪全境肃清 · 阿金库尔大捷",
+      "en": "MEDIEVAL ERA CONQUERED · VICTORY AT AGINCOURT"
+    },
+    {
+      "key": "era2.complete.body",
+      "zh": "铁雨止息，长弓阵列已溃。从温泉关、阿莱西亚、坎尼到奥尔良、阿卡与阿金库尔，你已征服第一时代与第二时代全境战线！可随时开启新一轮双时代远征。",
+      "en": "The iron rain ceases and the longbow line is broken. From Thermopylae, Alesia, and Cannae to Orléans, Acre, and Agincourt, you have conquered both Era I and Era II! Start a new campaign anytime."
+    },
+    {
+      "key": "era3.complete.title",
+      "zh": "文艺复兴全境肃清 · 1453 圣罗曼努斯门终战",
+      "en": "RENAISSANCE CONQUERED · GATE OF ST. ROMANUS 1453"
+    },
+    {
+      "key": "era3.complete.body",
+      "zh": "硝烟散尽，千年帝都的烽火铸就传奇。第四时代「工业时代 · 拿破仑铁火」待命启幕。",
+      "en": "Through cannon smoke and fire, the millennium city stands in legend. Era IV — Industrial Era Napoleonic Wars — awaits."
+    },
+    {
+      "key": "battle.victory.smoke_status",
+      "zh": "当前硝烟值：{0}/{1}",
+      "en": "War Smoke: {0}/{1}"
+    },
+    {
+      "key": "battle.victory.smoke_full",
+      "zh": "硝烟已满 · 返图即启时代终战！",
+      "en": "War Smoke Full · Era Boss Awaits on the Map!"
+    },
+    {
+      "key": "battle.victory.continue_hint",
+      "zh": "点击按钮或按 [Enter / Space] 返回世界地图",
+      "en": "Click or press [Enter / Space] to return to the World Map"
+    },
+    {
+      "key": "loc.loc_e2_toledo.name",
+      "zh": "托莱多古堡",
+      "en": "Keep of Toledo"
+    },
+    {
+      "key": "loc.loc_e2_toledo.region",
+      "zh": "卡斯蒂利亚",
+      "en": "Castile, Iberia"
+    },
+    {
+      "key": "loc.loc_e2_orleans.name",
+      "zh": "奥尔良石桥",
+      "en": "Orléans Siege Bridge"
+    },
+    {
+      "key": "loc.loc_e2_orleans.region",
+      "zh": "法兰西腹地",
+      "en": "Central France"
+    },
+    {
+      "key": "loc.loc_e2_venice.name",
+      "zh": "威尼斯商港",
+      "en": "Port of Venice"
+    },
+    {
+      "key": "loc.loc_e2_venice.region",
+      "zh": "亚得里亚海",
+      "en": "Adriatic Sea"
+    },
+    {
+      "key": "loc.loc_e2_cyprus.name",
+      "zh": "塞浦路斯补给港",
+      "en": "Outpost of Cyprus"
+    },
+    {
+      "key": "loc.loc_e2_cyprus.region",
+      "zh": "东地中海",
+      "en": "Eastern Mediterranean"
+    },
+    {
+      "key": "loc.loc_e2_acre.name",
+      "zh": "阿卡攻城营",
+      "en": "Siege of Acre"
+    },
+    {
+      "key": "loc.loc_e2_acre.region",
+      "zh": "黎凡特海岸",
+      "en": "Levantine Coast"
+    },
+    {
+      "key": "loc.loc_e2_damascus.name",
+      "zh": "大马士革铁坊",
+      "en": "Damascus Steel Forge"
+    },
+    {
+      "key": "loc.loc_e2_damascus.region",
+      "zh": "叙利亚内陆",
+      "en": "Inland Syria"
+    },
+    {
+      "key": "loc.loc_e2_constantinople.name",
+      "zh": "君士坦丁堡驿站",
+      "en": "Constantinople Crossroads"
+    },
+    {
+      "key": "loc.loc_e2_constantinople.region",
+      "zh": "博斯普鲁斯",
+      "en": "Bosphorus Strait"
+    },
+    {
+      "key": "loc.loc_e2_buda.name",
+      "zh": "布达城关",
+      "en": "Citadel of Buda"
+    },
+    {
+      "key": "loc.loc_e2_buda.region",
+      "zh": "匈牙利平原",
+      "en": "Hungarian Plain"
+    },
+    {
+      "key": "loc.loc_e2_vienna.name",
+      "zh": "维也纳铁堡",
+      "en": "Iron Keep of Vienna"
+    },
+    {
+      "key": "loc.loc_e2_vienna.region",
+      "zh": "中欧行省",
+      "en": "Central Europe"
+    },
+    {
+      "key": "loc.loc_e2_lubeck.name",
+      "zh": "吕贝克商盟",
+      "en": "Hanseatic Lübeck"
+    },
+    {
+      "key": "loc.loc_e2_lubeck.region",
+      "zh": "波罗的海",
+      "en": "Baltic Coast"
+    },
+    {
+      "key": "loc.loc_e2_york.name",
+      "zh": "约克军营",
+      "en": "Garrison of York"
+    },
+    {
+      "key": "loc.loc_e2_york.region",
+      "zh": "英格兰北部",
+      "en": "Northern England"
+    },
+    {
+      "key": "loc.loc_e2_london.name",
+      "zh": "伦敦塔港",
+      "en": "Tower of London"
+    },
+    {
+      "key": "loc.loc_e2_london.region",
+      "zh": "英格兰泰晤士",
+      "en": "Thames, England"
+    },
+    {
+      "key": "loc.loc_e2_agincourt.name",
+      "zh": "阿金库尔泥战 · 1415 年",
+      "en": "Battle of Agincourt · 1415"
+    },
+    {
+      "key": "loc.loc_e2_agincourt.region",
+      "zh": "法兰西北部",
+      "en": "Northern France"
+    },
+    {
+      "key": "loc.loc_e3_florence.name",
+      "zh": "佛罗伦萨佣兵营",
+      "en": "Florentine Condottieri Camp"
+    },
+    {
+      "key": "loc.loc_e3_florence.region",
+      "zh": "托斯卡纳",
+      "en": "Tuscany"
+    },
+    {
+      "key": "loc.loc_e3_genoa.name",
+      "zh": "热那亚商港",
+      "en": "Port of Genoa"
+    },
+    {
+      "key": "loc.loc_e3_genoa.region",
+      "zh": "利古里亚海",
+      "en": "Ligurian Sea"
+    },
+    {
+      "key": "loc.loc_e3_venice.name",
+      "zh": "威尼斯兵工厂",
+      "en": "Venetian Arsenal"
+    },
+    {
+      "key": "loc.loc_e3_venice.region",
+      "zh": "亚得里亚海",
+      "en": "Adriatic Sea"
+    },
+    {
+      "key": "loc.loc_e3_ragusa.name",
+      "zh": "拉古萨炮垒",
+      "en": "Ragusa Bastion"
+    },
+    {
+      "key": "loc.loc_e3_ragusa.region",
+      "zh": "达尔马提亚",
+      "en": "Dalmatia"
+    },
+    {
+      "key": "loc.loc_e3_corfu.name",
+      "zh": "科孚要塞",
+      "en": "Fortress of Corfu"
+    },
+    {
+      "key": "loc.loc_e3_corfu.region",
+      "zh": "爱奥尼亚海",
+      "en": "Ionian Sea"
+    },
+    {
+      "key": "loc.loc_e3_crete.name",
+      "zh": "克里特补给港",
+      "en": "Candia Supply Port"
+    },
+    {
+      "key": "loc.loc_e3_crete.region",
+      "zh": "爱琴海南岸",
+      "en": "Southern Aegean"
+    },
+    {
+      "key": "loc.loc_e3_rhodes.name",
+      "zh": "罗德岛圣城",
+      "en": "Citadel of Rhodes"
+    },
+    {
+      "key": "loc.loc_e3_rhodes.region",
+      "zh": "东地中海",
+      "en": "Eastern Mediterranean"
+    },
+    {
+      "key": "loc.loc_e3_chios.name",
+      "zh": "希俄斯火药港",
+      "en": "Chios Powder Port"
+    },
+    {
+      "key": "loc.loc_e3_chios.region",
+      "zh": "爱琴海东岸",
+      "en": "Eastern Aegean"
+    },
+    {
+      "key": "loc.loc_e3_thessalonica.name",
+      "zh": "塞萨洛尼基",
+      "en": "Thessalonica"
+    },
+    {
+      "key": "loc.loc_e3_thessalonica.region",
+      "zh": "马其顿",
+      "en": "Macedonia"
+    },
+    {
+      "key": "loc.loc_e3_gallipoli.name",
+      "zh": "加里波利海峡",
+      "en": "Strait of Gallipoli"
+    },
+    {
+      "key": "loc.loc_e3_gallipoli.region",
+      "zh": "达达尼尔",
+      "en": "Dardanelles"
+    },
+    {
+      "key": "loc.loc_e3_theodosian.name",
+      "zh": "狄奥多西三重断墙",
+      "en": "Theodosian Triple Walls"
+    },
+    {
+      "key": "loc.loc_e3_theodosian.region",
+      "zh": "君士坦丁堡西陆墙",
+      "en": "Western Land Walls"
+    },
+    {
+      "key": "loc.loc_e3_goldenhorn.name",
+      "zh": "金角湾铁链港",
+      "en": "Golden Horn Chain Harbor"
+    },
+    {
+      "key": "loc.loc_e3_goldenhorn.region",
+      "zh": "博斯普鲁斯海峡",
+      "en": "Bosphorus Strait"
+    },
+    {
+      "key": "loc.loc_e3_stromanus.name",
+      "zh": "圣罗曼努斯门 · 1453 年",
+      "en": "Gate of St. Romanus · 1453"
+    },
+    {
+      "key": "loc.loc_e3_stromanus.region",
+      "zh": "君士坦丁堡主缺口",
+      "en": "Main Breach, Constantinople"
+    },
+    {
+      "key": "event.evt_e2_venetian_galley.location",
+      "zh": "威尼斯外港",
+      "en": "Venetian Harbor"
+    },
+    {
+      "key": "event.evt_e2_venetian_galley.title",
+      "zh": "暴雨中的威尼斯战船",
+      "en": "The Venetian Galley in the Squall"
+    },
+    {
+      "key": "event.evt_e2_venetian_galley.body",
+      "zh": "一艘满载十字军军械的威尼斯商船避雨靠岸，船长愿以暗市行价换取通行印信。",
+      "en": "A Venetian galley laden with siege-stores shelters from the squall; its captain offers dark-market trade for safe passage."
+    },
+    {
+      "key": "event.evt_e2_venetian_galley.choice.trade_gold",
+      "zh": "以 60 金币购入希腊火投掷瓶与 1 枚被动遗物",
+      "en": "Trade 60 gold for a Greek Fire Flask and 1 passive relic."
+    },
+    {
+      "key": "event.evt_e2_venetian_galley.choice.levy_tithe",
+      "zh": "以军税征用船舱铁锭（硝烟 +1，获 85 金币）",
+      "en": "Levy a war tithe on the hold's iron (War Smoke +1, gain 85 gold)."
+    },
+    {
+      "key": "event.evt_e2_venetian_galley.choice.shelter_storm",
+      "zh": "借港修整并探听英法军情（硝烟 -1）",
+      "en": "Shelter in port and gather news of the front (War Smoke -1)."
+    },
+    {
+      "key": "event.evt_e2_templar_chapel.location",
+      "zh": "布达雨夜旧堂",
+      "en": "Rain-Swept Chapel of Buda"
+    },
+    {
+      "key": "event.evt_e2_templar_chapel.title",
+      "zh": "熄灭的骑士圣堂火盆",
+      "en": "The Cold Brazier of the Knight's Chapel"
+    },
+    {
+      "key": "event.evt_e2_templar_chapel.body",
+      "zh": "风雨拍打着破损彩窗，战神黑铁雕像脚下仍堆着未燃尽的铁炭与精锻磨刀石。",
+      "en": "Rain lashes shattered glass; beneath an iron statue of Ares lie smoldering coals and a fine whetstone."
+    },
+    {
+      "key": "event.evt_e2_templar_chapel.choice.pray_forge",
+      "zh": "借余烬淬炼主手兵器（当前近战武器免费 +1 级，满级得 110 金）",
+      "en": "Temper your main weapon in the embers (+1 melee level free; 110 gold if max)."
+    },
+    {
+      "key": "event.evt_e2_templar_chapel.choice.take_vial",
+      "zh": "带走祭坛战意圣酒并急行军（获赤铁战意酒，硝烟 +1）",
+      "en": "Claim the altar's Draught of Mars and force-march (War Smoke +1)."
+    },
+    {
+      "key": "event.evt_e2_calais_bowyer.location",
+      "zh": "英吉利海峡岸",
+      "en": "Shore of the English Channel"
+    },
+    {
+      "key": "event.evt_e2_calais_bowyer.title",
+      "zh": "加莱雨夜的制弓老匠",
+      "en": "The Bowyer of Calais in the Rain"
+    },
+    {
+      "key": "event.evt_e2_calais_bowyer.body",
+      "zh": "泥泞哨道旁，一名弃军的老制弓匠正在火堆边烘烤紫杉长弓与军团药膏。",
+      "en": "Beside a muddy watch-road, a veteran bowyer dries yew staves and jars of salve by a low fire."
+    },
+    {
+      "key": "event.evt_e2_calais_bowyer.choice.aid_bowyer",
+      "zh": "赠予火炭护其渡海（硝烟 -1，获 55 金币）",
+      "en": "Share coals and escort him to the pier (War Smoke -1, gain 55 gold)."
+    },
+    {
+      "key": "event.evt_e2_calais_bowyer.choice.buy_salve",
+      "zh": "以 45 金币换取军团止血膏（硝烟 0）",
+      "en": "Trade 45 gold for a jar of Legion Salve (War Smoke 0)."
+    },
+    {
+      "key": "worldmap.blacksmith.inherited",
+      "zh": "继承 +{0}",
+      "en": "Inherits +{0}"
+    },
+    {
+      "key": "worldmap.broadcast.title",
+      "zh": "战鼓雷鸣 · 即将踏入战场",
+      "en": "WAR DRUMS · MARCHING TO BATTLE"
+    },
+    {
+      "key": "worldmap.broadcast.boss_title",
+      "zh": "时代终战 · 强敌临阵",
+      "en": "ERA BOSS BATTLE · FACE YOUR FOE"
+    },
+    {
+      "key": "worldmap.broadcast.auto_hint",
+      "zh": "点击「踏入战场」立即出征，或 2 秒后自动进阵…",
+      "en": "Click Enter Battle to march now, or advancing shortly..."
+    },
+    {
+      "key": "worldmap.tooltip.melee",
+      "zh": "主手近战兵器",
+      "en": "MELEE WEAPON"
+    },
+    {
+      "key": "worldmap.tooltip.ranged",
+      "zh": "副手远程兵器",
+      "en": "RANGED WEAPON"
+    },
+    {
+      "key": "worldmap.tooltip.active_item",
+      "zh": "主动战具 · 按 [1] / [2] 施放",
+      "en": "ACTIVE GEAR · PRESS [1] / [2]"
+    },
+    {
+      "key": "worldmap.tooltip.relic",
+      "zh": "被动遗物 · 常驻生效",
+      "en": "PASSIVE RELIC · ALWAYS ACTIVE"
+    },
+    {
+      "key": "worldmap.tooltip.weapon_stats",
+      "zh": "当前伤害：{0}  |  破韧：{1}  |  命中战意：+{2}",
+      "en": "DMG: {0}  |  Poise: {1}  |  Fervor: +{2}"
+    },
+    {
+      "key": "worldmap.tooltip.item_charges",
+      "zh": "每战可用 {0}次（阿瑞斯雕像休整自动补回）",
+      "en": "Charges per stage: {0} (restored at Ares Shrines)"
+    },
+    {
+      "key": "worldmap.tooltip.hover_hint",
+      "zh": "鼠标停留在任意物品上可查看详细效果",
+      "en": "Hover over any weapon, gear, or relic to inspect details"
+    },
+    {
+      "key": "hud.toast.item_used",
+      "zh": "已使用：{0}",
+      "en": "Used: {0}"
+    },
+    {
+      "key": "hud.toast.item_empty",
+      "zh": "道具次数已耗尽（阿瑞斯雕像休整可补充）",
+      "en": "No charges left (rest at an Ares Shrine to replenish)."
+    },
+    {
+      "key": "worldmap.pref.era4.title",
+      "zh": "第四时代 · 选择行军偏好",
+      "en": "Era IV · Choose your route"
+    },
+    {
+      "key": "worldmap.era.4.title",
+      "zh": "第四时代 · 拿破仑战争",
+      "en": "Era IV · Napoleonic Wars"
+    },
+    {
+      "key": "trial.stage.title",
+      "zh": "战役推演",
+      "en": "Campaign simulation"
+    },
+    {
+      "key": "trial.stage.body",
+      "zh": "{0} 尚无实战场景。按下方按钮模拟胜利并继续。",
+      "en": "{0} has no playable scene yet. Simulate victory to continue."
+    },
+    {
+      "key": "trial.era2.complete",
+      "zh": "阿金库尔战役结束，可以进入第三时代。",
+      "en": "Agincourt is over. Advance to Era III."
+    },
+    {
+      "key": "trial.boss.title",
+      "zh": "终战推演完成",
+      "en": "Final battle simulation complete"
+    },
+    {
+      "key": "trial.boss.subtitle",
+      "zh": "选择一处补给后结束本时代。",
+      "en": "Choose a shop to finish this era."
+    },
+    {
+      "key": "trial.smith",
+      "zh": "帝国军械库",
+      "en": "Imperial arsenal"
+    },
+    {
+      "key": "era4.complete.title",
+      "zh": "第四时代推演完成",
+      "en": "Era IV simulation complete"
+    },
+    {
+      "key": "era4.complete.body",
+      "zh": "四个时代的战役流程已走完。",
+      "en": "The four-era campaign route is complete."
+    }
   ]
 }

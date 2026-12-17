@@ -28,7 +28,11 @@ namespace EpochOfWar.Combat
 
             lastHero = hero;
             lastRespawnStep = now;
-            hero.KillImmediate();
+            var campaign = EpochOfWar.Core.RunStateService.Active;
+            if (campaign != null && campaign.LateTrial)
+                hero.RecoverFromFall(campaign.Data.Trial.fallDamage);
+            else
+                hero.KillImmediate();
         }
     }
 }

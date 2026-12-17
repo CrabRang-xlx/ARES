@@ -210,8 +210,8 @@ namespace EpochOfWar.Combat
             EnemyData enemy = database.GetEnemy(enemyId);
             if (enemy == null)
                 throw new ArgumentException($"Unknown enemy ID '{enemyId}'.", nameof(enemyId));
-            if (enemy.attackDamage != HostileArrowProjectile.DevPhaseAttackDamage)
-                throw new InvalidOperationException($"Enemy '{enemyId}' violates the development attack damage lock.");
+            if (enemy.attackDamage != (GameDataLoader.BalancePreview ? enemy.previewDamage : 1) || enemy.attackDamage <= 0)
+                throw new InvalidOperationException($"Enemy '{enemyId}' violates the active damage profile.");
 
             if (colliders == null)
             {
@@ -635,7 +635,7 @@ namespace EpochOfWar.Combat
             nextWarCryAt = now + buff.cooldownSeconds;
             Vector3 origin = transform.position;
             float radiusSquared = buff.radius * buff.radius;
-            foreach (EnemyUnitController ally in FindObjectsByType<EnemyUnitController>())
+            foreach (EnemyUnitController ally in FindObjectsByType<EnemyUnitController>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (ally.gameObject.scene != gameObject.scene || !ally.IsAlive ||
                     ally.data.faction != data.faction ||
@@ -816,7 +816,7 @@ namespace EpochOfWar.Combat
                 if (arrow.IsActive)
                     continue;
 
-                arrow.Launch(origin, velocity, gameObject, projectile);
+                arrow.Launch(origin, velocity, gameObject, projectile, data.attackDamage);
                 OnHostileProjectileReleased?.Invoke(origin, facingRight, data.attackDamage);
                 break;
             }
@@ -844,9 +844,9 @@ namespace EpochOfWar.Combat
         {
             if (body)
             {
-                Vector2 velocity = body.linearVelocity;
+                Vector2 velocity = body.velocity;
                 velocity.x = speed;
-                body.linearVelocity = velocity;
+                body.velocity = velocity;
             }
             else if (speed != 0f)
             {
@@ -882,7 +882,18 @@ namespace EpochOfWar.Combat
             Vector2 center = (Vector2)bounds.center + direction * range * 0.5f;
             var size = new Vector2(range, bounds.size.y);
             int count = Physics2D.OverlapBox(center, size, 0f, playerFilter, playerHits);
-            var payload = new DamagePayload(data.attackDamage, 0, direction, rules.knockbackImpulse,
+            int amount = data.attackDamage;
+            if (database.Trial != null)
+            {
+                if (enemyId == "enm_e3_elite_admiral_corsair")
+                {
+                    if (ActiveMove == EnemyMoveId.ShieldBash) amount = database.Trial.heavyEnemy;
+                    if (ActiveMove == EnemyMoveId.ImperialSweep) amount = database.Trial.fireline;
+                }
+                if (enemyId == "enm_e3_elite_janissary_gunner" && ActiveMove == EnemyMoveId.OverheadCleave)
+                    amount = database.Trial.heavyEnemy;
+            }
+            var payload = new DamagePayload(amount, 0, direction, rules.knockbackImpulse,
                 false, 0, 0, gameObject, false);
             for (int i = 0; i < count; i++)
             {
@@ -994,20 +1005,21 @@ namespace EpochOfWar.Combat
             }
 
             if (isSettlingCorpse)
-                body.linearVelocity = new Vector2(payload.Direction.x * 2.2f, body.linearVelocity.y);
+                body.velocity = new Vector2(payload.Direction.x * 2.2f, body.velocity.y);
             else
                 FinishCorpseSettling();
 
-            if (payload.IsPlayerAttack && payload.Source &&
+            int gold = HeroVitalsAndFervor.AwardTrialKill(this, enemyId, data.isElite, payload, data.goldFirstClear);
+            if (!GameDataLoader.BalancePreview && payload.IsPlayerAttack && payload.Source &&
                 payload.Source.GetComponentInParent<HeroVitalsAndFervor>() is HeroVitalsAndFervor hero)
-                hero.Gold += data.goldFirstClear;
-            CombatEventBus.RaiseEnemyKilled(enemyId, data.isElite, data.goldFirstClear);
+                hero.Gold += gold;
+            CombatEventBus.RaiseEnemyKilled(enemyId, data.isElite, gold);
         }
 
         private void TickCorpse(double now)
         {
             Bounds bounds = BodyBounds;
-            bool grounded = Mathf.Abs(body.linearVelocity.y) < 0.08f &&
+            bool grounded = Mathf.Abs(body.velocity.y) < 0.08f &&
                 Physics2D.Raycast(bounds.center, Vector2.down, bounds.extents.y + 0.12f, groundMask).collider;
             if (grounded || now >= corpseSettleDeadline)
                 FinishCorpseSettling();
@@ -1018,7 +1030,7 @@ namespace EpochOfWar.Combat
             isSettlingCorpse = false;
             if (body)
             {
-                body.linearVelocity = Vector2.zero;
+                body.velocity = Vector2.zero;
                 body.angularVelocity = 0f;
                 body.simulated = false;
             }

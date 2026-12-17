@@ -1,0 +1,232 @@
+{
+  "upgrade": 0.12,
+  "hurt": 6,
+  "heal": 0.25,
+  "enchant": 9,
+  "multiplier": 1.25,
+  "cryCooldown": 9,
+  "cryDuration": 4,
+  "lateSmoke": 8,
+  "forgeLimit": 3,
+  "forgeGold": [
+    90,
+    110
+  ],
+  "bomb": [
+    45,
+    55,
+    65,
+    75
+  ],
+  "hornCooldown": 0.9,
+  "gainCap": 20,
+  "volley": 0.35,
+  "edict": 0.18,
+  "breaker": 0.1,
+  "weapons": [
+    {
+      "id": "wep_e1_gladius",
+      "gain": 10,
+      "baseDamage": 14,
+      "reach": 26
+    },
+    {
+      "id": "wep_e1_pilum",
+      "gain": 13,
+      "baseDamage": 16,
+      "reach": 64
+    },
+    {
+      "id": "wep_e1_bronze_axe",
+      "gain": 16,
+      "baseDamage": 24,
+      "reach": 32
+    },
+    {
+      "id": "wep_e1_recurve_bow",
+      "gain": 8,
+      "baseDamage": 22,
+      "reach": 0
+    },
+    {
+      "id": "wep_e2_longsword",
+      "gain": 10,
+      "baseDamage": 20,
+      "reach": 32
+    },
+    {
+      "id": "wep_e2_halberd",
+      "gain": 13,
+      "baseDamage": 23,
+      "reach": 68
+    },
+    {
+      "id": "wep_e2_warhammer",
+      "gain": 16,
+      "baseDamage": 29,
+      "reach": 34
+    },
+    {
+      "id": "wep_e2_arbalest",
+      "gain": 8,
+      "baseDamage": 34,
+      "reach": 0
+    },
+    {
+      "id": "wep_e3_kilij",
+      "gain": 10,
+      "baseDamage": 27,
+      "reach": 33
+    },
+    {
+      "id": "wep_e3_partisan",
+      "gain": 13,
+      "baseDamage": 29,
+      "reach": 68
+    },
+    {
+      "id": "wep_e3_zweihander",
+      "gain": 16,
+      "baseDamage": 38,
+      "reach": 42
+    },
+    {
+      "id": "wep_e3_arquebus",
+      "gain": 8,
+      "baseDamage": 46,
+      "reach": 0
+    },
+    {
+      "id": "wep_e3_handcannon",
+      "gain": 8,
+      "baseDamage": 56,
+      "reach": 0
+    },
+    {
+      "id": "wep_e4_cavalry_saber",
+      "gain": 10,
+      "baseDamage": 34,
+      "reach": 35
+    },
+    {
+      "id": "wep_e4_bayonet_musket",
+      "gain": 13,
+      "baseDamage": 36,
+      "reach": 68
+    },
+    {
+      "id": "wep_e4_flintlock_pistol",
+      "gain": 8,
+      "baseDamage": 58,
+      "reach": 0
+    },
+    {
+      "id": "wep_e4_blunderbuss",
+      "gain": 8,
+      "baseDamage": 72,
+      "reach": 0
+    }
+  ],
+  "salve": 0.35,
+  "laurel": 4,
+  "medallion": 3,
+  "horn": 0.18,
+  "healCaps": [
+    30,
+    33,
+    39,
+    45
+  ],
+  "lateRewards": [
+    230,
+    245,
+    262,
+    290
+  ],
+  "lateBossGold": [
+    260,
+    0
+  ],
+  "rosterSizes": [
+    10,
+    11,
+    13,
+    15
+  ],
+  "waveSize": 2,
+  "fallDamage": 10,
+  "heavyEnemy": 18,
+  "fireline": 12,
+  "era4Enemies": [
+    {
+      "id": "enm_e4_line",
+      "eraOrder": 4,
+      "faction": "Era4",
+      "role": "Infantry",
+      "isElite": false,
+      "nameZh": "线列兵",
+      "maxHp": 68,
+      "attackDamage": 11,
+      "previewDamage": 11,
+      "poise": 18,
+      "goldFirstClear": 14,
+      "trialGold": 14
+    },
+    {
+      "id": "enm_e4_bayonet",
+      "eraOrder": 4,
+      "faction": "Era4",
+      "role": "Infantry",
+      "isElite": false,
+      "nameZh": "刺刀兵",
+      "maxHp": 90,
+      "attackDamage": 13,
+      "previewDamage": 13,
+      "poise": 32,
+      "goldFirstClear": 14,
+      "trialGold": 14
+    },
+    {
+      "id": "enm_e4_flag",
+      "eraOrder": 4,
+      "faction": "Era4",
+      "role": "Infantry",
+      "isElite": false,
+      "nameZh": "旗手",
+      "maxHp": 60,
+      "attackDamage": 8,
+      "previewDamage": 8,
+      "poise": 16,
+      "goldFirstClear": 14,
+      "trialGold": 14
+    },
+    {
+      "id": "enm_e4_grenadier",
+      "eraOrder": 4,
+      "faction": "Era4",
+      "role": "Infantry",
+      "isElite": false,
+      "nameZh": "掷弹兵",
+      "maxHp": 82,
+      "attackDamage": 15,
+      "previewDamage": 15,
+      "poise": 26,
+      "goldFirstClear": 14,
+      "trialGold": 14
+    },
+    {
+      "id": "enm_e4_bridge_cmd",
+      "eraOrder": 4,
+      "faction": "Era4",
+      "role": "StageEndElite",
+      "isElite": true,
+      "nameZh": "铁桥阵地指挥官",
+      "maxHp": 390,
+      "attackDamage": 17,
+      "previewDamage": 17,
+      "poise": 120,
+      "goldFirstClear": 80,
+      "trialGold": 80
+    }
+  ]
+}

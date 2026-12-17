@@ -1,71 +1,41 @@
-# Epoch of War（战神征途 / ARES）
+# 战神征途 · Unity 2022 数值试跑版
 
-> 一款基于 **Unity 6 (6000.6.7f1, URP 2D)** 开发的横版像素动作 × 历史战棋世界地图游戏。当前版本完整串联 **第一时代（古典时代）** 与 **第二时代（中世纪）** 全流程，支持实时 **中 / 英双语切换**。
+2026 年 12 月 17 日。基于 [ARES 84494add](https://github.com/MIJIHa0/ARES/tree/84494addd0eba430586506262be258abcfc0eb7b) 和《战神征途_数值调整.docx》。这份说明针对迁移副本，Docs 中的原版资料仅供对照。
 
----
+## 编辑器地图预览
 
-## 当前包含内容（Era I + Era II 完整闭环）
+打开 WorldMap_Main 场景时默认显示静态底图。菜单 Epoch of War → World Map Preview 可切换本次会话的预览。进入播放后由游戏生成路线、棋子及交互界面。预览对象不会保存到场景。
 
-- **世界地图战棋循环 (`Assets/Scenes/WorldMap_Main.unity`)**
-  - 古羊皮纸桌游式 13 节点地中海/欧洲战役轨道、直接点击掷骨骰、战意硝烟值、铁匠铺兵器锻造（跨时代继承升级）、行商主动战具与被动遗物、历史随机事件、战后营地二选一。
-- **第一时代 · 古典时代（Classical Era）**
-  - `Gate2_Thermopylae_Sandbox.unity` — 温泉关隘口（Thermopylae）
-  - `Era1_Alesia.unity` — 阿莱西亚围城（Siege of Alesia）
-  - `Era1_Boss_Cannae.unity` — 坎尼会战 · 汉尼拔与战象（Era I Boss）
-- **第二时代 · 中世纪（Medieval Era）**
-  - `Era2_RainSiegeBridge.unity` — 奥尔良雨夜攻桥（Orléans 1429）
-  - `Era2_BurningKeep.unity` — 阿卡炽焰要塞（Acre 1191）
-  - `Era2_Boss_Agincourt.unity` — 阿金库尔泥雨阵地与铁甲统帅（Era II Boss）
+## 打开游戏
 
----
+- Windows 试跑包完整解压后启动 ARES.exe，保留同级 ARES_Data、MonoBleedingEdge 和 DLL。此包已启用新数值。存档使用单独的 epoch_of_war_preview_run.json 和 epoch_of_war_preview_checkpoint.json。
+- 源码包解压后，用 Unity Hub 添加包含 Assets、Packages、ProjectSettings 的 ARES2022 文件夹。编辑器版本为 **2022.3.62f1**。首次导入需要解析依赖并重建 Library。
+- 打开 Assets/Scenes/WorldMap_Main.unity。停止播放时，勾选 **Epoch of War → Balance → 100 HP Preview** 再点 Play。重启编辑器需重新勾选。关闭时使用组内开发基线 10 HP、敌方伤害 1。
+- 要重新打包，使用 **Epoch of War → Balance → Build Windows Trial**，输出在 Builds/WindowsTrial。此命令单独启用 ARES_BALANCE_TRIAL。普通 Build Settings 打包仍用开发数值。
+- 主配置位于 Assets/Resources/Data/balance_trial.json。逐个单位的生命、伤害和金币另见 enemies.json、bosses.json、stages_era1.json 及两张 V2 规则表。
 
-## 如何运行与试玩（Quick Start）
+## 时代跳转修复
 
-### 方式一：使用 Unity 6 打开工程
-1. 安装 **Unity `6000.6.7f1`**（含 Windows Build Support）。
-2. 克隆本仓库并用 Unity Hub 打开项目根目录：
-   ```bash
-   git clone https://github.com/MIJIHa0/ARES.git
-   ```
-3. 打开入口场景 `Assets/Scenes/WorldMap_Main.unity`，点击 **Play** 即可从第一时代世界地图一路玩到第二时代通关。
-4. 如需一键打包 Windows x64 独立可执行版，在 Unity 顶部菜单点击：
-   `Tools -> EpochOfWar -> Build Windows x64 Standalone (Era 1 + Era 2)`
+原程序复现路径为第一时代 Boss 胜利、返回地图、进入行商、购买物品。刷新货架时商店仍开着，但存档已经记成时代结束，并叠加了结算窗口。铁匠升级或切换语言也会走刷新逻辑。
 
-### 操作按键（Controls）
+现在只在主动离店时完成战后交易。旧窗口在销毁前立即停用，推进时校验当前弹窗、所在时代及结算状态。回归时分别走行商购买、铁匠购买，离店后进入第二时代，选择偏好并重载地图，检查可掷骰且首站是奥尔良。
 
-| 按键 | 功能（中文） | Action (EN) |
-| :--- | :--- | :--- |
-| `A` / `D` | 左右移动 | Move Left / Right |
-| `Space` | 跳跃 / 掷骰（世界地图） | Jump / Roll Die (World Map) |
-| `S` + `Space` | 快速下穿单向平台 | Drop Through One-Way Platform |
-| `J` / 鼠标左键 | 近战连击 | Melee Combo |
-| `Shift` | 冲刺 / 冲刺攻击 | Dash / Dash Attack |
-| `Tab` | 切换近战武器 | Switch Melee Weapon |
-| `U` / 鼠标右键 | 瞄准射击（弓箭 / 十字弩） | Aim & Shoot (Bow / Arbalest) |
-| `E` | 消耗战意召唤远程齐射（3 波） | Call Ranged Volley (3 Waves) |
-| `Q` / `R` / `C` / `V` | 战意技（治疗 / 附魔 / 破阵 / 敕令） | Fervor Skills (Heal / Enchant / Linebreaker / Edict) |
-| `1` / `2` | 使用主动道具 | Use Active Item |
-| `F` | 点亮阿瑞斯雕像存档点 | Interact with Ares Shrine |
-| `F8` | 实时切换中 / 英文 | Toggle ZH / EN Language |
+## 已接入的主要规则
 
----
+| 范围 | 实现和检查点 |
+| --- | --- |
+| 生命 | 100 HP、12 发箭、0.70 秒受击保护、1.5 秒复活保护、旧生命值按比例换算。未自动导入个人旧存档 |
+| 敌人 | 已有 47 种敌人、4 个 Boss 的基础档位。战象冲阵、标枪、战马重踏、横扫、火桶、喷火、沸油、落雷等按现有动作接入。战犬与伏兵的预警起点错开 |
+| 武器和战意 | 每级 12%、战锤 29、两种长柄射程 68、按武器分档回能、同一段多目标取最大有效收益、实际受伤回 6。Q 回复 25%，R 持续 9 秒并提供 1.25 倍近战伤害 |
+| 技能 | E 每波按强化后副手伤害的 35% 计算，波内共享目标集合。C、V 在现有 Boss 身上用未提前取整的伤害和递减公式。680 HP 目标的巨剑 +0、+5 算例为 69、82 |
+| 道具和遗物 | 药膏 35%，投掷瓶随时代变化，淬火时禁用战意酒。月桂环、火药角、徽章和战誓印按试跑配置调整。首杀用场景、敌人类型和层级位置识别 |
+| 地图 | 后两时代硝烟上限 8，按种子选首图、补齐另一图，再提供一次可直接离开的战前商店。按路线偏好进入行商或铁匠。强化 +3 起改给金币。三、四时代的两图目标收入分别为 475、552 |
 
-## 目录结构（Project Structure）
+## 验证范围与剩余工作
 
-- `Assets/Scenes/` — 世界地图与 Era I / Era II 全部关卡场景
-- `Assets/Scripts/Core/` — 局内/局外存档、数据加载、事件总线、本地化服务
-- `Assets/Scripts/Player/` — 主角移动、战斗连击、动画驱动、战意系统
-- `Assets/Scripts/Combat/` — 敌人模块化 AI（`OrleansV2` / `AcreV2` / `AgincourtV2`）、Boss 控制器、HUD、机关交互
-- `Assets/Scripts/WorldMap/` — 世界地图控制器与铁匠/行商/事件界面
-- `Assets/Scripts/Rendering/` — URP 2D 像素相机、水面倒影与动态天气背景
-- `Assets/Scripts/Editor/` — 关卡自动构建器与 Windows 打包脚本
-- `Assets/Resources/Data/` — 关卡、敌人、武器、中英双语 JSON 配置
-- `Assets/Tests/EditMode/` — 209 项 EditMode 自动化回归测试
+- EditMode 全套 **224 项通过，0 失败，0 跳过**。可从 Window → General → Test Runner → EditMode 重跑。重点查看 CampaignTrialTests 和 BalancePreview 系列。
+- Play 模式用临时验证脚本向真实伤害入口依次输入 8、14、22，HUD 与生命均为 56/100。战后流程从构造的第一时代胜利记录开始，通过实际按钮回调验证两条购物路径。第三时代断墙首波为 2 名普通敌人。第四时代满烟推演经过两图、战前商店、终战及战后选择。没有进行从开局到结局的人工通关。
+- Verification 中的 verification.txt 包含修复前故障记录 repro 和后续测试摘要。测试 XML 隐去了本机账户路径。截图在 Play 模式用相机渲染并包含 HUD。
+- 原仓库未提供第三时代首领、第四时代两张普通关及首领的可玩场景。这四处沿用地图推演，标明模拟胜利。第四时代 5 种新敌人已有数据，未放置进实战场景。未完成的内容包括后期专属招式、火船、木车挡齐射、矿车等缺少对应场景或行为的机制，精准闪避的完整判定，以及部分技能和遗物的双语说明核对。
+- 第三时代使用已有敌人的出生点按横向位置抽取编组，首战分批。火炮与冲撞数值暂借现有精英重击和盾击动作。第四时代收入和第三时代 Boss 伤害算例属于规则验证。仍需在实验室按同版本、同装备、同路线各跑三次并核对时间、金币、死亡、技能和画面。
 
----
-
-## 参与游戏设计与协作（Contributing）
-
-欢迎下载试玩并参与关卡设计、战斗手感、Boss 机制与美术建议！
-- **提建议 / 反馈 Bug**：直接在仓库的 **Issues** 页面新建 Issue，附上截图与想法即可。
-- **参与修改**：建议新建功能分支（Feature Branch）提交改动并发起 **Pull Request**；提交前请运行 Unity EditMode Test Runner 确认全量测试通过。

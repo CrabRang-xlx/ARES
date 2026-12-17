@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "balancePlaceholderNote": "DEV PHASE LOCK: All enemy attackDamage MUST stay 1 until Balance Designer tuning phase.",
+  "balancePlaceholderNote": "DEV PHASE LOCK: All enemy attackDamage MUST stay 1 in development. Preview values apply only during editor balance trials.",
   "combatRules": {
     "patrolRadius": 3,
     "aggroRange": 8,
@@ -24,7 +24,7 @@
       "cavalryLungeCooldownSeconds": 1.05,
       "cavalryWindupMultiplier": 0.72,
       "skirmisherWindupMultiplier": 0.64,
-      "skirmisherRecoverMultiplier": 0.70,
+      "skirmisherRecoverMultiplier": 0.7,
       "wardenVolleyDelaySeconds": 1.1,
       "wardenVolleyWidth": 2.65,
       "wardenVolleyHeight": 3.0
@@ -39,56 +39,172 @@
       "preferredMaxRange": 9.0
     },
     "basicAttack": {
-      "frameSeconds": [0.06, 0.06, 0.08, 0.08, 0.08, 0.10, 0.08, 0.08, 0.08, 0.06, 0.06, 0.06],
-      "contactFrames": [6]
+      "frameSeconds": [
+        0.06,
+        0.06,
+        0.08,
+        0.08,
+        0.08,
+        0.1,
+        0.08,
+        0.08,
+        0.08,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "contactFrames": [
+        6
+      ]
     },
     "rangedShot": {
       "durationSeconds": 0.88,
-      "contactSeconds": [0.36],
+      "contactSeconds": [
+        0.36
+      ],
       "activeUntilSeconds": 0.46,
-      "frameSeconds": [0.06, 0.06, 0.08, 0.08, 0.08, 0.10, 0.08, 0.08, 0.08, 0.06, 0.06, 0.06],
-      "contactFrames": [6]
+      "frameSeconds": [
+        0.06,
+        0.06,
+        0.08,
+        0.08,
+        0.08,
+        0.1,
+        0.08,
+        0.08,
+        0.08,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "contactFrames": [
+        6
+      ]
     },
     "shieldBash": {
       "durationSeconds": 0.96,
-      "contactSeconds": [0.40],
+      "contactSeconds": [
+        0.4
+      ],
       "activeUntilSeconds": 0.48,
       "range": 1.4,
-      "frameSeconds": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
-      "contactFrames": [6]
+      "frameSeconds": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "contactFrames": [
+        6
+      ]
     },
     "spearTripleThrust": {
       "durationSeconds": 1.36,
-      "contactSeconds": [0.40, 0.64, 0.88],
+      "contactSeconds": [
+        0.4,
+        0.64,
+        0.88
+      ],
       "activeUntilSeconds": 0.96,
       "range": 2.1,
-      "frameSeconds": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.10, 0.10, 0.10, 0.10],
-      "contactFrames": [6, 9, 12]
+      "frameSeconds": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "contactFrames": [
+        6,
+        9,
+        12
+      ]
     },
     "overheadCleave": {
-      "durationSeconds": 1.60,
-      "contactSeconds": [0.80],
-      "activeUntilSeconds": 0.90,
+      "durationSeconds": 1.6,
+      "contactSeconds": [
+        0.8
+      ],
+      "activeUntilSeconds": 0.9,
       "range": 1.8,
       "shockwaveRadius": 6,
       "shockwaveStrength": 1,
-      "frameSeconds": [0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10],
-      "contactFrames": [9]
+      "frameSeconds": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "contactFrames": [
+        9
+      ]
     },
     "imperialSweep": {
       "durationSeconds": 1.28,
-      "contactSeconds": [0.56],
-      "activeUntilSeconds": 0.80,
+      "contactSeconds": [
+        0.56
+      ],
+      "activeUntilSeconds": 0.8,
       "range": 2.6,
-      "frameSeconds": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08],
-      "contactFrames": [8]
+      "frameSeconds": [
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "contactFrames": [
+        8
+      ]
     },
     "hostileProjectile": {
       "speed": 12,
       "gravity": 8,
       "maxLifetimeSeconds": 2,
       "impactRadius": 0.1,
-      "impactFlashSeconds": 0.10,
+      "impactFlashSeconds": 0.1,
       "launchOffset": 0.65,
       "launchHeightOffset": 1.65,
       "minAimDistance": 1,
@@ -98,15 +214,15 @@
       "regularWalkCyclePixels": 28,
       "skirmisherWalkCyclePixels": 32,
       "eliteWalkCyclePixels": 36,
-      "idleSeconds": 1.50,
+      "idleSeconds": 1.5,
       "spearmanIdleSeconds": 1.33,
-      "skirmisherIdleSeconds": 1.00,
+      "skirmisherIdleSeconds": 1.0,
       "hurtVisualSeconds": 0.48,
       "blockVisualSeconds": 0.48,
-      "deathSeconds": 1.00,
+      "deathSeconds": 1.0,
       "archerDeathSeconds": 0.92,
       "skirmisherDeathSeconds": 0.83,
-      "eliteDeathSeconds": 1.60
+      "eliteDeathSeconds": 1.6
     }
   },
   "enemies": [
@@ -118,12 +234,14 @@
       "isElite": false,
       "nameZh": "塞琉古纹盾步兵",
       "maxHp": 60,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 40,
       "frontShielded": true,
       "moveSpeedPx": 42,
       "goldFirstClear": 14,
-      "spriteId": "ENM_E1_Sel_Shield"
+      "spriteId": "ENM_E1_Sel_Shield",
+      "trialGold": 14
     },
     {
       "id": "enm_e1_sel_phalanx",
@@ -133,12 +251,14 @@
       "isElite": false,
       "nameZh": "东方长矛方阵兵",
       "maxHp": 45,
+      "previewDamage": 8,
       "attackDamage": 1,
       "poise": 22,
       "frontShielded": false,
       "moveSpeedPx": 52,
       "goldFirstClear": 12,
-      "spriteId": "ENM_E1_Sel_Spear"
+      "spriteId": "ENM_E1_Sel_Spear",
+      "trialGold": 12
     },
     {
       "id": "enm_e1_sel_fire_archer",
@@ -148,12 +268,14 @@
       "isElite": false,
       "nameZh": "高崖火箭手",
       "maxHp": 32,
+      "previewDamage": 6,
       "attackDamage": 1,
       "poise": 12,
       "frontShielded": false,
       "moveSpeedPx": 48,
       "goldFirstClear": 12,
-      "spriteId": "ENM_E1_Sel_Archer"
+      "spriteId": "ENM_E1_Sel_Archer",
+      "trialGold": 12
     },
     {
       "id": "enm_e1_sel_twin_blade",
@@ -163,12 +285,14 @@
       "isElite": false,
       "nameZh": "木架双刀突袭兵",
       "maxHp": 40,
+      "previewDamage": 7,
       "attackDamage": 1,
       "poise": 18,
       "frontShielded": false,
       "moveSpeedPx": 74,
       "goldFirstClear": 14,
-      "spriteId": "ENM_E1_Sel_Skirmisher"
+      "spriteId": "ENM_E1_Sel_Skirmisher",
+      "trialGold": 14
     },
     {
       "id": "enm_e1_sel_elite_immortal",
@@ -178,12 +302,14 @@
       "isElite": true,
       "nameZh": "不死军百夫长",
       "maxHp": 180,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 75,
       "frontShielded": true,
       "moveSpeedPx": 58,
       "goldFirstClear": 55,
-      "spriteId": "ENM_E1_Sel_Elite_Immortal"
+      "spriteId": "ENM_E1_Sel_Elite_Immortal",
+      "trialGold": 55
     },
     {
       "id": "enm_e1_gaul_berserker",
@@ -193,12 +319,14 @@
       "isElite": false,
       "nameZh": "高卢圆盾狂战士",
       "maxHp": 48,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 25,
       "frontShielded": false,
       "moveSpeedPx": 76,
       "goldFirstClear": 13,
-      "spriteId": "ENM_E1_Gaul_Berserker"
+      "spriteId": "ENM_E1_Gaul_Berserker",
+      "trialGold": 13
     },
     {
       "id": "enm_e1_gaul_javelin",
@@ -208,12 +336,14 @@
       "isElite": false,
       "nameZh": "高卢标枪投掷手",
       "maxHp": 36,
+      "previewDamage": 7,
       "attackDamage": 1,
       "poise": 15,
       "frontShielded": false,
       "moveSpeedPx": 54,
       "goldFirstClear": 12,
-      "spriteId": "ENM_E1_Gaul_Javelin"
+      "spriteId": "ENM_E1_Gaul_Javelin",
+      "trialGold": 12
     },
     {
       "id": "enm_e1_gaul_heavy_axe",
@@ -223,12 +353,14 @@
       "isElite": false,
       "nameZh": "高卢巨斧重兵",
       "maxHp": 72,
+      "previewDamage": 14,
       "attackDamage": 1,
       "poise": 52,
       "frontShielded": false,
       "moveSpeedPx": 44,
       "goldFirstClear": 16,
-      "spriteId": "ENM_E1_Gaul_HeavyAxe"
+      "spriteId": "ENM_E1_Gaul_HeavyAxe",
+      "trialGold": 16
     },
     {
       "id": "enm_e1_gaul_horn_drummer",
@@ -238,12 +370,14 @@
       "isElite": false,
       "nameZh": "高卢战号鼓手",
       "maxHp": 38,
+      "previewDamage": 6,
       "attackDamage": 1,
       "poise": 16,
       "frontShielded": false,
       "moveSpeedPx": 46,
       "goldFirstClear": 15,
-      "spriteId": "ENM_E1_Gaul_Drummer"
+      "spriteId": "ENM_E1_Gaul_Drummer",
+      "trialGold": 15
     },
     {
       "id": "enm_e1_gaul_elite_chieftain",
@@ -253,12 +387,14 @@
       "isElite": true,
       "nameZh": "高卢部族战酋",
       "maxHp": 195,
+      "previewDamage": 13,
       "attackDamage": 1,
       "poise": 85,
       "frontShielded": false,
       "moveSpeedPx": 62,
       "goldFirstClear": 60,
-      "spriteId": "ENM_E1_Gaul_Elite_Chieftain"
+      "spriteId": "ENM_E1_Gaul_Elite_Chieftain",
+      "trialGold": 60
     },
     {
       "id": "enm_e2_elite_siege_captain",
@@ -268,12 +404,14 @@
       "isElite": true,
       "nameZh": "攻城重铠骑士队长",
       "maxHp": 240,
+      "previewDamage": 14,
       "attackDamage": 1,
       "poise": 95,
       "frontShielded": true,
       "moveSpeedPx": 54,
       "goldFirstClear": 75,
-      "spriteId": "ENM_E2_Elite_SiegeCaptain"
+      "spriteId": "ENM_E2_Elite_SiegeCaptain",
+      "trialGold": 75
     },
     {
       "id": "enm_e3_elite_janissary_gunner",
@@ -283,12 +421,14 @@
       "isElite": true,
       "nameZh": "耶尼切里重炮卫队长",
       "maxHp": 300,
+      "previewDamage": 16,
       "attackDamage": 1,
       "poise": 100,
       "frontShielded": false,
       "moveSpeedPx": 58,
       "goldFirstClear": 90,
-      "spriteId": "ENM_E3_Elite_Janissary"
+      "spriteId": "ENM_E3_Elite_Janissary",
+      "trialGold": 80
     },
     {
       "id": "enm_e4_elite_grenadier_officer",
@@ -298,12 +438,14 @@
       "isElite": true,
       "nameZh": "近卫掷弹兵军官",
       "maxHp": 360,
+      "previewDamage": 17,
       "attackDamage": 1,
       "poise": 110,
       "frontShielded": false,
       "moveSpeedPx": 64,
       "goldFirstClear": 110,
-      "spriteId": "ENM_E4_Elite_Grenadier"
+      "spriteId": "ENM_E4_Elite_Grenadier",
+      "trialGold": 80
     },
     {
       "id": "enm_e1_cannae_libyan_shieldwall",
@@ -313,12 +455,14 @@
       "isElite": false,
       "nameZh": "利比亚盾墙老兵",
       "maxHp": 72,
+      "previewDamage": 10,
       "attackDamage": 1,
       "poise": 58,
       "frontShielded": true,
       "moveSpeedPx": 36,
       "goldFirstClear": 17,
-      "spriteId": "ENM_E1_Cannae_LibyanShieldwall"
+      "spriteId": "ENM_E1_Cannae_LibyanShieldwall",
+      "trialGold": 17
     },
     {
       "id": "enm_e1_cannae_balearic_slinger",
@@ -328,12 +472,14 @@
       "isElite": false,
       "nameZh": "巴利阿里投石手",
       "maxHp": 32,
+      "previewDamage": 7,
       "attackDamage": 1,
       "poise": 12,
       "frontShielded": false,
       "moveSpeedPx": 52,
       "goldFirstClear": 13,
-      "spriteId": "ENM_E1_Cannae_BalearicSlinger"
+      "spriteId": "ENM_E1_Cannae_BalearicSlinger",
+      "trialGold": 13
     },
     {
       "id": "enm_e1_cannae_numidian_rider",
@@ -343,12 +489,14 @@
       "isElite": false,
       "nameZh": "努米底亚标枪轻骑",
       "maxHp": 62,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 28,
       "frontShielded": false,
       "moveSpeedPx": 94,
       "goldFirstClear": 19,
-      "spriteId": "ENM_E1_Cannae_NumidianRider"
+      "spriteId": "ENM_E1_Cannae_NumidianRider",
+      "trialGold": 19
     },
     {
       "id": "enm_e1_cannae_iberian_falcata",
@@ -358,12 +506,14 @@
       "isElite": false,
       "nameZh": "伊比利亚弯刀盾兵",
       "maxHp": 46,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 22,
       "frontShielded": false,
       "moveSpeedPx": 72,
       "goldFirstClear": 15,
-      "spriteId": "ENM_E1_Cannae_IberianFalcata"
+      "spriteId": "ENM_E1_Cannae_IberianFalcata",
+      "trialGold": 15
     },
     {
       "id": "enm_e1_cannae_elephant_warden",
@@ -373,12 +523,14 @@
       "isElite": false,
       "nameZh": "布匿战象督师",
       "maxHp": 80,
+      "previewDamage": 13,
       "attackDamage": 1,
       "poise": 46,
       "frontShielded": false,
       "moveSpeedPx": 44,
       "goldFirstClear": 22,
-      "spriteId": "ENM_E1_Cannae_ElephantWarden"
+      "spriteId": "ENM_E1_Cannae_ElephantWarden",
+      "trialGold": 22
     },
     {
       "id": "enm_e2_orl_billman",
@@ -388,12 +540,14 @@
       "isElite": false,
       "nameZh": "长柄钩镰步兵",
       "maxHp": 56,
+      "previewDamage": 10,
       "attackDamage": 1,
       "poise": 32,
       "frontShielded": false,
       "moveSpeedPx": 58,
       "goldFirstClear": 15,
-      "spriteId": "ENM_E2_Orl_Billman"
+      "spriteId": "ENM_E2_Orl_Billman",
+      "trialGold": 15
     },
     {
       "id": "enm_e2_orl_pavise",
@@ -403,12 +557,14 @@
       "isElite": false,
       "nameZh": "重盾塔盾兵",
       "maxHp": 78,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 54,
       "frontShielded": true,
       "moveSpeedPx": 42,
       "goldFirstClear": 17,
-      "spriteId": "ENM_E2_Orl_Pavise"
+      "spriteId": "ENM_E2_Orl_Pavise",
+      "trialGold": 17
     },
     {
       "id": "enm_e2_orl_longbow",
@@ -418,12 +574,14 @@
       "isElite": false,
       "nameZh": "英格兰长弓手",
       "maxHp": 40,
+      "previewDamage": 8,
       "attackDamage": 1,
       "poise": 18,
       "frontShielded": false,
       "moveSpeedPx": 50,
       "goldFirstClear": 14,
-      "spriteId": "ENM_E2_Orl_Longbow"
+      "spriteId": "ENM_E2_Orl_Longbow",
+      "trialGold": 14
     },
     {
       "id": "enm_e2_orl_powder_porter",
@@ -433,12 +591,14 @@
       "isElite": false,
       "nameZh": "背罐火药工兵",
       "maxHp": 42,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 20,
       "frontShielded": false,
       "moveSpeedPx": 54,
       "goldFirstClear": 16,
-      "spriteId": "ENM_E2_OrlV2_PowderPorter"
+      "spriteId": "ENM_E2_OrlV2_PowderPorter",
+      "trialGold": 16
     },
     {
       "id": "enm_e2_orl_chain_grappler",
@@ -448,12 +608,14 @@
       "isElite": false,
       "nameZh": "桥索滑轮钩手",
       "maxHp": 48,
+      "previewDamage": 10,
       "attackDamage": 1,
       "poise": 24,
       "frontShielded": false,
       "moveSpeedPx": 56,
       "goldFirstClear": 18,
-      "spriteId": "ENM_E2_OrlV2_ChainGrappler"
+      "spriteId": "ENM_E2_OrlV2_ChainGrappler",
+      "trialGold": 18
     },
     {
       "id": "enm_e2_orl_oil_cart",
@@ -463,12 +625,14 @@
       "isElite": false,
       "nameZh": "双轮沸油推车",
       "maxHp": 76,
+      "previewDamage": 14,
       "attackDamage": 1,
       "poise": 52,
       "frontShielded": false,
       "moveSpeedPx": 38,
       "goldFirstClear": 20,
-      "spriteId": "ENM_E2_OrlV2_OilCart"
+      "spriteId": "ENM_E2_OrlV2_OilCart",
+      "trialGold": 20
     },
     {
       "id": "enm_e2_orl_bridge_sapper",
@@ -478,12 +642,14 @@
       "isElite": false,
       "nameZh": "桥下破木工兵",
       "maxHp": 46,
+      "previewDamage": 10,
       "attackDamage": 1,
       "poise": 22,
       "frontShielded": false,
       "moveSpeedPx": 60,
       "goldFirstClear": 16,
-      "spriteId": "ENM_E2_OrlV2_BridgeSapper"
+      "spriteId": "ENM_E2_OrlV2_BridgeSapper",
+      "trialGold": 16
     },
     {
       "id": "enm_e2_elite_oil_gate_master",
@@ -493,12 +659,14 @@
       "isElite": true,
       "nameZh": "守桥司炉重甲工官",
       "maxHp": 210,
+      "previewDamage": 14,
       "attackDamage": 1,
       "poise": 96,
       "frontShielded": false,
       "moveSpeedPx": 44,
       "goldFirstClear": 65,
-      "spriteId": "ENM_E2_Elite_OilGateMaster"
+      "spriteId": "ENM_E2_Elite_OilGateMaster",
+      "trialGold": 65
     },
     {
       "id": "enm_e2_keep_halberdier",
@@ -508,12 +676,14 @@
       "isElite": false,
       "nameZh": "城堡长戟卫士",
       "maxHp": 62,
+      "previewDamage": 11,
       "attackDamage": 1,
       "poise": 36,
       "frontShielded": false,
       "moveSpeedPx": 56,
       "goldFirstClear": 16,
-      "spriteId": "ENM_E2_Keep_Halberdier"
+      "spriteId": "ENM_E2_Keep_Halberdier",
+      "trialGold": 16
     },
     {
       "id": "enm_e2_keep_shield_knight",
@@ -523,12 +693,14 @@
       "isElite": false,
       "nameZh": "圣殿塔盾骑士",
       "maxHp": 84,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 58,
       "frontShielded": true,
       "moveSpeedPx": 42,
       "goldFirstClear": 18,
-      "spriteId": "ENM_E2_Keep_ShieldKnight"
+      "spriteId": "ENM_E2_Keep_ShieldKnight",
+      "trialGold": 18
     },
     {
       "id": "enm_e2_keep_crossbow",
@@ -538,12 +710,14 @@
       "isElite": false,
       "nameZh": "垛口重弩手",
       "maxHp": 44,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 20,
       "frontShielded": false,
       "moveSpeedPx": 48,
       "goldFirstClear": 15,
-      "spriteId": "ENM_E2_Keep_Crossbow"
+      "spriteId": "ENM_E2_Keep_Crossbow",
+      "trialGold": 15
     },
     {
       "id": "enm_e2_elite_keep_warden",
@@ -553,12 +727,14 @@
       "isElite": true,
       "nameZh": "阿卡烈焰守城大团长",
       "maxHp": 265,
+      "previewDamage": 15,
       "attackDamage": 1,
       "poise": 135,
       "frontShielded": true,
       "moveSpeedPx": 46,
       "goldFirstClear": 95,
-      "spriteId": "ENM_E2_Elite_KeepWarden"
+      "spriteId": "ENM_E2_Elite_KeepWarden",
+      "trialGold": 95
     },
     {
       "id": "enm_e2_acre_cliff_assassin",
@@ -568,12 +744,14 @@
       "isElite": false,
       "nameZh": "崖壁钩索游击兵",
       "maxHp": 44,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 20,
       "frontShielded": false,
       "moveSpeedPx": 64,
       "goldFirstClear": 17,
-      "spriteId": "ENM_E2_AcreV2_CliffAssassin"
+      "spriteId": "ENM_E2_AcreV2_CliffAssassin",
+      "trialGold": 17
     },
     {
       "id": "enm_e2_acre_barrel_roller",
@@ -583,12 +761,14 @@
       "isElite": false,
       "nameZh": "焦油火桶推手",
       "maxHp": 58,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 30,
       "frontShielded": false,
       "moveSpeedPx": 46,
       "goldFirstClear": 18,
-      "spriteId": "ENM_E2_AcreV2_BarrelRoller"
+      "spriteId": "ENM_E2_AcreV2_BarrelRoller",
+      "trialGold": 18
     },
     {
       "id": "enm_e2_acre_fire_cage",
@@ -598,12 +778,14 @@
       "isElite": false,
       "nameZh": "悬吊焦油铁篮",
       "maxHp": 36,
+      "previewDamage": 10,
       "attackDamage": 1,
       "poise": 40,
       "frontShielded": false,
       "moveSpeedPx": 24,
       "goldFirstClear": 16,
-      "spriteId": "ENM_E2_AcreV2_FireCage"
+      "spriteId": "ENM_E2_AcreV2_FireCage",
+      "trialGold": 16
     },
     {
       "id": "enm_e2_acre_siphon_crew",
@@ -613,12 +795,14 @@
       "isElite": false,
       "nameZh": "手压喷火器小队",
       "maxHp": 72,
+      "previewDamage": 11,
       "attackDamage": 1,
       "poise": 44,
       "frontShielded": false,
       "moveSpeedPx": 38,
       "goldFirstClear": 22,
-      "spriteId": "ENM_E2_AcreV2_SiphonCrew"
+      "spriteId": "ENM_E2_AcreV2_SiphonCrew",
+      "trialGold": 22
     },
     {
       "id": "enm_e2_elite_acre_warden",
@@ -628,12 +812,14 @@
       "isElite": true,
       "nameZh": "阿卡铁甲守城统领",
       "maxHp": 250,
+      "previewDamage": 15,
       "attackDamage": 1,
       "poise": 115,
       "frontShielded": false,
       "moveSpeedPx": 44,
       "goldFirstClear": 95,
-      "spriteId": "ENM_E2_Elite_ChainWarden"
+      "spriteId": "ENM_E2_Elite_ChainWarden",
+      "trialGold": 95
     },
     {
       "id": "enm_e2_ag_mud_hound",
@@ -643,12 +829,14 @@
       "isElite": false,
       "nameZh": "英军泥沼战犬",
       "maxHp": 34,
+      "previewDamage": 7,
       "attackDamage": 1,
       "poise": 16,
       "frontShielded": false,
       "moveSpeedPx": 96,
       "goldFirstClear": 14,
-      "spriteId": "ENM_E2_AginV2_MudHound"
+      "spriteId": "ENM_E2_AginV2_MudHound",
+      "trialGold": 14
     },
     {
       "id": "enm_e2_ag_stake_ambusher",
@@ -658,12 +846,14 @@
       "isElite": false,
       "nameZh": "泥壕钩镰伏兵",
       "maxHp": 44,
+      "previewDamage": 11,
       "attackDamage": 1,
       "poise": 24,
       "frontShielded": false,
       "moveSpeedPx": 32,
       "goldFirstClear": 16,
-      "spriteId": "ENM_E2_AginV2_StakeAmbusher"
+      "spriteId": "ENM_E2_AginV2_StakeAmbusher",
+      "trialGold": 16
     },
     {
       "id": "enm_e2_ag_longbow_bearer",
@@ -673,12 +863,14 @@
       "isElite": false,
       "nameZh": "长弓齐射信号旗官",
       "maxHp": 42,
+      "previewDamage": 8,
       "attackDamage": 1,
       "poise": 22,
       "frontShielded": false,
       "moveSpeedPx": 42,
       "goldFirstClear": 18,
-      "spriteId": "ENM_E2_AginV2_SignalBannerman"
+      "spriteId": "ENM_E2_AginV2_SignalBannerman",
+      "trialGold": 18
     },
     {
       "id": "enm_e2_ag_canopy_scout",
@@ -688,12 +880,14 @@
       "isElite": false,
       "nameZh": "密林树冠斥候",
       "maxHp": 38,
+      "previewDamage": 9,
       "attackDamage": 1,
       "poise": 18,
       "frontShielded": false,
       "moveSpeedPx": 58,
       "goldFirstClear": 17,
-      "spriteId": "ENM_E2_AginV2_CanopyScout"
+      "spriteId": "ENM_E2_AginV2_CanopyScout",
+      "trialGold": 17
     },
     {
       "id": "enm_e2_ag_elite_rain_commander",
@@ -703,12 +897,14 @@
       "isElite": true,
       "nameZh": "雨夜号令指挥官",
       "maxHp": 210,
+      "previewDamage": 13,
       "attackDamage": 1,
       "poise": 96,
       "frontShielded": false,
       "moveSpeedPx": 44,
       "goldFirstClear": 80,
-      "spriteId": "ENM_E2_Elite_RainCommander"
+      "spriteId": "ENM_E2_Elite_RainCommander",
+      "trialGold": 80
     },
     {
       "id": "enm_e3_ott_azab_spear",
@@ -718,12 +914,14 @@
       "isElite": false,
       "nameZh": "阿扎布长枪兵",
       "maxHp": 72,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 40,
       "frontShielded": false,
       "moveSpeedPx": 58,
       "goldFirstClear": 18,
-      "spriteId": "ENM_E3_Ott_AzabSpear"
+      "spriteId": "ENM_E3_Ott_AzabSpear",
+      "trialGold": 15
     },
     {
       "id": "enm_e3_ott_kalkan_shield",
@@ -733,12 +931,14 @@
       "isElite": false,
       "nameZh": "西帕希圆盾卫兵",
       "maxHp": 96,
+      "previewDamage": 13,
       "attackDamage": 1,
       "poise": 66,
       "frontShielded": true,
       "moveSpeedPx": 44,
       "goldFirstClear": 20,
-      "spriteId": "ENM_E3_Ott_KalkanShield"
+      "spriteId": "ENM_E3_Ott_KalkanShield",
+      "trialGold": 15
     },
     {
       "id": "enm_e3_ott_arquebusier",
@@ -748,12 +948,14 @@
       "isElite": false,
       "nameZh": "耶尼切里火绳枪手",
       "maxHp": 52,
+      "previewDamage": 10,
       "attackDamage": 1,
       "poise": 24,
       "frontShielded": false,
       "moveSpeedPx": 48,
       "goldFirstClear": 17,
-      "spriteId": "ENM_E3_Ott_Arquebusier"
+      "spriteId": "ENM_E3_Ott_Arquebusier",
+      "trialGold": 15
     },
     {
       "id": "enm_e3_horn_corsair_pike",
@@ -763,12 +965,14 @@
       "isElite": false,
       "nameZh": "海盗登船长枪兵",
       "maxHp": 76,
+      "previewDamage": 12,
       "attackDamage": 1,
       "poise": 42,
       "frontShielded": false,
       "moveSpeedPx": 60,
       "goldFirstClear": 19,
-      "spriteId": "ENM_E3_Horn_CorsairPike"
+      "spriteId": "ENM_E3_Horn_CorsairPike",
+      "trialGold": 15
     },
     {
       "id": "enm_e3_horn_shield_marine",
@@ -778,12 +982,14 @@
       "isElite": false,
       "nameZh": "战船重盾水兵",
       "maxHp": 100,
+      "previewDamage": 14,
       "attackDamage": 1,
       "poise": 68,
       "frontShielded": true,
       "moveSpeedPx": 45,
       "goldFirstClear": 21,
-      "spriteId": "ENM_E3_Horn_ShieldMarine"
+      "spriteId": "ENM_E3_Horn_ShieldMarine",
+      "trialGold": 15
     },
     {
       "id": "enm_e3_horn_bombardier",
@@ -793,12 +999,14 @@
       "isElite": false,
       "nameZh": "舰载手炮炮手",
       "maxHp": 56,
+      "previewDamage": 11,
       "attackDamage": 1,
       "poise": 26,
       "frontShielded": false,
       "moveSpeedPx": 48,
       "goldFirstClear": 18,
-      "spriteId": "ENM_E3_Horn_Bombardier"
+      "spriteId": "ENM_E3_Horn_Bombardier",
+      "trialGold": 15
     },
     {
       "id": "enm_e3_elite_admiral_corsair",
@@ -808,12 +1016,14 @@
       "isElite": true,
       "nameZh": "金角湾铁链提督",
       "maxHp": 325,
+      "previewDamage": 16,
       "attackDamage": 1,
       "poise": 145,
       "frontShielded": true,
       "moveSpeedPx": 52,
       "goldFirstClear": 105,
-      "spriteId": "ENM_E3_Elite_AdmiralCorsair"
+      "spriteId": "ENM_E3_Elite_AdmiralCorsair",
+      "trialGold": 80
     }
   ]
 }

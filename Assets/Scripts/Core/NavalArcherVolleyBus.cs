@@ -13,6 +13,7 @@ namespace EpochOfWar.Core
         public readonly string RangedWeaponId;
         public readonly bool HasExplicitTargetElevation;
         public readonly bool IsScheduledWave;
+        public readonly System.Collections.Generic.HashSet<int> WaveTargets;
 
         public NavalVolleyRequest(Vector2 origin, bool facingRight, Vector2 targetGroundPos, int arrowsPerShip)
             : this(origin, facingRight, targetGroundPos, arrowsPerShip, null, null)
@@ -30,6 +31,8 @@ namespace EpochOfWar.Core
             RangedWeaponId = rangedWeaponId;
             HasExplicitTargetElevation = explicitElevation;
             IsScheduledWave = scheduledWave;
+            WaveTargets = scheduledWave && GameDataLoader.BalancePreview
+                ? new System.Collections.Generic.HashSet<int>() : null;
         }
     }
 

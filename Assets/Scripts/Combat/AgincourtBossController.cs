@@ -17,7 +17,7 @@ namespace EpochOfWar.Combat
     /// - Phase 2 (<= 50% HP): Lightning-flash dismount onto foot (96x80 monumental greatsword knight)
     ///   using DismountedGreatswordFury, MudShockSlam (staggered mud geysers + lightning), and
     ///   DenseArrowBarrage.
-    /// Strictly enforces DEC-005 (attackDamage == 1, hazardDamage == 1) and arena-entry engagement lock.
+    /// Uses the active damage profile and arena-entry engagement lock.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class AgincourtBossController : MonoBehaviour, IDamageable, INavalVolleyTarget
@@ -323,7 +323,7 @@ namespace EpochOfWar.Combat
             if (introPlaying || transitionPlaying)
                 return default;
 
-            int applied = Mathf.Max(1, payload.Amount);
+            int applied = Mathf.Max(1, payload.AgainstBoss(MaxHp));
             currentHp = Mathf.Max(0, currentHp - applied);
             hurtFlashUntil = Time.time + 0.14f;
 
@@ -613,7 +613,7 @@ namespace EpochOfWar.Combat
             Vector3 center = transform.position + new Vector3(facing * reach * 0.5f, height * 0.5f, 0f);
             if (OverlapsHero(center, new Vector2(reach, height)))
             {
-                DamageHero(Vector2.right * facing, 7.5f);
+                DamageHero(Vector2.right * facing, 7.5f, bossData?.SecondaryDamage ?? 0);
             }
         }
 
@@ -626,12 +626,12 @@ namespace EpochOfWar.Combat
             return box.Intersects(hb);
         }
 
-        private void DamageHero(Vector2 dir, float knockback)
+        private void DamageHero(Vector2 dir, float knockback, int damage = 0)
         {
             if (!hero || !hero.IsAlive)
                 return;
             int dmg = bossData != null && bossData.attackDamage > 0 ? bossData.attackDamage : 1;
-            hero.ApplyDamage(new DamagePayload(dmg, 10, dir.normalized, knockback, false, 0, 2, gameObject, false));
+            hero.ApplyDamage(new DamagePayload(damage > 0 ? damage : dmg, 10, dir.normalized, knockback, false, 0, 2, gameObject, false));
         }
 
         private void TriggerFlankingTowerSalvo(int arrowCount, bool aimAtPlayer)
@@ -678,7 +678,8 @@ namespace EpochOfWar.Combat
             Vector2 start = new Vector2(originX + dir * 2.0f, groundY);
             Vector2 end = new Vector2(Mathf.Clamp(originX + dir * 22f, arenaMinX, arenaMaxX), groundY);
             SpawnHazard(mudShockwaveFrames, start, end, new Vector2(2.6f, 1.25f), new Vector2(0f, 0.65f),
-                duration: 1.25f, arc: 0f, angleAlongPath: false, playOnce: false, damage: hazardDmg);
+                duration: 1.25f, arc: 0f, angleAlongPath: false, playOnce: false,
+                damage: bossData?.HeavyDamage ?? hazardDmg);
         }
 
         private void SpawnMudGeyser(float x)
@@ -766,7 +767,7 @@ namespace EpochOfWar.Combat
                     {
                         h.Contacted = true;
                         Vector2 dir = h.End.x >= h.Start.x ? Vector2.right : Vector2.left;
-                        DamageHero(dir, 5.5f);
+                        DamageHero(dir, 5.5f, h.Damage);
                     }
                 }
 

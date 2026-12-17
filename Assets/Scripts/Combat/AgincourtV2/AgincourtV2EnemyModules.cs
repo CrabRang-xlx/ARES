@@ -7,6 +7,22 @@ using UnityEngine;
 
 namespace EpochOfWar.Combat.AgincourtV2
 {
+    internal static class AmbushSpacing
+    {
+        private static float dog = float.NegativeInfinity, ambusher = float.NegativeInfinity;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset() => dog = ambusher = float.NegativeInfinity;
+
+        public static bool Reserve(bool isDog)
+        {
+            if (!GameDataLoader.BalancePreview) return true;
+            if (Time.time - (isDog ? ambusher : dog) < AgincourtV2RulesData.Load().trialSpacing) return false;
+            if (isDog) dog = Time.time;
+            else ambusher = Time.time;
+            return true;
+        }
+    }
+
     public enum AgincourtV2EnemyArchetype
     {
         MudHound,
@@ -66,6 +82,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                     if (Mathf.Abs(dx) > 0.25f) actor.Face(dx >= 0f);
                     if (dist <= 3.1f && Mathf.Abs(target.position.y - actor.transform.position.y) <= 1.8f)
                     {
+                        if (!AmbushSpacing.Reserve(true)) return;
                         state = 1;
                         stateTimer = rules.mudHoundTelegraphSec;
                         struckThisLeap = false;
@@ -188,6 +205,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                     if (Mathf.Abs(dx) > 0.25f) actor.Face(dx >= 0f);
                     if (Mathf.Abs(dx) <= 2.65f && dy <= 1.8f)
                     {
+                        if (!AmbushSpacing.Reserve(false)) return;
                         state = 1;
                         stateTimer = rules.stakeAmbusherTelegraphSec;
                         struckThisSpring = false;
@@ -452,7 +470,7 @@ namespace EpochOfWar.Combat.AgincourtV2
             if (actor.TryGetComponent(out Rigidbody2D rb))
             {
                 rb.gravityScale = 0f;
-                rb.linearVelocity = Vector2.zero;
+                rb.velocity = Vector2.zero;
             }
         }
 
@@ -564,7 +582,7 @@ namespace EpochOfWar.Combat.AgincourtV2
                 chosen = arrowPool[0];
             if (chosen)
             {
-                chosen.Launch(origin, velocity, actor.gameObject, ScoutArrowRules);
+                chosen.Launch(origin, velocity, actor.gameObject, ScoutArrowRules, actor.AttackDamage);
                 CombatEventBus.RaiseCombatSound(CombatSound.BowRelease);
             }
 
@@ -691,7 +709,8 @@ namespace EpochOfWar.Combat.AgincourtV2
                     {
                         float dirSign = actor.FacingRight ? 1f : -1f;
                         Vector2 center = (Vector2)actor.transform.position + new Vector2(dirSign * 1.55f, 1.3f);
-                        if (actor.TryStrikeHero(center, new Vector2(3.2f, 3.2f), new Vector2(dirSign, 0.2f), 7.2f))
+                        if (actor.TryStrikeHero(center, new Vector2(3.2f, 3.2f), new Vector2(dirSign, 0.2f), 7.2f,
+                            damage: AgincourtV2RulesData.Load().previewCommanderHeavy))
                             struckThisSwing = true;
                     }
                     actor.ClearTelegraph();

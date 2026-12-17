@@ -51,7 +51,7 @@ namespace EpochOfWar.Tests.EditMode
                 Assert.IsFalse(director.enableCatapultSalvos, $"Era 2 scene {path} must NOT have catapults!");
                 Assert.AreEqual(0, director.catapultAnchors?.Length ?? 0, $"Era 2 scene {path} must have 0 catapult anchors!");
 
-                AnimatedSpriteLoop2D[] loops = Object.FindObjectsByType<AnimatedSpriteLoop2D>(FindObjectsInactive.Include);
+                AnimatedSpriteLoop2D[] loops = Object.FindObjectsByType<AnimatedSpriteLoop2D>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
                 int bonfireFlames = loops.Count(l => l.gameObject.name.Contains("BonfireFlame"));
                 Assert.GreaterOrEqual(bonfireFlames, 4, $"Expected live animated BonfireFlame loops in {path}, got {bonfireFlames}");
             }

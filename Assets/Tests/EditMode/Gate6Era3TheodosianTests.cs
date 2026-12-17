@@ -120,14 +120,14 @@ namespace EpochOfWar.Tests.EditMode
             combat.CycleMeleeWeapon();
             Assert.AreEqual("wep_e3_kilij", vitals.EquippedMeleeWeaponId);
 
-            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
+            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(shrines.Length, 2);
-            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include);
+            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.AreEqual(2, drawbridges.Length, "Expected 2 un-jumpable 7.5u chained drawbridges in Theodosian Walls.");
-            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
+            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(quivers.Length, 4);
 
-            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include);
+            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(enemies.Length, 18);
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e3_ott_azab_spear"));
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e3_ott_kalkan_shield"));

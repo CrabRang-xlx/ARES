@@ -86,22 +86,22 @@ namespace EpochOfWar.Tests.EditMode
             Assert.GreaterOrEqual(driver.runFrames.Length, 12);
             Assert.GreaterOrEqual(driver.bowWalkAimFrames.Length, 12);
 
-            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
+            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(shrines.Length, 4);
-            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include).Length,
+            Assert.AreEqual(0, Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length,
                 "Acre V2 must NOT reuse legacy twin 7.5u drawbridges.");
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreSlamDrawbridge>(FindObjectsInactive.Include).Length, 1);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreHeatPlume>(FindObjectsInactive.Include).Length, 1);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreSeaFireBucketChain>(FindObjectsInactive.Include).Length, 1);
-            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreCharredDropPlank>(FindObjectsInactive.Include).Length, 6);
-            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreSlamDrawbridge>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreHeatPlume>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreSeaFireBucketChain>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 1);
+            Assert.GreaterOrEqual(Object.FindObjectsByType<AcreCharredDropPlank>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None).Length, 6);
+            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(quivers.Length, 4);
 
             GameObject bg3 = GameObject.Find("BG3_AcreLayer");
             Assert.IsNotNull(bg3, "BG3_AcreLayer missing from Era2_BurningKeep.unity");
             Assert.IsNotNull(bg3.GetComponent("OrleansLivingBackdrop"), "Living backdrop missing on BG3_AcreLayer");
 
-            ModularEnemyActor[] enemies = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include);
+            ModularEnemyActor[] enemies = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(enemies.Length, 14);
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_acre_cliff_assassin"));
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e2_acre_barrel_roller"));

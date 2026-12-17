@@ -338,7 +338,7 @@ namespace EpochOfWar.Combat.AcreV2
                 actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
             {
                 Vector2 push = ((Vector2)actor.PlayerTarget.position - center).normalized;
-                DamageRules.ApplyHostileDamage(heroDmg, push, 7.2f, actor.gameObject);
+                DamageRules.ApplyHostileDamage(heroDmg, push, 7.2f, actor.gameObject, damage: rules.previewBarrelBlast);
             }
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(center, radius);
@@ -530,7 +530,7 @@ namespace EpochOfWar.Combat.AcreV2
             if (actor.PlayerTarget && Vector2.Distance(pos, actor.PlayerTarget.position) <= 1.6f &&
                 actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
             {
-                DamageRules.ApplyHostileDamage(heroDmg, Vector2.right, 5f, actor.gameObject);
+                DamageRules.ApplyHostileDamage(heroDmg, Vector2.right, 5f, actor.gameObject, damage: actor.AttackDamage);
             }
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(pos, 1.8f);
@@ -564,7 +564,8 @@ namespace EpochOfWar.Combat.AcreV2
         private float followThrough;
         private float tankFuseTimer;
         private GameObject tankFuseInstigator;
-        private bool struckThisSpray;
+        private float nextSprayAt;
+        private float sprayInterval;
         private bool tankRuptured;
 
         public string ModuleName => "AcreV2.SiphonCrew";
@@ -615,7 +616,9 @@ namespace EpochOfWar.Combat.AcreV2
                     {
                         state = 1;
                         stateTimer = rules.siphonPaintSec;
-                        struckThisSpray = false;
+                        if (GameDataLoader.BalancePreview && sprayInterval <= 0f)
+                            sprayInterval = GameDataLoader.LoadAll().Stages.heroCombatRules.previewAreaIntervalSeconds;
+                        if (!GameDataLoader.BalancePreview) nextSprayAt = 0f;
                         actor.BeginTelegraph(rules.siphonPaintSec);
                         float totalDur = rules.siphonPaintSec + rules.siphonSpraySec;
                         followThrough = Mathf.Max(totalDur, anim ? anim.PlayAttack(totalDur) : totalDur);
@@ -638,12 +641,13 @@ namespace EpochOfWar.Combat.AcreV2
                     }
                     break;
                 case 2: // Spray
-                    if (!struckThisSpray)
+                    if (Time.time >= nextSprayAt)
                     {
                         float dirSign = actor.FacingRight ? 1f : -1f;
                         Vector2 jetCenter = (Vector2)actor.transform.position + new Vector2(dirSign * 2.8f, 1.0f);
-                        if (actor.TryStrikeHero(jetCenter, new Vector2(4.8f, 2.0f), new Vector2(dirSign, 0.15f), 5.5f))
-                            struckThisSpray = true;
+                        if (actor.TryStrikeHero(jetCenter, new Vector2(4.8f, 2.0f), new Vector2(dirSign, 0.15f), 5.5f,
+                            damage: rules.previewSpray, periodic: true))
+                            nextSprayAt = GameDataLoader.BalancePreview ? Time.time + sprayInterval : float.PositiveInfinity;
                     }
                     stateTimer -= dt;
                     if (stateTimer <= 0f)
@@ -699,7 +703,7 @@ namespace EpochOfWar.Combat.AcreV2
             if (actor.PlayerTarget && Vector2.Distance(center, actor.PlayerTarget.position) <= rules.siphonTankBlastRadius &&
                 actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
             {
-                DamageRules.ApplyHostileDamage(heroDmg, ((Vector2)actor.PlayerTarget.position - center).normalized, 6.5f, actor.gameObject);
+                DamageRules.ApplyHostileDamage(heroDmg, ((Vector2)actor.PlayerTarget.position - center).normalized, 6.5f, actor.gameObject, damage: actor.AttackDamage);
             }
             EncounterSignalBus.Publish(new EncounterSignal("acre.siphon_burst", center, rules.siphonTankBlastRadius, instigator));
             anim?.PlayDeath();

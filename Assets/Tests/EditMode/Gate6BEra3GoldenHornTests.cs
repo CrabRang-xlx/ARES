@@ -91,14 +91,14 @@ namespace EpochOfWar.Tests.EditMode
             Assert.GreaterOrEqual(driver.idleFrames.Length, 12);
             Assert.IsTrue(driver.idleFrames[0].name.StartsWith("CHAR_Hero_E3_"));
 
-            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include);
+            AresStatueSavepoint[] shrines = Object.FindObjectsByType<AresStatueSavepoint>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(shrines.Length, 2);
-            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include);
+            ShootableRopeDrawbridge[] drawbridges = Object.FindObjectsByType<ShootableRopeDrawbridge>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.AreEqual(2, drawbridges.Length, "Expected 2 un-jumpable 7.5u chained harbor drawbridges.");
-            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include);
+            ArrowQuiverPickup[] quivers = Object.FindObjectsByType<ArrowQuiverPickup>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(quivers.Length, 4);
 
-            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include);
+            EnemyUnitController[] enemies = Object.FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.GreaterOrEqual(enemies.Length, 18);
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e3_horn_corsair_pike"));
             Assert.IsTrue(enemies.Any(e => e.EnemyId == "enm_e3_horn_shield_marine"));

@@ -128,9 +128,7 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
-  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
-  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -144,7 +142,7 @@ TextureImporter:
   swizzle: 50462976
   cookieLightType: 0
   platformSettings:
-  - serializedVersion: 4
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -157,7 +155,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
+  - serializedVersion: 3
     buildTarget: Standalone
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -170,7 +168,7 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
+  - serializedVersion: 3
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -197,7 +195,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -219,7 +216,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -241,7 +237,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -263,7 +258,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -285,7 +279,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -307,7 +300,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -329,7 +321,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -351,7 +342,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -373,7 +363,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -395,7 +384,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -417,7 +405,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -439,7 +426,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -461,7 +447,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -483,7 +468,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -505,7 +489,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -527,7 +510,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -549,7 +531,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -571,7 +552,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -593,7 +573,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -615,7 +594,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -637,7 +615,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -659,7 +636,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -681,7 +657,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -703,7 +678,6 @@ TextureImporter:
       alignment: 9
       pivot: {x: 0.29032257, y: 0.05882353}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -715,7 +689,6 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
-    customData: 
     physicsShape: []
     bones: []
     spriteID: d1558a409a2608846b64a5546a5e9ec5
@@ -727,8 +700,6 @@ TextureImporter:
     secondaryTextures:
     - texture: {fileID: 2800000, guid: c5fad4f054dc8d74a812d08a2ebde81c, type: 3}
       name: _NormalMap
-    spriteCustomMetadata:
-      entries: []
     nameFileIdTable:
       CHAR_Hero_E3_OneHand_Combo24_Sheet_F01: -5125571446470324543
       CHAR_Hero_E3_OneHand_Combo24_Sheet_F02: 8416860151919707516

@@ -83,6 +83,10 @@ namespace EpochOfWar.Core
         public int pendingBattleBonusGold;
         public bool pendingBattleIsBoss;
 
+        public string[] claimedSpawns = Array.Empty<string>();
+        public int medallionHealed;
+        public bool finalPending, supplyUsed;
+        public int clearedMask;
         public bool awaitingPostBossChoice;
         public bool postBossChoiceCompleted;
         public bool era1Completed;
@@ -481,7 +485,7 @@ namespace EpochOfWar.Core
         {
             data = dataLoader ?? GameDataLoader.LoadAll();
             filePath = Path.GetFullPath(savePath ??
-                Path.Combine(Application.persistentDataPath, "epoch_of_war_run.json"));
+                Path.Combine(Application.persistentDataPath, GameDataLoader.BalancePreview ? "epoch_of_war_preview_run.json" : "epoch_of_war_run.json"));
         }
 
         public static RunStateService EnsureActive(GameDataLoader dataLoader = null, string savePath = null)
@@ -560,13 +564,50 @@ namespace EpochOfWar.Core
             return data.Eras.eras.Length > 0 ? data.Eras.eras[0] : null;
         }
 
-        public int WarSmokeMax => data?.Eras?.campaignRules?.warSmokeMax > 0 ? data.Eras.campaignRules.warSmokeMax : 6;
+        public bool ClaimSpawn(string key)
+        {
+            var keys = State.claimedSpawns ?? Array.Empty<string>();
+            if (Array.IndexOf(keys, key) >= 0) return false;
+            Array.Resize(ref keys, keys.Length + 1);
+            keys[keys.Length - 1] = key;
+            State.claimedSpawns = keys;
+            return true;
+        }
+
+        public int ClaimMedallionHeal(int missing)
+        {
+            int cap = data.Trial.healCaps[Mathf.Clamp(State.eraOrder - 1, 0, 3)];
+            int gain = Mathf.Clamp(Mathf.Min(missing, Mathf.RoundToInt(data.Trial.medallion)), 0,
+                Mathf.Max(0, cap - State.medallionHealed));
+            State.medallionHealed += gain;
+            return gain;
+        }
+
+        public bool LateTrial => data.Trial != null && State != null && State.eraOrder >= 3;
+        public string NextTrialStage()
+        {
+            if (!LateTrial || State.clearedMask == 3) return null;
+            int index = State.clearedMask == 0 ? new System.Random(State.seed).Next(2) : (State.clearedMask == 1 ? 1 : 0);
+            return GetCurrentEra().commonStageIds[index];
+        }
+
+        public int TrialStageReward(string stage, bool boss)
+        {
+            if (boss) return data.Trial.lateBossGold[State.eraOrder - 3];
+            int index = Array.IndexOf(GetCurrentEra().commonStageIds, stage);
+            return index < 0 || (State.clearedMask & (1 << index)) != 0 ? 0 :
+                data.Trial.lateRewards[2 * (State.eraOrder - 3) + index];
+        }
+
+        public int WarSmokeMax => data?.Trial != null && State != null && State.eraOrder >= 3 ? data.Trial.lateSmoke : data?.Eras?.campaignRules?.warSmokeMax > 0 ? data.Eras.campaignRules.warSmokeMax : 6;
         public bool IsWarSmokeFull => State != null && State.warSmoke >= WarSmokeMax;
 
         public DiceRollOutcome ExecuteDiceRoll(System.Random rng = null)
         {
             if (State == null)
                 StartNewCampaign();
+            if (LateTrial && State.finalPending)
+                return new DiceRollOutcome(0, State.currentTileIndex, State.currentTileIndex, string.Empty);
             rng ??= new System.Random(unchecked(State.seed + State.rollsTaken * 7919 + Environment.TickCount));
 
             DiceRollOutcome outcome = WorldMapDiceRoller.RollNextStep(State, data?.Eras?.campaignRules, rng);
@@ -574,6 +615,7 @@ namespace EpochOfWar.Core
             State.lastRolledDie = outcome.FaceValue;
             State.lastPityTag = outcome.PityTag;
             State.currentTileIndex = outcome.ToTile;
+            if (LateTrial && outcome.ToTile == State.nodes.Length - 1) State.finalPending = true;
 
             if (State.nodes != null && outcome.ToTile >= 0 && outcome.ToTile < State.nodes.Length)
             {
@@ -594,6 +636,7 @@ namespace EpochOfWar.Core
             if (State == null)
                 return 0;
             State.warSmoke = Mathf.Clamp(State.warSmoke + delta, 0, WarSmokeMax);
+            if (LateTrial && IsWarSmokeFull) State.finalPending = true;
             Save();
             return State.warSmoke;
         }
@@ -630,16 +673,20 @@ namespace EpochOfWar.Core
                 "Era2_Boss_Agincourt" => "Era2_Boss_Agincourt",
                 "Era3_TheodosianWalls" => "Era3_TheodosianWalls",
                 "Era3_GoldenHorn" => "Era3_GoldenHorn",
+                "Era4_IronBridgeTrench" => "Era4_IronBridgeTrench",
+                "Era4_LaHayeSainte" => "Era4_LaHayeSainte",
                 _ => "Gate2_Thermopylae_Sandbox"
             };
         }
 
         public bool AdvanceToNextEra()
         {
-            if (State == null || State.eraOrder >= 3)
+            if (State == null || State.eraOrder >= (data.Trial == null ? 3 : 4))
                 return false;
 
             State.eraOrder++;
+            State.medallionHealed = State.clearedMask = 0;
+            State.finalPending = State.supplyUsed = false;
             State.seed = unchecked(State.seed + 1415 * State.eraOrder);
             State.preferenceChosen = false;
             State.currentTileIndex = 0;
@@ -678,6 +725,15 @@ namespace EpochOfWar.Core
                 State.equippedMeleeWeaponId = "wep_e3_kilij";
             }
 
+            if (State.eraOrder == 4 && !OwnsWeapon("wep_e4_cavalry_saber"))
+            {
+                const string sword = "wep_e4_cavalry_saber";
+                int inherited = GetInheritedFamilyUpgradeLevel(sword);
+                var owned = new List<string>(State.ownedWeaponIds ?? Array.Empty<string>()) { sword };
+                State.ownedWeaponIds = owned.ToArray();
+                if (inherited > 0) SetWeaponUpgradeLevel(sword, inherited);
+                State.equippedMeleeWeaponId = sword;
+            }
             EraData nextEra = GetCurrentEra();
             if (nextEra != null && data?.Eras?.campaignRules != null)
                 State.nodes = WorldMapTrackGenerator.GenerateEraTrack(nextEra, data.Eras.campaignRules, State.preferredNodeType, State.seed);
@@ -704,6 +760,13 @@ namespace EpochOfWar.Core
             if (State == null)
                 return 0;
 
+            if (LateTrial)
+            {
+                if (string.IsNullOrEmpty(State.pendingBattleStageId)) return 0;
+                int index = Array.IndexOf(GetCurrentEra().commonStageIds, State.pendingBattleStageId);
+                if (index >= 0) State.clearedMask |= 1 << index;
+                if (isBoss || State.pendingBattleIsBoss) State.finalPending = false;
+            }
             int total = Mathf.Max(0, spoilsGold) + Mathf.Max(0, State.pendingBattleBonusGold);
             State.gold += total;
             State.pendingBattleBonusGold = 0;
@@ -1077,7 +1140,9 @@ namespace EpochOfWar.Core
 
             if (choice.freeUpgradeMelee)
             {
-                if (!TryUpgradeWeapon(State.equippedMeleeWeaponId, freeUpgrade: true))
+                if (data.Trial != null && GetWeaponUpgradeLevel(State.equippedMeleeWeaponId) >= data.Trial.forgeLimit)
+                    State.gold += data.Trial.forgeGold[State.eraOrder == 2 ? 1 : 0];
+                else if (!TryUpgradeWeapon(State.equippedMeleeWeaponId, freeUpgrade: true))
                     State.gold += 90;
             }
 

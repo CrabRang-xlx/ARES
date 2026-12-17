@@ -82,7 +82,7 @@ namespace EpochOfWar.Tests.EditMode
             Assert.AreEqual(230.4f, s6Gate.transform.position.x, 0.2f);
             Assert.IsFalse(s6Gate.IsBlocking, "L17: S6 passage marker must never trap Hero with an invisible wall.");
 
-            AgincourtV2ArchetypeBootstrap[] boots = Object.FindObjectsByType<AgincourtV2ArchetypeBootstrap>(FindObjectsInactive.Include);
+            AgincourtV2ArchetypeBootstrap[] boots = Object.FindObjectsByType<AgincourtV2ArchetypeBootstrap>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             Assert.IsTrue(boots.Any(b => b.Archetype == AgincourtV2EnemyArchetype.MudHound));
             Assert.IsTrue(boots.Any(b => b.Archetype == AgincourtV2EnemyArchetype.StakeAmbusher));
             Assert.IsTrue(boots.Any(b => b.Archetype == AgincourtV2EnemyArchetype.SignalBannerman));

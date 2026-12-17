@@ -31,7 +31,7 @@ namespace EpochOfWar.Combat.Modular
 
     /// <summary>
     /// Reusable, data-composable Era 2+ enemy host replacing hardcoded 4-move templates.
-    /// Enforces DEC-005 (all damage to hero routes through DamageRules.ApplyHostileDamage == 1),
+    /// Enforces DEC-005 (all damage to hero routes through DamageRules.ApplyHostileDamage),
     /// guarantees Telegraph-before-Hitbox discipline, and supports weak-point tags & encounter signals.
     /// </summary>
     [DisallowMultipleComponent]
@@ -76,7 +76,20 @@ namespace EpochOfWar.Combat.Modular
         public void ResetWeakPoint() => weakPointConsumed = false;
         public void MarkCorpseSplashed() => corpseSplashed = true;
 
+        private int cachedDamage;
+        private long telegraphId;
         public string EnemyId => enemyId;
+        public int AttackDamage
+        {
+            get
+            {
+                if (!GameDataLoader.BalancePreview) return 1;
+                if (cachedDamage == 0)
+                    cachedDamage = GameDataLoader.LoadAll().GetEnemy(enemyId)?.attackDamage
+                        ?? throw new InvalidOperationException("Missing preview enemy: " + enemyId);
+                return cachedDamage;
+            }
+        }
         public EnemyMotorKind MotorKind => motorKind;
         public int CurrentHp => currentHp;
         public int MaxHp => Mathf.Max(1, maxHp);
@@ -98,6 +111,7 @@ namespace EpochOfWar.Combat.Modular
             WeakPointTag weakPoint = WeakPointTag.None, bool frontShield = false, Transform target = null)
         {
             enemyId = id;
+            cachedDamage = 0;
             motorKind = motor;
             maxHp = Mathf.Max(1, hp);
             currentHp = maxHp;
@@ -317,6 +331,7 @@ namespace EpochOfWar.Combat.Modular
         public void BeginTelegraph(float durationSec)
         {
             telegraphStartedAt = Time.time;
+            telegraphId = DamageRules.NewAttackId();
             telegraphElapsed = 0f;
             telegraphDuration = Mathf.Max(telegraphMinSec, durationSec);
             telegraphActive = true;
@@ -340,7 +355,8 @@ namespace EpochOfWar.Combat.Modular
         /// Enforces Telegraph-before-Hitbox and DEC-005 (damage == 1) on every modular enemy strike!
         /// Returns false if called without a completed telegraph (preventing unfair un-telegraphed hits).
         /// </summary>
-        public bool TryStrikeHero(Vector2 worldCenter, Vector2 boxSize, Vector2 knockbackDir, float knockbackImpulse = 6.5f)
+        public bool TryStrikeHero(Vector2 worldCenter, Vector2 boxSize, Vector2 knockbackDir, float knockbackImpulse = 6.5f,
+            int damage = 0, bool periodic = false)
         {
             if (!IsAlive || !IsTelegraphReady)
                 return false;
@@ -355,7 +371,8 @@ namespace EpochOfWar.Combat.Modular
             if (!strikeBounds.Intersects(hb))
                 return false;
 
-            DamageRules.ApplyHostileDamage(hero, knockbackDir, knockbackImpulse, gameObject);
+            DamageRules.ApplyHostileDamage(hero, knockbackDir, knockbackImpulse, gameObject,
+                damage: damage > 0 ? damage : AttackDamage, attackId: periodic ? 0 : telegraphId);
             return true;
         }
 
@@ -403,10 +420,11 @@ namespace EpochOfWar.Combat.Modular
                     bodyCollider.enabled = false;
                 if (TryGetComponent(out Rigidbody2D body))
                 {
-                    body.linearVelocity = Vector2.zero;
+                    body.velocity = Vector2.zero;
                     body.bodyType = RigidbodyType2D.Kinematic;
                 }
-                CombatEventBus.RaiseEnemyKilled(enemyId, isElite, goldReward);
+                CombatEventBus.RaiseEnemyKilled(enemyId, isElite,
+                    HeroVitalsAndFervor.AwardTrialKill(this, enemyId, isElite, payload, goldReward));
             }
             var result = new DamageResult(true, false, brokeGuard, brokeGuard, killed, applied);
             Damaged?.Invoke(result);

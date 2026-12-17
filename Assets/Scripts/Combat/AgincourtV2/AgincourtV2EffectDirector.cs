@@ -19,6 +19,7 @@ namespace EpochOfWar.Combat.AgincourtV2
     [DisallowMultipleComponent]
     public sealed class AgincourtV2EffectDirector : MonoBehaviour
     {
+        private int volleyDamage;
         private sealed class ActiveVfx
         {
             public GameObject Root;
@@ -263,7 +264,9 @@ namespace EpochOfWar.Combat.AgincourtV2
                 float spreadX = (a - 1.5f) * 1.85f;
                 Vector3 origin = new Vector3(targetPos.x + 8.5f + spreadX * 0.5f, targetPos.y + 11.5f + a * 0.65f, 0f);
                 Vector2 velocity = new Vector2(-9.2f * windMul, -11.5f);
-                arrow.Launch(origin, velocity, gameObject, RidgeVolleyArrowRules);
+                if (volleyDamage == 0)
+                    volleyDamage = GameDataLoader.LoadAll().GetEnemy("enm_e2_ag_longbow_bearer").attackDamage;
+                arrow.Launch(origin, velocity, gameObject, RidgeVolleyArrowRules, volleyDamage);
             }
         }
 

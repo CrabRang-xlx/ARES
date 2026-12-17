@@ -1,19 +1,16 @@
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.RenderGraphModule;
-using UnityEngine.Rendering.RenderGraphModule.Util;
 using UnityEngine.Rendering.Universal;
 
 namespace EpochOfWar.Rendering
 {
     /// <summary>
-    /// URP 2D Render Graph Renderer Feature rendering the Kingdom Two Crowns-inspired
+    /// URP 2D URP 14 Renderer Feature rendering the Kingdom Two Crowns-inspired
     /// pixel-grid-snapped mirror water reflection band with _WaterShockwaves[8] coupling.
-    /// Runs at RenderPassEvent2D.BeforeRenderingPostProcessing so all 2D sprites, lights,
+    /// Runs at RenderPassEvent.BeforeRenderingPostProcessing so all 2D sprites, lights,
     /// braziers, and fiery weapon slashes are reflected in real time on the 640x360 virtual RT.
     /// </summary>
-    [SupportedOnRenderer(typeof(Renderer2DData))]
-    public sealed class WaterReflectionRendererFeature2D : ScriptableRendererFeature2D
+    public sealed class WaterReflectionRendererFeature2D : ScriptableRendererFeature
     {
         [System.Serializable]
         public sealed class Settings
@@ -32,7 +29,7 @@ namespace EpochOfWar.Rendering
 
         public override void Create()
         {
-            injectionPoint2D = RenderPassEvent2D.BeforeRenderingPostProcessing;
+
 
             if (m_RuntimeMaterial != null)
             {
@@ -52,9 +49,10 @@ namespace EpochOfWar.Rendering
                 }
             }
 
+            m_Pass?.Release();
             m_Pass = new WaterReflectionRenderPass2D("EpochOfWar_KingdomMirrorWater")
             {
-                renderPassEvent2D = RenderPassEvent2D.BeforeRenderingPostProcessing
+                renderPassEvent = RenderPassEvent.BeforeRenderingPostProcessing
             };
         }
 
@@ -77,11 +75,12 @@ namespace EpochOfWar.Rendering
 
         protected override void Dispose(bool disposing)
         {
+            m_Pass?.Release();
             CoreUtils.Destroy(m_RuntimeMaterial);
             m_RuntimeMaterial = null;
         }
 
-        private sealed class WaterReflectionRenderPass2D : ScriptableRenderPass2D
+        private sealed class WaterReflectionRenderPass2D : ScriptableRenderPass
         {
             private static readonly int s_BlitTextureId = Shader.PropertyToID("_BlitTexture");
             private static readonly int s_BlitScaleBiasId = Shader.PropertyToID("_BlitScaleBias");
@@ -112,34 +111,14 @@ namespace EpochOfWar.Rendering
                 ConfigureInput(ScriptableRenderPassInput.Color);
             }
 
-            private sealed class PassData
+            private RTHandle copy;
+
+            public void Release() => copy?.Release();
+
+            public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
             {
-                public TextureHandle sourceCopy;
-                public Material material;
-                public MaterialPropertyBlock propertyBlock;
-                public float waterLineUV;
-                public float camWorldMinX;
-                public float camWorldWidth;
-                public float camWorldHeight;
-                public Vector2 virtualRes;
-                public float waterLineWorldY;
-            }
-
-            public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
-            {
-                if (m_Material == null)
-                    return;
-
-                UniversalResourceData resourceData = frameData.Get<UniversalResourceData>();
-                UniversalCameraData cameraData = frameData.Get<UniversalCameraData>();
-
-                if (resourceData.isActiveTargetBackBuffer)
-                    return;
-
-                TextureHandle activeColor = resourceData.activeColorTexture;
-                if (!activeColor.IsValid())
-                    return;
-
+                if (m_Material == null) return;
+                var cameraData = renderingData.cameraData;
                 Camera cam = cameraData.camera;
                 if (cam == null || !cam.orthographic)
                     return;
@@ -167,63 +146,30 @@ namespace EpochOfWar.Rendering
                 if (waterLineUV <= 0.002f)
                     return;
 
-                // Derive temp copy descriptor from activeColor (never construct a bare TextureDesc)
-                TextureDesc copyDesc = renderGraph.GetTextureDesc(activeColor);
-                copyDesc.name = "_EpochWaterSourceCopy";
-                copyDesc.clearBuffer = false;
-                copyDesc.depthBufferBits = DepthBits.None;
-                copyDesc.msaaSamples = MSAASamples.None;
-
-                TextureHandle sourceCopy = renderGraph.CreateTexture(copyDesc);
-
-                // Pass 1: Copy rendered 2D scene + lights + VFX to sourceCopy
-                renderGraph.AddBlitPass(
-                    activeColor,
-                    sourceCopy,
-                    Vector2.one,
-                    Vector2.zero,
-                    passName: "EpochWater_CopySource");
-
-                // Pass 2: Composite mirror water reflection & _WaterShockwaves[8] back to activeColor
-                using (var builder = renderGraph.AddRasterRenderPass<PassData>(
-                    "EpochWater_KingdomMirrorReflection", out var passData, profilingSampler))
+                var desc = cameraData.cameraTargetDescriptor;
+                desc.depthBufferBits = 0;
+                desc.msaaSamples = 1;
+                RenderingUtils.ReAllocateIfNeeded(ref copy, desc, FilterMode.Point, TextureWrapMode.Clamp, name: "_EpochWaterSourceCopy");
+                var color = cameraData.renderer.cameraColorTargetHandle;
+                var cmd = CommandBufferPool.Get("EpochOfWar Mirror Water");
+                try
                 {
-                    passData.sourceCopy = sourceCopy;
-                    passData.material = m_Material;
-                    passData.propertyBlock = m_PropertyBlock;
-                    passData.waterLineUV = waterLineUV;
-                    passData.camWorldMinX = bottomLeft.x;
-                    passData.camWorldWidth = camWorldWidth;
-                    passData.camWorldHeight = camWorldHeight;
-                    passData.virtualRes = m_VirtualResolution;
-                    passData.waterLineWorldY = waterWorldY;
-
-                    builder.UseTexture(passData.sourceCopy, AccessFlags.Read);
-                    builder.SetRenderAttachment(activeColor, 0, AccessFlags.Write);
-
-                    builder.SetRenderFunc(static (PassData data, RasterGraphContext ctx) =>
-                    {
-                        MaterialPropertyBlock mpb = data.propertyBlock;
-                        mpb.Clear();
-                        mpb.SetTexture(s_BlitTextureId, data.sourceCopy);
-                        mpb.SetVector(s_BlitScaleBiasId, new Vector4(1f, 1f, 0f, 0f));
-                        mpb.SetFloat(s_WaterLineUVId, data.waterLineUV);
-                        mpb.SetFloat(s_CamWorldMinXId, data.camWorldMinX);
-                        mpb.SetFloat(s_CamWorldWidthId, data.camWorldWidth);
-                        mpb.SetFloat(s_CamWorldHeightId, data.camWorldHeight);
-                        mpb.SetVector(s_VirtualResId, data.virtualRes);
-                        mpb.SetFloat(s_WaterLineWorldYId, data.waterLineWorldY);
-
-                        ctx.cmd.DrawProcedural(
-                            Matrix4x4.identity,
-                            data.material,
-                            0,
-                            MeshTopology.Triangles,
-                            3,
-                            1,
-                            mpb);
-                    });
+                    Blitter.BlitCameraTexture(cmd, color, copy);
+                    var mpb = m_PropertyBlock;
+                    mpb.Clear();
+                    mpb.SetTexture(s_BlitTextureId, copy.rt);
+                    mpb.SetVector(s_BlitScaleBiasId, new Vector4(1f, 1f, 0f, 0f));
+                    mpb.SetFloat(s_WaterLineUVId, waterLineUV);
+                    mpb.SetFloat(s_CamWorldMinXId, bottomLeft.x);
+                    mpb.SetFloat(s_CamWorldWidthId, camWorldWidth);
+                    mpb.SetFloat(s_CamWorldHeightId, camWorldHeight);
+                    mpb.SetVector(s_VirtualResId, m_VirtualResolution);
+                    mpb.SetFloat(s_WaterLineWorldYId, waterWorldY);
+                    CoreUtils.SetRenderTarget(cmd, color);
+                    cmd.DrawProcedural(Matrix4x4.identity, m_Material, 0, MeshTopology.Triangles, 3, 1, mpb);
+                    context.ExecuteCommandBuffer(cmd);
                 }
+                finally { CommandBufferPool.Release(cmd); }
             }
         }
     }

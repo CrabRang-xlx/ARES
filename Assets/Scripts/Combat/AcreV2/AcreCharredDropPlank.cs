@@ -67,7 +67,7 @@ namespace EpochOfWar.Combat.AcreV2
         {
             if (state != 0) return;
             state = 1;
-            timer = warningSec;
+            timer = EpochOfWar.Core.GameDataLoader.BalancePreview ? AcreV2RulesData.Load().trialWarning : warningSec;
         }
 
         private void Update() => StepPlank(Time.deltaTime);

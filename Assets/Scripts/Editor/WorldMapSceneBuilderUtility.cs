@@ -186,7 +186,7 @@ namespace EpochOfWar.Editor
 
                 Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
                 bool dirty = false;
-                foreach (CombatHudController hud in UnityEngine.Object.FindObjectsByType<CombatHudController>(FindObjectsInactive.Include))
+                foreach (CombatHudController hud in UnityEngine.Object.FindObjectsByType<CombatHudController>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None))
                 {
                     if (hud.gameObject.scene != scene)
                         continue;

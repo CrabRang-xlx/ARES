@@ -83,7 +83,7 @@ namespace EpochOfWar.Combat
         {
             if (hero)
                 return;
-            foreach (HeroVitalsAndFervor candidate in FindObjectsByType<HeroVitalsAndFervor>())
+            foreach (HeroVitalsAndFervor candidate in FindObjectsByType<HeroVitalsAndFervor>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (candidate.gameObject.scene != gameObject.scene)
                     continue;

@@ -4431,6 +4431,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &319816181
 MonoBehaviour:
@@ -4749,6 +4750,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &349995460
 MonoBehaviour:
@@ -5301,6 +5303,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &369962404
 GameObject:
@@ -8995,6 +8998,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!81 &759517407
 AudioListener:
@@ -14325,6 +14329,7 @@ Transform:
   - {fileID: 2005314432}
   - {fileID: 2092702240}
   m_Father: {fileID: 0}
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1195081499
 MonoBehaviour:
@@ -15262,6 +15267,7 @@ Transform:
   - {fileID: 971042197}
   - {fileID: 41566698}
   m_Father: {fileID: 0}
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1243541403
 GameObject:
@@ -17226,6 +17232,7 @@ Transform:
   - {fileID: 1039110789}
   - {fileID: 1483912701}
   m_Father: {fileID: 0}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1430489617
 GameObject:
@@ -21153,6 +21160,7 @@ RectTransform:
   m_Children:
   - {fileID: 1835895139}
   m_Father: {fileID: 0}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -26127,15 +26135,3 @@ MonoBehaviour:
   - {fileID: -7510063244928409292, guid: 1b83c95f7ad7ed84bbf5af33eb1b1050, type: 3}
   framesPerSecond: 14
   initialPhaseOffset: 0
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 759517406}
-  - {fileID: 368837711}
-  - {fileID: 1418707121}
-  - {fileID: 319816180}
-  - {fileID: 1195081498}
-  - {fileID: 349995459}
-  - {fileID: 1822330843}
-  - {fileID: 1219709595}

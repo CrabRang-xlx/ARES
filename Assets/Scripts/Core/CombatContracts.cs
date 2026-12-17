@@ -8,6 +8,14 @@ namespace EpochOfWar.Core
     public readonly struct DamagePayload
     {
         public readonly int Amount;
+        public readonly long AttackId;
+        public readonly float RawSkill, BossFraction;
+        public int AgainstBoss(int hp)
+        {
+            if (BossFraction <= 0 || RawSkill <= 0) return Amount;
+            float k = hp * BossFraction;
+            return Mathf.Max(1, Mathf.FloorToInt(RawSkill * k / (RawSkill + k)));
+        }
         public readonly int PoiseDamage;
         public readonly Vector2 Direction;
         public readonly float KnockbackImpulse;
@@ -18,7 +26,7 @@ namespace EpochOfWar.Core
         public readonly bool IsPlayerAttack;
 
         public DamagePayload(int amount, int poiseDamage, Vector2 direction, float knockbackImpulse,
-            bool guardBreak, int fervorGainOnHit, int hitstopFrames, GameObject source, bool isPlayerAttack)
+            bool guardBreak, int fervorGainOnHit, int hitstopFrames, GameObject source, bool isPlayerAttack, long attackId = 0, float rawSkill = 0, float bossFraction = 0)
         {
             Amount = amount;
             PoiseDamage = poiseDamage;
@@ -29,6 +37,9 @@ namespace EpochOfWar.Core
             HitstopFrames = hitstopFrames;
             Source = source;
             IsPlayerAttack = isPlayerAttack;
+            AttackId = attackId;
+            RawSkill = rawSkill;
+            BossFraction = bossFraction;
         }
     }
 

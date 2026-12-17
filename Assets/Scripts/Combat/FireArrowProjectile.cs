@@ -52,6 +52,7 @@ namespace EpochOfWar.Combat
         private SpriteRenderer arrowRenderer;
         private WeaponData defaultWeapon;
         private WeaponData damageWeapon;
+        private System.Collections.Generic.HashSet<int> waveTargets;
         private GameObject attackSource;
         private Sprite defaultSprite;
         private Sprite[] arrowFrames;
@@ -77,7 +78,8 @@ namespace EpochOfWar.Combat
         }
 
         public void Launch(Vector3 origin, Vector2 initialVelocity, float targetY, Sprite[] arrowFrames,
-            float waterShockwaveStrength, WeaponData weapon, GameObject source, bool explicitElevation = false)
+            float waterShockwaveStrength, WeaponData weapon, GameObject source, bool explicitElevation = false,
+            System.Collections.Generic.HashSet<int> wave = null)
         {
             EnsureFiltersInitialized();
             if (!arrowRenderer)
@@ -95,6 +97,7 @@ namespace EpochOfWar.Combat
             this.arrowFrames = arrowFrames;
             this.waterShockwaveStrength = waterShockwaveStrength;
             damageWeapon = weapon;
+            waveTargets = wave;
             attackSource = source;
             this.explicitElevation = explicitElevation;
             targetElevation = targetY;
@@ -221,8 +224,13 @@ namespace EpochOfWar.Combat
 
             int[] frames = damageWeapon.hitstopFrames;
             int hitstop = frames != null && frames.Length > 0 ? frames[0] : 0;
-            var payload = new DamagePayload(damageWeapon.baseDamage, damageWeapon.poiseBreak, velocity.normalized,
-                0f, false, damageWeapon.fervorGainPerHit, hitstop, attackSource ? attackSource : gameObject, true);
+            if (waveTargets != null && target is Component unit && !waveTargets.Add(unit.GetInstanceID()))
+                return;
+            int amount = damageWeapon.baseDamage;
+            if (waveTargets != null && attackSource && attackSource.TryGetComponent(out HeroVitalsAndFervor caster))
+                amount = caster.RangedDamage(damageWeapon, true);
+            var payload = new DamagePayload(amount, damageWeapon.poiseBreak, velocity.normalized,
+                0f, false, waveTargets != null ? 0 : damageWeapon.fervorGainPerHit, hitstop, attackSource ? attackSource : gameObject, true);
             DamageResult result = target.ApplyDamage(payload);
             if (attackSource && attackSource.GetComponent<HeroVitalsAndFervor>())
                 CombatEventBus.RaisePlayerImpact(transform.position, payload.Direction, result, false);

@@ -186,9 +186,10 @@ namespace EpochOfWar.Combat
             BossData data = GameDataLoader.LoadAll().GetBoss(bossId);
             if (data == null || data.cannae == null)
                 throw new InvalidOperationException($"Cannae combat data is missing for boss '{bossId}'.");
-            if (data.attackDamage != HostileArrowProjectile.DevPhaseAttackDamage ||
-                data.hazardDamage != HostileArrowProjectile.DevPhaseAttackDamage)
-                throw new InvalidOperationException($"Boss '{bossId}' violates the development damage lock.");
+            if (data.attackDamage <= 0 || data.hazardDamage <= 0 ||
+                data.attackDamage != (GameDataLoader.BalancePreview ? data.previewDamage : 1) ||
+                data.hazardDamage != (GameDataLoader.BalancePreview ? data.previewHazard : 1))
+                throw new InvalidOperationException($"Boss '{bossId}' violates the active damage profile.");
 
             bossData = data;
             settings = data.cannae;
@@ -251,7 +252,7 @@ namespace EpochOfWar.Combat
                 return;
             }
 
-            foreach (var candidate in FindObjectsByType<HeroVitalsAndFervor>())
+            foreach (var candidate in FindObjectsByType<HeroVitalsAndFervor>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (candidate.gameObject.scene != gameObject.scene)
                     continue;
@@ -507,7 +508,7 @@ namespace EpochOfWar.Combat
                     {
                         Vector2 top = impact + Vector2.up * settings.secondTierY;
                         LaunchHazard("Falling Punic Javelin", javelinFrames, settings.javelin, top, impact,
-                            bossData.hazardDamage, new Vector2(rules.hitWidth, settings.javelin.hitHeight),
+                            bossData.SecondaryDamage, new Vector2(rules.hitWidth, settings.javelin.hitHeight),
                             angleAlongPath: true);
                     }
                 });
@@ -547,7 +548,7 @@ namespace EpochOfWar.Combat
             Vector2 current = new Vector2(transform.position.x, previous.y);
             if (!chargeContacted)
                 chargeContacted = TryHit(previous, current, new Vector2(rules.hitWidth, rules.hitHeight),
-                    bossData.attackDamage, new Vector2(facing, 0f));
+                    bossData.HeavyDamage, new Vector2(facing, 0f));
             if (!charging)
                 return;
             if (Mathf.Approximately(transform.position.x, chargeDestination))
@@ -848,7 +849,7 @@ namespace EpochOfWar.Combat
             Vector2 direction = (aim - origin).normalized;
             Vector2 destination = origin + direction * Mathf.Min(settings.javelin.range, Vector2.Distance(origin, aim) + 1f);
             LaunchHazard("Aimed Punic Javelin", javelinFrames, settings.javelin, origin, destination,
-                bossData.attackDamage, arc: arc, angleAlongPath: true);
+                bossData.SecondaryDamage, arc: arc, angleAlongPath: true);
         }
 
         private Vector2 GroundAt(Vector2 target, float offset)
@@ -1039,7 +1040,7 @@ namespace EpochOfWar.Combat
             if (!IsActive || introPlaying || !IsAlive || payload.Amount <= 0 || !isActiveAndEnabled)
                 return default;
 
-            int damage = Mathf.Min(currentHp, payload.Amount);
+            int damage = Mathf.Min(currentHp, payload.AgainstBoss(MaxHp));
             currentHp -= damage;
             if (currentHp == 0)
             {

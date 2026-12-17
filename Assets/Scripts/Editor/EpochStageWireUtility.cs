@@ -649,7 +649,7 @@ namespace EpochOfWar.Editor
                 EditorUtility.SetDirty(director);
             }
 
-            foreach (var renderer in UnityEngine.Object.FindObjectsByType<SpriteRenderer>())
+            foreach (var renderer in UnityEngine.Object.FindObjectsByType<SpriteRenderer>(UnityEngine.FindObjectsSortMode.None))
             {
                 if (!renderer.name.StartsWith("TimberScaffold_", StringComparison.Ordinal) || !renderer.sprite)
                     continue;

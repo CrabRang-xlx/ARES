@@ -18,7 +18,7 @@ namespace EpochOfWar.Combat.AgincourtV2
     /// 6.0s natural storm lightning silhouette theater (NO magic/summons):
     /// Calm (0..5.55s) -> Flash (5.55..5.77s reveals trench silhouettes, ZERO damage by default) -> Afterglow.
     /// If a downed iron-shod flagpole lands in the puddle (188.5..193.5), the next natural Flash conducts
-    /// through the puddle (5.0u radius: strictly 1 damage to Hero via DamageRules, 40 enemy friendly-fire)!
+    /// through the puddle (5.0u radius: profile damage to Hero via DamageRules, 40 enemy friendly-fire)!
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class AgincourtStormTheater : MonoBehaviour
@@ -139,7 +139,7 @@ namespace EpochOfWar.Combat.AgincourtV2
             HeroVitalsAndFervor hero = overrideHero ? overrideHero : FindAnyObjectByType<HeroVitalsAndFervor>();
             if (hero && hero.IsAlive && Vector2.Distance(hero.transform.position, polePoint) <= puddleRadius)
             {
-                DamageRules.ApplyHostileDamage(hero, Vector2.up, 4.5f, gameObject);
+                DamageRules.ApplyHostileDamage(hero, Vector2.up, 4.5f, gameObject, damage: rules.previewLightning);
             }
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(polePoint, puddleRadius);

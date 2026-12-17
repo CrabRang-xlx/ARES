@@ -18,6 +18,8 @@ namespace EpochOfWar.Combat.OrleansV2
 
         private float cycleTime;
         private float nextDamageAt;
+        private int oilDamage;
+        private float oilInterval;
         private bool diverted;
 
         public bool IsDiverted => diverted;
@@ -89,8 +91,16 @@ namespace EpochOfWar.Combat.OrleansV2
                         continue;
                     if (hits[i].TryGetComponent(out IDamageable dmg))
                     {
-                        DamageRules.ApplyHostileDamage(dmg, Vector2.left, 5.5f, gameObject, poiseDamage: 10, hitstopFrames: 2);
-                        nextDamageAt = Time.time + DamageRules.SharedHazardLockoutSec;
+                        if (oilDamage == 0)
+                        {
+                            var data = GameDataLoader.LoadAll();
+                            oilDamage = data.GetEnemy("enm_e2_orl_oil_cart").attackDamage;
+                            oilInterval = GameDataLoader.BalancePreview
+                                ? data.Stages.heroCombatRules.previewAreaIntervalSeconds : DamageRules.SharedHazardLockoutSec;
+                        }
+                        DamageRules.ApplyHostileDamage(dmg, Vector2.left, 5.5f, gameObject,
+                            poiseDamage: 10, hitstopFrames: 2, damage: oilDamage);
+                        nextDamageAt = Time.time + oilInterval;
                         break;
                     }
                 }

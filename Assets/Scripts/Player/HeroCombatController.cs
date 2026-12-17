@@ -46,7 +46,8 @@ namespace EpochOfWar.Player
         private const float VolleyTargetDistance = 9f;
 
         private readonly Collider2D[] meleeHits = new Collider2D[64];
-        private readonly HashSet<EntityId> hitTargets = new HashSet<EntityId>(128);
+        private int awardedThisSwing;
+        private readonly HashSet<int> hitTargets = new HashSet<int>(128);
 
         private HeroMovementController movement;
         private HeroAnimatorDriver animator;
@@ -217,6 +218,7 @@ namespace EpochOfWar.Player
             movement.StopComboLunge();
             ClearAttackInput();
             hitTargets.Clear();
+            awardedThisSwing = 0;
             movement.AttackMovementLocked = false;
             movement.JumpAllowedDuringAttack = false;
             CurrentState = HeroCombatState.Idle;
@@ -335,7 +337,7 @@ namespace EpochOfWar.Player
             if (immediate && !aiming && float.IsFinite(aimDirection.x) && aimDirection.x != 0f)
                 movement.Face(aimDirection.x > 0f);
             SetAttackState(HeroCombatState.BowShot, HeroAnimClip.RangedShot, immediate ? BowReleaseFrame : 0);
-            movement.ApplyImpulseVelocity(new Vector2(0f, movement.Body.linearVelocity.y));
+            movement.ApplyImpulseVelocity(new Vector2(0f, movement.Body.velocity.y));
             return true;
         }
 
@@ -375,14 +377,16 @@ namespace EpochOfWar.Player
             string rangedId = vitals ? vitals.EquippedRangedWeaponId : HeroVitalsAndFervor.DefaultRangedWeaponId;
             float cooldown = data.GetWeapon(rangedId)?.cooldownSec ??
                 data.GetWeapon(HeroVitalsAndFervor.DefaultRangedWeaponId).cooldownSec;
+            if (data.Trial != null && RunStateService.Active?.HasRelic("relic_powder_horn") == true)
+                cooldown *= data.Trial.hornCooldown;
             nextVolleyTime = Time.timeAsDouble + cooldown;
             ClearAttackInput();
             HeroAnimClip clip = animator.HasClip(HeroAnimClip.CallVolley) ? HeroAnimClip.CallVolley :
                 animator.HasClip(HeroAnimClip.RangedShot) ? HeroAnimClip.RangedShot : HeroAnimClip.Idle;
             SetAttackState(HeroCombatState.CallVolley, clip, lastFrame: clip == HeroAnimClip.Idle ? 0 : -1);
-            var velocity = movement.Body.linearVelocity;
+            var velocity = movement.Body.velocity;
             velocity.x = 0f;
-            movement.Body.linearVelocity = velocity;
+            movement.Body.velocity = velocity;
 
             volleyFacingRight = movement.FacingRight;
             volleyWeaponId = rangedId;
@@ -402,7 +406,7 @@ namespace EpochOfWar.Player
                 float sign = volleyFacingRight ? 1f : -1f;
                 var target = origin + Vector2.right * (sign * VolleyTargetDistance);
                 float bestScore = float.PositiveInfinity;
-                foreach (var candidate in FindObjectsByType<MonoBehaviour>())
+                foreach (var candidate in FindObjectsByType<MonoBehaviour>(UnityEngine.FindObjectsSortMode.None))
                 {
                     if (candidate is not INavalVolleyTarget enemy || candidate.gameObject.scene != gameObject.scene ||
                         !enemy.IsAlive)
@@ -735,7 +739,7 @@ namespace EpochOfWar.Player
         private void StopDashLunge()
         {
             dashLunging = false;
-            Vector2 velocity = movement.Body.linearVelocity;
+            Vector2 velocity = movement.Body.velocity;
             velocity.x = 0f;
             movement.ApplyImpulseVelocity(velocity);
         }
@@ -782,7 +786,7 @@ namespace EpochOfWar.Player
 
                 IDamageable dmgTarget = col.GetComponentInParent<IDamageable>();
                 if (dmgTarget is Component comp && comp && comp.gameObject != gameObject && dmgTarget.IsAlive &&
-                    hitTargets.Add(comp.GetEntityId()))
+                    hitTargets.Add(comp.GetInstanceID()))
                 {
                     int shockDmg = Mathf.Max(8, Mathf.RoundToInt((equippedMelee?.baseDamage ?? 24) * 0.75f));
                     var shockPayload = new DamagePayload(shockDmg, 95, dir, rules.meleeKnockbackImpulse * 1.45f,
@@ -907,6 +911,7 @@ namespace EpochOfWar.Player
         private void BeginSwing()
         {
             hitTargets.Clear();
+            awardedThisSwing = 0;
             swingDirection = movement.FacingRight ? Vector2.right : Vector2.left;
         }
 
@@ -1025,17 +1030,27 @@ namespace EpochOfWar.Player
                     continue;
                 IDamageable target = meleeHits[i].GetComponentInParent<IDamageable>();
                 if (target is not Component component || !component || !target.IsAlive ||
-                    !hitTargets.Add(component.GetEntityId()))
+                    !hitTargets.Add(component.GetInstanceID()))
                     continue;
 
                 Vector3 contact = meleeHits[i].ClosestPoint(origin + swingDirection * range);
                 DamageResult result = target.ApplyDamage(payload);
                 bool heavy = IsHeavySwing;
                 CombatEventBus.RaisePlayerImpact(contact, swingDirection, result, heavy);
+                if (data.Trial != null && vitals && (result.Applied || result.BlockedByShield))
+                {
+                    float gain = weapon.fervorGainPerHit * vitals.RelicFervorGainMultiplier + bonusLaurelFervor;
+                    int best = Mathf.Min(data.Trial.gainCap, Mathf.FloorToInt(gain * (result.BlockedByShield ? 0.5f : 1f) + 0.5f));
+                    if (best > awardedThisSwing)
+                    {
+                        vitals.Fervor.AddPoints(best - awardedThisSwing);
+                        awardedThisSwing = best;
+                    }
+                }
                 if (result.BlockedByShield)
                 {
                     movement.StopComboLunge();
-                    movement.ApplyImpulseVelocity(new Vector2(-swingDirection.x * 1.6f, movement.Body.linearVelocity.y));
+                    movement.ApplyImpulseVelocity(new Vector2(-swingDirection.x * 1.6f, movement.Body.velocity.y));
                     movement.StartRecoilDecay();
                     HeroCombatTime.HitstopFrames(this, 2);
                     applied = true;
@@ -1048,7 +1063,7 @@ namespace EpochOfWar.Player
                 if (isLongsword)
                     swordFastCancelUntil = Time.timeAsDouble + 0.15;
                 HeroCombatTime.HitstopFrames(this, Mathf.Max(GetHitstopFrames(), heavy ? 6 : 4));
-                if (vitals)
+                if (vitals && data.Trial == null)
                     vitals.Fervor.AddPoints(Mathf.Max(1, Mathf.RoundToInt(payload.FervorGainOnHit * vitals.RelicFervorGainMultiplier)));
                 WaterShockwaveBus.RaiseHeavyImpact(heavy ? 0.38f : rules.meleeHitCameraShake, swingDirection);
             }

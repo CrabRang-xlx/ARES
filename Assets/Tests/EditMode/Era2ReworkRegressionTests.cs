@@ -35,7 +35,7 @@ namespace EpochOfWar.Tests.EditMode
             Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             Assert.IsTrue(scene.IsValid());
 
-            AnimatedSpriteLoop2D[] loops = Object.FindObjectsByType<AnimatedSpriteLoop2D>(FindObjectsInactive.Include);
+            AnimatedSpriteLoop2D[] loops = Object.FindObjectsByType<AnimatedSpriteLoop2D>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None);
             int checkedFlames = 0;
             foreach (AnimatedSpriteLoop2D loop in loops)
             {
@@ -71,7 +71,7 @@ namespace EpochOfWar.Tests.EditMode
                 Scene scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 Assert.IsTrue(scene.IsValid());
 
-                ModularEnemyActor[] elites = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include)
+                ModularEnemyActor[] elites = Object.FindObjectsByType<ModularEnemyActor>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None)
                     .Where(a => a.IsElite).ToArray();
                 Assert.GreaterOrEqual(elites.Length, 1, $"No modular elite found in {path}.");
                 foreach (ModularEnemyActor elite in elites)
@@ -210,7 +210,7 @@ namespace EpochOfWar.Tests.EditMode
 
             // S6 Barbican Shrine eliminates 113u runback; Ram breach is > D_max (9.80u); rain covers full 7x5=35 viewport tiles
             Assert.IsNotNull(GameObject.Find("ShrineAres_Orleans_Barbican"), "Orleans S6 must have Barbican Ares Shrine inside StoneShrineArch.");
-            BoxCollider2D ramBridgeCol = Object.FindObjectsByType<BoxCollider2D>(FindObjectsInactive.Include)
+            BoxCollider2D ramBridgeCol = Object.FindObjectsByType<BoxCollider2D>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None)
                 .FirstOrDefault(b => b.name == "RamBreachRampCollider");
             Assert.IsNotNull(ramBridgeCol);
             Assert.GreaterOrEqual(ramBridgeCol.size.x, 10.2f, "Orleans S3 ram breach must exceed Hero D_max (9.80u).");
@@ -286,7 +286,7 @@ namespace EpochOfWar.Tests.EditMode
             Assert.IsNotNull(boat1.GetComponent<AnimatedSpriteLoop2D>(), "Harbor boats must animate visibly.");
 
             // Verify SeaFireWallSeg_1..6 have valid 16f brazier fire frames (never empty frames[]!)
-            AnimatedSpriteLoop2D seaFireSeg = Object.FindObjectsByType<AnimatedSpriteLoop2D>(FindObjectsInactive.Include)
+            AnimatedSpriteLoop2D seaFireSeg = Object.FindObjectsByType<AnimatedSpriteLoop2D>(FindObjectsInactive.Include, UnityEngine.FindObjectsSortMode.None)
                 .FirstOrDefault(l => l.name == "SeaFireWallSeg_1");
             Assert.IsNotNull(seaFireSeg);
             Assert.GreaterOrEqual(seaFireSeg.frames.Length, 12, "SeaFireWallSeg_1 must have valid animated fire frames (not empty!).");
@@ -307,7 +307,7 @@ namespace EpochOfWar.Tests.EditMode
                 "AgincourtV2EffectDirector must wire 8f VFX_Orleans_BodkinArrow_8f_Sheet frames.");
 
             // Lower Mud Trench (x=48..182, y=-3.00) must have ZERO solid overhead Ground colliders blocking a 2.74u Hero!
-            BoxCollider2D[] boxes = Object.FindObjectsByType<BoxCollider2D>(FindObjectsInactive.Exclude);
+            BoxCollider2D[] boxes = Object.FindObjectsByType<BoxCollider2D>(FindObjectsInactive.Exclude, UnityEngine.FindObjectsSortMode.None);
             foreach (BoxCollider2D box in boxes)
             {
                 if (!box || !box.enabled || box.isTrigger || box.gameObject.layer != 10)

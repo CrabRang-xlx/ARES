@@ -92,6 +92,12 @@ namespace EpochOfWar.Core
 
             EnsureLoaded();
             EnsureLanguageLoaded();
+            if (GameDataLoader.BalancePreview && key.EndsWith(".choice.pray_forge", StringComparison.Ordinal))
+            {
+                int gold = key.Contains("chapel") ? 110 : 90;
+                return IsEnglish ? $"Free upgrade at +0 to +2, otherwise {gold} gold" :
+                    $"武器 +0 至 +2 免费升一级，+3 及以上获得 {gold} 金";
+            }
             if (!Table.TryGetValue(key, out LocalizationEntry entry) || entry == null)
                 return string.IsNullOrEmpty(fallback) ? key : fallback;
 

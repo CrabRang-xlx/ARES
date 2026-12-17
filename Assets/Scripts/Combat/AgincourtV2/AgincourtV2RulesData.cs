@@ -43,7 +43,10 @@ namespace EpochOfWar.Combat.AgincourtV2
         public float s6GateX = 230.40f;
         public float bossTriggerX = 232.00f;
         public float bossArenaMinX = 236.00f;
-        public int heroDamageLock = 1;
+        public float trialMud, trialSpacing;
+        public int previewLightning;
+        public int previewCommanderHeavy;
+        public int heroDamageLock = 1; // Legacy development metadata only.
 
         private static AgincourtV2RulesData cached;
 

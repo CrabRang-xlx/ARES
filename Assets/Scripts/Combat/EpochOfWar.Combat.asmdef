@@ -1,6 +1,6 @@
 {
     "name": "EpochOfWar.Combat",
     "rootNamespace": "EpochOfWar.Combat",
-    "references": ["EpochOfWar.Core", "EpochOfWar.Player", "Unity.InputSystem", "UnityEngine.UI", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.2D.Runtime"],
+    "references": ["EpochOfWar.Core", "EpochOfWar.Player", "Unity.InputSystem", "UnityEngine.UI", "Unity.RenderPipelines.Universal.Runtime"],
     "autoReferenced": true
 }

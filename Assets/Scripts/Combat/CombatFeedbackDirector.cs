@@ -412,6 +412,9 @@ namespace EpochOfWar.Combat
                 CombatSound.VolleyLaunch => 0.43f,
                 CombatSound.JumpSlash => 0.34f,
                 CombatSound.PlungeLand => 0.31f,
+                CombatSound.WoodBridgeDrop => 0.50f,
+                CombatSound.IronBridgeWinch => 0.38f,
+                CombatSound.IronBridgeDrop => 0.55f,
                 CombatSound.NavalHorn => 0.43f,
                 CombatSound.HeroHurt => 0.45f,
                 CombatSound.HeroDeath => 0.48f,
@@ -423,7 +426,13 @@ namespace EpochOfWar.Combat
                 CombatSound.SkillAresEdict => 0.49f,
                 _ => 0.35f
             };
-            audioSource.pitch = Random.Range(0.94f, 1.06f);
+            audioSource.pitch = sound switch
+            {
+                CombatSound.IronBridgeWinch => Random.Range(1.08f, 1.16f),
+                CombatSound.IronBridgeDrop => Random.Range(0.72f, 0.82f),
+                CombatSound.WoodBridgeDrop => Random.Range(0.88f, 0.96f),
+                _ => Random.Range(0.94f, 1.06f)
+            };
             audioSource.PlayOneShot(clip, volume);
         }
 

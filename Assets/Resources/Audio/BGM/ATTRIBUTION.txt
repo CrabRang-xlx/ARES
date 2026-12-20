@@ -19,3 +19,8 @@ bgm_era3_boss_constantine｜圣罗曼努斯门终战｜40.85 秒｜低铜管唱�
 bgm_era4_boss_waterloo｜滑铁卢终战｜30.48 秒｜小军鼓、铜管号召与齐奏低弦，突出线列军团的终战氛围
 
 立体声 Ogg Vorbis，44.1 kHz。各曲按整小节闭合，场景以循环模式播放。
+
+新增第四时代普通关循环
+
+- `bgm_era4_lahaye_sainte` — 由 `bgm_era4_boss_waterloo` 与 `bgm_era2_medieval_battle` 的 GeneralUser GS 编曲素材重新编排混音，降低铜管密度并保留线列军阵的行进感。
+- `bgm_era4_iron_bridge` — 由 `bgm_era3_golden_horn` 与 `bgm_era3_constantinople` 的 GeneralUser GS 编曲素材重新编排混音，突出铁桥机械感和炮火压迫感。

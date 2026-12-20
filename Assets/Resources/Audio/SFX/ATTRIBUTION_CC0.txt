@@ -72,3 +72,9 @@ Source files used in each mix:
 - sfx_jump_slash.wav: [BATTLE] swish_4.wav and swish_3.wav, [SWISH] swish-11.wav. A wide downward air slice.
 - sfx_plunge_land.wav: [IMPACT] slam_04.ogg, [IMPACT2] sfx100v2_stones_02.ogg and sfx100v2_metal_hit_01.ogg. Ground impact, slight gravel scatter and subtle armor.
 - sfx_map_coin_rattle.wav: [BLADE] item_coins_03.ogg, [RPG] inventory/coin3.wav. A small handful of coins with a trailing bounce.
+
+## Era 3/4 bridge role variants
+
+- `sfx_wood_bridge_drop.ogg` — role-specific copy of `sfx_drawbridge_drop.ogg`, the timber crash from [IMPACT] `slam_06.ogg` (CC0).
+- `sfx_iron_bridge_winch.ogg` — role-specific copy of `sfx_shield_clang.ogg`, the metal clash from [KNIVES] `sword_clash.1.ogg` (CC0), pitched up at runtime for the iron winch.
+- `sfx_iron_bridge_drop.ogg` — role-specific copy of `sfx_hit_heavy.ogg`, the heavy impact from [IMPACT] `slam_01.ogg` (CC0), pitched down at runtime for the iron span landing.

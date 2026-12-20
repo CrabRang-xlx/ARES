@@ -530,7 +530,7 @@ namespace EpochOfWar.Combat.AcreV2
             if (actor.PlayerTarget && Vector2.Distance(pos, actor.PlayerTarget.position) <= 1.6f &&
                 actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
             {
-                DamageRules.ApplyHostileDamage(heroDmg, Vector2.right, 5f, actor.gameObject, damage: actor.AttackDamage);
+                DamageRules.ApplyHostileDamage(heroDmg, Vector2.right, 5f, actor.gameObject, damage: actor.AttackDamage, attackId: actor.CurrentAttackId);
             }
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(pos, 1.8f);
@@ -703,7 +703,7 @@ namespace EpochOfWar.Combat.AcreV2
             if (actor.PlayerTarget && Vector2.Distance(center, actor.PlayerTarget.position) <= rules.siphonTankBlastRadius &&
                 actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
             {
-                DamageRules.ApplyHostileDamage(heroDmg, ((Vector2)actor.PlayerTarget.position - center).normalized, 6.5f, actor.gameObject, damage: actor.AttackDamage);
+                DamageRules.ApplyHostileDamage(heroDmg, ((Vector2)actor.PlayerTarget.position - center).normalized, 6.5f, actor.gameObject, damage: actor.AttackDamage, attackId: actor.CurrentAttackId);
             }
             EncounterSignalBus.Publish(new EncounterSignal("acre.siphon_burst", center, rules.siphonTankBlastRadius, instigator));
             anim?.PlayDeath();

@@ -78,6 +78,7 @@ namespace EpochOfWar.Combat.Modular
 
         private int cachedDamage;
         private long telegraphId;
+        public long CurrentAttackId => telegraphId;
         public string EnemyId => enemyId;
         public int AttackDamage
         {

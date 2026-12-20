@@ -32,5 +32,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Era3_GoldenHorn.unity
     guid: ce497d83b2f13964ab589fe4eadf38d3
+  - enabled: 1
+    path: Assets/Scenes/Era3_Boss_StRomanus.unity
+    guid: 5e3f9e18cc6e93447870a22990040315
+  - enabled: 1
+    path: Assets/Scenes/Era4_LaHayeSainte.unity
+    guid: 99717eee5d8146447a7a64145cc379a5
+  - enabled: 1
+    path: Assets/Scenes/Era4_IronBridgeTrench.unity
+    guid: 6bc799fe09a004744b18e8816ac46306
+  - enabled: 1
+    path: Assets/Scenes/Era4_Boss_Waterloo.unity
+    guid: 2b6da1ec1ca30814798827071e11ee27
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

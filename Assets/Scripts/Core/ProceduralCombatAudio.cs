@@ -7,7 +7,8 @@ namespace EpochOfWar.Core
     {
         SwingLight, SwingHeavy, HitFlesh, HitHeavy, ShieldClang, BowRelease, NavalHorn, HeroHurt, HeroDeath,
         BrazierIgnite, QuiverPickup, SkillHeal, SkillEnchant, SkillLinebreaker, SkillAresEdict,
-        GaulWarCry, RopeSnap, DrawbridgeDrop, ElephantRoar, BoulderImpact,
+        GaulWarCry, RopeSnap, DrawbridgeDrop, WoodBridgeDrop, IronBridgeWinch, IronBridgeDrop,
+        ElephantRoar, BoulderImpact,
         ProjectileHit, ProjectileShield, ProjectileTerrain, VolleyLaunch, JumpSlash, PlungeLand
     }
 
@@ -43,6 +44,9 @@ namespace EpochOfWar.Core
                 CombatSound.GaulWarCry => "sfx_gaul_warcry",
                 CombatSound.RopeSnap => "sfx_rope_snap",
                 CombatSound.DrawbridgeDrop => "sfx_drawbridge_drop",
+                CombatSound.WoodBridgeDrop => "sfx_wood_bridge_drop",
+                CombatSound.IronBridgeWinch => "sfx_iron_bridge_winch",
+                CombatSound.IronBridgeDrop => "sfx_iron_bridge_drop",
                 CombatSound.ElephantRoar => "sfx_elephant_roar",
                 CombatSound.BoulderImpact => "sfx_boulder_impact",
                 CombatSound.ProjectileHit => "sfx_projectile_hit",
@@ -56,6 +60,7 @@ namespace EpochOfWar.Core
             if (resourceName != null)
                 clip = Resources.Load<AudioClip>("Audio/SFX/" + resourceName);
             if (!clip && sound is CombatSound.GaulWarCry or CombatSound.RopeSnap or CombatSound.DrawbridgeDrop
+                or CombatSound.WoodBridgeDrop or CombatSound.IronBridgeWinch or CombatSound.IronBridgeDrop
                 or CombatSound.ElephantRoar or CombatSound.BoulderImpact)
             {
                 // Retry the resource next time so recently installed recordings replace the silence.

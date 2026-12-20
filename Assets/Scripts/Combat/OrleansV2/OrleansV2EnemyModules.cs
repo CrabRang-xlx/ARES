@@ -122,7 +122,7 @@ namespace EpochOfWar.Combat.OrleansV2
                 if (actor.PlayerTarget.TryGetComponent(out IDamageable heroDmg))
                 {
                     Vector2 push = ((Vector2)actor.PlayerTarget.position - center).normalized;
-                    DamageRules.ApplyHostileDamage(heroDmg, push, 7.5f, actor.gameObject, poiseDamage: 12, hitstopFrames: 3, damage: actor.AttackDamage);
+                    DamageRules.ApplyHostileDamage(heroDmg, push, 7.5f, actor.gameObject, poiseDamage: 12, hitstopFrames: 3, damage: actor.AttackDamage, attackId: actor.CurrentAttackId);
                 }
             }
 

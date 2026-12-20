@@ -28,6 +28,8 @@ namespace EpochOfWar.Combat
 
             lastHero = hero;
             lastRespawnStep = now;
+            var siege=FindObjectOfType<SiegeProgress>();
+            if(siege && siege.Active){siege.Fall();return;}
             var campaign = EpochOfWar.Core.RunStateService.Active;
             if (campaign != null && campaign.LateTrial)
                 hero.RecoverFromFall(campaign.Data.Trial.fallDamage);

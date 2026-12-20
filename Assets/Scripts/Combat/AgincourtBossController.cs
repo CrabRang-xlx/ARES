@@ -631,7 +631,7 @@ namespace EpochOfWar.Combat
             if (!hero || !hero.IsAlive)
                 return;
             int dmg = bossData != null && bossData.attackDamage > 0 ? bossData.attackDamage : 1;
-            hero.ApplyDamage(new DamagePayload(damage > 0 ? damage : dmg, 10, dir.normalized, knockback, false, 0, 2, gameObject, false));
+            hero.ApplyDamage(new DamagePayload(damage > 0 ? damage : dmg, 10, dir.normalized, knockback, false, 0, 2, gameObject, false, DamageRules.NewAttackId()));
         }
 
         private void TriggerFlankingTowerSalvo(int arrowCount, bool aimAtPlayer)

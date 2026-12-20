@@ -168,7 +168,7 @@ namespace EpochOfWar.Combat
                     arrowRenderer.color = new Color(1f, 0.93f, 0.69f);
                     if (hitsPlayer)
                         target.ApplyDamage(new DamagePayload(hitDamage, 0, velocity.normalized, 0f,
-                            false, 0, 0, source, false));
+                            false, 0, 0, source, false, DamageRules.NewAttackId()));
                     if (flashRemaining <= 0f)
                         gameObject.SetActive(false);
                     return;

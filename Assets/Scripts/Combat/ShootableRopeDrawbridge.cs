@@ -15,6 +15,13 @@ namespace EpochOfWar.Combat
         [SerializeField] private float loweredAngleDeg;
         [SerializeField, Min(0f)] private float dropDurationSec = 0.55f;
 
+        public SiegeProgress siege;
+        public int slot;
+        public void RestoreLowered()
+        {
+            OnShotByHeroArrow(Vector2.zero,Vector2.zero,null);
+            if(!IsLowered) FinishDrop();
+        }
         private bool ropeCut;
         private float dropElapsed;
 
@@ -49,6 +56,7 @@ namespace EpochOfWar.Combat
                 return false;
 
             ropeCut = true;
+            if(siege && siege.Active){siege.Unlock(slot);dropDurationSec=.9f;}
             if (ropeHitCollider)
                 ropeHitCollider.enabled = false;
             if (raisedLeafCollider)
@@ -107,9 +115,18 @@ namespace EpochOfWar.Combat
             SetLeafAngle(loweredAngleDeg);
             if (walkableBridgeCollider)
                 walkableBridgeCollider.enabled = true;
-            CombatEventBus.RaiseCombatSound(CombatSound.DrawbridgeDrop);
+            CombatEventBus.RaiseCombatSound(GetBridgeDropSound());
             WaterShockwaveBus.RaiseHeavyImpact(0.32f, Vector2.down);
             CombatEventBus.RaiseToast("吊桥已放下 · 护城河通道开启");
+        }
+
+        private CombatSound GetBridgeDropSound()
+        {
+            string sceneName = gameObject.scene.name;
+            return sceneName.StartsWith("Era1_") || sceneName.StartsWith("Era2_") ||
+                   sceneName == "Gate2_Thermopylae_Sandbox"
+                ? CombatSound.WoodBridgeDrop
+                : CombatSound.IronBridgeDrop;
         }
 
         private void SetLeafAngle(float angle)

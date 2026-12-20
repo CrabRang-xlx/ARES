@@ -83,6 +83,10 @@ namespace EpochOfWar.Player
         private readonly Transform[] aimDots = new Transform[5];
         private static Sprite aimPixel;
 
+        // Only a committed lunge counts, never buffered input or attack recovery.
+        public bool InDodgeWindow => isActiveAndEnabled && dashLunging &&
+            CurrentState == HeroCombatState.DashAttack && Time.timeAsDouble < dashLungeUntil;
+
         public int PendingVolleyWaves => pendingVolleyWaves;
         public string CurrentMeleeWeaponName => equippedMelee?.nameZh;
 

@@ -82,7 +82,7 @@
       "id": "wep_e3_partisan",
       "gain": 13,
       "baseDamage": 29,
-      "reach": 68
+      "reach": 48
     },
     {
       "id": "wep_e3_zweihander",
@@ -112,7 +112,7 @@
       "id": "wep_e4_bayonet_musket",
       "gain": 13,
       "baseDamage": 36,
-      "reach": 68
+      "reach": 46
     },
     {
       "id": "wep_e4_flintlock_pistol",

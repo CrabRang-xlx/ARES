@@ -53,7 +53,10 @@ namespace EpochOfWar.Combat
             case Move.Volley:
                 first.Tick();clip=second?command:hit;
                 if(now>=until){
-                    first.Clear();if(!field.Covered()&&!field.hero.IsHiddenBySmoke)Strike(secondary);
+                    Vector3 target = field.hero.transform.position;
+                    if(first.ContainsX(target.x) && target.y < 2.5f && !field.Covered() && !field.hero.IsHiddenBySmoke)
+                        Strike(secondary);
+                    first.Clear();
                     Rest(1.2f);
                 }
                 break;
@@ -97,8 +100,8 @@ namespace EpochOfWar.Combat
     float secondX,secondTime,lastOrder,attackStart;
     void ClearCues(){first.Clear();extra.Clear();pair=false;}
     void OnDisable()=>ClearCues();
-    void Grenade(float x){
-        if(Mathf.Abs(field.hero.transform.position.x-x)<2 && Mathf.Abs(field.hero.transform.position.y-originY)<2.5f)
+    void Grenade(AttackCue cue){
+        if(cue.ContainsX(field.hero.transform.position.x) && Mathf.Abs(field.hero.transform.position.y-originY)<2.5f)
             DamageRules.ApplyHostileDamage(field.hero,Vector2.up,3,gameObject,damage:damage,attackId:DamageRules.NewAttackId());
     }
     void Soldier(float dx){
@@ -122,19 +125,21 @@ namespace EpochOfWar.Combat
                 extra.Show(transform,field.warning,secondX,originY+.25f,4,1.4f,false,9);
             first.Tick();extra.Tick();
             if(now>=windup){
-                first.Clear();
-                if(grenade)Grenade(targetX);
+                if(grenade)Grenade(first);
                 else if(kind==5){
                     float y=hero.transform.position.y;
-                    if(hero.transform.position.x>=230 && hero.transform.position.x<=266 &&
+                    if(first.ContainsX(hero.transform.position.x) &&
                         (upper?y>=2.5f && y<5:y<2.5f) && !field.Covered())Strike(damage);
                 }
-                else if((ranged && dx*direction>=0 && Mathf.Abs(dx)<=16 && !field.Covered()) || (!ranged && Mathf.Abs(dx)<4 && Mathf.Abs(hero.transform.position.y-originY)<3))
+                else if((ranged && first.ContainsX(hero.transform.position.x) &&
+                    Mathf.Abs(hero.transform.position.y-originY)<2.5f && !field.Covered()) ||
+                    (!ranged && dx*direction>=0 && Mathf.Abs(dx)<4 && Mathf.Abs(hero.transform.position.y-originY)<3))
                     Strike(damage);
+                first.Clear();
                 windup=float.PositiveInfinity;
                 if(!pair)shooting=false;
             }
-            if(pair && now>=secondTime){Grenade(secondX);extra.Clear();pair=shooting=false;}
+            if(pair && now>=secondTime){Grenade(extra);extra.Clear();pair=shooting=false;}
             if(!shooting){
                 next=kind==5?lastOrder+6:now+(kind==4?2:ranged?4.5f:1.25f);
                 slashNext=officer;

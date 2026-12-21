@@ -623,7 +623,9 @@ namespace EpochOfWar.Player
                 return;
 
             string current = vitals.EquippedMeleeWeaponId;
-            string[] eraWeapons = !string.IsNullOrEmpty(current) && current.StartsWith("wep_e3_", System.StringComparison.Ordinal)
+            string[] eraWeapons = current?.StartsWith("wep_e4_", System.StringComparison.Ordinal) == true
+                ? new[] { "wep_e4_cavalry_saber", "wep_e4_bayonet_musket" }
+                : current?.StartsWith("wep_e3_", System.StringComparison.Ordinal) == true
                 ? new[] { KilijId, PartisanId, ZweihanderId }
                 : !string.IsNullOrEmpty(current) && current.StartsWith("wep_e2_", System.StringComparison.Ordinal)
                     ? new[] { LongswordId, HalberdId, WarhammerId }

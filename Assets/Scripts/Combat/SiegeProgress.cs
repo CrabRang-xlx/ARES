@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 namespace EpochOfWar.Combat
 {
+    [DefaultExecutionOrder(20)]
     public sealed class SiegeProgress : MonoBehaviour
     {
         public bool port;
@@ -20,7 +21,7 @@ namespace EpochOfWar.Combat
         Vector3 eliteHome;
         int batch, offset;
         float crossing=-1, victory=-1;
-        bool dead, hit, done, falling;
+        bool dead, hit, done, falling, eliteEngaged, warnedAboutSpans;
         Vector3 safe;
         public bool Active=>run!=null;
         public bool BreakGun(){
@@ -34,29 +35,39 @@ namespace EpochOfWar.Combat
             var service=RunStateService.Active;
             if(gameObject.scene.name!=(port?"Era3_GoldenHorn":"Era3_TheodosianWalls") || service==null || !service.FieldActive || service.State.fieldScene!=gameObject.scene.name)return;
             run=service;
-            hero=FindObjectOfType<HeroVitalsAndFervor>();
+            hero=FindObjectsByType<HeroVitalsAndFervor>(FindObjectsSortMode.None)
+                .First(h=>h.gameObject.scene==gameObject.scene);
             safe=hero.transform.position;
-            var all=FindObjectsOfType<EnemyUnitController>().OrderBy(a=>a.transform.position.x).ToArray();
+            var all=FindObjectsByType<EnemyUnitController>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(a=>a.gameObject.scene==gameObject.scene).OrderBy(a=>a.transform.position.x).ToArray();
             elite=all.First(a=>a.IsElite);eliteHome=elite.transform.position;elite.siegeFrames=danger;
             var normal=all.Where(a=>!a.IsElite).ToArray();
             int count=Mathf.Min(normal.Length,run.Data.Trial.rosterSizes[port?1:0]);
-            units=Enumerable.Range(0,count).Select(i=>normal[Mathf.RoundToInt(i*(normal.Length-1f)/(count-1))]).ToArray();
+            units=Enumerable.Range(0,count).Select(i=>normal[Mathf.RoundToInt(i*(normal.Length-1f)/Mathf.Max(1,count-1))]).ToArray();
             homes=units.Select(a=>a.transform.position).ToArray();
             foreach(var a in all)a.gameObject.SetActive(false);
-            batch=run.State.clearedMask==0?run.Data.Trial.waveSize:4;
-            offset=run.State.fieldBatch;
+            batch=run.State.clearedMask==0?Mathf.Max(1,run.Data.Trial.waveSize):4;
+            offset=Mathf.Clamp(run.State.fieldBatch,0,units.Length);
             for(int i=0;i<spans.Length;i++)if(run.FieldHas(1<<i))spans[i].RestoreLowered();
             Activate();
+            CombatEventBus.RaiseToast(LocalizationService.Get("hud.siege.objective"));
         }
         void Activate()
         {
-            if(run.State.fieldEliteDown)return;
-            if(offset>=units.Length){
-                elite.gameObject.SetActive(true);elite.transform.position=eliteHome;elite.Initialize(elite.EnemyId);return;
-            }
+            if(!run.State.fieldEliteDown && (offset>=units.Length || eliteEngaged) && !elite.isActiveAndEnabled)
+                ActivateElite();
             for(int i=offset;i<Mathf.Min(offset+batch,units.Length);i++){
                 var a=units[i];a.gameObject.SetActive(true);a.transform.position=homes[i];a.Initialize(a.EnemyId);
             }
+        }
+
+        private void ActivateElite()
+        {
+            eliteEngaged=true;
+            elite.transform.position=eliteHome;
+            elite.gameObject.SetActive(true);
+            elite.Initialize(elite.EnemyId);
+            elite.SetTarget(hero.transform);
         }
         public void Unlock(int i)
         {
@@ -83,23 +94,54 @@ namespace EpochOfWar.Combat
                 dead=false;interrupted=false;
                 foreach(var latch in GetComponentsInChildren<SiegeLock>(true))if(latch.counterweight)latch.ResetLock();
                 foreach(var shot in FindObjectsOfType<HostileArrowProjectile>())shot.gameObject.SetActive(false);
+                if(eliteEngaged && !run.State.fieldEliteDown)
+                    ActivateElite();
                 Activate();
             }
             var p=hero.transform.position;
             if(hero.GetComponent<HeroMovementController>().IsGrounded && p.y>=0 && !(port && p.y>4 && p.x>114 && p.x<163) && spans.All(s=>Mathf.Abs(s.transform.position.x-p.x)>11))
                 {safe=p+Vector3.up*.15f;falling=false;}
+            // The commander guards the exit. A skipped soldier elsewhere must not hide this encounter.
+            if(!eliteEngaged && !run.State.fieldEliteDown && p.x>=eliteHome.x-22f)
+            {
+                ActivateElite();
+                CombatEventBus.RaiseToast(LocalizationService.Get("hud.siege.elite_arrived"));
+            }
             if(offset<units.Length && units.Skip(offset).Take(batch).All(a=>!a.IsAlive)){
                 offset=Mathf.Min(units.Length,offset+batch);
-                run.State.fieldBatch=offset;run.Save();Activate();
+                run.State.fieldBatch=offset;run.Save();
+                if(offset<units.Length || !eliteEngaged)
+                    Activate();
             }
             if(run.State.fieldEliteDown){
                 ship.enabled=sight.enabled=false;
-                if(spans.Any(s=>!s.IsLowered)||offset<units.Length)return;
-                if(victory<0)victory=Time.time;
+                if(spans.Any(s=>!s.IsLowered))
+                {
+                    if(!warnedAboutSpans)
+                    {
+                        warnedAboutSpans=true;
+                        CombatEventBus.RaiseToast(LocalizationService.Get("hud.siege.spans_remaining"));
+                    }
+                    return;
+                }
+                if(victory<0)
+                {
+                    victory=Time.time;
+                    CombatEventBus.RaiseToast(LocalizationService.Get("hud.siege.reach_flag"));
+                }
                 flag.enabled=true;
                 flag.sprite=raising[Mathf.Min(raising.Length-1,(int)((Time.time-victory)*12))];
                 if(Time.time-victory>=1 && p.x>=270){
-                    run.RecordBattleVictory(run.TrialStageReward(gameObject.scene.name,false),false);
+                    try
+                    {
+                        run.RecordBattleVictory(run.TrialStageReward(gameObject.scene.name,false),false);
+                    }
+                    catch(System.IO.IOException)
+                    {
+                        victory=Time.time;
+                        CombatEventBus.RaiseToast(LocalizationService.Get("hud.toast.save_retry"));
+                        return;
+                    }
                     done=true;SceneManager.LoadScene("WorldMap_Main");
                 }
                 return;

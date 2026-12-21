@@ -63,6 +63,7 @@ namespace EpochOfWar.Combat
     Sprite initial;
         private bool IsIronBridge => bridge && gameObject.scene.name == "Era4_IronBridgeTrench";
     static readonly string[] ids={"enm_e4_line","enm_e4_bayonet","enm_e4_flag","enm_e4_grenadier","enm_e4_elite_grenadier_officer","enm_e4_bridge_cmd","boss_e3_constantine_xi","boss_e4_marshal_ney"};
+    internal static string FighterId(int kind) => ids[kind];
     void Start()
     {
         driver=hero.GetComponent<HeroAnimatorDriver>();
@@ -104,6 +105,13 @@ namespace EpochOfWar.Combat
             lever.sprite=changed;cleared=true;
         }
         Next(campaign?.State.fieldWave??0,campaign?.State.fieldBatch??0,campaign?.State.fieldWaiting??false);
+        CombatEventBus.RaiseToast(LocalizationService.Get(gameObject.scene.name switch
+        {
+            "Era3_Boss_StRomanus" => "hud.objective.romanus",
+            "Era4_LaHayeSainte" => "hud.objective.farm",
+            "Era4_IronBridgeTrench" => "hud.objective.iron_bridge",
+            _ => "hud.objective.waterloo"
+        }));
     }
     public void Defeated(CampaignFighter unit)
     {
@@ -179,8 +187,10 @@ namespace EpochOfWar.Combat
         if(gate || !driver)return;
         var frames=driver.CurrentClip switch {
             HeroAnimClip.Idle=>still,HeroAnimClip.Run=>run,HeroAnimClip.Death=>down,
-            HeroAnimClip.RangedShot=>fire,HeroAnimClip.BowWalkAim=>fire,_=>slash};
-        driver.targetRenderer.sprite=frames[driver.CurrentFrameIndex%frames.Length];
+            HeroAnimClip.RangedShot=>fire,HeroAnimClip.BowWalkAim=>fire,
+            HeroAnimClip.Combo30=>slash,_=>null};
+        if(frames is { Length: > 0 })
+            driver.targetRenderer.sprite=frames[driver.CurrentFrameIndex%frames.Length];
     }
     void Update()
     {

@@ -1,8 +1,12 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using EpochOfWar.Combat;
 using EpochOfWar.Core;
+using EpochOfWar.Player;
 using NUnit.Framework;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace EpochOfWar.Tests.EditMode
@@ -133,6 +137,113 @@ namespace EpochOfWar.Tests.EditMode
         }
 
         [Test]
+        public void LeavingABattlePreservesProgressAndRequiresExplicitResume()
+        {
+            run.AdvanceToNextEra();
+            run.AdvanceToNextEra();
+            run.PrepareBattleEntry("Era3_TheodosianWalls", 4, isBoss: false, bonusGold: 25);
+            run.State.fieldBatch = 3;
+            run.State.fieldFlags = 1;
+            string instance = run.State.fieldInstance;
+            run.SetPendingBattleSuspended(true);
+
+            var reloaded = new RunStateService(data, path);
+            Assert.IsTrue(reloaded.TryLoad());
+            Assert.IsTrue(reloaded.State.pendingBattleSuspended);
+            Assert.AreEqual(4, reloaded.State.pendingBattleNodeIndex);
+            Assert.AreEqual(25, reloaded.State.pendingBattleBonusGold);
+            Assert.AreEqual(3, reloaded.State.fieldBatch);
+            Assert.IsTrue(reloaded.FieldHas(1));
+            Assert.AreEqual(instance, reloaded.State.fieldInstance);
+
+            reloaded.SetPendingBattleSuspended(false);
+            Assert.IsFalse(reloaded.State.pendingBattleSuspended);
+            Assert.AreEqual(instance, reloaded.State.fieldInstance);
+        }
+
+        [TestCase("Era3_TheodosianWalls")]
+        [TestCase("Era3_GoldenHorn")]
+        public void CommanderAppearsAtTheExitWithAnUnclearedWave(string stage)
+        {
+            run.AdvanceToNextEra();
+            run.AdvanceToNextEra();
+            run.PrepareBattleEntry(stage, 4, isBoss: false);
+            RunStateService.SetActiveForTests(run);
+            var scene = EditorSceneManager.OpenScene($"Assets/Scenes/{stage}.unity", OpenSceneMode.Additive);
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var siege = roots.SelectMany(root => root.GetComponentsInChildren<SiegeProgress>(true)).Single();
+                var hero = roots.SelectMany(root => root.GetComponentsInChildren<HeroVitalsAndFervor>(true)).Single();
+                var commander = roots.SelectMany(root => root.GetComponentsInChildren<EnemyUnitController>(true))
+                    .Single(enemy => enemy.IsElite);
+                var position = commander.transform.position;
+
+                const BindingFlags privateMethod = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(SiegeProgress).GetMethod("Start", privateMethod).Invoke(siege, null);
+                Assert.IsFalse(commander.gameObject.activeSelf);
+                Assert.AreEqual(0, run.State.fieldBatch);
+
+                hero.transform.position = position - Vector3.right * 12f;
+                typeof(SiegeProgress).GetMethod("Update", privateMethod).Invoke(siege, null);
+                Assert.IsTrue(commander.gameObject.activeSelf);
+                Assert.AreEqual(0, run.State.fieldBatch);
+
+                foreach (var span in siege.spans)
+                    span.RestoreLowered();
+                commander.ApplyDamage(new DamagePayload(commander.MaxHp, 100, Vector2.right, 0f, true, 0, 0, hero.gameObject, true));
+                Assert.IsTrue(run.State.fieldEliteDown);
+                typeof(SiegeProgress).GetMethod("Update", privateMethod).Invoke(siege, null);
+                Assert.GreaterOrEqual((float)typeof(SiegeProgress).GetField("victory", privateMethod).GetValue(siege), 0f);
+                var firstWave = roots.SelectMany(root => root.GetComponentsInChildren<EnemyUnitController>(true))
+                    .Where(enemy => !enemy.IsElite && enemy.gameObject.activeSelf && enemy.IsAlive).ToArray();
+                Assert.AreEqual(data.Trial.waveSize, firstWave.Length);
+                foreach (var enemy in firstWave)
+                    enemy.ApplyDamage(new DamagePayload(enemy.MaxHp, 100, Vector2.right, 0f, true, 0, 0,
+                        hero.gameObject, true));
+                typeof(SiegeProgress).GetMethod("Update", privateMethod).Invoke(siege, null);
+                Assert.AreEqual(data.Trial.waveSize, run.State.fieldBatch);
+                Assert.IsTrue(roots.SelectMany(root => root.GetComponentsInChildren<EnemyUnitController>(true))
+                    .Any(enemy => !enemy.IsElite && enemy.gameObject.activeSelf && enemy.IsAlive));
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+                RunStateService.SetActiveForTests(null);
+            }
+        }
+
+        [Test]
+        public void AttackWarningShowsTheSameWorldRangeThatCanDealDamage()
+        {
+            var attacker = new GameObject("Attacker");
+            var texture = new Texture2D(16, 8);
+            var sprite = Sprite.Create(texture, new Rect(0, 0, 16, 8), new Vector2(0f, 0.5f), 16f);
+            try
+            {
+                attacker.transform.localScale = new Vector3(2f, 1f, 1f);
+                var warning = new AttackCue();
+                warning.Show(attacker.transform, new[] { sprite }, 12f, 1f, 8f, 2f, left: true);
+                attacker.transform.position += Vector3.right * 5f;
+                warning.Tick();
+
+                Bounds visual = attacker.GetComponentInChildren<SpriteRenderer>().bounds;
+                Assert.AreEqual(8f, visual.min.x, 0.001f);
+                Assert.AreEqual(16f, visual.max.x, 0.001f);
+                Assert.IsTrue(warning.ContainsX(8f));
+                Assert.IsTrue(warning.ContainsX(16f));
+                Assert.IsFalse(warning.ContainsX(7.99f));
+                Assert.IsFalse(warning.ContainsX(16.01f));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(attacker);
+                UnityEngine.Object.DestroyImmediate(sprite);
+                UnityEngine.Object.DestroyImmediate(texture);
+            }
+        }
+
+        [Test]
         public void RespawnCannotFarmTheSameSpawn()
         {
             Assert.True(run.ClaimSpawn("stage/pos1"));
@@ -161,7 +272,8 @@ namespace EpochOfWar.Tests.EditMode
         public void TrialConfiguration()
         {
             Assert.AreEqual(29,data.GetWeapon("wep_e2_warhammer").baseDamage);
-            Assert.AreEqual(68,data.GetWeapon("wep_e3_partisan").rangePx);
+            Assert.AreEqual(48,data.GetWeapon("wep_e3_partisan").rangePx);
+            Assert.AreEqual(46,data.GetWeapon("wep_e4_bayonet_musket").rangePx);
             Assert.AreEqual(16,data.GetWeapon("wep_e3_zweihander").fervorGainPerHit);
             Assert.AreEqual(6,data.FervorSkills.fervorSystem.gainOnHurt);
             Assert.AreEqual(.25f,data.GetFervorSkill("skill_zhishang").healPercentMaxHp);

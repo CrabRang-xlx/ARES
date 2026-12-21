@@ -205,7 +205,7 @@ namespace EpochOfWar.WorldMap
             // Gentle breathing lift on clickable Bone Die itself (ZERO opaque yellow square behind die!)
             if (dieImage && dieRect && !isRollingOrMoving)
             {
-                bool ready = CanRollDie();
+                bool ready = CanRollDie() || CanResumeBattle();
                 float s = ready ? 1.0f + 0.03f * Mathf.Sin(Time.unscaledTime * 3.0f) : 0.96f;
                 dieRect.localScale = new Vector3(s, s, 1f);
                 dieImage.color = ready ? Color.white : new Color(0.72f, 0.68f, 0.62f, 0.9f);
@@ -221,7 +221,7 @@ namespace EpochOfWar.WorldMap
             {
                 if (kb.f8Key.wasPressedThisFrame)
                     LocalizationService.ToggleLanguage();
-                else if (kb.spaceKey.wasPressedThisFrame && CanRollDie())
+                else if (kb.spaceKey.wasPressedThisFrame && (CanRollDie() || CanResumeBattle()))
                     TriggerDiceRoll();
                 else if (kb.escapeKey.wasPressedThisFrame && activeModal == WorldMapModalKind.Loadout)
                     CloseActiveModal();
@@ -239,6 +239,14 @@ namespace EpochOfWar.WorldMap
 
         public void TriggerDiceRoll()
         {
+            if (CanResumeBattle())
+            {
+                RunStateData state = runService.State;
+                OpenBattleBroadcastModal(state.pendingBattleStageId, state.pendingBattleNodeIndex,
+                    state.pendingBattleIsBoss, state.pendingBattleBonusGold);
+                return;
+            }
+
             if (!CanRollDie())
                 return;
 
@@ -247,6 +255,10 @@ namespace EpochOfWar.WorldMap
             else
                 ExecuteRollInstantForTests();
         }
+
+        private bool CanResumeBattle() => !isRollingOrMoving && activeModal == WorldMapModalKind.None &&
+            runService?.State?.pendingBattleSuspended == true &&
+            runService.HasPlayableCombatScene(runService.State.pendingBattleStageId);
 
         public DiceRollOutcome ExecuteRollInstantForTests(System.Random rng = null)
         {
@@ -356,7 +368,8 @@ namespace EpochOfWar.WorldMap
         {
             if (runService == null || runService.State == null)
                 return;
-            if (runService.State.campaignFinished || runService.State.awaitingPostBossChoice || runService.State.era1Completed)
+            if (runService.State.campaignFinished || runService.State.awaitingPostBossChoice ||
+                runService.State.era1Completed || runService.State.pendingBattleSuspended)
                 return;
 
             if (runService.IsWarSmokeFull || runService.State.finalPending)
@@ -446,8 +459,9 @@ namespace EpochOfWar.WorldMap
             GameTypography.StyleHudPixel(hint, 19, new Color32(226, 208, 180, 255));
 
             PlayClip(forgeClangClip, 0.75f);
-            if (Application.isPlaying)
+            if (Application.isPlaying && !runService.State.pendingBattleSuspended)
                 broadcastCountdownRoutine = StartCoroutine(AutoEnterBattleRoutine(stageId));
+            hint.gameObject.SetActive(!runService.State.pendingBattleSuspended);
         }
 
         private IEnumerator AutoEnterBattleRoutine(string stageId)
@@ -466,7 +480,18 @@ namespace EpochOfWar.WorldMap
             }
             string sceneName = runService.ResolveSceneNameForStageId(stageId);
             if (Application.isPlaying)
+            {
+                try
+                {
+                    runService.SetPendingBattleSuspended(false);
+                }
+                catch (System.IO.IOException)
+                {
+                    ShowToast(LocalizationService.Get("hud.toast.save_retry"), 2.8f);
+                    return;
+                }
                 SceneManager.LoadScene(sceneName);
+            }
         }
 
         public void OpenEra2StagePreviewModal(string stageId, bool isBoss, int bonusGold = 0)
@@ -516,6 +541,8 @@ namespace EpochOfWar.WorldMap
             }
             else if (!string.IsNullOrEmpty(state.pendingBattleStageId))
             {
+                if (state.pendingBattleSuspended && runService.HasPlayableCombatScene(state.pendingBattleStageId))
+                    return;
                 string stageId = state.pendingBattleStageId;
                 if (runService.HasPlayableCombatScene(stageId))
                     OpenBattleBroadcastModal(stageId, state.pendingBattleNodeIndex, state.pendingBattleIsBoss, state.pendingBattleBonusGold);
@@ -1658,7 +1685,8 @@ namespace EpochOfWar.WorldMap
             UpdateLocationBanner(hoveredTileIndex >= 0 ? hoveredTileIndex : runService.State.currentTileIndex);
             SetRestingDieFace(runService.State.lastRolledDie);
             if (diceHintLabel)
-                diceHintLabel.text = LocalizationService.Get("worldmap.dice.hint");
+                diceHintLabel.text = LocalizationService.Get(runService.State.pendingBattleSuspended
+                    ? "worldmap.battle.resume_hint" : "worldmap.dice.hint");
             if (langBtnLabel)
                 langBtnLabel.text = LocalizationService.Get("ui.lang.toggle");
         }
@@ -1768,7 +1796,8 @@ namespace EpochOfWar.WorldMap
                 WorldMapNodeType.Blacksmith => "worldmap.node.blacksmith",
                 WorldMapNodeType.Merchant => "worldmap.node.merchant",
                 WorldMapNodeType.Event => "worldmap.node.event",
-                WorldMapNodeType.Boss => IsEra3 ? "worldmap.node.boss.era3" : (IsEra2 ? "worldmap.node.boss.era2" : "worldmap.node.boss"),
+                WorldMapNodeType.Boss => runService.State.eraOrder == 1
+                    ? "worldmap.node.boss" : $"worldmap.node.boss.era{runService.State.eraOrder}",
                 _ => "worldmap.node.start"
             };
             string roleStr = LocalizationService.Get(roleKey);

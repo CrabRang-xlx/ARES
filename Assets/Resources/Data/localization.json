@@ -2606,13 +2606,13 @@
     },
     {
       "key": "trial.stage.title",
-      "zh": "战役推演",
-      "en": "Campaign simulation"
+      "zh": "战役关卡",
+      "en": "Campaign encounter"
     },
     {
       "key": "trial.stage.body",
-      "zh": "{0} 尚无实战场景。按下方按钮模拟胜利并继续。",
-      "en": "{0} has no playable scene yet. Simulate victory to continue."
+      "zh": "即将进入 {0}。关卡内明确标注的战斗目标须先完成，再抵达出口结算。",
+      "en": "Entering {0}. Complete the marked combat objectives before reaching the exit."
     },
     {
       "key": "trial.era2.complete",
@@ -2621,8 +2621,8 @@
     },
     {
       "key": "trial.boss.title",
-      "zh": "终战推演完成",
-      "en": "Final battle simulation complete"
+      "zh": "时代终战完成",
+      "en": "Era finale complete"
     },
     {
       "key": "trial.boss.subtitle",
@@ -2636,13 +2636,45 @@
     },
     {
       "key": "era4.complete.title",
-      "zh": "第四时代推演完成",
-      "en": "Era IV simulation complete"
+      "zh": "第四时代战役完成",
+      "en": "Era IV campaign complete"
     },
     {
       "key": "era4.complete.body",
       "zh": "四个时代的战役流程已走完。",
       "en": "The four-era campaign route is complete."
-    }
+    },
+    { "key": "hud.toast.exit_battle", "zh": "再按 Esc 返回地图。战役进度会保留，再次进入将重开本场战斗。", "en": "Press Esc again to return to the map. Campaign progress is saved. Re-entering restarts this battle." },
+    { "key": "hud.toast.save_retry", "zh": "保存失败，请重试。", "en": "Could not save. Try again." },
+    { "key": "hud.exit_battle_key", "zh": "Esc 返回地图", "en": "Esc Return to map" },
+    { "key": "worldmap.battle.resume_hint", "zh": "点击骰子或按空格继续战斗", "en": "Click the die or press Space to resume battle" },
+    { "key": "hud.siege.objective", "zh": "放下两座吊桥，击败守关精英，到右侧旗帜结算。", "en": "Lower both drawbridges, defeat the commander, then reach the flag on the right." },
+    { "key": "hud.siege.elite_arrived", "zh": "守关精英已在前方出现。", "en": "The commander is ahead." },
+    { "key": "hud.siege.spans_remaining", "zh": "精英已击败。放下剩余吊桥，再到右侧旗帜结算。", "en": "Commander defeated. Lower the remaining drawbridge, then reach the flag." },
+    { "key": "hud.siege.reach_flag", "zh": "前往最右侧旗帜，结束本关。", "en": "Reach the flag at the far right to finish the stage." },
+    { "key": "hud.objective.romanus", "zh": "利用配重机关打断进攻，击败君士坦丁十一世。", "en": "Use the counterweight to interrupt the attack and defeat Constantine XI." },
+    { "key": "hud.objective.farm", "zh": "打开后门，回到中庭旗台击败军官，再向右撤离。", "en": "Open the rear door, defeat the officer by the courtyard flag, then leave to the right." },
+    { "key": "hud.objective.iron_bridge", "zh": "放下中段桥，击败指挥官，再按 F 操作末端绞盘。", "en": "Lower the middle span, defeat the commander, then press F at the final winch." },
+    { "key": "hud.objective.waterloo", "zh": "用掩体避开齐射，离开炮击预警区，击败内伊元帅。", "en": "Use cover against volleys, leave marked barrage zones and defeat Marshal Ney." },
+    { "key": "hud.boss.boss_e3_constantine_xi", "zh": "君士坦丁十一世", "en": "Constantine XI" },
+    { "key": "hud.boss.boss_e4_marshal_ney", "zh": "米歇尔·内伊元帅", "en": "Marshal Michel Ney" },
+    { "key": "hud.boss.enm_e4_elite_grenadier_officer", "zh": "近卫掷弹兵军官", "en": "Guard Grenadier Officer" },
+    { "key": "hud.boss.enm_e4_bridge_cmd", "zh": "铁桥阵地指挥官", "en": "Iron Bridge Commander" },
+    { "key": "hud.boss.phase_two", "zh": "第二阶段", "en": "Phase II" },
+    { "key": "stage.Era3_Boss_StRomanus.name", "zh": "圣罗曼努斯门", "en": "Gate of St. Romanus" },
+    { "key": "stage.Era3_Boss_StRomanus.desc", "zh": "进入城门缺口，利用配重机关抗击君士坦丁十一世。", "en": "Enter the breach and use the counterweight against Constantine XI." },
+    { "key": "stage.Era4_LaHayeSainte.name", "zh": "圣拉海农庄", "en": "La Haye Sainte" },
+    { "key": "stage.Era4_LaHayeSainte.desc", "zh": "穿过农庄，解开后门，在中庭击败近卫军官。", "en": "Cross the farm, unlock the rear door and defeat the guard officer in the courtyard." },
+    { "key": "stage.Era4_IronBridgeTrench.name", "zh": "铁桥战壕", "en": "Iron Bridge Trench" },
+    { "key": "stage.Era4_IronBridgeTrench.desc", "zh": "穿过泥壕，夺下桥头阵地，操作绞盘放下铁桥。", "en": "Cross the muddy trenches, take the bridgehead and lower the iron bridge with its winch." },
+    { "key": "stage.Era4_Boss_Waterloo.name", "zh": "滑铁卢终战", "en": "Battle of Waterloo" },
+    { "key": "stage.Era4_Boss_Waterloo.desc", "zh": "借土垒避开齐射，在炮火下击败内伊元帅。", "en": "Use the earthworks to avoid volleys and defeat Marshal Ney under artillery fire." },
+    { "key": "loc.loc_austerlitz.name", "zh": "奥斯特里茨高地", "en": "Austerlitz Heights" },
+    { "key": "loc.loc_austerlitz.region", "zh": "摩拉维亚", "en": "Moravia" },
+    { "key": "loc.loc_lahaye.name", "zh": "圣拉海农庄", "en": "La Haye Sainte" },
+    { "key": "loc.loc_lahaye.region", "zh": "布拉班特", "en": "Brabant" },
+    { "key": "loc.loc_waterloo.name", "zh": "滑铁卢", "en": "Waterloo" },
+    { "key": "loc.loc_waterloo.region", "zh": "蒙圣让高地", "en": "Mont-Saint-Jean Ridge" },
+    { "key": "worldmap.node.boss.era4", "zh": "时代终战 · 1815 年滑铁卢", "en": "Era finale · Waterloo, 1815" }
   ]
 }

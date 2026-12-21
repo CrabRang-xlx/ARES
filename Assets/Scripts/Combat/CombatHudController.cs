@@ -101,6 +101,8 @@ namespace EpochOfWar.Combat
         private ModularEnemyActor shownModularElite;
         private CannaeBossController cannaeBoss;
         private AgincourtBossController agincourtBoss;
+        private CampaignFighter campaignElite;
+        private CampaignFighter shownCampaignElite;
         private float nextScan;
         private AresStatueSavepoint sanctuary;
         private GameObject uiRoot;
@@ -162,14 +164,17 @@ namespace EpochOfWar.Combat
         private float skyUntil;
         private float warmPulse;
         private float toastUntil;
+        private float exitPromptUntil;
 
         public EnemyUnitController TrackedElite => elite;
         public float BossHealthRatio => cannaeBoss && cannaeBoss.IsAlive ? (float)cannaeBoss.CurrentHp / cannaeBoss.MaxHp :
             agincourtBoss && agincourtBoss.IsAlive ? (float)agincourtBoss.CurrentHp / agincourtBoss.MaxHp :
             modularElite && modularElite.IsAlive ? (float)modularElite.CurrentHp / modularElite.MaxHp :
+            campaignElite && campaignElite.IsAlive ? (float)campaignElite.CurrentHp / campaignElite.MaxHp :
             elite ? (float)elite.CurrentHp / elite.MaxHp : 0f;
         public bool BossPhaseTwo => cannaeBoss && cannaeBoss.IsAlive ? cannaeBoss.CurrentPhase == 2 :
             agincourtBoss && agincourtBoss.IsAlive ? agincourtBoss.CurrentPhase == 2 :
+            campaignElite && campaignElite.IsAlive ? campaignElite.SecondPhase :
             elite && elite.IsAlive && elite.ElitePhase == 2;
         public bool IsSanctuaryOpenFor(AresStatueSavepoint statue) => sanctuary && sanctuary == statue;
 
@@ -318,6 +323,11 @@ namespace EpochOfWar.Combat
                 ShowVictoryOverlay(victoryEarnedGold, victoryWasBoss);
             }
             var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !sanctuary)
+            {
+                RequestReturnToMap(now);
+                return;
+            }
             if (victoryPanel && victoryPanel.activeSelf && keyboard != null &&
                 (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame ||
                  keyboard.spaceKey.wasPressedThisFrame))
@@ -410,6 +420,18 @@ namespace EpochOfWar.Combat
             if (!hero)
                 TryGetComponent(out hero);
 
+            campaignElite = null;
+            foreach (CampaignFighter candidate in FindObjectsByType<CampaignFighter>(FindObjectsSortMode.None))
+            {
+                if (candidate.gameObject.scene != gameObject.scene || candidate.kind < 4 || !candidate.IsAlive)
+                    continue;
+
+                if (candidate.kind < 6 && (candidate.transform.position - hero.transform.position).sqrMagnitude > 24f * 24f)
+                    continue;
+
+                campaignElite = candidate;
+                break;
+            }
             elite = null;
             float nearest = float.PositiveInfinity;
             foreach (EnemyUnitController candidate in enemies)
@@ -619,6 +641,25 @@ namespace EpochOfWar.Combat
 
             shownCannaeBoss = null;
             shownAgincourtBoss = null;
+            if (campaignElite && campaignElite.IsAlive)
+            {
+                bossPanel.SetActive(true);
+                poisePanel.SetActive(false);
+                if (shownCampaignElite != campaignElite)
+                {
+                    shownCampaignElite = campaignElite;
+                    bossHpBar.ResetFill(BossHealthRatio);
+                }
+
+                bossName.text = LocalizationService.Get("hud.boss." + CampaignField.FighterId(campaignElite.kind));
+                phaseBadge.SetActive(BossPhaseTwo);
+                if (BossPhaseTwo)
+                    phaseBadgeLabel.text = LocalizationService.Get("hud.boss.phase_two");
+                bossHpBar.UpdateFill(BossHealthRatio);
+                return;
+            }
+
+            shownCampaignElite = null;
             const float displayDistance = 24f;
             if (modularElite && modularElite.IsAlive &&
                 ((Vector2)(hero.transform.position - modularElite.transform.position)).sqrMagnitude <= displayDistance * displayDistance)
@@ -755,6 +796,38 @@ namespace EpochOfWar.Combat
                 SceneManager.LoadScene("WorldMap_Main");
         }
 
+        private void RequestReturnToMap(float now)
+        {
+            if (victoryRecorded)
+            {
+                ReturnToWorldMapFromVictory();
+                return;
+            }
+
+            if (exitPromptUntil <= now)
+            {
+                exitPromptUntil = now + 2.8f;
+                ShowToast(LocalizationService.Get("hud.toast.exit_battle"));
+                return;
+            }
+
+            if (!Application.isPlaying)
+                return;
+
+            try
+            {
+                RunStateService.Active?.SetPendingBattleSuspended(true);
+            }
+            catch (System.IO.IOException)
+            {
+                exitPromptUntil = 0f;
+                ShowToast(LocalizationService.Get("hud.toast.save_retry"));
+                return;
+            }
+
+            ReturnToWorldMapFromVictory();
+        }
+
         private void ShowVictoryOverlay(int spoilsGold, bool isBoss)
         {
             if (!victoryPanel)
@@ -858,6 +931,8 @@ namespace EpochOfWar.Combat
                     telemetryLabel.text = LocalizationService.Get("hud.telemetry." + stage);
                 else if (gameObject.scene.name.StartsWith("Era4_") || gameObject.scene.name=="Era3_Boss_StRomanus")
                     telemetryLabel.text = gameObject.scene.name+"   |   A/D  Move    Space  Jump    S  Drop    J  Attack    F  Interact";
+                if (stage.Length > 0 || gameObject.scene.name.StartsWith("Era3_") || gameObject.scene.name.StartsWith("Era4_"))
+                    telemetryLabel.text += "   |   " + LocalizationService.Get("hud.exit_battle_key");
             }
         }
 

@@ -82,6 +82,7 @@ namespace EpochOfWar.Core
         public int pendingBattleNodeIndex = -1;
         public int pendingBattleBonusGold;
         public bool pendingBattleIsBoss;
+        public bool pendingBattleSuspended;
 
         public string[] claimedSpawns = Array.Empty<string>();
         public string fieldScene;
@@ -719,6 +720,7 @@ namespace EpochOfWar.Core
             State.pendingBattleNodeIndex = -1;
             State.pendingBattleBonusGold = 0;
             State.pendingBattleIsBoss = false;
+            State.pendingBattleSuspended = false;
 
             // Grant & auto-equip Era 2 starter Knight Bastard Sword (inheriting Era 1 OneHand sword upgrade level!)
             if (State.eraOrder == 2 && !OwnsWeapon("wep_e2_longsword"))
@@ -768,9 +770,27 @@ namespace EpochOfWar.Core
                 InitializeField(State);
             State.pendingBattleNodeIndex = nodeIndex;
             State.pendingBattleIsBoss = isBoss;
+            State.pendingBattleSuspended = false;
             State.pendingBattleBonusGold = Mathf.Max(0, bonusGold);
             SnapshotActiveItemCharges();
             Save();
+        }
+
+        public void SetPendingBattleSuspended(bool suspended)
+        {
+            if (string.IsNullOrEmpty(State?.pendingBattleStageId) || State.pendingBattleSuspended == suspended)
+                return;
+
+            State.pendingBattleSuspended = suspended;
+            try
+            {
+                Save();
+            }
+            catch
+            {
+                State.pendingBattleSuspended = !suspended;
+                throw;
+            }
         }
 
         private static void InitializeField(RunStateData state)
@@ -848,6 +868,7 @@ namespace EpochOfWar.Core
             State.pendingBattleStageId = string.Empty;
             State.pendingBattleNodeIndex = -1;
             State.pendingBattleIsBoss = false;
+            State.pendingBattleSuspended = false;
             RefillAllActiveItemsToMax();
             Save();
             return total;

@@ -7,7 +7,10 @@ namespace EpochOfWar.Combat
         SpriteRenderer view;
         Sprite[] frames;
         float start,end;
+        Vector3 center;
+        float width;
         public bool Visible=>view && view.enabled;
+        public bool ContainsX(float x) => Mathf.Abs(x - center.x) <= width * 0.5f;
         public void Clear(){if(view)view.enabled=false;}
         public void Show(Transform owner,Sprite[] sprites,float x,float y,float width,float duration,bool left=false,int layer=8)
         {
@@ -17,8 +20,8 @@ namespace EpochOfWar.Combat
                 view.sortingLayerName="Play";
             }
             view.sortingOrder=layer;
-            view.transform.position=new Vector3(x,y,0);
-            view.transform.localScale=new Vector3(width/(sprites[0].bounds.size.x*Mathf.Abs(owner.lossyScale.x)),1,1);
+            center=new Vector3(x,y,0);
+            this.width=width;
             view.flipX=left;
             frames=sprites;start=Time.time;end=start+duration;
             view.enabled=true;Tick();
@@ -27,6 +30,11 @@ namespace EpochOfWar.Combat
             if(!Visible)return;
             float t=Mathf.InverseLerp(start,end,Time.time);
             view.sprite=frames[Mathf.Min(frames.Length-1,(int)(t*frames.Length))];
+            Bounds bounds=view.sprite.bounds;
+            float parentScale=Mathf.Abs(view.transform.parent.lossyScale.x);
+            view.transform.localScale=new Vector3(width/(bounds.size.x*parentScale),1,1);
+            float centerOffset=(view.flipX?-1f:1f)*bounds.center.x*width/bounds.size.x;
+            view.transform.position=center-Vector3.right*centerOffset;
             view.color=Color.Lerp(Color.white,new Color(1,.36f,.14f),t);
         }
     }

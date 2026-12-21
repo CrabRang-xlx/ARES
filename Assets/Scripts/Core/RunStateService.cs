@@ -1283,6 +1283,8 @@ namespace EpochOfWar.Core
                         InitializeField(loaded);
                     State = loaded;
                     EnsureActiveItemSlots();
+                    if (RefreshPersistedMapLocations())
+                        Save();
                     return true;
                 }
                 catch
@@ -1290,6 +1292,41 @@ namespace EpochOfWar.Core
                     return false;
                 }
             }
+        }
+
+        private bool RefreshPersistedMapLocations()
+        {
+            EraData era = GetCurrentEra();
+            if (era?.mapLocations == null || era.mapLocations.Length == 0 || State?.nodes == null)
+                return false;
+
+            bool changed = false;
+            for (int i = 0; i < State.nodes.Length; i++)
+            {
+                MapLocationData location = i < era.mapLocations.Length
+                    ? era.mapLocations[i]
+                    : (i == State.nodes.Length - 1
+                        ? era.mapLocations[era.mapLocations.Length - 1]
+                        : era.mapLocations[i % era.mapLocations.Length]);
+                if (location == null)
+                    continue;
+
+                WorldMapNodeState node = State.nodes[i];
+                if (node == null)
+                    continue;
+
+                if (node.locationId != location.id ||
+                    Math.Abs(node.mapX - location.mapX) > 0.000001f ||
+                    Math.Abs(node.mapY - location.mapY) > 0.000001f)
+                {
+                    node.locationId = location.id;
+                    node.mapX = location.mapX;
+                    node.mapY = location.mapY;
+                    changed = true;
+                }
+            }
+
+            return changed;
         }
 
         public void DeleteSave()

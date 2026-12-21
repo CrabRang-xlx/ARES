@@ -123,6 +123,43 @@ namespace EpochOfWar.Tests.EditMode
         }
 
         [Test]
+        public void SaveLoad_RefreshesEra3AndEra4MapLocationsWithoutResettingRunProgress()
+        {
+            GameDataLoader data = GameDataLoader.LoadAll();
+            foreach (EraData era in new[] { data.GetEra("era3_renaissance"), data.GetEra("era4_industrial") })
+            {
+                var savedRun = new RunStateService(data, tempSavePath);
+                savedRun.StartNewCampaign(seedOverride: 2026);
+                savedRun.State.eraOrder = era.order;
+                savedRun.State.nodes = WorldMapTrackGenerator.GenerateEraTrack(
+                    era, data.Eras.campaignRules, WorldMapNodeType.Merchant, 2026);
+                savedRun.State.currentTileIndex = 4;
+                savedRun.State.gold = 417;
+                savedRun.State.nodes[4].visited = true;
+
+                for (int i = 0; i < savedRun.State.nodes.Length; i++)
+                {
+                    savedRun.State.nodes[i].locationId = era.order == 3 ? "legacy_era3_location" : "loc_lahaye";
+                    savedRun.State.nodes[i].mapX = 0.48f;
+                    savedRun.State.nodes[i].mapY = 0.30f;
+                }
+                savedRun.Save();
+
+                var loadedRun = new RunStateService(data, tempSavePath);
+                Assert.IsTrue(loadedRun.TryLoad(), $"Failed to load Era {era.order} save.");
+                Assert.AreEqual(4, loadedRun.State.currentTileIndex);
+                Assert.AreEqual(417, loadedRun.State.gold);
+                Assert.IsTrue(loadedRun.State.nodes[4].visited);
+                for (int i = 0; i < loadedRun.State.nodes.Length; i++)
+                {
+                    Assert.AreEqual(era.mapLocations[i].id, loadedRun.State.nodes[i].locationId);
+                    Assert.AreEqual(era.mapLocations[i].mapX, loadedRun.State.nodes[i].mapX, 0.000001f);
+                    Assert.AreEqual(era.mapLocations[i].mapY, loadedRun.State.nodes[i].mapY, 0.000001f);
+                }
+            }
+        }
+
+        [Test]
         public void DiceRoller_GuaranteesAtLeastOneBattleAndOneBlacksmith_Across1000SimulatedRuns()
         {
             GameDataLoader data = GameDataLoader.LoadAll();

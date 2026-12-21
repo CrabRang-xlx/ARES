@@ -47,6 +47,12 @@ namespace EpochOfWar.Combat
             SetLeafAngle(raisedAngleDeg);
         }
 
+        private void Start()
+        {
+            if (!IsLowered)
+                CombatEventBus.RaiseToast(LocalizationService.Get("hud.toast.drawbridge_dash_hint"));
+        }
+
         public bool OnShotByHeroArrow(Vector2 hitPoint, Vector2 arrowDirection, GameObject shooter)
         {
             if (!IsShootableActive)

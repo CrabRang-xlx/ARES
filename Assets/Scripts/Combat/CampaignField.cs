@@ -40,7 +40,7 @@ namespace EpochOfWar.Combat
             case 4: door=true;used=false;break;
             case 0: fighters[0].Cancel(2.2f);used=true;break;
             case 1: cartMoving=true;cartStart=Time.time;break;
-            case 2: transform.Find("Middle span").gameObject.SetActive(true);break;
+            case 2: transform.Find("Middle span").gameObject.SetActive(true);used=false;break;
             case 3:
                 if (IsIronBridge)
                     CombatEventBus.RaiseCombatSound(CombatSound.IronBridgeWinch);
@@ -139,10 +139,6 @@ namespace EpochOfWar.Combat
             campaign.Save();
         }
         if(!done&&!eliteDown)foreach(var a in group)a.gameObject.SetActive(true);
-    }
-    public bool NearWave(CampaignFighter actor)
-    {
-        return length==40 || Mathf.Abs(hero.transform.position.x-actor.transform.position.x)<32;
     }
     public void CancelVolley()
     {
@@ -244,7 +240,11 @@ namespace EpochOfWar.Combat
             if(!door){if(!used){CombatEventBus.RaiseToast("向右击开后门锁 / Break the rear lock");used=true;}return;}
             used=false;
         }
-        if(bridge && wave==2 && !transform.Find("Middle span").gameObject.activeSelf)return;
+        if(bridge && wave==2 && !transform.Find("Middle span").gameObject.activeSelf){
+            if(!used)CombatEventBus.RaiseToast("F 放下中段铁桥 / Lower the middle iron span");
+            used=true;
+            return;
+        }
         if(lowering){
             if(Time.time<settles)return;
             transform.Find("Final span").gameObject.SetActive(true);

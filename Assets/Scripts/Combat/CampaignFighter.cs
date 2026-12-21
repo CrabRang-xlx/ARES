@@ -200,7 +200,6 @@ namespace EpochOfWar.Combat
     {
         if(!IsAlive || Time.timeScale<=0)return;
         if(!field.hero.IsAlive){ClearCues();return;}
-        if(!shooting && !field.NearWave(this))return;
         var hero=field.hero;
         float dx=hero.transform.position.x-transform.position.x;
         if(kind>=6){Boss(dx);return;}

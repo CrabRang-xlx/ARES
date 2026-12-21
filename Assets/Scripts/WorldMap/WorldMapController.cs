@@ -1163,8 +1163,8 @@ namespace EpochOfWar.WorldMap
             CloseActiveModal(checkSmokeTrigger: false);
             activeModal = WorldMapModalKind.EraComplete;
             int eraOrd = runService?.State?.eraOrder ?? 1;
-            // Ship Era 1 + Era 2 complete campaign loop (Era 1 -> Era 2 -> Campaign Finale; no dead-end jump into unfinished Era 3)
-            bool canAdvanceNext = eraOrd == 1 || (runService.Data.Trial != null && eraOrd < 4);
+            int totalEras = runService?.Data?.Eras?.campaignRules?.totalEras ?? 4;
+            bool canAdvanceNext = eraOrd < totalEras;
             RectTransform frame = CreateModalFrame("Era Complete Modal", new Vector2(920f, 470f));
             string titleKey = eraOrd == 1 ? "era1.complete.title" : (eraOrd == 2 ? "era2.complete.title" : "era3.complete.title");
             string bodyKey = eraOrd == 1 ? "era1.complete.body" : (eraOrd == 2 ? "era2.complete.body" : "era3.complete.body");
@@ -1179,7 +1179,8 @@ namespace EpochOfWar.WorldMap
 
             if (canAdvanceNext)
             {
-                string advBtnKey = eraOrd == 1 ? "worldmap.btn.advance_era2" : "worldmap.btn.advance_era3";
+                string advBtnKey = eraOrd == 1 ? "worldmap.btn.advance_era2" :
+                    (eraOrd == 2 ? "worldmap.btn.advance_era3" : "worldmap.btn.advance_era4");
                 CreateButton(frame, "AdvanceEra2Btn", eraOrd == 3
                     ? (LocalizationService.IsEnglish ? "Era IV" : "进入第四时代") : LocalizationService.Get(advBtnKey),
                     new Vector2(-180f, -138f), new Vector2(360f, 56f), CrimsonBtn, () =>
@@ -1211,8 +1212,9 @@ namespace EpochOfWar.WorldMap
 
         public void AdvanceIntoEra2()
         {
+            int totalEras = runService?.Data?.Eras?.campaignRules?.totalEras ?? 4;
             if (activeModal != WorldMapModalKind.EraComplete || runService?.State == null ||
-                runService.State.eraOrder >= (runService.Data.Trial != null ? 4 : 2) || !runService.State.era1Completed ||
+                runService.State.eraOrder >= totalEras || !runService.State.era1Completed ||
                 runService.State.awaitingPostBossChoice || !runService.AdvanceToNextEra())
                 return;
             CloseActiveModal(checkSmokeTrigger: false);

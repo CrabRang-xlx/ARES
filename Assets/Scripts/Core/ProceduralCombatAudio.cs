@@ -7,13 +7,16 @@ namespace EpochOfWar.Core
     {
         SwingLight, SwingHeavy, HitFlesh, HitHeavy, ShieldClang, BowRelease, NavalHorn, HeroHurt, HeroDeath,
         BrazierIgnite, QuiverPickup, SkillHeal, SkillEnchant, SkillLinebreaker, SkillAresEdict,
-        GaulWarCry, RopeSnap, DrawbridgeDrop, ElephantRoar, BoulderImpact
+        GaulWarCry, RopeSnap, DrawbridgeDrop, WoodBridgeDrop, IronBridgeWinch, IronBridgeDrop,
+        ElephantRoar, BoulderImpact,
+        ProjectileHit, ProjectileShield, ProjectileTerrain, VolleyLaunch, JumpSlash, PlungeLand
     }
 
     public static class ProceduralCombatAudio
     {
         private const int SampleRate = 22050;
         private static readonly Dictionary<CombatSound, AudioClip> Clips = new Dictionary<CombatSound, AudioClip>();
+        private static readonly Dictionary<string, AudioClip> WeaponClips = new Dictionary<string, AudioClip>();
         private static AudioClip pendingRecordingSilence;
 
         public static AudioClip GetClip(CombatSound sound)
@@ -41,13 +44,23 @@ namespace EpochOfWar.Core
                 CombatSound.GaulWarCry => "sfx_gaul_warcry",
                 CombatSound.RopeSnap => "sfx_rope_snap",
                 CombatSound.DrawbridgeDrop => "sfx_drawbridge_drop",
+                CombatSound.WoodBridgeDrop => "sfx_wood_bridge_drop",
+                CombatSound.IronBridgeWinch => "sfx_iron_bridge_winch",
+                CombatSound.IronBridgeDrop => "sfx_iron_bridge_drop",
                 CombatSound.ElephantRoar => "sfx_elephant_roar",
                 CombatSound.BoulderImpact => "sfx_boulder_impact",
+                CombatSound.ProjectileHit => "sfx_projectile_hit",
+                CombatSound.ProjectileShield => "sfx_projectile_shield",
+                CombatSound.ProjectileTerrain => "sfx_projectile_terrain",
+                CombatSound.VolleyLaunch => "sfx_volley_launch",
+                CombatSound.JumpSlash => "sfx_jump_slash",
+                CombatSound.PlungeLand => "sfx_plunge_land",
                 _ => null
             };
             if (resourceName != null)
                 clip = Resources.Load<AudioClip>("Audio/SFX/" + resourceName);
             if (!clip && sound is CombatSound.GaulWarCry or CombatSound.RopeSnap or CombatSound.DrawbridgeDrop
+                or CombatSound.WoodBridgeDrop or CombatSound.IronBridgeWinch or CombatSound.IronBridgeDrop
                 or CombatSound.ElephantRoar or CombatSound.BoulderImpact)
             {
                 // Retry the resource next time so recently installed recordings replace the silence.
@@ -59,11 +72,62 @@ namespace EpochOfWar.Core
                 return pendingRecordingSilence;
             }
             if (!clip)
-                clip = CreateFallback(sound);
+                clip = sound switch
+                {
+                    CombatSound.ProjectileHit => GetClip(CombatSound.HeroHurt),
+                    CombatSound.ProjectileShield => GetClip(CombatSound.RopeSnap),
+                    CombatSound.ProjectileTerrain => GetClip(CombatSound.QuiverPickup),
+                    CombatSound.VolleyLaunch => GetClip(CombatSound.BowRelease),
+                    CombatSound.JumpSlash => GetClip(CombatSound.SwingHeavy),
+                    CombatSound.PlungeLand => GetClip(CombatSound.HitHeavy),
+                    _ => CreateFallback(sound)
+                };
 
             Clips[sound] = clip;
             return clip;
         }
+
+        public static AudioClip GetWeaponClip(CombatSound sound, WeaponData weapon)
+        {
+            if (weapon == null)
+                return GetClip(sound);
+
+            string resourceName = sound switch
+            {
+                CombatSound.BowRelease => weapon.id switch
+                {
+                    "wep_e2_arbalest" => "sfx_crossbow_release",
+                    "wep_e3_handcannon" or "wep_e4_blunderbuss" => "sfx_handcannon_shot",
+                    _ when weapon.motionFamily == "Firearm" => "sfx_arquebus_shot",
+                    _ => "sfx_hero_bow_release"
+                },
+                CombatSound.SwingLight or CombatSound.SwingHeavy => "sfx_swing_" + GetMeleeProfile(weapon),
+                CombatSound.HitFlesh or CombatSound.HitHeavy => "sfx_hit_" + GetMeleeProfile(weapon),
+                _ => null
+            };
+            if (resourceName == null)
+                return GetClip(sound);
+
+            if (WeaponClips.TryGetValue(resourceName, out AudioClip clip) && clip)
+                return clip;
+
+            clip = Resources.Load<AudioClip>("Audio/SFX/" + resourceName);
+            if (!clip)
+                return GetClip(sound);
+
+            WeaponClips[resourceName] = clip;
+            return clip;
+        }
+
+        private static string GetMeleeProfile(WeaponData weapon) => weapon.id switch
+        {
+            "wep_e1_bronze_axe" => "axe",
+            "wep_e2_warhammer" => "warhammer",
+            "wep_e3_zweihander" => "greatsword",
+            _ when weapon.motionFamily == "Polearm" => "polearm",
+            _ when weapon.motionFamily == "Heavy" => "greatsword",
+            _ => "sword"
+        };
 
         private static AudioClip CreateFallback(CombatSound sound)
         {

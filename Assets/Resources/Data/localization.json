@@ -1182,6 +1182,8 @@
     },
     {
       "key": "skill.skill_zhishang.desc",
+      "trialZh": "引导 0.48 秒后回复 25% 生命，受击中断。",
+      "trialEn": "Restore 25% HP after 0.48s. Taking damage interrupts the cast.",
       "zh": "凝神止血，回复 35% 生命；受击即中断。",
       "en": "Steady the breath and mend wounds. Restores 35% HP; interrupted by damage."
     },
@@ -1192,6 +1194,8 @@
     },
     {
       "key": "skill.skill_ranged_shot.desc",
+      "trialZh": "消耗 25 战意，连射 3 波，每波造成副手伤害的 35%。不耗弹、不回战意。",
+      "trialEn": "Spend 25 fervor for 3 waves at 35% off-hand damage each. No ammo cost or fervor gain.",
       "zh": "召来三波远程齐射，覆盖前方战线。",
       "en": "Call three waves of flaming arrows across the enemy front."
     },
@@ -1202,6 +1206,8 @@
     },
     {
       "key": "skill.skill_cuihuo.desc",
+      "trialZh": "9 秒内近战伤害提高 25%，攻速提高 18%，期间无法获得战意。",
+      "trialEn": "Gain 25% melee damage and 18% attack speed for 9s. Fervor gain stops.",
       "zh": "以圣火淬刃，12 秒内近战增伤、攻速提升。",
       "en": "Quench the blade in sacred flame. Raises melee damage and speed for 12 seconds."
     },
@@ -1212,6 +1218,8 @@
     },
     {
       "key": "skill.skill_duanzhen.desc",
+      "trialZh": "造成 2.6 倍主手伤害并破盾，对首领伤害递减。",
+      "trialEn": "Break shields and deal 2.6× main-hand damage. Diminishing returns against bosses.",
       "zh": "破盾裂阵的冲击波，强制破防。",
       "en": "A forceful shockwave that breaks guards and splits the line."
     },
@@ -1222,6 +1230,8 @@
     },
     {
       "key": "skill.skill_zhanyu.desc",
+      "trialZh": "全场造成 4.2 倍主手伤害，对首领伤害递减。",
+      "trialEn": "Deal 4.2× main-hand damage across the field. Diminishing returns against bosses.",
       "zh": "阿瑞斯之谕降临，横扫全场，天地为之失色。",
       "en": "The Edict of Ares descends: a sweeping strike under darkened skies."
     },
@@ -1837,6 +1847,8 @@
     },
     {
       "key": "item.item_war_salve.desc",
+      "trialZh": "立即回复 35% 生命，不消耗战意。",
+      "trialEn": "Instantly restore 35% HP without spending fervor.",
       "zh": "立即回复 40% 生命，不耗战意；雕像休整自动补满。",
       "en": "Restores 40% HP at no Fervor cost. Refills at Ares Shrines."
     },
@@ -1847,6 +1859,8 @@
     },
     {
       "key": "item.item_greek_fire_flask.desc",
+      "trialZh": "投瓶爆炸并破盾。第一至第四时代伤害依次为 45、55、65、75。",
+      "trialEn": "Explodes and breaks shields. Damage by era is 45, 55, 65 or 75.",
       "zh": "抛掷燃火陶瓶，落地炸裂并破盾。",
       "en": "Hurl a fire flask; shatters on impact and breaks shields."
     },
@@ -1857,6 +1871,8 @@
     },
     {
       "key": "item.item_ares_draught.desc",
+      "trialZh": "立即回复 50 点战意，淬火期间不可用。",
+      "trialEn": "Gain 50 fervor instantly. Unavailable during enchantment.",
       "zh": "立即注入2格战意，宜于开场淬火破阵。",
       "en": "Instantly grants 2 Fervor segments for Temper or bursts."
     },
@@ -1887,6 +1903,8 @@
     },
     {
       "key": "relic.relic_iron_laurel.desc",
+      "trialZh": "冲刺或下劈命中额外回 4 点战意，每段一次，破韧提高 25%。",
+      "trialEn": "Dash and plunge hits grant 4 extra fervor once per strike and 25% more poise damage.",
       "zh": "冲刺攻击或跳跃下劈命中额外回复 15 点战意，并提升 25% 破韧。",
       "en": "Dash Attacks and Plunge Strikes grant +15 bonus Fervor and +25% poise break."
     },
@@ -1897,6 +1915,8 @@
     },
     {
       "key": "relic.relic_ash_medallion.desc",
+      "trialZh": "首次直接击杀普通兵回复 3 点生命。机关击杀无效。",
+      "trialEn": "Recover 3 HP on the first direct kill of each regular enemy. Traps do not count.",
       "zh": "击杀敌兵恢复 1 点生命。",
       "en": "Slaying a foe restores 1 HP."
     },
@@ -1917,6 +1937,8 @@
     },
     {
       "key": "relic.relic_powder_horn.desc",
+      "trialZh": "副手远程伤害提高 18%，冷却缩短 10%。",
+      "trialEn": "Gain 18% ranged damage and reduce off-hand cooldown by 10%.",
       "zh": "副手远程武器伤害提升 22%，冷却缩短 15%。",
       "en": "Ranged weapon damage increased by 22%; cooldown shortened by 15%."
     },
@@ -1927,6 +1949,8 @@
     },
     {
       "key": "relic.relic_phoenix_vow.desc",
+      "trialZh": "止伤成功后 4 秒内受到的伤害降低 35%。",
+      "trialEn": "After a successful heal, take 35% less damage for 4s.",
       "zh": "施展「止伤」后 4 秒内获得护体减伤。",
       "en": "Casting Staunch grants 4 seconds of protective resilience."
     },

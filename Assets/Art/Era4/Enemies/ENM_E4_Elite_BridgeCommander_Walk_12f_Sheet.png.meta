@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -95,12 +95,264 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1b2ae003bb325e4ab275fe1395f2ed3
+      internalID: 1537655665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a9c4a25e7f0ed48992559f3b0331d2
+      internalID: -858340173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86034d9f97073e24ba68da69845bd24a
+      internalID: 2003163144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685af870b3a17df4b9e653a4fad7ef51
+      internalID: 1514745406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6613237c86d17744eb1fbf0263a99916
+      internalID: 160825166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4cbe429da611744ea46082156793437
+      internalID: 1557603247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efb1e1786a504af4aa49769ce017bffb
+      internalID: -1600929969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5d4221fc2ebc954d86bb957fa6c79f9
+      internalID: 1826435130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 183b462aa01b06a408a6071cb90d5eaf
+      internalID: -694538526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b90109bd6acd8d4ea495448d07e907b
+      internalID: -1181852364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03737ae40eac57c4fbf55f72f62b2909
+      internalID: 988992872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a973f5570f5c08e40b61dda542b22f04
+      internalID: -460684401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
@@ -108,7 +360,19 @@ TextureImporter:
     secondaryTextures:
     - texture: {fileID: 2800000, guid: b6a60876c0e3de64a88c415d1ab9d28c, type: 3}
       name: _NormalMap
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F01: 1537655665
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F02: -858340173
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F03: 2003163144
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F04: 1514745406
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F05: 160825166
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F06: 1557603247
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F07: -1600929969
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F08: 1826435130
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F09: -694538526
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F10: -1181852364
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F11: 988992872
+      ENM_E4_Elite_BridgeCommander_Walk_12f_Sheet_F12: -460684401
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

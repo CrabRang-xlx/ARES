@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -95,12 +95,348 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7664cdb6d14ec16428091bbf6be23701
+      internalID: 1537655665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65fe4e1253f30b441b9fc9330a574348
+      internalID: 913531197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060c8d165a34a80428e44c78c57a310b
+      internalID: 1940653648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 240
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 729ef9e200c93454688546fd8debe9bd
+      internalID: -942115656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd1b3d43e2f92e440936833c79456c0a
+      internalID: -724595465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21b2831a57ad14f40881086698df5111
+      internalID: -1370853201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34fae1adca70ce749b9b9ab04afb5c78
+      internalID: -1958051465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 160
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8c1fa7edc0b4a4d9babfe950094e14
+      internalID: -1125346108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a4124ca55ed526418a0b614bd9882da
+      internalID: 1738635310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F10
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffe3374c6d1f80e4a81541dc730d6e0b
+      internalID: -1282568296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 013417f5a426f334096eb4f91a18a8ba
+      internalID: -412588801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F12
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 80
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6a12037d8e9014697ee59a5d4126ee
+      internalID: -1101842837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d35bf77c83e311840916961167fddd7a
+      internalID: -1295739150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c73573bb4d9af84495a449222780132
+      internalID: 560521844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3221adfcf145c24cb419028de745741
+      internalID: -101081625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F16
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5, y: 0.075}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a24bdc608c3778408284aab511aa9b8
+      internalID: 846518297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
@@ -108,7 +444,23 @@ TextureImporter:
     secondaryTextures:
     - texture: {fileID: 2800000, guid: 25386c650cb9bdc48b84779ef9cf695e, type: 3}
       name: _NormalMap
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F01: 1537655665
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F02: 913531197
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F03: 1940653648
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F04: -942115656
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F05: -724595465
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F06: -1370853201
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F07: -1958051465
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F08: -1125346108
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F09: 1738635310
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F10: -1282568296
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F11: -412588801
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F12: -1101842837
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F13: -1295739150
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F14: 560521844
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F15: -101081625
+      ENM_E4_Elite_BridgeCommander_Death_16f_Sheet_F16: 846518297
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

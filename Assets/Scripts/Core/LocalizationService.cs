@@ -18,6 +18,8 @@ namespace EpochOfWar.Core
         public string key;
         public string zh;
         public string en;
+        public string trialZh;
+        public string trialEn;
     }
 
     [Serializable]
@@ -101,6 +103,11 @@ namespace EpochOfWar.Core
             if (!Table.TryGetValue(key, out LocalizationEntry entry) || entry == null)
                 return string.IsNullOrEmpty(fallback) ? key : fallback;
 
+            if (GameDataLoader.BalancePreview)
+            {
+                string trial = currentLanguage == GameLanguage.En ? entry.trialEn : entry.trialZh;
+                if (!string.IsNullOrEmpty(trial)) return trial;
+            }
             string text = currentLanguage == GameLanguage.En ? entry.en : entry.zh;
             if (string.IsNullOrEmpty(text))
                 text = !string.IsNullOrEmpty(entry.zh) ? entry.zh : entry.en;

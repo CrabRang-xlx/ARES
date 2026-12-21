@@ -39,6 +39,8 @@ namespace EpochOfWar.Core
                 "Era3_TheodosianWalls" => "bgm_era3_constantinople",
                 "Era3_GoldenHorn" => "bgm_era3_golden_horn",
                 "Era3_Boss_StRomanus" => "bgm_era3_boss_constantine",
+                "Era4_LaHayeSainte" => "bgm_era4_lahaye_sainte",
+                "Era4_IronBridgeTrench" => "bgm_era4_iron_bridge",
                 "Era4_Boss_Waterloo" => "bgm_era4_boss_waterloo",
                 _ => null
             };

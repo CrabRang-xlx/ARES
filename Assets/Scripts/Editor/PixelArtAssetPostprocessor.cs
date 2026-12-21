@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.U2D.Sprites;
@@ -786,6 +786,41 @@ namespace EpochOfWar.Editor
         {
             string fileName = Path.GetFileName(path);
             string normalizedPath = path.Replace('\\', '/');
+            if (normalizedPath.Contains("_V2/") && (fileName.Contains("HornV2_") || fileName.Contains("ConstV2_")) && fileName.EndsWith("_Sheet.png"))
+            {
+                cols=4;rows=fileName.Contains("_8f")?2:3;
+                cellW=fileName.Contains("Fire")||fileName.Contains("TrenchDust")?128:fileName.Contains("Beacon")?48:64;
+                cellH=fileName.Contains("Flag")?128:fileName.Contains("BowLine")?32:64;
+                pixelsPerUnit=16;pivotNorm=new Vector2(.5f,0);
+                return true;
+            }
+            if (fileName=="VFX_E4_GroundSightline_8f_Sheet.png")
+            {
+                cols=4;rows=2;cellW=128;cellH=32;
+                pixelsPerUnit=16;pivotNorm=new Vector2(.5f,.5f);
+                return true;
+            }
+            if (fileName=="VFX_E4_ArtilleryRing_12f_Sheet.png" || fileName=="VFX_StRomanus_RockShadow_12f_Sheet.png")
+            {
+                cols=4;rows=3;cellW=fileName.Contains("E4")?96:64;cellH=cellW==96?48:32;
+                pixelsPerUnit=16;pivotNorm=new Vector2(.5f,.5f);
+                return true;
+            }
+            if ((normalizedPath.Contains("/Era4/") || normalizedPath.Contains("/BossStRomanus/")) &&
+                fileName.EndsWith("_Sheet.png") && (fileName.StartsWith("ENM_") || fileName.StartsWith("CHAR_") ||
+                fileName.StartsWith("BOSS_") || fileName.Contains("Minecart") || fileName.Contains("BgInfantryLine")))
+            {
+                bool hero = fileName.StartsWith("CHAR_");
+                bool large = fileName.Contains("Elite") || fileName.StartsWith("BOSS_");
+                bool prop = fileName.StartsWith("PROP_");
+                cols = 4;
+                rows = fileName.Contains("_16f_") ? 4 : 3;
+                cellW = hero ? 200 : large ? 96 : fileName.Contains("FlagBearer") ? 80 : fileName.Contains("BgInfantryLine") ? 128 : 64;
+                cellH = hero ? 120 : prop ? 48 : large ? 80 : cellW;
+                pixelsPerUnit = hero ? 32 : 16;
+                pivotNorm = new Vector2(.5f, prop ? 0 : .075f);
+                return true;
+            }
             var cannae = CannaeSheetSpec(normalizedPath, fileName);
             if (cannae.rows > 0)
             {
@@ -1105,3 +1140,4 @@ namespace EpochOfWar.Editor
         // Grid slicing handled cleanly in EnsureSheetSliced() via OnPostprocessAllAssets.
     }
 }
+

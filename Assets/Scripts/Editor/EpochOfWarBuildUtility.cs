@@ -11,7 +11,7 @@ namespace EpochOfWar.Editor
 {
     public static class EpochOfWarBuildUtility
     {
-        public static readonly string[] Era1AndEra2BuildScenes =
+        public static readonly string[] CampaignBuildScenes =
         {
             "Assets/Scenes/WorldMap_Main.unity",
             "Assets/Scenes/Gate2_Thermopylae_Sandbox.unity",
@@ -19,13 +19,19 @@ namespace EpochOfWar.Editor
             "Assets/Scenes/Era1_Boss_Cannae.unity",
             "Assets/Scenes/Era2_RainSiegeBridge.unity",
             "Assets/Scenes/Era2_BurningKeep.unity",
-            "Assets/Scenes/Era2_Boss_Agincourt.unity"
+            "Assets/Scenes/Era2_Boss_Agincourt.unity",
+            "Assets/Scenes/Era3_TheodosianWalls.unity",
+            "Assets/Scenes/Era3_GoldenHorn.unity",
+            "Assets/Scenes/Era3_Boss_StRomanus.unity",
+            "Assets/Scenes/Era4_LaHayeSainte.unity",
+            "Assets/Scenes/Era4_IronBridgeTrench.unity",
+            "Assets/Scenes/Era4_Boss_Waterloo.unity"
         };
 
-        [MenuItem("Tools/EpochOfWar/Build Windows x64 Standalone (Era 1 + Era 2)")]
-        public static void BuildEra1AndEra2WindowsPlayer()
+        [MenuItem("Tools/EpochOfWar/Build Windows x64 Standalone (Full Campaign)")]
+        public static void BuildCampaignWindowsPlayer()
         {
-            foreach (string scenePath in Era1AndEra2BuildScenes)
+            foreach (string scenePath in CampaignBuildScenes)
             {
                 if (!File.Exists(scenePath))
                     throw new FileNotFoundException($"Required campaign scene missing before build: {scenePath}", scenePath);
@@ -33,7 +39,7 @@ namespace EpochOfWar.Editor
 
             PlayerSettings.companyName = "EpochOfWar";
             PlayerSettings.productName = "EpochOfWar";
-            PlayerSettings.bundleVersion = "0.2.0-era1-era2";
+            PlayerSettings.bundleVersion = "0.3.0-full-campaign";
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
@@ -41,7 +47,7 @@ namespace EpochOfWar.Editor
             PlayerSettings.runInBackground = false;
 
             string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            string outDir = Path.Combine(projectRoot, "Builds", "EpochOfWar_Era1_Era2_Win64");
+            string outDir = Path.Combine(projectRoot, "Builds", "EpochOfWar_FullCampaign_Win64");
             if (Directory.Exists(outDir))
                 Directory.Delete(outDir, true);
             Directory.CreateDirectory(outDir);
@@ -49,7 +55,7 @@ namespace EpochOfWar.Editor
             string exePath = Path.Combine(outDir, "EpochOfWar.exe");
             var options = new BuildPlayerOptions
             {
-                scenes = Era1AndEra2BuildScenes.ToArray(),
+                scenes = CampaignBuildScenes.ToArray(),
                 locationPathName = exePath,
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None
@@ -57,7 +63,7 @@ namespace EpochOfWar.Editor
 
             BuildReport report = BuildPipeline.BuildPlayer(options);
             BuildSummary summary = report.summary;
-            Debug.Log($"[EpochOfWarBuildUtility] Result={summary.result} Size={summary.totalSize / (1024f * 1024f):F2} MB Errors={summary.totalErrors} Warnings={summary.totalWarnings} Output={exePath}");
+            Debug.Log($"[EpochOfWarBuildUtility] Full campaign result={summary.result} Size={summary.totalSize / (1024f * 1024f):F2} MB Errors={summary.totalErrors} Warnings={summary.totalWarnings} Output={exePath}");
             if (summary.result != BuildResult.Succeeded || !File.Exists(exePath))
                 throw new InvalidOperationException($"Windows x64 build failed: result={summary.result}, errors={summary.totalErrors}");
         }

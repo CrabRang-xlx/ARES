@@ -125,6 +125,7 @@ namespace EpochOfWar.Combat
             hero.SetRespawnAnchor(CheckpointId, position);
             hero.HealToFull();
             hero.RefillArrows();
+            hero.RememberFieldResources();
             RunStateService.Active?.SnapshotActiveItemCharges();
             CombatEventBus.RaiseCheckpointRested();
             if (firstIgnition)

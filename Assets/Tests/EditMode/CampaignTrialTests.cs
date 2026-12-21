@@ -68,6 +68,34 @@ namespace EpochOfWar.Tests.EditMode
         }
 
         [Test]
+        public void EraTwoBossShopCompletesBeforeEraThreeAndSurvivesReload()
+        {
+            Assert.True(run.AdvanceToNextEra());
+            Assert.AreEqual(2, run.State.eraOrder);
+
+            run.PrepareBattleEntry("Era2_Boss_Agincourt", run.State.nodes.Length - 1, isBoss: true);
+            run.RecordBattleVictory(240, isBoss: true);
+            Assert.True(run.State.awaitingPostBossChoice);
+            Assert.False(run.State.era1Completed);
+
+            run.CompletePostBossShopVisit();
+            Assert.False(run.State.awaitingPostBossChoice);
+            Assert.True(run.State.era1Completed);
+
+            run = new RunStateService(data, path);
+            Assert.True(run.TryLoad());
+            Assert.AreEqual(2, run.State.eraOrder);
+            Assert.True(run.State.era1Completed);
+
+            Assert.True(run.AdvanceToNextEra());
+            Assert.AreEqual(3, run.State.eraOrder);
+            Assert.True(run.HasPlayableCombatScene("Era3_TheodosianWalls"));
+            Assert.True(run.HasPlayableCombatScene("Era3_GoldenHorn"));
+            Assert.AreEqual("Era3_Boss_StRomanus", run.ResolveSceneNameForStageId("Era3_Boss_StRomanus"));
+            Assert.True(File.Exists("Assets/Scenes/Era3_Boss_StRomanus.unity"));
+        }
+
+        [Test]
         public void RespawnCannotFarmTheSameSpawn()
         {
             Assert.True(run.ClaimSpawn("stage/pos1"));

@@ -44,6 +44,13 @@ namespace EpochOfWar.Player
         private double igniteEndsAt = double.NegativeInfinity;
         private bool igniteMovementLock;
         private double invulnerableUntil;
+        private double smokeUntil;
+        private int anchorArrows=-1, anchorFervor;
+        public void RememberFieldResources()
+        {
+            anchorArrows=CurrentArrows;anchorFervor=Fervor.Points;
+        }
+        public bool IsHiddenBySmoke => IsAlive && Time.timeAsDouble < smokeUntil;
         private readonly HashSet<long> appliedAttacks = new HashSet<long>();
         private bool healChannelActive;
         private double healCompletesAt;
@@ -154,6 +161,8 @@ namespace EpochOfWar.Player
                     WaterShockwaveBus.RaiseHeavyImpact(0.22f, FacingDirection);
                     break;
                 case "BriefInvulnAndSmoke":
+                    if (data.Trial != null)
+                        smokeUntil = Time.timeAsDouble + item.effectValue;
                     invulnerableUntil = Math.Max(invulnerableUntil, Time.timeAsDouble + Math.Max(0.5f, item.effectValue));
                     WaterShockwaveBus.RaiseHeavyImpact(0.28f, FacingDirection);
                     break;
@@ -317,12 +326,23 @@ namespace EpochOfWar.Player
 
         public DamageResult ApplyDamage(in DamagePayload payload)
         {
-            if (!IsAlive || payload.Amount <= 0 || Time.timeAsDouble < invulnerableUntil)
+            if (!IsAlive || payload.Amount <= 0)
                 return default;
 
             bool preview = GameDataLoader.BalancePreview;
             if (preview && payload.AttackId != 0 && !appliedAttacks.Add(payload.AttackId))
                 return default;
+            if (Time.timeAsDouble < invulnerableUntil)
+                return default;
+
+            // Numbered strikes are consumed above, including during enchantment.
+            // Unnumbered terrain ticks and falls cannot be farmed for fervor.
+            if (preview && payload.AttackId != 0 && !payload.IsPlayerAttack &&
+                (combat || TryGetComponent(out combat)) && combat.InDodgeWindow)
+            {
+                Fervor.AddPerfectDodgeFervor();
+                return default;
+            }
 
             bool protectedByVow = Time.timeAsDouble < phoenixVowEndsAt;
             if (!preview && protectedByVow)
@@ -375,7 +395,7 @@ namespace EpochOfWar.Player
 
         public void ResolveBowImpact(Vector3 point, Vector2 direction, DamageResult result, WeaponData weapon)
         {
-            CombatEventBus.RaisePlayerImpact(point, direction, result, false);
+            CombatEventBus.RaiseProjectileImpact(point, direction, result);
             if (result.BlockedByShield)
             {
                 HeroCombatTime.HitstopFrames(this, 2);
@@ -567,6 +587,12 @@ namespace EpochOfWar.Player
                 spawn += tr.GetSiblingIndex() + ".";
             if (!run.ClaimSpawn(spawn)) return 0;
             int gold = run.Data.GetEnemy(id)?.goldFirstClear ?? reward;
+            if(run.FieldActive && enemy.gameObject.scene.name==run.State.fieldScene)
+            {
+                run.State.fieldEscrow+=gold;
+                if(elite)run.State.fieldEliteDown=true;
+                run.Save();
+            }
             var hero = hit.IsPlayerAttack && hit.Source ? hit.Source.GetComponentInParent<HeroVitalsAndFervor>() : null;
             if (hero && hero.IsAlive && !elite && run.HasRelic("relic_ash_medallion"))
             {
@@ -600,7 +626,7 @@ namespace EpochOfWar.Player
             }
         }
 
-        private void RestoreHealth(int amount)
+        public void RestoreHealth(int amount)
         {
             if (!IsAlive)
                 return;
@@ -632,20 +658,35 @@ namespace EpochOfWar.Player
                 (rules.respawnInvulnerabilitySeconds > 0f ? rules.respawnInvulnerabilitySeconds : 1f);
             if (currentArrows < Mathf.Min(3, MaxArrows))
                 RefillArrows(3 - currentArrows);
+            if(RunStateService.Active?.FieldActive==true)
+            {
+                currentArrows=anchorArrows<0?MaxArrows:anchorArrows;
+                Fervor.SetPoints(anchorFervor);
+                OnArrowsChanged?.Invoke(currentArrows,MaxArrows);
+            }
             RunStateService.Active?.RestoreActiveItemChargesFromSnapshot();
             CombatEventBus.RaiseHeroRespawned(lastCheckpointId, respawnPosition);
         }
 
-        public void RecoverFromFall(int amount)
+        public void RecoverFromFall(int amount) => RecoverFromFall(amount, respawnPosition);
+
+        public void RecoverFromFall(int amount, Vector3 safePoint)
         {
-            ApplyDamage(new DamagePayload(amount, 0, Vector2.up, 0, false, 0, 0, null, false));
-            if (!IsAlive) return;
+            if (!IsAlive || amount <= 0 || Time.timeScale <= 0f) return;
+            currentHp = Mathf.Max(0, currentHp - amount);
+            CombatEventBus.RaiseHeroDamaged(currentHp, maxHp);
+            if (!IsAlive)
+            {
+                EnterDeathState(true);
+                CombatEventBus.RaiseHeroDied();
+                return;
+            }
             if (body || TryGetComponent(out body))
             {
-                body.position = respawnPosition;
+                body.position = safePoint;
                 body.velocity = Vector2.zero;
             }
-            transform.position = respawnPosition;
+            transform.position = safePoint;
             if (movement) movement.ResetAfterTeleport();
         }
 
@@ -691,6 +732,7 @@ namespace EpochOfWar.Player
             SetEnchantActive(false);
             HeroCombatTime.Release(this);
             appliedAttacks.Clear();
+            smokeUntil = 0d;
             if (GameDataLoader.BalancePreview) phoenixVowEndsAt = 0d;
             invulnerableUntil = 0d;
             if (combat || TryGetComponent(out combat))
@@ -763,8 +805,10 @@ namespace EpochOfWar.Player
                 SetRespawnAnchor(save.lastCheckpointId, new Vector3(save.respawnX, save.respawnY, respawnPosition.z));
             ResetAtAnchor();
             Fervor.SetPoints(save.fervorPoints);
+            RememberFieldResources();
             if (!IsAlive)
                 EnterDeathState();
         }
     }
 }
+

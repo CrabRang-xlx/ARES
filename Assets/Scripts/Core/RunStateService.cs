@@ -84,6 +84,11 @@ namespace EpochOfWar.Core
         public bool pendingBattleIsBoss;
 
         public string[] claimedSpawns = Array.Empty<string>();
+        public string fieldScene;
+        public int fieldWave, fieldBatch, fieldFlags, fieldEscrow, fieldPaid;
+        public string campaignKey, fieldInstance, settledInstance;
+        public bool fieldWaiting, supplyOpen, campaignFinished;
+        public bool fieldEliteDown, fieldSpan;
         public int medallionHealed;
         public bool finalPending, supplyUsed;
         public int clearedMask;
@@ -661,6 +666,8 @@ namespace EpochOfWar.Core
 
         public bool HasPlayableCombatScene(string stageId)
         {
+            if (data.Trial != null && (stageId == "Era3_Boss_StRomanus" || stageId == "Era4_Boss_Waterloo" ||
+                stageId == "Era4_LaHayeSainte" || stageId == "Era4_IronBridgeTrench")) return true;
             return stageId == "Era1_Thermopylae" || stageId == "Era1_Alesia" ||
                 stageId == "Era1_Boss_Cannae" || stageId == "Era2_RainSiegeBridge" ||
                 stageId == "Era2_BurningKeep" || stageId == "Era2_Boss_Agincourt" ||
@@ -678,6 +685,8 @@ namespace EpochOfWar.Core
                 "Era2_Boss_Agincourt" => "Era2_Boss_Agincourt",
                 "Era3_TheodosianWalls" => "Era3_TheodosianWalls",
                 "Era3_GoldenHorn" => "Era3_GoldenHorn",
+                "Era3_Boss_StRomanus" => stageId,
+                "Era4_Boss_Waterloo" => stageId,
                 "Era4_IronBridgeTrench" => "Era4_IronBridgeTrench",
                 "Era4_LaHayeSainte" => "Era4_LaHayeSainte",
                 _ => "Gate2_Thermopylae_Sandbox"
@@ -692,7 +701,7 @@ namespace EpochOfWar.Core
 
             State.eraOrder++;
             State.medallionHealed = State.clearedMask = 0;
-            State.finalPending = State.supplyUsed = false;
+            State.finalPending = State.supplyUsed = State.supplyOpen = false;
             State.seed = unchecked(State.seed + 1415 * State.eraOrder);
             State.preferenceChosen = false;
             State.currentTileIndex = 0;
@@ -754,6 +763,15 @@ namespace EpochOfWar.Core
             if (State == null)
                 StartNewCampaign();
             State.pendingBattleStageId = stageId ?? "Era1_Thermopylae";
+            if (State.fieldScene != State.pendingBattleStageId)
+            {
+                State.fieldScene = State.pendingBattleStageId;
+                State.fieldWave = State.fieldBatch = State.fieldFlags = State.fieldEscrow = 0;
+                State.fieldWaiting = false;
+                if (string.IsNullOrEmpty(State.campaignKey)) State.campaignKey = Guid.NewGuid().ToString("N");
+                State.fieldInstance = Guid.NewGuid().ToString("N");
+                State.fieldEliteDown = State.fieldSpan = false;
+            }
             State.pendingBattleNodeIndex = nodeIndex;
             State.pendingBattleIsBoss = isBoss;
             State.pendingBattleBonusGold = Mathf.Max(0, bonusGold);
@@ -761,7 +779,36 @@ namespace EpochOfWar.Core
             Save();
         }
 
+        public bool FieldActive => LateTrial && !string.IsNullOrEmpty(State.pendingBattleStageId) &&
+            State.pendingBattleStageId == State.fieldScene && !string.IsNullOrEmpty(State.fieldInstance);
+        public bool MarkField(int flag)
+        {
+            if (!FieldActive || (State.fieldFlags & flag)!=0) return false;
+            State.fieldFlags |= flag;
+            Save();
+            return true;
+        }
+        public bool FieldHas(int flag) => FieldActive && (State.fieldFlags & flag)!=0;
         public int RecordBattleVictory(int spoilsGold, bool isBoss)
+        {
+            if (!LateTrial) return CommitVictory(spoilsGold,isBoss);
+            if (!FieldActive || State.settledInstance==State.fieldInstance) return 0;
+            if(!isBoss && Array.IndexOf(GetCurrentEra().commonStageIds,State.fieldScene) is int slot &&
+                slot>=0 && (State.clearedMask & (1<<slot))!=0)return 0;
+            string before=JsonUtility.ToJson(State);
+            try
+            {
+                State.settledInstance=State.fieldInstance;
+                if(!isBoss && State.fieldEscrow>0) spoilsGold=State.fieldEscrow;
+                State.fieldPaid=spoilsGold+State.pendingBattleBonusGold;
+                State.fieldEscrow=0;
+                State.campaignFinished=isBoss && State.eraOrder==4;
+                return CommitVictory(spoilsGold,isBoss);
+            }
+            catch { JsonUtility.FromJsonOverwrite(before,State); throw; }
+        }
+
+        private int CommitVictory(int spoilsGold, bool isBoss)
         {
             if (State == null)
                 return 0;
@@ -779,7 +826,7 @@ namespace EpochOfWar.Core
 
             if (isBoss || State.pendingBattleIsBoss)
             {
-                State.awaitingPostBossChoice = true;
+                State.awaitingPostBossChoice = !State.campaignFinished;
                 State.postBossChoiceCompleted = false;
                 if (State.nodes != null && State.nodes.Length > 0)
                 {
@@ -1203,6 +1250,13 @@ namespace EpochOfWar.Core
                     JsonUtility.FromJsonOverwrite(File.ReadAllText(filePath, Utf8), loaded);
                     if (loaded.schemaVersion != 1 || loaded.nodes == null || loaded.nodes.Length < 13)
                         return false;
+                    if(data.Trial!=null && loaded.eraOrder>=3 && !string.IsNullOrEmpty(loaded.pendingBattleStageId)
+                       && string.IsNullOrEmpty(loaded.fieldInstance))
+                    {
+                        string backup=filePath+".legacy";
+                        if(!File.Exists(backup))File.Copy(filePath,backup);
+                        return false;
+                    }
                     State = loaded;
                     EnsureActiveItemSlots();
                     return true;

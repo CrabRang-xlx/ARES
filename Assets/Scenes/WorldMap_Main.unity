@@ -259,9 +259,11 @@ MonoBehaviour:
   - {fileID: -547713678212737696, guid: 73a2094f5d182eb409d2fa2411e9dc49, type: 3}
   heroPawnSprite: {fileID: 21300000, guid: 69ad1e6b4861ef84ca5907133bb6edbe, type: 3}
   heroPawnEra2Sprite: {fileID: 21300000, guid: 6f852aca033cd0e40873f164319ff15b, type: 3}
+  heroPawnEra4Sprite: {fileID: 21300000, guid: 9b1457c45bcfedc4593fe10580304c7e, type: 3}
   heroPawnEra3Sprite: {fileID: 21300000, guid: 3c3b9b355f9d222479bae34c5d0fd668, type: 3}
   romanStandardSprite: {fileID: 21300000, guid: 9effbdf0f773ab44dad762fd2fdf8e6d, type: 3}
   medievalStandardSprite: {fileID: 21300000, guid: 005cf4734084f5b418992d26b5adde05, type: 3}
+  napoleonStandardSprite: {fileID: 21300000, guid: 51b377011298fed4499d878f0b9f7d87, type: 3}
   byzantineStandardSprite: {fileID: 21300000, guid: 706cf13d65efb174299be6ffc2c8f106, type: 3}
   nodeMedallions:
   - {fileID: -1989363828896448329, guid: ac833ff1ba7a5f44586c1942e1ec9916, type: 3}
@@ -272,6 +274,7 @@ MonoBehaviour:
   - {fileID: -6715497042197355937, guid: ac833ff1ba7a5f44586c1942e1ec9916, type: 3}
   bossWaxSealSprite: {fileID: 21300000, guid: 046138a3646b8884db3195ef39513a74, type: 3}
   bossWaxSealEra2Sprite: {fileID: 21300000, guid: 04d4b74634419474d98541617d951fcf, type: 3}
+  bossWaxSealEra4Sprite: {fileID: 21300000, guid: 1a719e47466d5e84fa885e746c94b5a3, type: 3}
   bossWaxSealEra3Sprite: {fileID: 21300000, guid: bb5f30e0fea2be44e973a7fe01e735a9, type: 3}
   prefWaxSeals:
   - {fileID: -6298770679449298144, guid: 9d8356aa58c2ee245b3ae663c47cbee5, type: 3}

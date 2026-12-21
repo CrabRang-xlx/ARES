@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
@@ -95,7 +95,175 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d5957bdb05682344805f363edf6e9ba
+      internalID: -1776310907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F02
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 660381fcb03395d408ee9c2d4466be65
+      internalID: 447221417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F03
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d8e2ca7ff146c14c90a07d8231f18bb
+      internalID: -1884873893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F04
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 64
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ed493df7783c946a98cc24befe9499
+      internalID: -742855936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2480df3db7d9be04295f21787d162878
+      internalID: -1593353500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F06
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37135938949a35a41a72317629ab2c55
+      internalID: 1955324393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ecb416a72b5544439062f2bdb745197
+      internalID: 1713431381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F08
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 48
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9133bb7310e6856418098c30c54f3c8f
+      internalID: -916371667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -108,7 +276,15 @@ TextureImporter:
     secondaryTextures:
     - texture: {fileID: 2800000, guid: ccd3aebb76063694f9b6c873f01dc5a8, type: 3}
       name: _NormalMap
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F01: -1776310907
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F02: 447221417
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F03: -1884873893
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F04: -742855936
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F05: -1593353500
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F06: 1955324393
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F07: 1713431381
+      PROP_ConstV2_ExitBeacon_Lit_8f_Sheet_F08: -916371667
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

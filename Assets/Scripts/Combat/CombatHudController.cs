@@ -258,10 +258,10 @@ namespace EpochOfWar.Combat
         private void Start()
         {
             var campaign = RunStateService.Active;
-            if (campaign != null && campaign.LateTrial)
+            if (campaign != null && campaign.LateTrial && campaign.State.eraOrder==3)
             {
                 int index = System.Array.IndexOf(campaign.GetCurrentEra().commonStageIds, gameObject.scene.name);
-                if (index >= 0) StartCoroutine(StageWaves(campaign, 2 * (campaign.State.eraOrder - 3) + index));
+                if (index >= 0 && !FindObjectOfType<SiegeProgress>()) StartCoroutine(StageWaves(campaign, 2 * (campaign.State.eraOrder - 3) + index));
             }
             if (!keybindStrip)
             {
@@ -708,6 +708,7 @@ namespace EpochOfWar.Combat
 
         private void OnEnemyKilled(string id, bool isElite, int reward)
         {
+            if(RunStateService.Active?.FieldActive==true && FindObjectOfType<SiegeProgress>())return;
             stageSpoilsGold += Mathf.Max(0, reward);
             if (GameDataLoader.BalancePreview && hero) hero.Gold += Mathf.Max(0, reward);
             bool isBoss = id == "boss_e1_hannibal" || id == "boss_e2_agincourt";
@@ -855,6 +856,8 @@ namespace EpochOfWar.Combat
                 string stage = StageKey();
                 if (!string.IsNullOrEmpty(stage))
                     telemetryLabel.text = LocalizationService.Get("hud.telemetry." + stage);
+                else if (gameObject.scene.name.StartsWith("Era4_") || gameObject.scene.name=="Era3_Boss_StRomanus")
+                    telemetryLabel.text = gameObject.scene.name+"   |   A/D  Move    Space  Jump    S  Drop    J  Attack    F  Interact";
             }
         }
 

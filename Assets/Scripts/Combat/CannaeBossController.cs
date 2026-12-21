@@ -978,7 +978,7 @@ namespace EpochOfWar.Combat
             bool touches = expanded.Contains(start) || (delta.sqrMagnitude > 0f &&
                 expanded.IntersectRay(new Ray(start, delta.normalized), out float distance) && distance <= delta.magnitude);
             if (touches)
-                hero.ApplyDamage(new DamagePayload(damage, 0, direction, 0f, false, 0, 0, gameObject, false));
+                hero.ApplyDamage(new DamagePayload(damage, 0, direction, 0f, false, 0, 0, gameObject, false, DamageRules.NewAttackId()));
             return touches;
         }
 

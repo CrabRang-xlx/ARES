@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using EpochOfWar.Core;
+using EpochOfWar.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -26,6 +28,19 @@ namespace EpochOfWar.Tests.EditMode
             }
 
             Assert.That(resources, Does.Contain(CampaignMusicPlayer.GetCueResourcePath("WorldMap_Main")));
+        }
+
+        [Test]
+        public void FullCampaignBuildIncludesEveryEnabledScene()
+        {
+            string[] enabledScenes = EditorBuildSettings.scenes
+                .Where(scene => scene.enabled)
+                .Select(scene => scene.path)
+                .ToArray();
+
+            CollectionAssert.AreEquivalent(enabledScenes, EpochOfWarBuildUtility.CampaignBuildScenes);
+            foreach (string scenePath in EpochOfWarBuildUtility.CampaignBuildScenes)
+                Assert.That(File.Exists(scenePath), Is.True, $"Missing campaign scene {scenePath}");
         }
 
         [TestCase("Era1_Boss_Cannae", "bgm_era1_boss_cannae")]

@@ -39,7 +39,9 @@ namespace EpochOfWar.Core
         public CheckpointSaveService(string filePath = null)
         {
             this.filePath = Path.GetFullPath(filePath ??
-                Path.Combine(Application.persistentDataPath, GameDataLoader.BalancePreview ? "epoch_of_war_preview_checkpoint.json" : "epoch_of_war_checkpoint.json"));
+                Path.Combine(Application.persistentDataPath, RunStateService.Active?.FieldActive==true ?
+                    "field_"+RunStateService.Active.State.fieldInstance.Replace("/", "_").Replace("\\", "_")+".json" : StageReview.Stage != null ? "review_" + StageReview.Stage + "_checkpoint.json" :
+                    GameDataLoader.BalancePreview ? "epoch_of_war_preview_checkpoint.json" : "epoch_of_war_checkpoint.json"));
         }
 
         public void Save(CheckpointSaveData data)

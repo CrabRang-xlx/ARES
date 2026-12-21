@@ -1,4 +1,4 @@
-#nullable disable
+﻿#nullable disable
 
 using System;
 using EpochOfWar.Core;
@@ -97,6 +97,7 @@ namespace EpochOfWar.Combat
         private EnemyMoveId lastOffensiveMove;
         private double moveStartedAt;
         private int nextContact;
+        private long meleeContactId;
         private bool moveHit;
         private int patternPhase;
         private int patternIndex;
@@ -242,7 +243,7 @@ namespace EpochOfWar.Combat
             this.enemyId = enemyId;
             rules = database.Enemies.combatRules;
             data = enemy;
-            currentHp = data.maxHp;
+            siegeCue.Clear();siegeStep=0;siegeAt=0;currentHp = data.maxHp;
             currentPoise = data.poise;
             spawnX = transform.position.x;
             patrolRight = facingRight;
@@ -281,7 +282,75 @@ namespace EpochOfWar.Combat
             targetCollider = target ? target.GetComponent<Collider2D>() : null;
         }
 
-        private void FixedUpdate() => TickAi(Time.fixedTimeAsDouble);
+        public Sprite[] siegeFrames;
+        readonly AttackCue siegeCue=new AttackCue();
+        public int SiegeStep=>siegeStep;
+        private float siegeAt;
+        private int siegeStep;
+        private float siegeDir;
+        public void InterruptSiege(float seconds)
+        {
+            siegeCue.Clear();siegeStep=0;siegeAt=Time.time+seconds;
+            CancelMove();SetHorizontalSpeed(0);
+            EnterState(EnemyAiState.Staggered,Time.timeAsDouble,seconds);
+        }
+        private void FixedUpdate()
+        {
+            if(IsAlive && IsElite && playerTarget && RunStateService.Active?.FieldActive==true &&
+                RunStateService.Active.State.eraOrder==3 && gameObject.scene.name==RunStateService.Active.State.fieldScene){
+                SiegeAttack();return;
+            }
+            TickAi(Time.fixedTimeAsDouble);
+        }
+        private void SiegeAttack()
+        {
+            var target=playerTarget.GetComponent<HeroVitalsAndFervor>();
+            if(!target || !target.IsAlive){siegeCue.Clear();SetHorizontalSpeed(0);return;}
+            siegeCue.Tick();
+            float now=Time.time,dx=playerTarget.position.x-transform.position.x;
+            bool gun=enemyId=="enm_e3_elite_janissary_gunner";
+            if(siegeStep==0){
+                if(now<siegeAt || Mathf.Abs(dx)>22)return;
+                siegeDir=Mathf.Sign(dx);SetFacing(dx>0);
+                siegeStep=1;siegeAt=now+(gun?1.2f:1.4f);
+                EnterState(gun?EnemyAiState.Windup:EnemyAiState.Guard,now);
+                if(gun || ElitePhase==2)siegeCue.Show(transform,siegeFrames,transform.position.x+(gun?13*siegeDir:0),transform.position.y+.3f,gun?26:24,gun?1.2f:1.4f,siegeDir<0);
+                CombatEventBus.RaiseToast(gun?"炮击 / Cannon":ElitePhase==2?"火线 / Fire line":"盾冲 / Charge");
+                return;
+            }
+            if(siegeStep==3){
+                if(now>=siegeAt || (siegeDir<0 && transform.position.x<=244) || (siegeDir>0 && transform.position.x>=273)){
+                    InterruptSiege(1.8f);return;
+                }
+                if(Mathf.Abs(dx)<2.4f && Mathf.Abs(target.transform.position.y-transform.position.y)<3){
+                    DamageRules.ApplyHostileDamage(target,Vector2.right*siegeDir,6,gameObject,damage:database.Trial.heavyEnemy,attackId:DamageRules.NewAttackId());
+                    InterruptSiege(1.8f);
+                }
+                return;
+            }
+            if(now<siegeAt){
+                if(!gun && siegeStep==1 && ElitePhase==1 && Mathf.Abs(dx)>3)SetHorizontalSpeed(siegeDir*1.8f);
+                return;
+            }
+            siegeCue.Clear();
+            if(gun){
+                float x=playerTarget.position.x;
+                bool cover=Mathf.Abs(x-249)<1.7f || Mathf.Abs(x-268)<1.7f;
+                if(!cover && dx*siegeDir>0 && Mathf.Abs(dx)<26 && Mathf.Abs(playerTarget.position.y-transform.position.y)<2.8f)
+                    DamageRules.ApplyHostileDamage(target,Vector2.right*siegeDir,4,gameObject,damage:database.Trial.heavyEnemy,attackId:DamageRules.NewAttackId());
+                if(siegeStep==1 && ElitePhase==2){siegeStep=2;siegeAt=now+.95f;
+                    siegeCue.Show(transform,siegeFrames,transform.position.x+13*siegeDir,transform.position.y+.3f,26,.95f,siegeDir<0);return;}
+                InterruptSiege(2);return;
+            }
+            if(siegeStep==1 && ElitePhase==2){
+                if(Mathf.Abs(dx)<12 && playerTarget.position.y<4)
+                    DamageRules.ApplyHostileDamage(target,Vector2.up,2,gameObject,damage:database.Trial.fireline,attackId:DamageRules.NewAttackId());
+                siegeStep=2;siegeAt=now+1.1f;return;
+            }
+            siegeStep=3;siegeAt=now+1.3f;ActiveMove=EnemyMoveId.ShieldBash;
+            EnterState(EnemyAiState.Attack,now);
+            SetHorizontalSpeed(12*siegeDir);
+        }
 
         private void TickAi(double now)
         {
@@ -340,6 +409,7 @@ namespace EpochOfWar.Combat
 
         private void OnDisable()
         {
+            siegeCue.Clear();
             CombatEventBus.OnAlliedSiegeImpact -= OnAlliedSiegeImpact;
             CombatEventBus.OnHeroRespawned -= ResetForRespawn;
             ClearWarCryBuff();
@@ -521,8 +591,13 @@ namespace EpochOfWar.Combat
             });
         }
 
+        private bool TargetInSmoke => playerTarget &&
+            playerTarget.TryGetComponent<HeroVitalsAndFervor>(out var hero) && hero.IsHiddenBySmoke;
+
         private void BeginMove(EnemyMoveId move, double now)
         {
+            if (move == EnemyMoveId.RangedShot && TargetInSmoke)
+                return;
             SetHorizontalSpeed(0f);
             moveStartedAt = now;
             if (move == EnemyMoveId.None)
@@ -545,6 +620,13 @@ namespace EpochOfWar.Combat
 
         private void TickMove(double now)
         {
+            if (ActiveMove == EnemyMoveId.RangedShot && TargetInSmoke)
+            {
+                CancelMove();
+                nextRangedShotAt = now + rules.rangedCooldownSeconds;
+                EnterState(EnemyAiState.Chase, now);
+                return;
+            }
             MoveElapsedSeconds = Mathf.Min((float)(now - moveStartedAt), MoveDurationSeconds);
             if (!IsGuarding)
             {
@@ -626,6 +708,8 @@ namespace EpochOfWar.Combat
                     (facingRight ? activeMoveRules.range : -activeMoveRules.range), activeMoveRules.shockwaveRadius,
                     activeMoveRules.shockwaveStrength, (float)now);
 
+            // Imperial Sweep checks several frames for one contact.
+            meleeContactId = DamageRules.NewAttackId();
             TryApplyMeleeContact(GetMoveRange(ActiveMove));
         }
 
@@ -724,7 +808,7 @@ namespace EpochOfWar.Combat
                 if (target == null || !target.IsAlive)
                     continue;
                 target.ApplyDamage(new DamagePayload(data.attackDamage, 0, Vector2.down, rules.knockbackImpulse,
-                    false, 0, 0, gameObject, false));
+                    false, 0, 0, gameObject, false, DamageRules.NewAttackId()));
                 break;
             }
         }
@@ -894,7 +978,7 @@ namespace EpochOfWar.Combat
                     amount = database.Trial.heavyEnemy;
             }
             var payload = new DamagePayload(amount, 0, direction, rules.knockbackImpulse,
-                false, 0, 0, gameObject, false);
+                false, 0, 0, gameObject, false, meleeContactId);
             for (int i = 0; i < count; i++)
             {
                 if (!playerHits[i])
@@ -992,6 +1076,7 @@ namespace EpochOfWar.Combat
 
         private void Die(in DamagePayload payload)
         {
+            siegeCue.Clear();
             ClearWarCryBuff();
             ClearWardenVolley();
             CancelMove();

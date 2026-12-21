@@ -490,7 +490,7 @@ namespace EpochOfWar.Core
         {
             data = dataLoader ?? GameDataLoader.LoadAll();
             filePath = Path.GetFullPath(savePath ??
-                Path.Combine(Application.persistentDataPath, GameDataLoader.BalancePreview ? "epoch_of_war_preview_run.json" : "epoch_of_war_run.json"));
+                Path.Combine(Application.persistentDataPath, GameDataLoader.UsesPreviewSave ? "epoch_of_war_preview_run.json" : "epoch_of_war_run.json"));
         }
 
         public static RunStateService EnsureActive(GameDataLoader dataLoader = null, string savePath = null)
@@ -763,20 +763,25 @@ namespace EpochOfWar.Core
             if (State == null)
                 StartNewCampaign();
             State.pendingBattleStageId = stageId ?? "Era1_Thermopylae";
-            if (State.fieldScene != State.pendingBattleStageId)
-            {
-                State.fieldScene = State.pendingBattleStageId;
-                State.fieldWave = State.fieldBatch = State.fieldFlags = State.fieldEscrow = 0;
-                State.fieldWaiting = false;
-                if (string.IsNullOrEmpty(State.campaignKey)) State.campaignKey = Guid.NewGuid().ToString("N");
-                State.fieldInstance = Guid.NewGuid().ToString("N");
-                State.fieldEliteDown = State.fieldSpan = false;
-            }
+            if (State.fieldScene != State.pendingBattleStageId || string.IsNullOrEmpty(State.fieldInstance) ||
+                State.settledInstance == State.fieldInstance)
+                InitializeField(State);
             State.pendingBattleNodeIndex = nodeIndex;
             State.pendingBattleIsBoss = isBoss;
             State.pendingBattleBonusGold = Mathf.Max(0, bonusGold);
             SnapshotActiveItemCharges();
             Save();
+        }
+
+        private static void InitializeField(RunStateData state)
+        {
+            state.fieldScene = state.pendingBattleStageId;
+            state.fieldWave = state.fieldBatch = state.fieldFlags = state.fieldEscrow = 0;
+            state.fieldWaiting = false;
+            if (string.IsNullOrEmpty(state.campaignKey))
+                state.campaignKey = Guid.NewGuid().ToString("N");
+            state.fieldInstance = Guid.NewGuid().ToString("N");
+            state.fieldEliteDown = state.fieldSpan = false;
         }
 
         public bool FieldActive => LateTrial && !string.IsNullOrEmpty(State.pendingBattleStageId) &&
@@ -802,7 +807,6 @@ namespace EpochOfWar.Core
                 if(!isBoss && State.fieldEscrow>0) spoilsGold=State.fieldEscrow;
                 State.fieldPaid=spoilsGold+State.pendingBattleBonusGold;
                 State.fieldEscrow=0;
-                State.campaignFinished=isBoss && State.eraOrder==4;
                 return CommitVictory(spoilsGold,isBoss);
             }
             catch { JsonUtility.FromJsonOverwrite(before,State); throw; }
@@ -826,6 +830,7 @@ namespace EpochOfWar.Core
 
             if (isBoss || State.pendingBattleIsBoss)
             {
+                State.campaignFinished = State.eraOrder >= (data.Eras?.campaignRules?.totalEras ?? 4);
                 State.awaitingPostBossChoice = !State.campaignFinished;
                 State.postBossChoiceCompleted = false;
                 if (State.nodes != null && State.nodes.Length > 0)
@@ -1250,13 +1255,11 @@ namespace EpochOfWar.Core
                     JsonUtility.FromJsonOverwrite(File.ReadAllText(filePath, Utf8), loaded);
                     if (loaded.schemaVersion != 1 || loaded.nodes == null || loaded.nodes.Length < 13)
                         return false;
-                    if(data.Trial!=null && loaded.eraOrder>=3 && !string.IsNullOrEmpty(loaded.pendingBattleStageId)
-                       && string.IsNullOrEmpty(loaded.fieldInstance))
-                    {
-                        string backup=filePath+".legacy";
-                        if(!File.Exists(backup))File.Copy(filePath,backup);
-                        return false;
-                    }
+                    bool legacyField = data.Trial != null && loaded.eraOrder >= 3 &&
+                        !string.IsNullOrEmpty(loaded.pendingBattleStageId) &&
+                        (string.IsNullOrEmpty(loaded.fieldInstance) || loaded.fieldScene != loaded.pendingBattleStageId);
+                    if (legacyField)
+                        InitializeField(loaded);
                     State = loaded;
                     EnsureActiveItemSlots();
                     return true;

@@ -232,7 +232,9 @@ namespace EpochOfWar.WorldMap
         {
             if (isRollingOrMoving || activeModal != WorldMapModalKind.None || runService?.State == null)
                 return false;
-            return !runService.State.finalPending && runService.State.preferenceChosen && !runService.State.awaitingPostBossChoice && !runService.State.era1Completed;
+            RunStateData state = runService.State;
+            return !state.campaignFinished && !state.finalPending && state.preferenceChosen &&
+                !state.awaitingPostBossChoice && !state.era1Completed && string.IsNullOrEmpty(state.pendingBattleStageId);
         }
 
         public void TriggerDiceRoll()
@@ -354,7 +356,7 @@ namespace EpochOfWar.WorldMap
         {
             if (runService == null || runService.State == null)
                 return;
-            if (runService.State.awaitingPostBossChoice || runService.State.era1Completed)
+            if (runService.State.campaignFinished || runService.State.awaitingPostBossChoice || runService.State.era1Completed)
                 return;
 
             if (runService.IsWarSmokeFull || runService.State.finalPending)
@@ -384,7 +386,7 @@ namespace EpochOfWar.WorldMap
             if (stage != null) { LaunchBattleStage(stage, state.currentTileIndex, false); return; }
             if (!state.supplyUsed)
             {
-                state.supplyUsed = true;
+                state.supplyOpen = true;
                 runService.Save();
                 supplyShop = true;
                 if (state.preferredNodeType == WorldMapNodeType.Merchant) OpenMerchantModal();
@@ -507,15 +509,28 @@ namespace EpochOfWar.WorldMap
             if (runService?.State == null)
                 return;
 
-            if (runService.State.awaitingPostBossChoice)
-            {
-                OpenPostBossChoiceModal();
-            }
-            else if (runService.State.era1Completed)
+            RunStateData state = runService.State;
+            if (state.campaignFinished)
             {
                 OpenEraCompleteModal();
             }
-            else if (!runService.State.preferenceChosen)
+            else if (!string.IsNullOrEmpty(state.pendingBattleStageId))
+            {
+                string stageId = state.pendingBattleStageId;
+                if (runService.HasPlayableCombatScene(stageId))
+                    OpenBattleBroadcastModal(stageId, state.pendingBattleNodeIndex, state.pendingBattleIsBoss, state.pendingBattleBonusGold);
+                else
+                    OpenEra2StagePreviewModal(stageId, state.pendingBattleIsBoss, state.pendingBattleBonusGold);
+            }
+            else if (state.awaitingPostBossChoice)
+            {
+                OpenPostBossChoiceModal();
+            }
+            else if (state.era1Completed)
+            {
+                OpenEraCompleteModal();
+            }
+            else if (!state.preferenceChosen)
             {
                 OpenPreferenceModal();
             }
@@ -556,6 +571,9 @@ namespace EpochOfWar.WorldMap
             if (supplyShop && checkSmokeTrigger)
             {
                 supplyShop = false;
+                runService.State.supplyOpen = false;
+                runService.State.supplyUsed = true;
+                runService.Save();
                 ContinueFinal();
                 return;
             }
@@ -1165,7 +1183,7 @@ namespace EpochOfWar.WorldMap
             activeModal = WorldMapModalKind.EraComplete;
             int eraOrd = runService?.State?.eraOrder ?? 1;
             int totalEras = runService?.Data?.Eras?.campaignRules?.totalEras ?? 4;
-            bool canAdvanceNext = eraOrd < totalEras;
+            bool canAdvanceNext = runService?.State?.campaignFinished != true && eraOrd < totalEras;
             RectTransform frame = CreateModalFrame("Era Complete Modal", new Vector2(920f, 470f));
             string titleKey = eraOrd == 1 ? "era1.complete.title" : (eraOrd == 2 ? "era2.complete.title" : "era3.complete.title");
             string bodyKey = eraOrd == 1 ? "era1.complete.body" : (eraOrd == 2 ? "era2.complete.body" : "era3.complete.body");
@@ -1215,7 +1233,7 @@ namespace EpochOfWar.WorldMap
         {
             int totalEras = runService?.Data?.Eras?.campaignRules?.totalEras ?? 4;
             if (activeModal != WorldMapModalKind.EraComplete || runService?.State == null ||
-                runService.State.eraOrder >= totalEras || !runService.State.era1Completed ||
+                runService.State.campaignFinished || runService.State.eraOrder >= totalEras || !runService.State.era1Completed ||
                 runService.State.awaitingPostBossChoice || !runService.AdvanceToNextEra())
                 return;
             CloseActiveModal(checkSmokeTrigger: false);

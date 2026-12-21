@@ -36,17 +36,29 @@ namespace EpochOfWar.Core
         public EventsDatabase Events { get; }
         public StagesDatabase Stages { get; }
 
-        // Only explicitly marked trial builds use the tuning profile.
+        // The full campaign uses the tuned profile and keeps the player's regular save slot.
 #if UNITY_EDITOR
         public const string PreviewKey = "EpochOfWar.BalancePreview";
         public static bool PreviewInTests { get; set; }
         public static bool BalancePreview => Application.isPlaying
             ? UnityEditor.SessionState.GetBool(PreviewKey, false) : PreviewInTests;
-#elif ARES_BALANCE_TRIAL
+#elif ARES_BALANCE_TRIAL || ARES_FULL_CAMPAIGN
         public static bool BalancePreview => true;
 #else
         public static bool BalancePreview => false;
 #endif
+        internal static bool UsesPreviewSave
+        {
+            get
+            {
+#if ARES_FULL_CAMPAIGN && !UNITY_EDITOR
+                return false;
+#else
+                return BalancePreview;
+#endif
+            }
+        }
+
         private readonly bool preview = BalancePreview;
 
         public BalanceTrial Trial { get; private set; }

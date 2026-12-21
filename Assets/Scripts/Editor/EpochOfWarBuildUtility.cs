@@ -57,6 +57,7 @@ namespace EpochOfWar.Editor
                 scenes = CampaignBuildScenes.ToArray(),
                 locationPathName = exePath,
                 target = BuildTarget.StandaloneWindows64,
+                extraScriptingDefines = new[] { "ARES_FULL_CAMPAIGN" },
                 options = BuildOptions.None
             };
 

@@ -96,6 +96,43 @@ namespace EpochOfWar.Tests.EditMode
         }
 
         [Test]
+        public void LegacyPendingBattleIsRestoredWithoutLosingCampaignProgress()
+        {
+            run.AdvanceToNextEra();
+            run.AdvanceToNextEra();
+            const string stage = "Era3_TheodosianWalls";
+            run.PrepareBattleEntry(stage, 4, isBoss: false, bonusGold: 25);
+            run.State.fieldInstance = string.Empty;
+            int gold = run.State.gold;
+            run.Save();
+
+            var reloaded = new RunStateService(data, path);
+            Assert.IsTrue(reloaded.TryLoad());
+            Assert.AreEqual(3, reloaded.State.eraOrder);
+            Assert.AreEqual(gold, reloaded.State.gold);
+            Assert.AreEqual(stage, reloaded.State.pendingBattleStageId);
+            Assert.AreEqual(25, reloaded.State.pendingBattleBonusGold);
+            Assert.IsTrue(reloaded.FieldActive);
+        }
+
+        [Test]
+        public void FourthEraBossVictoryCompletesCampaignAndSurvivesReload()
+        {
+            while (run.State.eraOrder < 4)
+                Assert.IsTrue(run.AdvanceToNextEra());
+
+            run.PrepareBattleEntry("Era4_Boss_Waterloo", run.State.nodes.Length - 1, isBoss: true);
+            run.RecordBattleVictory(0, isBoss: true);
+
+            var reloaded = new RunStateService(data, path);
+            Assert.IsTrue(reloaded.TryLoad());
+            Assert.IsTrue(reloaded.State.campaignFinished);
+            Assert.IsFalse(reloaded.State.awaitingPostBossChoice);
+            Assert.IsEmpty(reloaded.State.pendingBattleStageId);
+            Assert.IsFalse(reloaded.AdvanceToNextEra());
+        }
+
+        [Test]
         public void RespawnCannotFarmTheSameSpawn()
         {
             Assert.True(run.ClaimSpawn("stage/pos1"));

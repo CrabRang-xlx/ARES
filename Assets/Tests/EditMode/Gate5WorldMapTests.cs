@@ -99,6 +99,30 @@ namespace EpochOfWar.Tests.EditMode
         }
 
         [Test]
+        public void TrackGenerator_Era3AndEra4KeepAllMapNodesSeparated()
+        {
+            GameDataLoader data = GameDataLoader.LoadAll();
+            foreach (EraData era in new[] { data.GetEra("era3_renaissance"), data.GetEra("era4_industrial") })
+            {
+                WorldMapNodeState[] nodes = WorldMapTrackGenerator.GenerateEraTrack(
+                    era, data.Eras.campaignRules, WorldMapNodeType.Blacksmith, 2026);
+
+                Assert.AreEqual(13, nodes.Length, $"{era.id} must expose the full 13-node route.");
+                Assert.AreEqual(era.bossStageId, nodes[12].stageId);
+                Assert.AreEqual(era.mapLocations[12].id, nodes[12].locationId);
+
+                for (int i = 0; i < nodes.Length; i++)
+                for (int j = i + 1; j < nodes.Length; j++)
+                {
+                    float dx = (nodes[i].mapX - nodes[j].mapX) * 1920f * 1.48f;
+                    float dy = (nodes[i].mapY - nodes[j].mapY) * 1080f * 1.48f;
+                    float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                    Assert.Greater(distance, 52f, $"{era.id} nodes {i} and {j} overlap on the map.");
+                }
+            }
+        }
+
+        [Test]
         public void DiceRoller_GuaranteesAtLeastOneBattleAndOneBlacksmith_Across1000SimulatedRuns()
         {
             GameDataLoader data = GameDataLoader.LoadAll();

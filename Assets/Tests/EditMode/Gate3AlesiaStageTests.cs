@@ -638,6 +638,10 @@ namespace EpochOfWar.Tests.EditMode
             ropeHit.size = new Vector2(1.35f, 1.85f);
             ropeHit.isTrigger = true;
             var drawbridge = rope.AddComponent<ShootableRopeDrawbridge>();
+            GameObject bridgeBlocker = Create("Raised bridge blocker", 2.2f);
+            bridgeBlocker.layer = LayerMask.NameToLayer("BridgeBlocker");
+            bridgeBlocker.transform.position += Vector3.up * 2.45f;
+            bridgeBlocker.AddComponent<BoxCollider2D>().size = new Vector2(0.55f, 5f);
             SetField(drawbridge, "bridgeLeafPivot", leaf.transform);
             SetField(drawbridge, "ropeVisual", rope);
             SetField(drawbridge, "ropeHitCollider", ropeHit);
@@ -645,6 +649,13 @@ namespace EpochOfWar.Tests.EditMode
             Invoke(drawbridge, "Awake");
 
             Assert.That(walkway.enabled, Is.False);
+            Assert.That(drawbridge.RaisedAirWallCollider, Is.Not.Null);
+            Assert.That(drawbridge.RaisedAirWallCollider.gameObject.layer,
+                Is.EqualTo(LayerMask.NameToLayer("BridgeBlocker")),
+                "The raised air wall must not share Ground with the arrow target path.");
+            Assert.That(LayerMask.GetMask("Default", "Enemy", "Ground", "Hazard") &
+                (1 << LayerMask.NameToLayer("BridgeBlocker")), Is.Zero,
+                "Hero arrows must pass the raised bridge blocker to reach its rope.");
             Assert.That(leaf.transform.localEulerAngles.z, Is.EqualTo(78f).Within(0.001f));
             Physics2D.SyncTransforms();
 

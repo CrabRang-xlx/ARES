@@ -171,9 +171,9 @@ namespace EpochOfWar.Combat
 
             BoxCollider2D wall = wallTransform.gameObject.AddComponent<BoxCollider2D>();
             wall.size = new Vector2(width, airWallHeight);
+            int blockerLayer = LayerMask.NameToLayer("BridgeBlocker");
             int groundLayer = LayerMask.NameToLayer("Ground");
-            if (groundLayer >= 0)
-                wallTransform.gameObject.layer = groundLayer;
+            wallTransform.gameObject.layer = blockerLayer >= 0 ? blockerLayer : groundLayer;
             raisedAirWallCollider = wall;
             raisedAirWallCollider.enabled = true;
         }

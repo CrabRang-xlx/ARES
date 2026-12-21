@@ -47,9 +47,8 @@ namespace EpochOfWar.Editor
             PlayerSettings.runInBackground = false;
 
             string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            string outDir = Path.Combine(projectRoot, "Builds", "EpochOfWar_FullCampaign_Win64");
-            if (Directory.Exists(outDir))
-                Directory.Delete(outDir, true);
+            string buildId = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff");
+            string outDir = Path.Combine(projectRoot, "Builds", $"EpochOfWar_FullCampaign_Win64_{buildId}");
             Directory.CreateDirectory(outDir);
 
             string exePath = Path.Combine(outDir, "EpochOfWar.exe");
